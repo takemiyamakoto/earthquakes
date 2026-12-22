@@ -1,0 +1,25 @@
+name: Test the Rust models
+on:
+  pull_request:
+    paths: [model/**, research/**, scripts/setup-makoto.sh, .github/workflows/research.yml]
+  push:
+    branches: [master, main]
+    paths: [model/**, research/**, scripts/setup-makoto.sh, .github/workflows/research.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        crate: [model, research]
+    steps:
+      - uses: actions/checkout@v6
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
+      - run: sh scripts/setup-makoto.sh
+      - run: cargo fmt --all --check --manifest-path ${{ matrix.crate }}/Cargo.toml
+      - run: cargo clippy --release --locked --workspace --all-targets --manifest-path ${{ matrix.crate }}/Cargo.toml -- -D warnings
+      - run: cargo test --release --locked --workspace --manifest-path ${{ matrix.crate }}/Cargo.toml

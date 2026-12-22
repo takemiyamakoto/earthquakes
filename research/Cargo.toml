@@ -1,0 +1,15 @@
+[workspace]
+members = ["patches", "atlas"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+
+# Matrix code reads better with explicit indices.
+[workspace.lints.clippy]
+needless_range_loop = "allow"
+
+[profile.release]
+debug = 1

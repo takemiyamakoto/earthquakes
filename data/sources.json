@@ -1,0 +1,698 @@
+{
+ "antarctic_bed": {
+  "title": "ETOPO 2022 bedrock elevation, 5 arc-minute subset south of 60 S",
+  "license": "U.S. public domain",
+  "citation": "NOAA NCEI (2022), doi:10.25921/fd45-gt74",
+  "use": "Subglacial topography for display and comparison",
+  "files": {
+   "bed.dods": {
+    "url": "https://www.ngdc.noaa.gov/thredds/dodsC/global/ETOPO2022/60s/60s_bed_elev_netcdf/ETOPO_2022_v1_60s_N90W180_bed.nc.dods?z%5B2:5:1802%5D%5B2:5:21597%5D",
+    "bytes": 6275796,
+    "sha256": "c17d8496035b0122289815fb7e2ee91a6b0538218f35096a5da9c209f57478ba",
+    "retrieved_utc": "2026-12-22"
+   }
+  }
+ },
+ "antarctic_catalog": {
+  "title": "(Re)Discovering the seismicity of Antarctica, 2000-2020",
+  "license": "CC BY 4.0",
+  "citation": "Pena Castro et al., doi:10.5281/zenodo.10710522 and doi:10.1785/0220240076",
+  "use": "Antarctic events of mixed origin, M -1 to 4.5",
+  "files": {
+   "catalog.csv": {
+    "url": "https://zenodo.org/api/records/10710522/files/Antarctic_cat_zenodo.csv/content",
+    "bytes": 4651561,
+    "sha256": "da5f8d85c1788750d66f26b0c02bef70d0faa54b7adac6cb91e562f008d3506a",
+    "retrieved_utc": "2026-12-22"
+   },
+   "networks.xlsx": {
+    "url": "https://zenodo.org/api/records/10710522/files/Networks%20Antarctica.xlsx/content",
+    "bytes": 10040,
+    "sha256": "ca117c47dd297d0ba443605cc1cb1eb6ad622af7c276aacc5a83c7aeed7e69cf",
+    "retrieved_utc": "2026-12-22"
+   }
+  }
+ },
+ "antarctic_lithosphere": {
+  "title": "Antarctic lithosphere model, temperature and viscosity from ANT-20 and gravity",
+  "license": "CC BY 4.0",
+  "citation": "Li et al. (2025), doi:10.5281/zenodo.11516434 and doi:10.1029/2024JB029677",
+  "use": "Independent proxy for lithospheric strength. Never a training input.",
+  "files": {
+   "Lithosphere_Model_Geotif.zip": {
+    "url": "https://zenodo.org/api/records/11516434/files/Lithosphere_Model_Geotif.zip/content",
+    "bytes": 93269182,
+    "sha256": "a5e3023152df37a5908ae58fc3ea225bd5044005adefd1693b44651699eec8ce",
+    "retrieved_utc": "2026-12-22"
+   }
+  }
+ },
+ "antarctic_stations": {
+  "title": "Seismic stations south of 60 S",
+  "license": "Open metadata",
+  "citation": "EarthScope Data Services, FDSN station service",
+  "use": "Antarctic detection model",
+  "files": {
+   "stations.txt": {
+    "url": "https://service.iris.edu/fdsnws/station/1/query?level=station&format=text&maxlatitude=-60&channel=BHZ%2CHHZ%2CSHZ%2CEHZ%2CLHZ",
+    "bytes": 62891,
+    "sha256": "5d922c16aa2062c43486b76bcf40740162e26aab123035a25836e528a8174612",
+    "retrieved_utc": "2026-12-22"
+   }
+  }
+ },
+ "comcat_full": {
+  "title": "ANSS ComCat, M4.0 and above, 2015-2025, all fields",
+  "license": "U.S. public domain",
+  "citation": "U.S. Geological Survey, doi:10.5066/F7MS3QZH",
+  "use": "Magnitude of completeness, depth uncertainty, fixed depths",
+  "files": {
+   "m40_2015q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2015-01-01&endtime=2015-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 620394,
+    "sha256": "e81a7c324ae5b1efe089d6c3d446b3a22db73581cb2f52a450159dac82201da3",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2015q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2015-04-01&endtime=2015-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 701154,
+    "sha256": "f6d159a108cd95d62b4fe7ff451e6401af564e3fd0ce1d76b6bcc08a57b0c82f",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2015q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2015-07-01&endtime=2015-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 784071,
+    "sha256": "2f5a5d1245fd851e546f4b59fe4dd972c06f1d6470aacc931bbe6d63d554eeae",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2015q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2015-10-01&endtime=2016-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 698765,
+    "sha256": "ed5119e8b4f2f0582426348d6b1d0a764bfb7a91f56272350cd689c4a42ee9e7",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2016q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2016-01-01&endtime=2016-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 611286,
+    "sha256": "f148a4f83a3b2488a5757c68f3c7408a9d1683f36ca1206beb44b86c6ddbb077",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2016q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2016-04-01&endtime=2016-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 710238,
+    "sha256": "bffcfd9aa0e56a064cbaa8137936c8ef1a68557e6dfe704d137b26d62f5a79ba",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2016q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2016-07-01&endtime=2016-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 736962,
+    "sha256": "2fda68d7e892a294aef57f96ec878d175125a9d78389b1acab359e60542839a5",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2016q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2016-10-01&endtime=2017-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 765038,
+    "sha256": "31f5bae56b6147fa300a993c451b848624ac34d7ebd4dab71282b56f45011882",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2017q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2017-01-01&endtime=2017-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 559400,
+    "sha256": "bc8b93bbe8a1b46226b900a5ff554f4acfa70c7db3841d2783cd9f52f2babc64",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2017q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2017-04-01&endtime=2017-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 571344,
+    "sha256": "ce75281986084e862dcbf01baf21d94ebf45810339b7d712bbf8573b0e1948ee",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2017q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2017-07-01&endtime=2017-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 660321,
+    "sha256": "bdd294779ab1f7b6a651896a00f94634e869227c38d317ac5cae9e03bb9a0f07",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2017q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2017-10-01&endtime=2018-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 624925,
+    "sha256": "b802946a124f8b1fee8170b94c26ed4e0d1f080d36e5e2be9e3403d141dc7bd5",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2018q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2018-01-01&endtime=2018-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 623274,
+    "sha256": "316113bcb9fba85fda4cc9a0c21c04597e1f29f2d613f5d63b6be0c8d8f88dfa",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2018q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2018-04-01&endtime=2018-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 571372,
+    "sha256": "c906128c589fdcb0012812110346197b14e8e8c7dbda7482833fc2d90b670c72",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2018q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2018-07-01&endtime=2018-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 737169,
+    "sha256": "33c5e356f536609013296902aca1496e05024daf25a38834066d9b3a2845a5b3",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2018q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2018-10-01&endtime=2019-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 737331,
+    "sha256": "ef8920faaeb469146384e62b3a8d889822789edfe6acef30a41269d2ee23e7fa",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2019q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2019-01-01&endtime=2019-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 618235,
+    "sha256": "b9df09593a903fbaea3bf15f120e9a32767148212eb68ca720773a58aeb8544d",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2019q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2019-04-01&endtime=2019-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 619910,
+    "sha256": "fdf662039441c9f2ad8bc4a891c417d3be92b23df615afbef15ccc1b1c04d210",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2019q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2019-07-01&endtime=2019-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 600961,
+    "sha256": "2b4a7b6525abc7b53cca07fa6459385b5cb402a04bd49d166eeb73d43e8e67ed",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2019q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2019-10-01&endtime=2020-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 644836,
+    "sha256": "22021915aa79804af11c5c74f794847b21b604fe9adc54f55126e8a49c7b8b7f",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2020q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2020-01-01&endtime=2020-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 636118,
+    "sha256": "d56d855ba19ad9ecd07745d42128625ab637b6eea9e18a03db2f7ba47837251b",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2020q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2020-04-01&endtime=2020-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 654644,
+    "sha256": "c85192a910b333ac45687bba79b0094cf20fcc72d6468aa6d57f576eaf3b5958",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2020q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2020-07-01&endtime=2020-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 641696,
+    "sha256": "bb496646b77eb92467025f1fd6d2a689be631f150749343d985de88addaaeb87",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2020q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2020-10-01&endtime=2021-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 624886,
+    "sha256": "0e27206321757d02a5c8c79d5edd077ffa915495def40a66de5735feeb34180a",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2021q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2021-01-01&endtime=2021-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 867183,
+    "sha256": "aebedbe8dfccf625304fe43cdd0fa042c764988bc3fed7a08f68bba370a5962a",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2021q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2021-04-01&endtime=2021-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 697067,
+    "sha256": "3492d13ea295cc17643982bbd640b4d1b4eb84c61188743a3ac616913c174d81",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2021q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2021-07-01&endtime=2021-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 884374,
+    "sha256": "929dbbfc37aec235423e8a2fdc7a7f21ecb0a27515b0d46aa3bba2dd5eb5edca",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2021q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2021-10-01&endtime=2022-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 710874,
+    "sha256": "d1a49ecc053768e557c5e59e0968cf32a69f08eed03e8860031f927f11de5797",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2022q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2022-01-01&endtime=2022-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 782532,
+    "sha256": "7e1e89102f2ecafb2ac98fd4329c43f4369ae08313a388522e2cff03b7e270ca",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2022q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2022-04-01&endtime=2022-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 688910,
+    "sha256": "d73b154c8dde714f342cd200308e7928f2685a7f1851149644877d364492635f",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2022q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2022-07-01&endtime=2022-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 760398,
+    "sha256": "b04815e8e7dbd6dc4deef3591ace6ebfa4ea9828049cfcc1f1793100ad5e6974",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2022q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2022-10-01&endtime=2023-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 686793,
+    "sha256": "435f3a0675e4cfcea63243461b7c6564ce2ec8762253288513bdd1ed959fb3b5",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2023q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2023-01-01&endtime=2023-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 777630,
+    "sha256": "9cfe507385bd5e3cef361b8601ffb2f28948bf8251f9d830e8bd81ced14b1536",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2023q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2023-04-01&endtime=2023-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 729693,
+    "sha256": "7e389e4fea4cc32d53366a4388cbedaeda12f2f1379c0b4c350478728d6d0c53",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2023q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2023-07-01&endtime=2023-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 625387,
+    "sha256": "1e4bcbeb65aa924b2b144a486437d9e0944b98979aea3b9b0438694e28b43b39",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2023q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2023-10-01&endtime=2024-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 927257,
+    "sha256": "1cd87a232a2fd5ca95a808251ddeafacdfaac96579b4c2dd5d8dac75a1854b59",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2024q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2024-01-01&endtime=2024-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 692029,
+    "sha256": "cc395d2b4f8d627ad9c1df58eecb60ea630019771557fe747d92476c465e62f9",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2024q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2024-04-01&endtime=2024-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 732275,
+    "sha256": "19af848119616f6fb087a08c4bec3472a37dfee8e4e62c1b995a6df3b523efbc",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2024q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2024-07-01&endtime=2024-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 615762,
+    "sha256": "df569c0c00627989c0b83aef8c0fb3eda7b778c2fe7dae53a334b7eef53e1f9c",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2024q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2024-10-01&endtime=2025-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 645035,
+    "sha256": "9426a0a4e9cc0014ac8bd9f7818ea6be71a7b66ecffe3547497dee0e5195d07f",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2025q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2025-01-01&endtime=2025-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 749755,
+    "sha256": "c1a651183a5dbfcb80bba736a557efaa1965567d50b2ff9580f282b9a85b4f20",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2025q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2025-04-01&endtime=2025-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 701266,
+    "sha256": "33509065fb4af94235bbe9b7af3b0b8017bc3078c473d654eb054a391c896832",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2025q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2025-07-01&endtime=2025-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 1259731,
+    "sha256": "41f2aa4dfacb6f9c1ac078f5fb96d945b5a6f30062cff680f0031aa8760e4c72",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m40_2025q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2025-10-01&endtime=2026-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 781788,
+    "sha256": "865cbfd0939aa84ce4b26fb223d77f5e6eb304e6016306329e2d42211a459fe2",
+    "retrieved_utc": "2026-12-22"
+   }
+  }
+ },
+ "comcat_history": {
+  "title": "ANSS ComCat, M4.8 and above, 1990-2014",
+  "license": "U.S. public domain",
+  "citation": "U.S. Geological Survey, doi:10.5066/F7MS3QZH",
+  "use": "Retrospective replication on years this project had not used",
+  "files": {
+   "m48_1990.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1990-01-01&endtime=1991-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 454458,
+    "sha256": "cf8f8ef228dce4447c7d20ddd32b00817b8cc216c75315e253340c9d9588f942",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m48_1991.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1991-01-01&endtime=1992-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 415799,
+    "sha256": "d6bc08fa28f37db5f6fae795d6c364e2fe2181db4318b9436f47bb091b74e3c4",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m48_1992.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1992-01-01&endtime=1993-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 427243,
+    "sha256": "170fec41a04ddc16e6fdb8d0f264d99d31806d91705b5fcc11f68592f13d0ac4",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m48_1993.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1993-01-01&endtime=1994-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 404185,
+    "sha256": "cc168af5008ad976511251fc4939e4b74c2a96cb1600465df736f7d00df98344",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m48_1994.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1994-01-01&endtime=1995-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 428145,
+    "sha256": "59065d9b133d2e926e1e8d03662a6c88e51838beebb04ad02153cc7ba84cbeac",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m48_1995.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1995-01-01&endtime=1996-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 384472,
+    "sha256": "62e53d803ed67a87fb130d1e56b5bfb83cfe15af03aa93e075143044698c7a5d",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m48_1996.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1996-01-01&endtime=1997-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 354721,
+    "sha256": "3b651d21dd635f834a0630f0b2916875ab8185b30150b92d1c41d363dab4ed97",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m48_1997.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1997-01-01&endtime=1998-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 340236,
+    "sha256": "b22f9a42f3706901faa8d8316552e53766e032ed1e99a1d11208706640be34a0",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m48_1998.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1998-01-01&endtime=1999-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 276468,
+    "sha256": "c23b621ceb26e0fe294bb3964b9e7e2730745175646126745cc3b27d5a9c305a",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m48_1999.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1999-01-01&endtime=2000-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 306634,
+    "sha256": "6ced86d12aa35584c1217c59d31225f71eaa9e21fa1de5e939f586595d45de27",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m48_2000.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2000-01-01&endtime=2001-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 396050,
+    "sha256": "e91a2c08abde056530c463839d901b25e61ca961756da5e7e63d20eabd8baf4e",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m48_2001.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2001-01-01&endtime=2002-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 371100,
+    "sha256": "c582f7a25707c3a04b5f73ee1ef21d165a9b5ee9de786a3d0c573fcee4657b47",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m48_2002.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2002-01-01&endtime=2003-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 370485,
+    "sha256": "881acc01bef41aefd792de0a6d797674fd94e042710cf78ca474dc0df34fcd00",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m48_2003.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2003-01-01&endtime=2004-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 391218,
+    "sha256": "7a16bd7e460facbe6264dd7306ff6a0cc0d331ec4ed9f2977e476429b7ca6231",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m48_2004.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2004-01-01&endtime=2005-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 468259,
+    "sha256": "f05901ccd97a42322f5c109812b3a464c106148a80bf931e6c064faf563d660e",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m48_2005.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2005-01-01&endtime=2006-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 577565,
+    "sha256": "0f2400d50fb2483df72f7ecd8b4bb249bb94b897acb3640486133df2c28b7c6e",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m48_2006.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2006-01-01&endtime=2007-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 565853,
+    "sha256": "bdf539ac2467716edf2bf34d02b80bcbb8c8087e37e2403d2b9934954e0c2f19",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m48_2007.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2007-01-01&endtime=2008-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 627451,
+    "sha256": "6a1692efe111aae9b505d6d5f246b79543060683aaf54569fca13cd98742f12f",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m48_2008.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2008-01-01&endtime=2009-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 529410,
+    "sha256": "258bf625b7ebfccae14abd34230a539a0e85552601ec8d87a96c93cd6ada39db",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m48_2009.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2009-01-01&endtime=2010-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 557445,
+    "sha256": "cf00d33cba5b87078d354155878497d6aac8900e712e55a6fb405a20ad3cde17",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m48_2010.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2010-01-01&endtime=2011-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 651757,
+    "sha256": "6bf01f3ae447bc726bef33beddfd580e0ab83a2cb01223812e1805eccf3732c1",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m48_2011.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2011-01-01&endtime=2012-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 819891,
+    "sha256": "4e14b7d4a3391b6faeb5ac60a671ff9d0c67c312caa174ef692b1c2f93f823e8",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m48_2012.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2012-01-01&endtime=2013-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 559620,
+    "sha256": "5a7c1688652c6f6347643b5b9ec8c0eb3af3f127de66bde486593b728b6ac046",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m48_2013.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2013-01-01&endtime=2014-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 519441,
+    "sha256": "fed63b5ad97992ae5dc75b758fe9a97bf7615181814d4cdbabcc00993035fdc6",
+    "retrieved_utc": "2026-12-22"
+   },
+   "m48_2014.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2014-01-01&endtime=2015-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 560012,
+    "sha256": "96b5ea6e38caf12f65e682d8c3d78a2e12bec65e5d5b668c4042eb9e1cc309ee",
+    "retrieved_utc": "2026-12-22"
+   }
+  }
+ },
+ "gcmt": {
+  "title": "Global CMT catalog, 1976-2020",
+  "license": "Free for research with citation. Only derived statistics are redistributed.",
+  "citation": "Dziewonski et al. (1981); Ekstrom et al. (2012), doi:10.1016/j.pepi.2012.04.002",
+  "use": "Independent comparison of nodal planes with sheet normals",
+  "files": {
+   "jan76_dec20.ndk": {
+    "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/jan76_dec20.ndk",
+    "bytes": 23016960,
+    "sha256": "baed5ad29a69b57344c6025b27769b1012858aa6b5c807f984696d573c0f0eb4",
+    "retrieved_utc": "2026-12-22"
+   }
+  }
+ },
+ "slab2": {
+  "title": "Slab2, a comprehensive subduction zone geometry model",
+  "license": "U.S. public domain",
+  "citation": "Hayes et al. (2018), doi:10.5066/F7PV6JNV and doi:10.1126/science.aat4723",
+  "use": "Independent comparison only. Never a training input.",
+  "files": {
+   "alu_slab2_dep_02.23.18.xyz": {
+    "url": "https://www.sciencebase.gov/catalog/file/get/5aa2c535e4b0b1c392ea3ca2?f=__disk__0e%2Fb2%2F74%2F0eb274219f0707860b298fa712ca472b1c1c4313",
+    "bytes": 10239188,
+    "sha256": "d845fcf63d33c111fbf5b734be2e3b38f07394b0449bbeccd08df66020afaa4b",
+    "retrieved_utc": "2026-12-22"
+   },
+   "cal_slab2_dep_02.24.18.xyz": {
+    "url": "https://www.sciencebase.gov/catalog/file/get/5aa31058e4b0b1c392ea3e63?f=__disk__14%2F18%2F08%2F14180872f08a6b903c3741de5a55e4b42584cdef",
+    "bytes": 1523087,
+    "sha256": "879f25160dfb9640a0acf279d96dcdfcdc7238ba714fa8f92745788f7b961113",
+    "retrieved_utc": "2026-12-22"
+   },
+   "cam_slab2_dep_02.24.18.xyz": {
+    "url": "https://www.sciencebase.gov/catalog/file/get/5aa31127e4b0b1c392ea3e68?f=__disk__e2%2F69%2F38%2Fe26938a857062426901ae5e0511918e122bca6f7",
+    "bytes": 5413805,
+    "sha256": "00d5f738d6b0646678385f3c4d418b3cbf8776802738cf1794a9bdc2b27caf01",
+    "retrieved_utc": "2026-12-22"
+   },
+   "car_slab2_dep_02.24.18.xyz": {
+    "url": "https://www.sciencebase.gov/catalog/file/get/5aa311dbe4b0b1c392ea3ef2?f=__disk__fa%2Fb5%2Fd0%2Ffab5d01b1f2a8232486eb27aab052882e85aa5ed",
+    "bytes": 3381923,
+    "sha256": "e36fb3817ad76a9707ccb61fcd4ba3ef2fcdf6d183f7e5e34640d68cfd41f25f",
+    "retrieved_utc": "2026-12-22"
+   },
+   "cas_slab2_dep_02.24.18.xyz": {
+    "url": "https://www.sciencebase.gov/catalog/file/get/5aa312cde4b0b1c392ea3ef5?f=__disk__60%2F6e%2F78%2F606e786535ba3cd376e7d5b5846badaeb41a2f86",
+    "bytes": 2461361,
+    "sha256": "d67aebcba62b97f60f263f920a2c2e2aabcda3d702547040202340a54cecb9a8",
+    "retrieved_utc": "2026-12-22"
+   },
+   "cot_slab2_dep_02.24.18.xyz": {
+    "url": "https://www.sciencebase.gov/catalog/file/get/5aa314dae4b0b1c392ea3efe?f=__disk__a4%2F76%2F00%2Fa4760093a1fcce15955e7945f25f15c8544bf936",
+    "bytes": 747245,
+    "sha256": "0bfe91b75f0195e2bac8b614c579de5f6764c2de1de1bed5b41266ff6d90f29e",
+    "retrieved_utc": "2026-12-22"
+   },
+   "hal_slab2_dep_02.23.18.xyz": {
+    "url": "https://www.sciencebase.gov/catalog/file/get/5aa3156fe4b0b1c392ea3f01?f=__disk__50%2Feb%2F56%2F50eb5634ae0ddf0b39a7dd50da6cd4601610c9af",
+    "bytes": 2119741,
+    "sha256": "3f1cd90fb031ba8506041301aa65a43630c6af0c06049f58b40ae752363c7757",
+    "retrieved_utc": "2026-12-22"
+   },
+   "hel_slab2_dep_02.24.18.xyz": {
+    "url": "https://www.sciencebase.gov/catalog/file/get/5aa31604e4b0b1c392ea3f04?f=__disk__e3%2Ff2%2F04%2Fe3f2047bc12923be60c72d47e33eebb66a88271e",
+    "bytes": 3067186,
+    "sha256": "82150588f1db630d708e7650aabed70c2a511da4779e5c43cd85533a03920ce1",
+    "retrieved_utc": "2026-12-22"
+   },
+   "him_slab2_dep_02.24.18.xyz": {
+    "url": "https://www.sciencebase.gov/catalog/file/get/5aa316fae4b0b1c392ea3f07?f=__disk__c1%2F63%2Fc9%2Fc163c93f3487120e5f5191967d4df7290f958e5d",
+    "bytes": 2716130,
+    "sha256": "762b9f20018498e424fd0564ffd7035eff8f7a0e7640b429b6490b4a4779fddc",
+    "retrieved_utc": "2026-12-22"
+   },
+   "hin_slab2_dep_02.24.18.xyz": {
+    "url": "https://www.sciencebase.gov/catalog/file/get/5aa3177ae4b0b1c392ea3f0a?f=__disk__f9%2Fa4%2F08%2Ff9a40801e795bdb074b8feff886b1d5beb275ba5",
+    "bytes": 3973850,
+    "sha256": "6edf2bc987d33eeef12d6daa7e9649a065405c5d7248df4722c70019e77e49c9",
+    "retrieved_utc": "2026-12-22"
+   },
+   "items.json": {
+    "url": "https://www.sciencebase.gov/catalog/items?parentId=5aa1b00ee4b0b1c392e86467&format=json&max=50&fields=title%2Cfiles",
+    "bytes": 256674,
+    "sha256": "fbb70ed4f96373c3cf212d762b199dcfdc2735dbee17f7d4ad0b799737c9d252",
+    "retrieved_utc": "2026-12-22"
+   },
+   "izu_slab2_dep_02.24.18.xyz": {
+    "url": "https://www.sciencebase.gov/catalog/file/get/5aa3185ee4b0b1c392ea3f0d?f=__disk__fb%2Fd8%2Fb8%2Ffbd8b841affa8b77a336f324252c24b07aafd9b2",
+    "bytes": 2662392,
+    "sha256": "bcba836df32047a02d8bdb05fb9f1c3deff1166beadb4a76d8bfd1057a0b388a",
+    "retrieved_utc": "2026-12-22"
+   },
+   "ker_slab2_dep_02.24.18.xyz": {
+    "url": "https://www.sciencebase.gov/catalog/file/get/5aa318e1e4b0b1c392ea3f10?f=__disk__8e%2F6a%2Fa1%2F8e6aa1dfbf7dd833e92d47824e0af52918760607",
+    "bytes": 4600711,
+    "sha256": "0cbb8155aa2a94a357fb6741cdea1817e569fb90ad3cdafe00f38610e081dc79",
+    "retrieved_utc": "2026-12-22"
+   },
+   "kur_slab2_dep_02.24.18.xyz": {
+    "url": "https://www.sciencebase.gov/catalog/file/get/5aa4060de4b0b1c392eaaee2?f=__disk__12%2Ffb%2F0d%2F12fb0d29cf39ff6dac4da6468b03682e247ae13d",
+    "bytes": 9375495,
+    "sha256": "5521eb753cf7eaaedf0da61cc12c5ce1181c3e324c8f0779211c8107939f0c22",
+    "retrieved_utc": "2026-12-22"
+   },
+   "mak_slab2_dep_02.24.18.xyz": {
+    "url": "https://www.sciencebase.gov/catalog/file/get/5aa406f1e4b0b1c392eaaee5?f=__disk__14%2F9e%2Fee%2F149eee37513ad21bc539c46e8cd1984b4ec01aaa",
+    "bytes": 1860398,
+    "sha256": "79e615b0a1d89eccd9043c840f526e07363319e727ecb66d4aebc368a467f15c",
+    "retrieved_utc": "2026-12-22"
+   },
+   "man_slab2_dep_02.24.18.xyz": {
+    "url": "https://www.sciencebase.gov/catalog/file/get/5aa4076fe4b0b1c392eaaee8?f=__disk__a7%2F30%2F06%2Fa730065d87b525b70f5f9604e7db0ad2d7c2f7b3",
+    "bytes": 2196024,
+    "sha256": "919bd1fb00b5704a8eaec3c72952dde23dc8d291bccf00a2bdfc8f09cc9a6091",
+    "retrieved_utc": "2026-12-22"
+   },
+   "mue_slab2_dep_02.24.18.xyz": {
+    "url": "https://www.sciencebase.gov/catalog/file/get/5aa40800e4b0b1c392eaaeeb?f=__disk__70%2F11%2Faf%2F7011afdab069f47af3e60f538a278442601f1ca2",
+    "bytes": 6989323,
+    "sha256": "785a2715d37ff116e28b6c3bed468f6b6929c8ca1c66e09d3d3d46eef3e37db5",
+    "retrieved_utc": "2026-12-22"
+   },
+   "pam_slab2_dep_02.26.18.xyz": {
+    "url": "https://www.sciencebase.gov/catalog/file/get/5aa40985e4b0b1c392eaaeee?f=__disk__b3%2Fff%2Fca%2Fb3ffca3796f8763558ca772dd59176922d852039",
+    "bytes": 5320271,
+    "sha256": "e452250d6b5feae4f0a5645087ec57e27e2dce43aab90a2627c1b633a744040a",
+    "retrieved_utc": "2026-12-22"
+   },
+   "phi_slab2_dep_02.26.18.xyz": {
+    "url": "https://www.sciencebase.gov/catalog/file/get/5aa40a33e4b0b1c392eaaef4?f=__disk__98%2F0b%2F25%2F980b25e4334636fe82690251103af57cdfc89095",
+    "bytes": 2363786,
+    "sha256": "de5de76aa379e68999df9d4506a4e53ddb32174ea0b0956c62c7f5a66a8aafc9",
+    "retrieved_utc": "2026-12-22"
+   },
+   "png_slab2_dep_02.26.18.xyz": {
+    "url": "https://www.sciencebase.gov/catalog/file/get/5aa413f2e4b0b1c392eaaf2a?f=__disk__57%2Fe6%2F53%2F57e6530f05e558b40009bbdc28fd31a2c44520e0",
+    "bytes": 1818596,
+    "sha256": "65a96e73d1960d6f47aab645697f14ee4fb3e326d93d5d6427ee7794a360a452",
+    "retrieved_utc": "2026-12-22"
+   },
+   "puy_slab2_dep_02.26.18.xyz": {
+    "url": "https://www.sciencebase.gov/catalog/file/get/5aa412b2e4b0b1c392eaaf27?f=__disk__11%2Ff0%2F3f%2F11f03f3f2ab9018233e4b641a31f8159a851a7b8",
+    "bytes": 10740111,
+    "sha256": "9ebe4feab4ee3b80e3fe403f2d873f94e4d7f06d937d721cc9e154ecee83e3c0",
+    "retrieved_utc": "2026-12-22"
+   },
+   "ryu_slab2_dep_02.26.18.xyz": {
+    "url": "https://www.sciencebase.gov/catalog/file/get/5aa40aafe4b0b1c392eaaefa?f=__disk__92%2F65%2F02%2F926502986cd329bfb186a430af67b352ae7d557b",
+    "bytes": 4133602,
+    "sha256": "eeb917737d650449d322487461219caeacde37bf20c65d20287ecd94661dbd89",
+    "retrieved_utc": "2026-12-22"
+   },
+   "sam_slab2_dep_02.23.18.xyz": {
+    "url": "https://www.sciencebase.gov/catalog/file/get/5aa41473e4b0b1c392eaaf2d?f=__disk__ed%2F3c%2F4e%2Fed3c4e0f103ef6decb589ffb5462597b5c9935f0",
+    "bytes": 14339837,
+    "sha256": "0522c999fcd3f80422407e0f6bdb4cb1ce09bd2cf1f13d68c2b169c26762bbca",
+    "retrieved_utc": "2026-12-22"
+   },
+   "sco_slab2_dep_02.23.18.xyz": {
+    "url": "https://www.sciencebase.gov/catalog/file/get/5aa41674e4b0b1c392eaaf31?f=__disk__6a%2F8b%2F68%2F6a8b68b4627a73c60a31b0711d3050f169fd3bf7",
+    "bytes": 1716788,
+    "sha256": "0220d2b1d06491cbae4defb8f75c0fecb0089c0d99b4819dc596dea10ba45a4d",
+    "retrieved_utc": "2026-12-22"
+   },
+   "sol_slab2_dep_02.23.18.xyz": {
+    "url": "https://www.sciencebase.gov/catalog/file/get/5aa41721e4b0b1c392eaaf35?f=__disk__09%2Fa8%2Fd5%2F09a8d5192c79bae119fdf7fe190494fc1a6b321f",
+    "bytes": 1537618,
+    "sha256": "f0b06f29716b3a14ac6d3dc0a59dffd654a2fcc461d1238e870a0752a6451e10",
+    "retrieved_utc": "2026-12-22"
+   },
+   "sul_slab2_dep_02.23.18.xyz": {
+    "url": "https://www.sciencebase.gov/catalog/file/get/5aa417cbe4b0b1c392eaaf38?f=__disk__83%2Fc0%2F81%2F83c081205913ffa3673e89095706daaadaa4cdb4",
+    "bytes": 922818,
+    "sha256": "e6daa52fe778b9e98f35fb5098f5ea9a5802ca74bae3cbd9e3bbe05b9256885c",
+    "retrieved_utc": "2026-12-22"
+   },
+   "sum_slab2_dep_02.23.18.xyz": {
+    "url": "https://www.sciencebase.gov/catalog/file/get/5aa41834e4b0b1c392eaaf3b?f=__disk__b7%2F75%2F18%2Fb77518e85a9010e0fbe58251419b261944e9623a",
+    "bytes": 16403399,
+    "sha256": "e5d7843eae99cecf102dc9090c650b5ecc6008f8e9c7196513b7adf89e70a997",
+    "retrieved_utc": "2026-12-22"
+   },
+   "van_slab2_dep_02.23.18.xyz": {
+    "url": "https://www.sciencebase.gov/catalog/file/get/5aa4189ee4b0b1c392eaaf3d?f=__disk__74%2F88%2F19%2F7488196ee3a2e2251d60cf8faa7a52a86342d451",
+    "bytes": 2642293,
+    "sha256": "2d3f655c7d3847894f84ac5d9b9932f4c92ee20172457bd8f9a37d05e6bdd824",
+    "retrieved_utc": "2026-12-22"
+   }
+  }
+ },
+ "stations": {
+  "title": "Broadband stations known to EarthScope",
+  "license": "Open metadata",
+  "citation": "EarthScope Data Services, FDSN station service",
+  "use": "Station coverage layer. Omits networks that do not share metadata there.",
+  "files": {
+   "stations.txt": {
+    "url": "https://service.iris.edu/fdsnws/station/1/query?level=station&format=text&channel=BHZ%2CHHZ",
+    "bytes": 2501510,
+    "sha256": "4ea944b1755bf808d4e035eb3f3e80b77c1c14bf436f447fc448ac443e53ba10",
+    "retrieved_utc": "2026-12-22"
+   }
+  }
+ }
+}

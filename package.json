@@ -1,0 +1,27 @@
+{
+  "name": "seismic-atlas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "build": "npm run check && vite build --base=./",
+    "preview": "vite preview",
+    "fit": "python3 scripts/catalog.py && sh scripts/setup-makoto.sh && cargo run --locked --release --manifest-path model/Cargo.toml && node scripts/occurrence.mjs",
+    "data": "python3 scripts/sources.py && python3 scripts/derive.py && python3 scripts/observability.py && python3 scripts/web.py",
+    "experiments": "sh scripts/setup-makoto.sh && sh scripts/experiments.sh",
+    "confirm:check": "python3 scripts/confirm.py check"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "lucide": "^1.94.0"
+  }
+}

@@ -1,0 +1,117 @@
+.volume-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+.volume-header h1 {
+  margin: 0;
+}
+.volume-header .segmented {
+  flex: 1 0 auto;
+  max-width: 360px;
+}
+.volume-header button {
+  white-space: nowrap;
+  min-height: 30px;
+}
+.volume-key,
+.volume-key div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.volume-key {
+  position: absolute;
+  inset: 14px 16px auto;
+  font-size: 12px;
+  color: var(--sub);
+  pointer-events: none;
+  flex-wrap: wrap;
+}
+.volume-key span::before {
+  display: inline-block;
+  content: '';
+  width: 16px;
+  margin-right: 5px;
+  vertical-align: middle;
+  border-top: 2px solid;
+}
+#curve-key i {
+  height: 7px;
+  width: 110px;
+  border-radius: 3px;
+}
+#plane-key {
+  color: #c5a8ff;
+}
+.volume-key #depth-scale {
+  margin-left: auto;
+}
+.volume-tools label {
+  cursor: pointer;
+  min-height: 26px;
+}
+.volume-tools label:has(input:disabled) {
+  opacity: 0.6;
+}
+dialog.volume p {
+  font-size: 13px;
+  margin-top: 4px;
+  line-height: 1.45;
+}
+dialog.volume p strong {
+  font-weight: 500;
+  color: #f7faff;
+}
+@media (max-width: 650px) {
+  .volume-header .segmented {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .volume-key,
+  .volume-key div {
+    gap: 5px 10px;
+    font-size: 11px;
+  }
+  .volume-key {
+    inset: 8px 11px auto;
+  }
+  .volume-key span::before {
+    width: 10px;
+  }
+  #curve-key i {
+    width: 70px;
+  }
+}
+@media (max-width: 440px) {
+  .volume-tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .volume-tools label:nth-child(even),
+  #reset-3d {
+    justify-self: end;
+  }
+  .volume-tools label:has(select) {
+    grid-column: 1;
+  }
+  #reset-3d {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+.volume-header .segmented {
+  max-width: 398px;
+}
+.volume-header .segmented button {
+  padding-inline: 4px;
+}
+@media (max-width: 410px) {
+  .volume-header .segmented button {
+    font-size: 11px;
+    flex: auto;
+  }
+}

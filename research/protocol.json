@@ -1,0 +1,136 @@
+{
+ "title": "Does sheet geometry describe earthquakes nobody here has examined?",
+ "window": {
+  "start": "2026-01-01T00:00:00.000Z",
+  "end": "2026-12-22T00:00:00.000Z"
+ },
+ "data": "ANSS ComCat earthquakes of magnitude 4.8 and above, reported depth 0 to 700 km, downloaded once after the freeze. Recent events may still carry automatic locations and magnitudes.",
+ "training": "Catalog events from 1990 through 2025. Depth and 3D location models use 2015 through 2025. Every setting keeps the value chosen on earlier years.",
+ "rule": "A claim passes only if the 95% block resampling range lies above zero for every listed quantity. All claims are reported whatever the outcome. The run happens once.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "claim": "Bent sheets describe later hypocenters better than flat sheets",
+   "expected": "pass",
+   "reason": "Held on 2024-2025, with and without clustered events.",
+   "requires": [
+    [
+     "depths",
+     "contrasts",
+     {
+      "added": "curved",
+      "reference": "flat",
+      "events": "all"
+     },
+     "place"
+    ],
+    [
+     "depths",
+     "contrasts",
+     {
+      "added": "curved",
+      "reference": "flat",
+      "events": "declustered"
+     },
+     "place"
+    ],
+    [
+     "depths",
+     "contrasts",
+     {
+      "added": "curved",
+      "reference": "flat",
+      "events": "all"
+     },
+     "depth_crps"
+    ],
+    [
+     "depths",
+     "contrasts",
+     {
+      "added": "curved",
+      "reference": "flat",
+      "events": "declustered"
+     },
+     "depth_crps"
+    ]
+   ]
+  },
+  {
+   "id": "H2",
+   "claim": "Sheets add information to a map of past earthquakes",
+   "expected": "pass",
+   "reason": "Held on 2024-2025, with and without clustered events.",
+   "requires": [
+    [
+     "depths",
+     "contrasts",
+     {
+      "added": "curved+history",
+      "reference": "history",
+      "events": "all"
+     },
+     "place"
+    ],
+    [
+     "depths",
+     "contrasts",
+     {
+      "added": "curved+history",
+      "reference": "history",
+      "events": "declustered"
+     },
+     "place"
+    ]
+   ]
+  },
+  {
+   "id": "H3",
+   "claim": "Proximity to a crossing helps locate later earthquakes",
+   "expected": "fail",
+   "reason": "Gains stayed under 0.002 nats per event in every period and changed sign between 2000-2013 and 2014-2025.",
+   "requires": [
+    [
+     "places",
+     "crossing over support",
+     "every event"
+    ],
+    [
+     "places",
+     "crossing over support",
+     "declustered"
+    ]
+   ]
+  },
+  {
+   "id": "H4",
+   "claim": "Sheet curvature helps locate later earthquakes",
+   "expected": "fail",
+   "reason": "Curvature slightly reduced the score from 2000 through 2025.",
+   "requires": [
+    [
+     "places",
+     "curvature over support",
+     "every event"
+    ],
+    [
+     "places",
+     "curvature over support",
+     "declustered"
+    ]
+   ]
+  },
+  {
+   "id": "H5",
+   "claim": "Curvature and crossings change how many aftershocks an earthquake triggers",
+   "expected": "fail",
+   "reason": "Geometry lowered the score for 2000-2013 and made no clear difference for 2014-2025.",
+   "requires": [
+    [
+     "sequences",
+     "triggering over etas"
+    ]
+   ]
+  }
+ ]
+}

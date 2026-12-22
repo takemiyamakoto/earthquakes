@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#080c12" />
+    <title>Seismic Atlas · Earthquake explorer</title>
+    <meta
+      name="description"
+      content="Explore 11 years of global earthquakes in 3D. Test how the curvature and intersections of fitted surfaces relate to depth, location and timing."
+    />
+    <link rel="icon" href="./mark.svg" />
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img width="42" height="36" src="./mark.svg" alt="" />Seismic Atlas</div>
+      <nav aria-label="Atlas">
+        <button id="home" aria-current="page"><i data-lucide="earth"></i>Explorer</button>
+        <button id="open-lab"><i data-lucide="boxes"></i>Regions</button>
+        <button id="open-antarctica"><i data-lucide="snowflake"></i>Antarctica</button>
+        <button id="open-findings"><i data-lucide="chart-no-axes-combined"></i>Findings</button>
+        <button id="data"><i data-lucide="database"></i>Data</button>
+      </nav>
+      <a
+        class="github"
+        href="https://github.com/takemiyamakoto/earthquakes"
+        target="_blank"
+        rel="noopener"
+        aria-label="Project on GitHub"
+      >
+        <svg width="19" height="19" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+          <path
+            d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.36-.93-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.22.82 1.22.82.71 1.23 1.87.88 2.33.67.07-.52.28-.88.51-1.08-1.78-.2-3.64-.89-3.64-3.96 0-.88.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.08-1.87 3.76-3.65 3.96.29.25.54.73.54 1.48v2.21c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"
+          />
+        </svg>
+        <span>GitHub</span><i data-lucide="arrow-up-right"></i>
+      </a>
+    </header>
+    <main>
+      <div id="stage">
+        <canvas id="stars" aria-hidden="true"></canvas>
+        <canvas id="terrain" aria-hidden="true"></canvas>
+        <canvas
+          id="globe"
+          tabindex="0"
+          role="application"
+          aria-label="Earthquake globe. Drag or use arrow keys to rotate. Use plus and minus to zoom. Press Enter to inspect the feature at the center."
+        ></canvas>
+        <div id="tip" class="glass" hidden></div>
+        <div id="loading" role="status">Loading seismic atlas…</div>
+      </div>
+      <div class="toolbox">
+        <div class="location">
+          <button id="region" class="glass" aria-expanded="false" aria-controls="locations">
+            <i data-lucide="globe"></i><span>Global view</span><i data-lucide="chevron-down"></i>
+          </button>
+          <div class="glass" id="locations" hidden></div>
+        </div>
+        <button
+          id="mobile"
+          class="glass"
+          aria-expanded="false"
+          aria-controls="controls"
+          aria-label="Map controls"
+        >
+          <i data-lucide="sliders-horizontal"></i>
+        </button>
+        <section class="glass" id="controls" aria-label="Map controls">
+          <div class="group">
+            <div class="section-head">
+              <h2>Layers</h2>
+              <button id="close-controls" aria-label="Close controls"><i data-lucide="x"></i></button>
+            </div>
+            <label class="toggle">
+              <svg viewBox="0 0 20 20" fill="#ff9555">
+                <circle cx="4" cy="12" r="2" />
+                <circle cx="7.5" cy="5" r="2.2" />
+                <circle cx="14.7" cy="9" r="2.8" />
+                <circle cx="10" cy="16" r="1.6" />
+              </svg>
+              Earthquakes<input type="checkbox" id="quakes" role="switch" checked />
+            </label>
+            <label class="toggle">
+              <svg
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="#65c7d8"
+                stroke-linejoin="round"
+                stroke-width="1.6"
+              >
+                <path d="m2 16 5-7 5 2 6-8" stroke-dasharray="4 2.2" />
+              </svg>
+              Plate boundaries<input type="checkbox" id="plates" role="switch" checked />
+            </label>
+            <label class="toggle">
+              <i data-lucide="layers"></i>Surface curvature<input
+                type="checkbox"
+                id="features"
+                role="switch"
+              />
+            </label>
+            <label class="toggle">
+              <svg viewBox="0 0 20 20" stroke="#5cf5c9" fill="none" stroke-width="1.7">
+                <path d="M2 16Q4 3 18 4M2 5Q16 6 18 17" />
+              </svg>
+              Intersections<input type="checkbox" id="intersections" role="switch" />
+            </label>
+            <label class="toggle">
+              <i data-lucide="scan"></i>See-through Earth<input type="checkbox" id="glass-earth" role="switch" />
+            </label>
+            <label class="toggle">
+              <i data-lucide="radio-tower"></i>Seismic stations<input type="checkbox" id="stations" role="switch" />
+            </label>
+            <label class="toggle">
+              <i data-lucide="waves"></i>Slab2 depth contours<input type="checkbox" id="slab-lines" role="switch" />
+            </label>
+            <label class="pick">
+              Map fill<select id="fill">
+                <option value="">None</option>
+                <option value="density">Earthquake density</option>
+                <option value="pinned">Default depths</option>
+                <option value="depth_error">Depth error</option>
+                <option value="completeness">Completeness</option>
+                <option value="station_km">Station spacing</option>
+              </select>
+            </label>
+            <div id="fill-key" hidden></div>
+            <div id="level-controls" hidden>
+              <div id="levels" class="segmented" aria-label="Model scale">
+                <button>Broad</button><button>Regional</button><button aria-pressed="true">Local</button>
+              </div>
+              <div id="heat-key">
+                <div></div>
+                <span>0</span> <span>Curvature / 1,000 km</span> <span>3+</span>
+              </div>
+              <button class="text-action" id="section">
+                Inspect map center<i data-lucide="arrow-up-right"></i>
+              </button>
+            </div>
+          </div>
+          <div class="group">
+            <div class="section-head">
+              <h2>Filters</h2>
+              <button id="reset"><i data-lucide="rotate-ccw"></i>Reset</button>
+            </div>
+            <div class="row">
+              <label for="mag">Magnitude</label><output id="mag-out" for="mag">≥ 4.8</output>
+            </div>
+            <div class="track" id="mag-track">
+              <input id="mag" aria-label="Minimum magnitude" type="range" min="48" max="88" value="48" />
+            </div>
+            <div class="ruler"><span>4.8</span><span>8.8</span></div>
+            <div class="row">Depth<output id="depth-out" for="shallow deep">0 – 700 km</output></div>
+            <div class="track" id="depth-track">
+              <input
+                id="shallow"
+                aria-label="Minimum depth in km"
+                type="range"
+                min="0"
+                max="700"
+                step="5"
+                value="0"
+              />
+              <input
+                id="deep"
+                aria-label="Maximum depth in km"
+                type="range"
+                min="0"
+                max="700"
+                step="5"
+                value="700"
+              />
+            </div>
+            <div class="ruler"><span>0 km</span><span>700 km</span></div>
+          </div>
+        </section>
+        <button id="example" class="glass">
+          <i data-lucide="boxes"></i>Explore Tonga in 3D<i data-lucide="arrow-up-right"></i>
+        </button>
+      </div>
+      <button id="study" class="glass" hidden>2015–20 surfaces <span>Exit study ×</span></button>
+      <div class="legend">
+        <h2>Depth <span>(km)</span></h2>
+        <div><span>0–35</span><span>35–70</span><span>70–300</span><span>300+</span></div>
+      </div>
+      <div class="map-buttons">
+        <button
+          class="glass compass"
+          id="orient"
+          aria-label="Return to global view"
+          title="Return to global view"
+        >
+          <span>N</span>
+          <svg width="16" height="28" viewBox="0 0 16 28">
+            <path d="M8 0 1 15l7-3 7 3Z" fill="#ff824a" />
+            <path d="m8 28-7-13 7-3 7 3Z" fill="#bbc5d1" />
+          </svg>
+        </button>
+        <div class="glass zoom">
+          <button id="in" title="Zoom in" aria-label="Zoom in"><i data-lucide="plus"></i></button>
+          <button id="out" title="Zoom out" aria-label="Zoom out"><i data-lucide="minus"></i></button>
+        </div>
+        <button class="glass" id="center" title="Reset view" aria-label="Reset view">
+          <i data-lucide="locate-fixed"></i>
+        </button>
+        <button class="glass" id="full" title="Full screen" aria-label="Full screen">
+          <i data-lucide="maximize"></i>
+        </button>
+      </div>
+      <section class="glass" id="highlights" aria-label="Findings to explore">
+        <h2>Start here</h2>
+        <a href="#findings/confirm"><b>Fitted sheets sharpened our map of 2026 earthquakes</b></a>
+        <a href="#findings/kamchatka"><b>One sequence made the first model look good</b></a>
+        <a href="#findings/antarctica"><b>An Antarctic ice stream shakes with the tides</b></a>
+        <a href="#lab/tonga"><b>Turn seven regions around in 3D</b></a>
+      </section>
+      <div class="readout" id="coords"></div>
+      <aside id="inspect" class="glass" hidden aria-label="Selection">
+        <button id="close" aria-label="Close details"><i data-lucide="x"></i></button>
+        <div id="detail"></div>
+      </aside>
+      <section class="glass timeline" aria-label="Earthquakes by month">
+        <button id="play" aria-label="Play timeline">
+          <i data-lucide="play"></i><i data-lucide="pause"></i>
+        </button>
+        <div class="period">
+          <strong id="range">2015 – 2025</strong><span><b id="total">—</b> earthquakes</span>
+        </div>
+        <div class="histogram">
+          <canvas id="bars" aria-hidden="true"></canvas>
+          <div id="years"></div>
+          <input id="from" type="range" min="0" max="132" value="0" aria-label="Start month" />
+          <input id="to" type="range" min="0" max="132" value="132" aria-label="End month" />
+          <div id="month-label" class="glass" hidden></div>
+        </div>
+        <button id="speed" title="Change playback speed" aria-label="Change playback speed">1×</button>
+      </section>
+      <footer>
+        <span
+          >Powered by
+          <a
+            href="https://github.com/soramitsu/makoto/tree/master/crates/makoto-learn"
+            target="_blank"
+            rel="noopener"
+            >makoto-learn</a
+          ></span
+        ><span id="gesture"
+          ><i data-lucide="mouse"></i>Drag to rotate <em>·</em> Scroll to zoom <em>·</em> Click to
+          inspect</span
+        ><button id="sources">USGS ComCat <em>·</em> Map credits</button>
+      </footer>
+    </main>
+    <section id="lab" class="view" aria-label="Regional sections" hidden></section>
+    <section id="antarctica" class="view" aria-label="Antarctica" hidden></section>
+    <article id="findings" class="view" aria-label="Findings" hidden></article>
+    <dialog aria-labelledby="title">
+      <button id="dismiss" aria-label="Close dialog"><i data-lucide="x"></i></button>
+      <div id="contents"></div>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,429 @@
+import './style.css'
+import {
+  createIcons,
+  ChartNoAxesCombined,
+  Earth,
+  Boxes,
+  Database,
+  ArrowUpRight,
+  Globe,
+  ChevronDown,
+  SlidersHorizontal,
+  X,
+  Layers,
+  RotateCcw,
+  Plus,
+  Minus,
+  LocateFixed,
+  Maximize,
+  Play,
+  Pause,
+  Mouse,
+  Snowflake,
+  Scan,
+  RadioTower,
+  Waves,
+} from 'lucide'
+import csvUrl from '../data/catalog.csv?url'
+import {
+  parseCatalog,
+  prepare,
+  route,
+  xyz,
+  type Quake,
+  type Feature,
+  type Model,
+  type XYZ,
+} from './catalog.ts'
+import { initial, makeGlobe, $, type Layers as MapLayers } from './globe.ts'
+import { results, type Study } from './results.ts'
+import './research.css'
+import './lab.css'
+import { volume } from './volume.ts'
+import { filters } from './filters.ts'
+import { showInfo, showEvent, showSection } from './sections.ts'
+import { fill, fills, slabContours, stations, type Fill, type Overlay } from './overlays.ts'
+
+createIcons({
+  icons: {
+    ChartNoAxesCombined,
+    Earth,
+    Boxes,
+    Database,
+    ArrowUpRight,
+    Globe,
+    ChevronDown,
+    SlidersHorizontal,
+    X,
+    Layers,
+    RotateCcw,
+    Plus,
+    Minus,
+    LocateFixed,
+    Maximize,
+    Play,
+    Pause,
+    Mouse,
+    Snowflake,
+    Scan,
+    RadioTower,
+    Waves,
+  },
+})
+// Views other than the globe load their code and data on first visit.
+type View = 'lab' | 'antarctica' | 'findings'
+const tabs: Record<View, string> = { lab: 'open-lab', antarctica: 'open-antarctica', findings: 'open-findings' }
+const asked = () => {
+  const name = location.hash.slice(1).split(/[/?]/)[0]
+  return Object.hasOwn(tabs, name) ? (name as View) : undefined
+}
+// A direct link shows its own view while the catalog loads.
+const early = asked()
+if (early) {
+  $(early).hidden = false
+  $(early).innerHTML = '<p class="wait" role="status">Loading…</p>'
+  $('home').removeAttribute('aria-current')
+  $(tabs[early]).setAttribute('aria-current', 'page')
+}
+const regions: [string, number, number, number][] = [
+  ['Global view', initial.lat, initial.lon, initial.zoom],
+  ['Tonga & Kermadec', -23, -176, 4],
+  ['Kamchatka', 54.45, 161.69, 5],
+  ['Japan', 38, 141, 4.8],
+  ['Indonesia', -4, 120, 2.6],
+  ['Philippines', 10, 124, 4.2],
+  ['New Zealand', -39, 174, 4.6],
+  ['Andes', -22, -70, 2.55],
+  ['Alaska & Aleutians', 55, -162, 2.9],
+  ['California', 36, -120, 5],
+  ['Mediterranean', 38, 23, 2.8],
+  ['Mid-Atlantic Ridge', 11, -35, 1.65],
+]
+const checked = (key: string) => $<HTMLInputElement>(key).checked
+async function main() {
+  const [csv, model, early, study]: [
+    string,
+    Model,
+    { nodes: Feature[]; nodes_no_ten: Feature[] },
+    Study,
+  ] = await Promise.all([
+    fetch(csvUrl).then((r) => r.text()),
+    fetch('./data/model.json').then((r) => r.json()),
+    fetch('./data/early.json').then((r) => r.json()),
+    fetch('./data/occurrence.json').then((r) => r.json()),
+  ])
+  const models = [model.nodes, early.nodes, early.nodes_no_ten].map((nodes) => prepare(nodes))
+  let levels = models[0]
+  const events = parseCatalog(csv, model.nodes)
+  if (events.length !== model.train + model.test)
+    throw new Error('Inconsistent catalog and fitted model')
+  const layers: MapLayers = { events: [], plates: true, features: [], bend: false, intersections: false }
+  const globe = await makeGlobe(layers, select)
+  $('loading').hidden = true
+  $('stage').classList.add('ready')
+  let filtered = events
+  let filling = 0
+  let level = 2,
+    focus: XYZ | undefined
+  const modal = document.querySelector('dialog')!
+  const panel = $('inspect')
+  const mobile = (open: boolean) => {
+    $('controls').classList.toggle('open', open)
+    $('mobile').setAttribute('aria-expanded', String(open))
+  }
+  const locations = (open: boolean) => {
+    $('locations').hidden = !open
+    $('region').setAttribute('aria-expanded', String(open))
+    if (open) mobile(false)
+  }
+  function sync() {
+    layers.plates = checked('plates')
+    layers.events = checked('quakes') ? filtered : []
+    layers.bend = checked('features')
+    layers.intersections = checked('intersections')
+    layers.features = layers.bend || layers.intersections ? levels[level] : []
+    $('heat-key').hidden = !layers.bend
+    $('example').hidden = layers.features.length > 0
+    $('level-controls').hidden = !layers.features.length
+    document
+      .querySelectorAll('#levels button')
+      .forEach((b, i) => b.setAttribute('aria-pressed', String(i === level)))
+    layers.glass = checked('glass-earth')
+    shade()
+    globe.draw()
+  }
+  // Colored cells load on demand. A later choice wins if loads overlap.
+  async function shade() {
+    const kind = $<HTMLSelectElement>('fill').value as Fill | ''
+    const turn = ++filling
+    $('fill-key').hidden = !kind
+    if (!kind) {
+      layers.fill = undefined
+      return
+    }
+    const { overlay, top } = await fill(kind, filtered)
+    if (turn !== filling) return
+    const { ends, about } = fills[kind]
+    $('fill-key').innerHTML = `<div></div><span>${ends[0]}</span><span>${top || ends[1]}</span><p>${about}</p>`
+    layers.fill = overlay
+    globe.draw()
+  }
+  const marks: Partial<Record<string, Overlay>> = {}
+  async function mark(id: string, make: () => Promise<Overlay>) {
+    if (checked(id)) marks[id] ??= await make()
+    layers.marks = ['slab-lines', 'stations'].flatMap((key) => (checked(key) && marks[key] ? [marks[key]!] : []))
+    globe.draw()
+  }
+  $('stations').onchange = () => mark('stations', stations)
+  $('slab-lines').onchange = () => mark('slab-lines', slabContours)
+  $('glass-earth').onchange = $('fill').onchange = () => sync()
+  function detail() {
+    const target = layers.selected
+    panel.hidden = !target
+    $('highlights').hidden = Boolean(target)
+    if (!target) return
+    if ('plane' in target) {
+      const run = levels === models[1] ? study : levels === models[2] ? study.sensitivity : undefined
+      const contribution = level === 2 ? run?.groups.find((g) => g.group === target.id) : undefined
+      showSection(target, level, filtered, contribution)
+      $('show3d').onclick = () => {
+        pause()
+        volume(target, level, filtered)
+      }
+      $('how').onclick = () => info(false)
+      document
+        .querySelectorAll<HTMLButtonElement>('#scales button')
+        .forEach((b, i) => (b.onclick = () => changeLevel(i)))
+    } else {
+      showEvent(target, level)
+      $('event-section').onclick = () => select(target.branch[level], target.point)
+    }
+  }
+  function select(item?: Feature | Quake, point?: XYZ) {
+    focus = point ?? item?.point
+    layers.selected = item
+    if (item) {
+      pause()
+      mobile(false)
+      locations(false)
+      if ('plane' in item && !checked('features') && !checked('intersections')) {
+        $<HTMLInputElement>('features').checked = true
+        $<HTMLInputElement>('intersections').checked = true
+      }
+      panel.scrollTop = 0
+    }
+    detail()
+    sync()
+  }
+  function changeLevel(i: number) {
+    level = i
+    if (layers.selected && 'plane' in layers.selected && focus)
+      layers.selected = route(focus, levels[0])[level]
+    detail()
+    sync()
+  }
+  function dataset(index: number) {
+    if (levels !== models[index]) {
+      levels = models[index]
+      for (const event of events) event.branch = route(event.point, levels[0])
+    }
+    level = 2
+    focus = undefined
+    layers.selected = undefined
+    $('study').hidden = index === 0
+    $('study').firstChild!.textContent = index === 2 ? '2015–20 · 10 km omitted ' : '2015–20 surfaces '
+    $<HTMLInputElement>('features').checked = true
+    $<HTMLInputElement>('intersections').checked = true
+    $<HTMLInputElement>('quakes').checked = true
+    $('reset').click()
+  }
+  function showMap(omit: boolean, kamchatka = false) {
+    dataset(omit ? 2 : 1)
+    const from = $<HTMLInputElement>('from')
+    from.value = '108'
+    from.dispatchEvent(new Event('input'))
+    if (kamchatka) {
+      fly(2)
+      select(route(xyz(54.45, 161.69), levels[0])[2])
+    } else fly(0)
+  }
+  function tonga() {
+    dataset(0)
+    fly(1)
+    select(route(xyz(-18.76, -175.39), levels[0])[2])
+  }
+  function info(data: boolean) {
+    pause()
+    showInfo(model, models[0][2], data, csvUrl)
+    if (!data)
+      $('tonga').onclick = () => {
+        modal.close()
+        tonga()
+      }
+  }
+  $('study').onclick = () => {
+    dataset(0)
+    fly(0)
+  }
+  $('example').onclick = () => {
+    tonga()
+    $('show3d').click()
+  }
+  const firstResults = () => {
+    pause()
+    results(study, model, showMap, tonga)
+  }
+  const pause = filters(events, (list) => {
+    filtered = list
+    if (layers.selected && !('plane' in layers.selected) && !list.includes(layers.selected))
+      layers.selected = undefined
+    detail()
+    sync()
+  })
+  $('mobile').onclick = () => {
+    locations(false)
+    mobile(!$('controls').classList.contains('open'))
+  }
+  $('close-controls').onclick = () => mobile(false)
+  $('region').onclick = () => locations(Boolean($('locations').hidden))
+  function fly(index: number) {
+    const [name, lat, lon, zoom] = regions[index]
+    $('region').querySelector('span')!.textContent = name
+    document
+      .querySelectorAll('#locations button')
+      .forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)))
+    select()
+    mobile(false)
+    locations(false)
+    globe.go({ lat, lon, zoom })
+  }
+  regions.forEach(([name], i) => {
+    const b = document.createElement('button')
+    b.textContent = name
+    b.onclick = () => fly(i)
+    b.setAttribute('aria-pressed', String(i === 0))
+    $('locations').append(b)
+  })
+  document.addEventListener('pointerdown', (e) => {
+    const target = e.target as Element
+    if (!target.closest('.location')) locations(false)
+    if (!target.closest('.toolbox')) mobile(false)
+    if (target === modal) {
+      const rect = modal.getBoundingClientRect()
+      if (
+        e.clientX < rect.left ||
+        e.clientX > rect.right ||
+        e.clientY < rect.top ||
+        e.clientY > rect.bottom
+      )
+        modal.close()
+    }
+  })
+  document.onkeydown = (e) => {
+    if (e.key !== 'Escape' || modal.open) return
+    if (!$('locations').hidden) locations(false)
+    else if ($('controls').classList.contains('open')) mobile(false)
+    else select()
+  }
+  $('close').onclick = () => select()
+  $('dismiss').onclick = () => modal.close()
+  $('data').onclick = $('sources').onclick = () => info(true)
+  $('center').onclick = $('orient').onclick = () => fly(0)
+  const open = (hash: string) => () => (location.hash = hash)
+  $('home').onclick = () => {
+    if (location.hash) history.pushState(null, '', location.pathname + location.search)
+    visit()
+    fly(0)
+  }
+  $('open-lab').onclick = open('lab/tonga')
+  $('open-antarctica').onclick = open('antarctica')
+  $('open-findings').onclick = open('findings')
+  $('in').onclick = () => globe.zoom(1.35)
+  $('out').onclick = () => globe.zoom(1 / 1.35)
+  if (!document.fullscreenEnabled) $('full').hidden = true
+  $('full').onclick = async () => {
+    if (document.fullscreenElement) await document.exitFullscreen()
+    else await document.documentElement.requestFullscreen()
+  }
+  for (const key of ['plates', 'features', 'intersections', 'quakes'])
+    $(key).onchange = () => {
+      if (
+        layers.selected &&
+        ((!checked('features') && !checked('intersections') && 'plane' in layers.selected) ||
+          (key === 'quakes' && !checked(key) && 'mag' in layers.selected))
+      )
+        select()
+      else sync()
+    }
+  document
+    .querySelectorAll<HTMLButtonElement>('#levels button')
+    .forEach((b, i) => (b.onclick = () => changeLevel(i)))
+  $('section').onclick = () => {
+    const p = xyz(globe.view.lat, globe.view.lon)
+    select(route(p, levels[0])[level], p)
+  }
+  const views: Partial<Record<View, Promise<{ stop?: () => void }>>> = {}
+  async function visit() {
+    if (modal.open) modal.close()
+    const active = asked()
+    for (const key of Object.keys(tabs) as View[]) {
+      const on = key === active
+      if (!on && !$(key).hidden) views[key]?.then((v) => v.stop?.())
+      $(key).hidden = !on
+      if (on) $(tabs[key]).setAttribute('aria-current', 'page')
+      else $(tabs[key]).removeAttribute('aria-current')
+    }
+    if (active) $('home').removeAttribute('aria-current')
+    else $('home').setAttribute('aria-current', 'page')
+    if (!active) {
+      if (location.hash === '#tonga') $('example').click()
+      if (location.hash === '#kamchatka') showMap(false, true)
+      if (location.hash === '#results') firstResults()
+      if (location.hash === '#model') info(false)
+      if (location.hash === '#data') info(true)
+      return
+    }
+    pause()
+    const host = $(active)
+    try {
+      if (active === 'lab') {
+        const { lab, parse } = await import('./lab.ts')
+        const state = parse(location.hash) ?? parse('#lab')!
+        const known = views.lab as ReturnType<typeof lab> | undefined
+        if (known) (await known).show(state)
+        else {
+          host.innerHTML = '<p class="wait" role="status">Loading sections…</p>'
+          views.lab = lab(host, events, models[0][2], state, (hash) => history.replaceState(null, '', hash))
+          await views.lab
+        }
+      } else if (active === 'antarctica') {
+        if (!views.antarctica) {
+          host.innerHTML = '<p class="wait" role="status">Loading Antarctica…</p>'
+          views.antarctica = import('./antarctica.ts').then((m) => m.antarctica(host))
+        }
+        await views.antarctica
+      } else {
+        if (!views.findings) {
+          host.innerHTML = '<p class="wait" role="status">Loading findings…</p>'
+          views.findings = import('./findings.ts').then((m) => m.findings(host, model, study))
+        }
+        await views.findings
+        const id = location.hash.split('/')[1]
+        const target = id ? document.getElementById('finding-' + id) : null
+        if (target) target.scrollIntoView()
+        else host.scrollTop = 0
+      }
+    } catch (error) {
+      delete views[active]
+      host.innerHTML = '<p class="wait" role="alert">This view could not load. Reload to try again.</p>'
+      console.error(error)
+    }
+  }
+  window.addEventListener('hashchange', visit)
+  visit()
+}
+main().catch((e) => {
+  $('loading').hidden = false
+  $('loading').textContent = 'Unable to load the atlas. Reload to retry.'
+  console.error(e)
+})

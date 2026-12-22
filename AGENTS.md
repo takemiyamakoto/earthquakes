@@ -1,0 +1,132 @@
+# Working on Seismic Atlas
+
+This public project explores whether earthquake locations and reported depths
+trace a hierarchy of curved subsurface sheets. We also test whether curvature
+and crossing proximity help explain where and when later events occur. Preserve the
+distinction between measured catalog values, fitted geometry and geological
+hypotheses. Neither the model nor a visualization establishes physical causes,
+a unique fault surface, hazard or future event times.
+
+## Project map
+
+- `data/catalog.csv` and `data/catalog.meta.json` are the fixed USGS ComCat input
+  and acquisition record. `scripts/catalog.py` verifies them offline by default.
+- `model/` is the Rust analysis. `geometry.rs` fits nested spherical groups and
+  constructs local coordinates. `plane.rs` and `surface.rs` call the pinned
+  makoto-learn affine search on linear and lifted quadratic features.
+  `surface.rs` handles the optional latent pair of sheets. `main.rs` manages
+  time splitting, grouping, scoring and export.
+- `scripts/setup-makoto.sh` fetches the pinned public Makoto source into the
+  ignored `.deps/makoto`. No sibling checkout or locally modified compiler is
+  needed. A pin change requires reviewing the API, rerunning tests, regenerating
+  the fit and explaining differences in results.
+- `public/data/model.json` holds the depth fits. `early.json` contains two
+  earlier geometry fits. `scripts/occurrence.mjs` uses them to generate
+  `occurrence.json`. Commit all three outputs with relevant source, catalog
+  and lockfile changes. Keep normal site builds independent of Rust,
+  network data sources, private paths, API keys and external services.
+- `src/catalog.ts` mirrors projection, routing and prediction in the browser.
+  `globe.ts` and `earth.ts` render the map. `filters.ts` handles the histogram
+  and sliders. `sections.ts` and `volume.ts` show the fitted geometry.
+  `src/manifolds.ts` supplies the same analytic geometry to the browser and
+  occurrence script. `curvature-map.ts` is a display raster only. `results.ts`
+  shows the score comparisons and controls the study overlays.
+- `baselines/v1/` holds the first study's outputs with checksums. Never edit it.
+- `research/` is a second Rust workspace. `patches/` fits mixtures of curved
+  sheets in Earth-centered coordinates and knows nothing about earthquakes.
+  `atlas/` runs the experiments: `depths`, `structures`, `places`, `sequences`,
+  `synthetic`, `antarctica` and `confirm`. Each writes one file in
+  `public/data/`. Fits are cached in the ignored `.cache/worlds/`. Delete it
+  after changing how patches are fitted.
+- `scripts/sources.py` downloads third-party inputs with recorded digests,
+  `derive.py` turns them into the committed tables in `data/`, and
+  `observability.py`, `web.py` and `diagnose.mjs` write browser files.
+  `scripts/experiments.sh` reruns every study.
+- `research/protocol.json` and its lock describe the 2026 test, run once by
+  `scripts/confirm.py`. The lock records a digest of the protocol, research code
+  and training data. `confirm.py check` fails if the protocol, reserved events
+  or verdicts change, and lists any code that has moved on since.
+- `src/lab.ts` (regions), `src/antarctica.ts` and `src/findings.ts` with
+  `story.ts` are the views behind `#lab/<region>`, `#antarctica` and
+  `#findings`. `gl.ts` is the small WebGL renderer, `patches.ts` the sheet
+  geometry, `charts.ts` the charts and `overlays.ts` the globe layers.
+- `public/earth/` and `public/plates/` contain display data with separate
+  provenance and terms. Keep credits visible in the Data dialog.
+
+## Local workflow
+
+Use Node 24, Python 3 and, for refitting, Git with SHA-256 support and Rust
+1.94 or newer. Run these commands from the repository root.
+
+```sh
+npm ci --ignore-scripts
+python3 scripts/catalog.py
+python3 -m unittest discover -s scripts
+npm test
+npm run build
+npm run dev
+```
+
+For model changes, run the following before the JavaScript tests.
+
+```sh
+sh scripts/setup-makoto.sh
+cargo fmt --check --manifest-path model/Cargo.toml
+cargo test --release --locked --manifest-path model/Cargo.toml
+cargo clippy --release --locked --manifest-path model/Cargo.toml --all-targets -- -D warnings
+npm run fit
+```
+
+Review the generated diff and report held-out counts and errors against both
+global and within-group median baselines. Check sensitivity to the many depths
+reported at exactly 10 km. Never train, choose centers or tune a new method on
+the designated holdout. If iterating after inspecting those results, label the
+comparison exploratory and reserve new data for confirmation. Keep location
+routing independent of the event's depth. Cover sign, units, clipping,
+antimeridian geometry and small groups in tests.
+
+For depth, use the through-2023 fit and score the pooled quadratic. Never
+choose a sheet by comparing it to a held-out depth. The occurrence experiment
+freezes geometry through 2020, estimates coefficients on 2021–2023 and scores
+2024–2025. Use cell centers, include empty cells, freeze both months' lagged
+activity before each pair, and keep counts identical across geometry variants.
+Report the matched baseline, block resampling ranges and sensitivity to
+clustered activity. Treat region exclusions chosen after inspection as
+descriptive. See [docs/occurrence.md](docs/occurrence.md).
+
+### The revised model
+
+`docs/methods.md` defines every equation and score. External geology (Slab2,
+mechanisms, plate boundaries, mantle models) never enters a geometry fit. It is
+reserved for comparison. Exclude default depths from fits with `pinned`, and
+keep the Python, Rust and TypeScript versions of that rule in step.
+
+**Changing the revised model.** The 2026 result belongs to the frozen code.
+Never edit `protocol.json`, its lock, `data/confirm-2026.csv` or
+`confirmation.json`. Treat 2026 as inspected from now on. To confirm a new
+version, write a second protocol for data no one has examined.
+
+Run the checks for this workspace with
+
+```sh
+cargo fmt --all --check --manifest-path research/Cargo.toml
+cargo clippy --release --locked --workspace --all-targets --manifest-path research/Cargo.toml -- -D warnings
+cargo test --release --locked --workspace --manifest-path research/Cargo.toml
+```
+
+Refresh the catalog only when updating the data intentionally. Use
+`python3 scripts/catalog.py --refresh`, review source changes, refit, and update
+the README, source notes and UI statistics. The UI uses the 2015–2025 interval
+and M4.8 threshold. Review those constants if changing the study window.
+
+## Website and contributions
+
+Use relative asset paths so a fork can run under its GitHub Pages project
+directory. Test the production build at a non-root path. Check desktop and
+phone layouts, keyboard navigation, globe rotation, layer controls, month and
+depth filters, an event link, hierarchy switching and the 3D view. Check the
+`#tonga`, `#results`, `#kamchatka`, `#model`, `#data`, `#lab/tonga`,
+`#antarctica` and `#findings/where` entry points, the exact-10 km switch, and
+exiting the study. Exercise empty filters and groups where the baseline wins. Keep scientific caveats close
+to the results. Prefer reproducible examples with coordinates, time ranges and
+sample counts when discussing a discovery.
