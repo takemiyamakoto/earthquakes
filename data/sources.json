@@ -505,6 +505,48 @@
    }
   }
  },
+ "gfz_kp": {
+  "title": "Kp, ap and Ap indices, sunspot number and 10.7 cm radio flux, daily since 1932",
+  "license": "CC BY 4.0, except the sunspot number, which is CC BY-NC 4.0 and is not redistributed",
+  "citation": "Matzka et al. (2021), doi:10.1029/2020SW002641 and doi:10.5880/Kp.0001. Radio flux from Natural Resources Canada, Tapping (2013), doi:10.1002/swe.20064. Sunspot number from WDC-SILSO, Royal Observatory of Belgium, Brussels",
+  "use": "Test of solar and geomagnetic signals in the forecast, exploratory",
+  "files": {
+   "kp.txt": {
+    "url": "https://kp.gfz.de/app/files/Kp_ap_Ap_SN_F107_since_1932.txt",
+    "bytes": 5519302,
+    "sha256": "5e34d5650944fcd4692c1bbff29b2b77b181bccfe16c588caa0bed6c7db4ce67",
+    "retrieved_utc": "2026-12-23"
+   }
+  }
+ },
+ "iers_finals": {
+  "title": "Earth orientation parameters, finals.all (IAU2000), Bulletin A, daily since 1973",
+  "license": "U.S. public domain",
+  "citation": "IERS Rapid Service/Prediction Center, U.S. Naval Observatory",
+  "use": "Test of Earth rotation signals in the forecast, exploratory. Predicted days are dropped.",
+  "files": {
+   "finals.all.iau2000.txt": {
+    "url": "https://datacenter.iers.org/data/latestVersion/finals.all.iau2000.txt",
+    "bytes": 3784440,
+    "sha256": "d5d82c50f00c07768116e124da0863c663d2eaaad82661a6950be1f19396d92c",
+    "retrieved_utc": "2026-12-23"
+   }
+  }
+ },
+ "omni2": {
+  "title": "OMNI2 near-Earth solar wind, magnetic field and indices, daily averages since 1963",
+  "license": "CC0, except Dst, whose provider does not allow commercial use and which is not redistributed",
+  "citation": "Papitashvili and King (2020), doi:10.48322/5fmx-hv56. Dst from WDC for Geomagnetism, Kyoto, doi:10.17593/14515-74000",
+  "use": "Test of solar wind signals in the forecast, exploratory",
+  "files": {
+   "omni_01_av.dat": {
+    "url": "https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/omni_01_av.dat",
+    "bytes": 7667328,
+    "sha256": "69080d9ad4df5a69f41d0c61a8927bdd3237c7388e25751499bf63b496bce18f",
+    "retrieved_utc": "2026-12-23"
+   }
+  }
+ },
  "slab2": {
   "title": "Slab2, a comprehensive subduction zone geometry model",
   "license": "U.S. public domain",

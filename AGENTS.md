@@ -79,6 +79,28 @@ a unique fault surface, hazard or future event times.
 - `src/realtime.ts` asks the USGS summary feed for the past week once a minute.
   `now.ts` shows it in the Live card and `pulses.ts` on the globe. The Explorer must
   work without an answer, and the card must say when USGS does not give one.
+- `research/next/` is a fourth Rust workspace, for experiments that try to beat the
+  live forecast. It reads atlas and outlook modules by path and must never edit them.
+  `next dev <days>` scores ideas on 2000-2013. `next final <days>` scores the chosen
+  design through 2026 and writes `research/next/results/`. It needs the models that
+  `outlook past` leaves in `.cache/outlook/windows`, and keeps slow steps in
+  `.cache/next/`. Bump `VERSION` in `trial.rs` after changing how a step works. The
+  website does not use any of it. See [docs/next.md](docs/next.md).
+- `research/protocol-next-2027.json` tests that design against the live forecast in 2027,
+  through `scripts/confirm_next_2027.py` and `scripts/score_next.mjs`. The project owner
+  approved it and it was frozen in December 2026. Never edit the protocol, its lock or the
+  forecast in `research/next/2027/`, so don't run `next freeze` in this checkout: it writes
+  over that folder. `rehearse` runs every step on 2026. The run drops depth before it
+  saves or prints anything. Keep it that way, because the depth test may not have run yet.
+- `research/sky/` is a fifth Rust workspace, for signals from outside the Earth: the Sun's
+  activity, the magnetic field, tides, rotation and orbits. It reads atlas, outlook and next
+  modules by path and must never edit them. `scripts/sky.py` fetches the measured records,
+  apart from `sources.py`, whose digest the 2027 locks record. `data/sky.csv` leaves out
+  the sunspot number and Dst, whose terms bar commercial use. The study reads the full table
+  in the ignored `.cache/sources/sky/`. `sky dev <days>` scores 2000-2013 from the rows in
+  `.cache/next`. `sky final` opens later years and has been run once, so they are no longer
+  held back for these signals. Signals and forests are kept in `.cache/sky/`. No signal
+  passed. See [docs/sky.md](docs/sky.md).
 - `src/live.ts` is the `#live` view. `feed.ts` asks USGS for recent earthquakes
   and discards their depth, and `outlook.ts` mirrors the Rust forecast. Keep the
   two in step. This is the only view that needs the network, and it must say so

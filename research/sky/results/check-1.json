@@ -1,0 +1,95 @@
+{
+  "against_live": [
+    {
+      "agrees": true,
+      "name": "finished design",
+      "reported": 0.13,
+      "score": {
+        "areas": [
+          0.1139503830682568,
+          0.14700303696841208
+        ],
+        "gain": 0.12991133447081918,
+        "n": 25635,
+        "quarters": [
+          0.11410621086352854,
+          0.14715684968491127
+        ]
+      }
+    },
+    {
+      "agrees": true,
+      "name": "its forests, no level correction",
+      "reported": 0.122,
+      "score": {
+        "areas": [
+          0.1072841903633331,
+          0.13741060423821483
+        ],
+        "gain": 0.12181041116678588,
+        "n": 25635,
+        "quarters": [
+          0.10819143380349919,
+          0.13584496589801084
+        ]
+      }
+    }
+  ],
+  "days": 1.0,
+  "refitted": [
+    {
+      "counts": 19901,
+      "largest_difference": 4.440892098500626e-16,
+      "moved": 0,
+      "start": 2000
+    },
+    {
+      "counts": 18711,
+      "largest_difference": 6.661338147750939e-16,
+      "moved": 0,
+      "start": 2002
+    },
+    {
+      "counts": 24598,
+      "largest_difference": 4.440892098500626e-16,
+      "moved": 0,
+      "start": 2004
+    },
+    {
+      "counts": 29141,
+      "largest_difference": 5.551115123125783e-16,
+      "moved": 0,
+      "start": 2006
+    },
+    {
+      "counts": 28252,
+      "largest_difference": 5.551115123125783e-16,
+      "moved": 0,
+      "start": 2008
+    },
+    {
+      "counts": 35686,
+      "largest_difference": 6.661338147750939e-16,
+      "moved": 0,
+      "start": 2010
+    },
+    {
+      "counts": 23156,
+      "largest_difference": 6.661338147750939e-16,
+      "moved": 0,
+      "start": 2012
+    }
+  ],
+  "refitted_over_finished": {
+    "areas": [
+      7.817712824146719e-19,
+      4.000094933775026e-18
+    ],
+    "gain": 2.363574113396317e-18,
+    "n": 25635,
+    "quarters": [
+      8.447392509803621e-19,
+      3.9234317836661535e-18
+    ]
+  }
+}

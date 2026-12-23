@@ -110,7 +110,9 @@ The 2026 test ran once under a protocol fixed beforehand. A
 [second protocol](research/protocol-2027.json), frozen in December 2026, will test
 the depth forecast on 2027 earthquakes. A [third](research/protocol-outlook-2027.json),
 frozen the same month, asks whether the live forecast beats the standard aftershock
-model that year. Check all three with `npm run confirm:check`.
+model that year. A [fourth](research/protocol-next-2027.json), also frozen that month, asks
+whether a [new design](docs/next.md) beats the live forecast. Check all four with
+`npm run confirm:check`.
 
 | Path | Contents |
 | --- | --- |
@@ -119,6 +121,8 @@ model that year. Check all three with `npm run confirm:check`.
 | [research/patches](research/patches) | Reusable curved-sheet fitting, independent of earthquakes |
 | [research/atlas](research/atlas) | Experiments |
 | [research/outlook](research/outlook) | Live forecast model and its tests |
+| [research/next](research/next) | [Experiments](docs/next.md) toward a better forecast |
+| [research/sky](research/sky) | [Test](docs/sky.md) of the Sun, tides and orbits in the forecast |
 | [public/data](public/data) | Published results, also used by the site |
 | [src](src) | Website, in TypeScript |
 

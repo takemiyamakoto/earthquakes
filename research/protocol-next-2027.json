@@ -1,0 +1,151 @@
+{
+ "title": "Does the new design forecast where and when earthquakes strike better than the live forecast?",
+ "status": "final",
+ "window": {
+  "history_from": "2026-12-22T00:00:00.000Z",
+  "start": "2027-01-01T00:00:00.000Z",
+  "end": "2028-01-01T00:00:00.000Z"
+ },
+ "run_from": "2028-03-01T00:00:00.000Z",
+ "minimum_magnitude": 4.8,
+ "source": {
+  "title": "ANSS ComCat, M4.8 and above, 2026-12-22 to 2027-12-31",
+  "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2026-12-22&endtime=2028-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+  "license": "U.S. public domain",
+  "citation": "U.S. Geological Survey, doi:10.5066/F7MS3QZH"
+ },
+ "data": "Every earthquake of M4.8 and above, downloaded once. Those of M5 and above are scored. Smaller ones, and events from the last days of 2026, only inform later forecasts. Depth is dropped in memory before anything is saved or printed, because the depth test may not have run yet.",
+ "forecast": "The new design in research/next/2027, fitted through December 21, 2026. It was chosen on 2000-2013 and is described in docs/next.md. The live forecast is the website's model, fitted through the same day and issued by the website's own code. The run refits neither. By design, the new forecast learns during the year from earthquakes before each issue time: how many aftershocks each sequence has had, where they fell, and how many earthquakes past forecasts expected and recorded. That last correction starts from forecasts for 2026 issued by the same design fitted through 2025. None cover December 22-31, 2026.",
+ "issues": "From January 1, 2027 at 00:00 UTC, one forecast every 24 hours, every 7 days and every 30 days. Windows never overlap, and each forecast reads only events before its issue time. That makes 365, 52 and 12 forecasts. The 7-day windows leave out the last day of the year and the 30-day windows the last five.",
+ "score": "Gain is the difference in Poisson log score per M5+ event, in nats, over 130,392 equal-area cells. It counts both the rate where earthquakes struck and the total number expected. The 95% range resamples blocks 10,000 times. A block is an area about 1,100 km across for a quarter of the year, and holds its own share of both parts. Blocks without earthquakes are included. These are the blocks and the code of the live forecast's own 2027 test.",
+ "rule": "A claim passes only if it has the minimum number of events and its 95% range lies above zero. With too few events it is inconclusive. All claims are reported whatever the outcome. The run happens once, with no interim looks. The primary claim decides the answer. The others give context and cannot rescue it.",
+ "minimum": "No year since 2000 had fewer than 1,210 scored events at any time window. Fewer than 1,000 would point to an incomplete catalog.",
+ "power": "Each year from 2000 through 2026 was scored alone, with models fitted to earlier years only (research/next/results). The range for N1 lay above zero in 25 of 27, and in all 12 of 2014-2025, which were held back while choosing the design. If the true gain is half of what those 12 years showed, only 3 of them would have passed. We put the chance for N1 at about 80%, which is a judgment. A pass by luck is likelier than the usual 1 in 40. Past years differed from one another about 1.5 times as much as their ranges allow, so with no lasting gain a single year could still pass about 1 time in 10.",
+ "hypotheses": [
+  {
+   "id": "N1",
+   "primary": true,
+   "claim": "The new design improves on the live forecast for the next 24 hours",
+   "expected": "pass",
+   "minimum_events": 1000,
+   "reason": "Gained 0.072 nats per event in a typical year since 2000, against a range of about 0.041 on either side. Above zero in 25 of 27 years. The smallest gain was 0.031 in 2009.",
+   "requires": [
+    [
+     "horizons",
+     {
+      "days": 1
+     },
+     "contrasts",
+     {
+      "added": "new",
+      "reference": "folded"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "N2",
+   "primary": false,
+   "claim": "The new design improves on the live forecast for the next 7 days",
+   "expected": "fail",
+   "minimum_events": 1000,
+   "reason": "Every year since 2000 gained, by 0.035 in a typical one, but one year is short for so small a gain. The range lay above zero in 14 of 27 years and 5 of 12 in 2014-2025, so somewhat less than an even chance.",
+   "requires": [
+    [
+     "horizons",
+     {
+      "days": 7
+     },
+     "contrasts",
+     {
+      "added": "new",
+      "reference": "folded"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "N3",
+   "primary": false,
+   "claim": "The new design improves on the live forecast for the next 30 days",
+   "expected": "fail",
+   "minimum_events": 1000,
+   "reason": "Above zero in 12 of 27 years and 5 of 12 in 2014-2025. The gain was negative in 8 years. Twelve forecasts are few.",
+   "requires": [
+    [
+     "horizons",
+     {
+      "days": 30
+     },
+     "contrasts",
+     {
+      "added": "new",
+      "reference": "folded"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "N4",
+   "primary": false,
+   "claim": "Control: the new design improves on ETAS alone for the next 24 hours",
+   "expected": "pass",
+   "minimum_events": 1000,
+   "reason": "Above zero in 27 of 27 years, by 0.128 in a typical year.",
+   "requires": [
+    [
+     "horizons",
+     {
+      "days": 1
+     },
+     "contrasts",
+     {
+      "added": "new",
+      "reference": "etas"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "N5",
+   "primary": false,
+   "claim": "Trees and the level correction improve on the new physics alone for the next 24 hours",
+   "expected": "pass",
+   "minimum_events": 1000,
+   "reason": "Above zero in 25 of 27 years and 10 of 12 in 2014-2025, by 0.053 in a typical year, against a range of about 0.023 on either side.",
+   "requires": [
+    [
+     "horizons",
+     {
+      "days": 1
+     },
+     "contrasts",
+     {
+      "added": "new",
+      "reference": "physics"
+     }
+    ]
+   ]
+  }
+ ],
+ "descriptive": [
+  "Expected and recorded numbers of M5+ earthquakes, for each forecast and time window.",
+  "Every comparison again for M6+ earthquakes alone, with expected counts cut to their usual share.",
+  "The new physics alone against the live forecast."
+ ],
+ "limits": [
+  "The live forecast's own 2027 test scores the same earthquakes, so the two answers are not independent.",
+  "The test scores the records USGS holds in 2028, after corrections. Live forecasts use first reports, which miss many small aftershocks after a large earthquake. The new design leans on those more than the live one, so its advantage in real time could be smaller.",
+  "The live page shows 2027 epicenters and magnitudes during the year. Nothing frozen can change because of them, and the freeze records a digest of every file that the result depends on.",
+  "One year cannot show how either forecast does around a very large earthquake, unless one happens."
+ ],
+ "rehearsal": "Run the same way from January 1 through December 21, 2026, with both forecasts fitted through 2025, the new design gained 0.043 [0.018, 0.071] over the live forecast at 24 hours, 0.031 [-0.007, 0.075] at 7 days and -0.005 [-0.029, 0.019] at 30 days (research/next/results/rehearsal-2026.json). The live forecast's own gains over ETAS come out as published: 0.083, 0.064 and 0.058. This checks the code. It is not evidence, because 2026 shaped the live forecast and had been examined before the new design was made.",
+ "meaning": {
+  "N1 passes": "The new design is the better forecast of the two for the next 24 hours. We would move the Forecast page to it. It would still give odds, not warnings.",
+  "N1 fails": "We report that the gain did not hold and do not move the Forecast page to the new design.",
+  "N1 is inconclusive": "We extend nothing after the fact. A new protocol would need a later window.",
+  "N1 passes and N2 or N3 does not": "We claim an improvement only for the time windows that passed.",
+  "N1 passes and N5 does not": "The design helps, but we could not show that its trees and level correction do. We say so wherever we credit them.",
+  "N4 does not pass": "Beating ETAS alone was the surest result in past years, so the data or the scorer may be at fault. We say so beside every other verdict."
+ }
+}
