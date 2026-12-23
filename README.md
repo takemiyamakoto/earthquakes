@@ -103,7 +103,9 @@ tables from their public sources, run `npm run data`.
 
 The 2026 test ran once under a protocol fixed beforehand. A
 [second protocol](research/protocol-2027.json), frozen in December 2026, will test
-the depth forecast on 2027 earthquakes. Check both with `npm run confirm:check`.
+the depth forecast on 2027 earthquakes. A [third](research/protocol-outlook-2027.json),
+still a draft, asks whether the live forecast beats the standard aftershock model
+that year. Check all three with `npm run confirm:check`.
 
 | Path | Contents |
 | --- | --- |

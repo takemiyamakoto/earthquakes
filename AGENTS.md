@@ -60,6 +60,17 @@ a unique fault surface, hazard or future event times.
   `outlook-model.json` and `outlook-maps.bin`. ETAS fits are cached in
   `.cache/outlook/`. `scripts/replay.mjs` then runs 2026 through the website's own
   code. `npm run outlook` does both. See [docs/outlook.md](docs/outlook.md).
+- `research/protocol-outlook-2027.json` tests the live forecast on 2027, through
+  `scripts/confirm_outlook_2027.py` and `scripts/score_outlook.mjs`. The project
+  owner approves it before it is frozen. Once its lock exists, never edit the
+  protocol, the lock, `outlook-flat-2027.json`, or the model it tests
+  (`outlook-model.json`, `outlook-maps.bin` and `outlook-replay.json` in
+  `public/data/`), so don't run `npm run outlook` in this checkout. The run drops
+  depth before it saves or prints anything. Keep it that way, because the depth test
+  may not have run yet. `cargo run --release --locked --manifest-path
+  research/outlook/Cargo.toml -- past` rebuilds the model as it stood before each
+  past window, and `node scripts/score_outlook.mjs past` scores each year since 2000
+  into `outlook-years.json`.
 - `src/live.ts` is the `#live` view. `feed.ts` asks USGS for recent earthquakes
   and discards their depth, and `outlook.ts` mirrors the Rust forecast. Keep the
   two in step. This is the only view that needs the network, and it must say so

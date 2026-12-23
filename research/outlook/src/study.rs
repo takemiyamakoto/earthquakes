@@ -142,10 +142,10 @@ pub fn last() -> f64 {
 }
 
 /// One window seen by one horizon: real events, then simulated ones.
-struct Block {
+pub struct Block {
     start: f64,
     params: Params,
-    rows: Vec<Row>,
+    pub rows: Vec<Row>,
     /// The real events again, each carrying its size. A surface over these
     /// raises or lowers the rate at which larger magnitudes thin out.
     sizes: Vec<Row>,
@@ -157,7 +157,7 @@ struct Block {
     steady: f64,
 }
 
-fn block(w: &World, maps: &Maps, start: f64, end: f64, days: f64) -> Block {
+pub fn block(w: &World, maps: &Maps, start: f64, end: f64, days: f64) -> Block {
     let span = Span::new(start, end, days);
     let params = w.etas(start, days);
     let q = Etas::new(&params);
@@ -226,7 +226,7 @@ struct Tested {
     gains: [f64; 5],
 }
 
-fn train(blocks: &[Block], k: usize, make: &(dyn Fn(&Block) -> Vec<&Row> + Sync)) -> Surface {
+pub fn train(blocks: &[Block], k: usize, make: &(dyn Fn(&Block) -> Vec<&Row> + Sync)) -> Surface {
     let (check, early) = blocks.split_last().expect("two or more windows");
     let first: Vec<&Row> = early.iter().flat_map(make).collect();
     let second = make(check);

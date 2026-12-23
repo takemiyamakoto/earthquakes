@@ -1,0 +1,149 @@
+{
+ "title": "Does the folded surface forecast where and when earthquakes strike better than ETAS alone?",
+ "status": "draft",
+ "window": {
+  "history_from": "2026-12-22T00:00:00.000Z",
+  "start": "2027-01-01T00:00:00.000Z",
+  "end": "2028-01-01T00:00:00.000Z"
+ },
+ "run_from": "2028-03-01T00:00:00.000Z",
+ "minimum_magnitude": 5,
+ "source": {
+  "title": "ANSS ComCat, M5 and above, 2026-12-22 to 2027-12-31",
+  "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2026-12-22&endtime=2028-01-01&minmagnitude=5&eventtype=earthquake&orderby=time-asc",
+  "license": "U.S. public domain",
+  "citation": "U.S. Geological Survey, doi:10.5066/F7MS3QZH"
+ },
+ "data": "Every earthquake of M5 and above, downloaded once. Depth is dropped in memory before anything is saved or printed, because the depth test may not have run yet. Events from the last days of 2026 serve as history only.",
+ "forecast": "The website's model as fitted through December 21, 2026: outlook-model.json and outlook-maps.bin, with bunch sizes from outlook-replay.json. The flat surface in outlook-flat-2027.json was fitted by the same code to the same rows, without creases. The run uses the website's own forecast code and refits nothing.",
+ "issues": "From January 1, 2027 at 00:00 UTC, one forecast every 24 hours, every 7 days and every 30 days. Windows never overlap, and each forecast reads only events before its issue time. That makes 365, 52 and 12 forecasts. The 7-day windows leave out the last day of the year and the 30-day windows the last five.",
+ "score": "Gain is the difference in Poisson log score per event, in nats, over 130,392 equal-area cells. It counts both the rate where earthquakes struck and the total number expected. The 95% range resamples blocks 10,000 times. A block is an area about 1,100 km across for a quarter of the year, and holds its own share of both parts. Blocks without earthquakes are included. In past years smaller blocks gave narrower ranges, and larger ones gave the same. The steady rate spreads the average pace of 2023-2026 over the model's long-run map.",
+ "rule": "A claim passes only if it has the minimum number of events and its 95% range lies above zero. With too few events it is inconclusive. All claims are reported whatever the outcome. The run happens once, with no interim looks. The primary claim decides the answer. The others give context and cannot rescue it.",
+ "minimum": "No year since 2000 had fewer than 1,299 scored events at any time window. Fewer than 1,000 would point to an incomplete catalog.",
+ "power": "Each year from 2000 through 2026 was scored alone, with a model fitted to earlier years only (public/data/outlook-years.json). The range for F1 lay above zero in all 27. That flatters the forecast, because those years shaped its design. If the true gain is half of what 2014-2025 showed, F1 has about an even chance: 6 of those 12 years would have passed. We put the chance at about 85%, which is a judgment. A pass by luck is likelier than the usual 1 in 40. Past years differed from one another about 1.5 times as much as their ranges allow, so with no lasting gain a single year could still pass about 1 time in 10.",
+ "hypotheses": [
+  {
+   "id": "F1",
+   "primary": true,
+   "claim": "The folded surface improves ETAS forecasts for the next 24 hours",
+   "expected": "pass",
+   "minimum_events": 1000,
+   "reason": "Gained 0.060 nats per event in a typical year since 2000, against a range of about 0.026 on either side. Above zero in 27 of 27 years. The smallest gains were 0.027 in 2012 and 0.028 in 2001.",
+   "requires": [
+    [
+     "horizons",
+     {
+      "days": 1
+     },
+     "contrasts",
+     {
+      "added": "folded",
+      "reference": "etas"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "F2",
+   "primary": false,
+   "claim": "The folded surface improves ETAS forecasts for the next 7 days",
+   "expected": "pass",
+   "minimum_events": 1000,
+   "reason": "Above zero in 19 of 27 years, and 9 of 12 in 2014-2025, so somewhat better than an even chance. In 2015 the surface did worse than ETAS, with its range below zero. The gain also depends on which days fall into the same window after a large earthquake.",
+   "requires": [
+    [
+     "horizons",
+     {
+      "days": 7
+     },
+     "contrasts",
+     {
+      "added": "folded",
+      "reference": "etas"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "F3",
+   "primary": false,
+   "claim": "The folded surface improves ETAS forecasts for the next 30 days",
+   "expected": "pass",
+   "minimum_events": 1000,
+   "reason": "Above zero in 17 of 27 years, and 9 of 12 in 2014-2025, so somewhat better than an even chance. Twelve forecasts are few.",
+   "requires": [
+    [
+     "horizons",
+     {
+      "days": 30
+     },
+     "contrasts",
+     {
+      "added": "folded",
+      "reference": "etas"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "F4",
+   "primary": false,
+   "claim": "Folds improve on a flat surface for the next 24 hours",
+   "expected": "fail",
+   "minimum_events": 1000,
+   "reason": "Above zero in 16 of 27 years but only 6 of 12 in 2014-2025, so about an even chance at best. Folds gained 0.022 in a typical year, against a range of about 0.016 on either side, and next to nothing in 2019-2022.",
+   "requires": [
+    [
+     "horizons",
+     {
+      "days": 1
+     },
+     "contrasts",
+     {
+      "added": "folded",
+      "reference": "flat"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "F5",
+   "primary": false,
+   "claim": "Control: ETAS improves on a steady rate for the next 24 hours",
+   "expected": "pass",
+   "minimum_events": 1000,
+   "reason": "Aftershock clustering is well known. Above zero in 27 of 27 years, by 0.77 in a typical year.",
+   "requires": [
+    [
+     "horizons",
+     {
+      "days": 1
+     },
+     "contrasts",
+     {
+      "added": "etas",
+      "reference": "steady"
+     }
+    ]
+   ]
+  }
+ ],
+ "descriptive": [
+  "Expected and recorded numbers of M5+ and M6+ earthquakes, for each time window.",
+  "Stated chances against what came true, for the eight circles of 300 km listed with each forecast, and for M5+, M6+ and M7+ anywhere on Earth.",
+  "The number of M6+ earthquakes that struck where the odds stood below twice their usual level."
+ ],
+ "limits": [
+  "The test scores the records USGS holds in 2028, after corrections. Live forecasts use first reports, which can be missing or wrong, so they do somewhat worse.",
+  "The live page shows 2027 epicenters and magnitudes during the year. Nothing frozen can change because of them, and the freeze records a digest of every file that the result depends on.",
+  "One year cannot show how the forecast does around a very large earthquake, unless one happens."
+ ],
+ "rehearsal": "Scored the same way from January 1 through December 21, 2026, with a model fitted through 2025, the scorer reproduces the published gains over ETAS: 0.083 [0.054, 0.113] at 24 hours, 0.064 [0.033, 0.095] at 7 days and 0.058 [0.036, 0.079] at 30 days. This checks the code. It is not evidence, because 2026 shaped the model.",
+ "meaning": {
+  "F1 passes": "The surface adds information about where and when earthquakes strike beyond this version of ETAS. It could be repairing simple faults, such as one aftershock law for the whole globe, so this would not show new physics. The forecast would still give odds, not warnings.",
+  "F1 fails": "We report that the gain did not hold and return the Forecast page to plain ETAS.",
+  "F1 is inconclusive": "We extend nothing after the fact. A new protocol would need a later window.",
+  "F1 passes and F4 does not": "The surface helps, but we could not show that its folds do. We say so wherever we credit the folds.",
+  "F5 does not pass": "Even a well-known effect did not show, so the data or the scorer may be at fault. We say so beside every other verdict."
+ }
+}

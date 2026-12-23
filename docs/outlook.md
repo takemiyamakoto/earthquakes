@@ -159,7 +159,62 @@ true too seldom. We then
   before 2026, shorter memories also predicted the share of M6+ events better.
 
 So 2026 shaped this version and does not test it independently. Only earthquakes that
-have not happened yet can do that.
+have not happened yet can do that, so [2027](#the-2027-test) will.
+
+## The 2027 test
+
+A [written protocol](../research/protocol-outlook-2027.json) asks whether the folded
+surface forecasts M5+ earthquakes in 2027 better than ETAS alone. It is a draft until the
+project owner approves it, and must be frozen before 2027 begins.
+
+| Claim: the 95% range lies above zero | Typical gain in one year | Past years that would pass | Expected |
+| --- | ---: | ---: | --- |
+| **F1, primary: folded surface over ETAS, 24 hours** | **0.060** | **27 of 27** | **pass** |
+| F2: the same, 7 days | 0.043 | 19 of 27 | pass |
+| F3: the same, 30 days | 0.030 | 17 of 27 | pass |
+| F4: folds over a flat surface, 24 hours | 0.022 | 16 of 27 | fail |
+| F5, control: ETAS over a steady rate, 24 hours | 0.774 | 27 of 27 | pass |
+
+F1 decides the answer. The others give context and cannot rescue it. Each year from 2000
+through 2026 was scored alone, with a model fitted to earlier years only
+([outlook-years.json](../public/data/outlook-years.json)).
+
+**The chance of passing** is about 85% for F1, which is a judgment. All 27 past years
+would have passed, but they also shaped the design. If the true gain is half of what
+2014–2025 showed, the chance is about even. With no lasting gain, a year could still
+pass by luck about 1 time in 10, because past years differed from one another about 1.5
+times as much as their ranges allow.
+
+- **The forecast is fixed.** The run uses the published model and the website's own code,
+  and refits nothing. A flat surface was fitted to the same rows for F4. The command that
+  exports it stops unless it also reproduces the published model byte for byte.
+- **Ranges resample blocks** about 1,100 km across by quarter. Each block holds the gain
+  at its earthquakes minus the difference in expected counts, so expecting too much
+  somewhere quiet also counts against a forecast. Smaller blocks gave narrower ranges in
+  past years, and larger ones gave the same.
+- **It runs once**, in March 2028 or later. Depth is dropped before anything is
+  saved or printed, because the [depth test](methods.md#the-2027-protocol) may not have
+  run yet.
+- **Rehearsed on 2026.** The scorer reproduces the replay above: +0.083 [0.054, 0.113] at
+  24 hours, +0.064 [0.033, 0.095] at 7 days and +0.058 [0.036, 0.079] at 30 days. This
+  checks the code. It is not evidence, because 2026 shaped the model.
+
+We also report expected and recorded counts of M5+ and M6+, and stated chances against
+what came true.
+
+**If F1 fails**, we say so and return the Forecast page to plain ETAS. If it passes, the
+surface may still only be repairing simple faults in our ETAS.
+
+The test has limits. It scores the records USGS holds in 2028, after corrections,
+while live forecasts work from first reports. The Forecast page shows 2027
+earthquakes during the year, but nobody may use them to change the test.
+
+```sh
+npm run confirm:check
+# Rebuild the models that stood before each past window, then score every year.
+cargo run --release --locked --manifest-path research/outlook/Cargo.toml -- past
+node scripts/score_outlook.mjs past
+```
 
 ## Limits
 

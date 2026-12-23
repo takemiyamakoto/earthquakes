@@ -1,15 +1,19 @@
 """Offline tests for data preparation, completeness and the frozen protocol."""
 
+import contextlib
 import csv
+import io
 import json
 import math
 import random
 import struct
+import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from unittest import mock
 
-from scripts import confirm, confirm_2027, derive, observability, sources, web
+from scripts import confirm, confirm_2027, confirm_outlook_2027, derive, observability, sources, web
 
 
 class PreparationTests(unittest.TestCase):
@@ -147,6 +151,132 @@ class Protocol2027Tests(unittest.TestCase):
         raw = "time,latitude,longitude,depth,mag,id\n" + "".join(f"{t},1,2,{z},{m},{i}\n" for i, t, z, m in rows)
         kept, dropped = confirm_2027.reserve(raw.encode(), self.protocol)
         self.assertEqual(([r[0] for r in kept], dropped), (["b", "c"], 4))
+
+
+class ForecastProtocol2027Tests(unittest.TestCase):
+    test = confirm_outlook_2027
+    before, opened = (datetime(y, m, 1, tzinfo=timezone.utc) for y, m in ((2026, 12), (2027, 1)))
+
+    def setUp(self):
+        self.protocol = self.test.read(self.test.PROTOCOL)
+
+    def result(self, n, lows):
+        """A finished run in which each claim, in order, has this lower limit."""
+        out = {}
+        for h, low in zip(self.protocol["hypotheses"], lows):
+            (_, days, _, contrast), = h["requires"]
+            out.setdefault(days["days"], []).append({**contrast, "n": n, "gain": low + 0.01, "interval": [low, low + 0.02]})
+        return {"horizons": [{"days": d, "contrasts": c} for d, c in out.items()]}
+
+    def test_the_draft_or_freeze_is_consistent(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.test.check()
+
+    def test_every_claim_has_one_estimate_and_one_claim_is_primary(self):
+        claims = self.protocol["hypotheses"]
+        self.assertEqual([h["primary"] for h in claims], [True, False, False, False, False])
+        wanted = [(1, "folded", "etas"), (7, "folded", "etas"), (30, "folded", "etas"), (1, "folded", "flat"), (1, "etas", "steady")]
+        got = [(h["requires"][0][1]["days"], *(h["requires"][0][3][k] for k in ("added", "reference"))) for h in claims]
+        self.assertEqual(got, wanted)
+        verdicts = self.test.judge(self.protocol, self.test.read(self.test.PAST)["years"][-1])
+        self.assertTrue(all(len(v["estimates"]) == 1 for v in verdicts))
+
+    def test_verdicts_need_enough_events_and_a_range_above_zero(self):
+        enough = max(h["minimum_events"] for h in self.protocol["hypotheses"])
+
+        def verdicts(n, lows):
+            return [v["verdict"] for v in self.test.judge(self.protocol, self.result(n, lows))]
+
+        self.assertEqual(verdicts(enough, [0.01, 0, -0.01, 0.01, 0.01]), ["pass", "fail", "fail", "pass", "pass"])
+        # Secondary claims never rescue the primary one.
+        self.assertEqual(verdicts(enough, [-0.01, 1, 1, 1, 1])[0], "fail")
+        self.assertEqual(set(verdicts(10, [1, 1, 1, 1, 1])), {"inconclusive"})
+
+    def test_a_freeze_needs_approval_a_closed_window_and_every_file(self):
+        final, draft = {**self.protocol, "status": "final"}, {**self.protocol, "status": "draft"}
+        absent = self.test.ROOT / "absent"
+        with mock.patch.multiple(self.test, LOCK=absent, RESERVED=absent, RESULT=absent):
+            self.assertEqual(self.test.blockers(final, self.before), [])
+            self.assertIn("draft", self.test.blockers(draft, self.before)[0])
+            self.assertIn("opened", self.test.blockers(final, self.opened)[0])
+            with mock.patch.object(self.test, "TESTED", [absent]):
+                self.assertEqual(self.test.blockers(final, self.before), ["absent is missing."])
+        for taken in ("LOCK", "RESERVED", "RESULT"):
+            paths = {"LOCK": absent, "RESERVED": absent, "RESULT": absent, taken: self.test.PROTOCOL}
+            with mock.patch.multiple(self.test, **paths):
+                self.assertEqual(len(self.test.blockers(final, self.before)), 1, taken)
+
+    def test_the_freeze_covers_everything_the_result_depends_on(self):
+        files = self.test.digests()
+        for needed in ("research/protocol-outlook-2027.json", "research/outlook-flat-2027.json", "public/data/outlook-model.json", "public/data/outlook-maps.bin",
+                       "public/data/outlook-replay.json", "src/outlook.ts", "src/feed.ts", "src/catalog.ts", "scripts/score_outlook.mjs", "scripts/confirm_outlook_2027.py",
+                       "scripts/confirm_2027.py", "scripts/confirm.py", "scripts/sources.py", "data/catalog.csv", "data/confirm-2026.csv"):
+            self.assertRegex(files[needed], "^[0-9a-f]{64}$")
+        # Nothing the scorer imports may be missing from that list.
+        for path in (p for p in self.test.CODE if p.suffix in (".ts", ".mjs")):
+            for line in path.read_text("utf-8").splitlines():
+                if line.startswith("import") and "from '." in line:
+                    found = (path.parent / line.split("from '")[1].split("'")[0]).resolve()
+                    self.assertIn(found.relative_to(self.test.ROOT).as_posix(), files)
+
+    def test_a_changed_forecast_fails_the_check(self):
+        lock = {"frozen_at": "2026-12-24T00:00:00+00:00", "files": {**self.test.digests(), "public/data/outlook-maps.bin": "0" * 64}}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "lock.json"
+            path.write_text(json.dumps(lock), "utf-8")
+            with mock.patch.object(self.test, "LOCK", path), self.assertRaises(SystemExit) as stop:
+                self.test.check()
+        self.assertIn("outlook-maps.bin", str(stop.exception))
+        self.assertNotIn("catalog", str(stop.exception))
+
+    def test_no_run_before_the_agreed_date(self):
+        self.assertEqual(self.protocol["run_from"], "2028-03-01T00:00:00.000Z")
+        self.assertIn("2028-03-01", self.test.early(self.protocol, datetime(2028, 2, 29, 23, 59, tzinfo=timezone.utc)))
+        self.assertIsNone(self.test.early(self.protocol, datetime(2028, 3, 1, tzinfo=timezone.utc)))
+        # Even with a lock in place, an early run stops before any download.
+        absent = self.test.ROOT / "absent"
+        with mock.patch.multiple(self.test, LOCK=self.test.PROTOCOL, RESERVED=absent, RESULT=absent), mock.patch.object(self.test, "early", return_value="Wait") as early, \
+                mock.patch.object(self.test, "download") as download, self.assertRaises(SystemExit) as stop:
+            self.test.run()
+        early.assert_called_once()
+        download.assert_not_called()
+        self.assertEqual(str(stop.exception), "Wait")
+
+    def test_depth_is_dropped_before_anything_is_saved_or_printed(self):
+        row = "{time},1.5,-179.25,{depth},{mag},mww,us,{id},2028-02-01T00:00:00.000Z,\"5 km W of Town, Land\",{type}\n"
+        rows = [("d", "2027-07-01T00:00:00.000Z", 5.1, "earthquake"), ("b", "2026-12-25T00:00:00.000Z", 6, "earthquake"), ("early", "2026-12-21T23:59:59.000Z", 5, "earthquake"),
+                ("late", "2028-01-01T00:00:00.000Z", 5, "earthquake"), ("small", "2027-02-01T00:00:00.000Z", 4.9, "earthquake"), ("blast", "2027-02-01T00:00:00.000Z", 5, "mining explosion"),
+                ("unsized", "2027-02-01T00:00:00.000Z", "", "earthquake")]
+        head = "time,latitude,longitude,depth,mag,magType,net,id,updated,place,type\n"
+        raw = (head + "".join(row.format(id=i, time=t, mag=m, type=k, depth=731.25) for i, t, m, k in rows)).encode()
+        kept, dropped = self.test.reserve(raw, self.protocol)
+        self.assertEqual(([r[0] for r in kept], dropped), (["b", "d"], 5))
+        self.assertNotIn("depth", self.test.COLUMNS)
+        # A missing or absurd depth changes nothing, so the count of rows says nothing about depth.
+        self.assertEqual(self.test.reserve(raw.replace(b"731.25", b""), self.protocol), (kept, dropped))
+        # The whole path from download to disk, with the scorer left out.
+        lock = {"frozen_at": "2026-12-24T00:00:00+00:00", "files": self.test.digests()}
+        printed = io.StringIO()
+        with tempfile.TemporaryDirectory() as folder:
+            paths = {k: Path(folder) / k for k in ("LOCK", "RESERVED", "RESULT")}
+            paths["LOCK"].write_text(json.dumps(lock), "utf-8")
+            with mock.patch.multiple(self.test, **paths), mock.patch.object(self.test, "early", return_value=None), mock.patch.object(self.test, "download", return_value=raw), \
+                    mock.patch.object(self.test, "name", side_effect=lambda p: p.name), mock.patch.object(self.test, "moved", return_value=[]), \
+                    mock.patch.object(self.test.subprocess, "run", side_effect=RuntimeError("stop")), contextlib.redirect_stdout(printed), self.assertRaises(RuntimeError):
+                self.test.run()
+            saved = "".join(p.read_text("utf-8") for p in Path(folder).iterdir())
+        self.assertIn("2027-07-01", saved)
+        self.assertNotIn("731", saved + printed.getvalue())
+        self.assertNotIn("depth", saved.split("\n", 1)[1] if saved.startswith("id") else saved.replace("confirm_2027", ""))
+
+    def test_the_download_starts_where_the_bundled_events_stop(self):
+        window, url = self.protocol["window"], self.protocol["source"]["url"]
+        self.assertEqual((window["start"], window["end"]), ("2027-01-01T00:00:00.000Z", "2028-01-01T00:00:00.000Z"))
+        self.assertIn(f"starttime={window['history_from'][:10]}&endtime={window['end'][:10]}&minmagnitude=5&eventtype=earthquake", url)
+        with confirm.RESERVED.open(encoding="utf-8", newline="") as stream:
+            last = [r["time"] for r in csv.DictReader(stream)][-1]
+        self.assertTrue(timedelta(0) < self.test.moment(window["history_from"]) - self.test.moment(last) < timedelta(days=1))
+        self.assertEqual(self.test.read(self.test.TESTED[1])["trained_through"], window["history_from"])
 
 
 class LedgerTests(unittest.TestCase):

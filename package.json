@@ -14,7 +14,7 @@
     "data": "python3 scripts/sources.py && python3 scripts/derive.py && python3 scripts/observability.py && python3 scripts/web.py",
     "experiments": "sh scripts/setup-makoto.sh && sh scripts/experiments.sh",
     "outlook": "sh scripts/setup-makoto.sh && cargo run --release --locked --manifest-path research/outlook/Cargo.toml -- study && node scripts/replay.mjs",
-    "confirm:check": "python3 scripts/confirm.py check && python3 scripts/confirm_2027.py check"
+    "confirm:check": "python3 scripts/confirm.py check && python3 scripts/confirm_2027.py check && python3 scripts/confirm_outlook_2027.py check"
   },
   "devDependencies": {
     "typescript": "^7.1.2",

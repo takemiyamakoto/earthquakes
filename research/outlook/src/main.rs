@@ -1,7 +1,8 @@
 //! Where, when and how large: forecasts issued ahead of time.
 //!
 //! `outlook study` runs the rolling test, then writes the model the website
-//! applies to live earthquakes. See docs/outlook.md.
+//! applies to live earthquakes. `outlook past` rebuilds the models that stood
+//! before every window, for the 2027 test. See docs/outlook.md.
 //!
 //! The 2027 test froze the modules under ../atlas. They are read from there
 //! and must not be edited for this crate's sake.
@@ -27,6 +28,7 @@ mod geometry;
 #[allow(dead_code)]
 #[path = "../../atlas/src/grid.rs"]
 mod grid;
+mod past;
 #[allow(dead_code)]
 #[path = "../../atlas/src/places.rs"]
 mod places;
@@ -62,7 +64,8 @@ fn main() -> data::Result<()> {
                 .collect();
             study::study(&only)?;
         }
-        _ => return Err("usage: outlook study [days ...]".into()),
+        Some("past") => past::past()?,
+        _ => return Err("usage: outlook study [days ...] | outlook past".into()),
     }
     println!("{:.1} s", clock.elapsed().as_secs_f64());
     Ok(())
