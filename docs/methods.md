@@ -192,6 +192,12 @@ are neither used nor scored. The sequence weights are rounded from the published
 ETAS fits. The forecast needs an epicenter, so it says nothing about where or
 when an earthquake will happen.
 
+## Live forecast
+
+The [Forecast](outlook.md) page has its own model: ETAS issued ahead of time, corrected
+by a folded surface in eleven dimensions. [Its page](outlook.md#method) gives the
+equations, tests and limits.
+
 ## Independent evidence
 
 None of these enter a fit.

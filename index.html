@@ -16,6 +16,7 @@
       <div class="brand"><img width="42" height="36" src="./mark.svg" alt="" />Seismic Atlas</div>
       <nav aria-label="Atlas">
         <button id="home" aria-current="page"><i data-lucide="earth"></i>Explorer</button>
+        <button id="open-live"><i data-lucide="activity"></i>Forecast</button>
         <button id="open-lab"><i data-lucide="boxes"></i>Regions</button>
         <button id="open-antarctica"><i data-lucide="snowflake"></i>Antarctica</button>
         <button id="open-findings"><i data-lucide="chart-no-axes-combined"></i>Findings</button>
@@ -65,118 +66,120 @@
         >
           <i data-lucide="sliders-horizontal"></i>
         </button>
-        <section class="glass" id="controls" aria-label="Map controls">
-          <div class="group">
-            <div class="section-head">
-              <h2>Layers</h2>
-              <button id="close-controls" aria-label="Close controls"><i data-lucide="x"></i></button>
-            </div>
-            <label class="toggle">
-              <svg viewBox="0 0 20 20" fill="#ff9555">
-                <circle cx="4" cy="12" r="2" />
-                <circle cx="7.5" cy="5" r="2.2" />
-                <circle cx="14.7" cy="9" r="2.8" />
-                <circle cx="10" cy="16" r="1.6" />
-              </svg>
-              Earthquakes<input type="checkbox" id="quakes" role="switch" checked />
-            </label>
-            <label class="toggle">
-              <svg
-                viewBox="0 0 20 20"
-                fill="none"
-                stroke="#65c7d8"
-                stroke-linejoin="round"
-                stroke-width="1.6"
-              >
-                <path d="m2 16 5-7 5 2 6-8" stroke-dasharray="4 2.2" />
-              </svg>
-              Plate boundaries<input type="checkbox" id="plates" role="switch" checked />
-            </label>
-            <label class="toggle">
-              <i data-lucide="layers"></i>Surface curvature<input
-                type="checkbox"
-                id="features"
-                role="switch"
-              />
-            </label>
-            <label class="toggle">
-              <svg viewBox="0 0 20 20" stroke="#5cf5c9" fill="none" stroke-width="1.7">
-                <path d="M2 16Q4 3 18 4M2 5Q16 6 18 17" />
-              </svg>
-              Intersections<input type="checkbox" id="intersections" role="switch" />
-            </label>
-            <label class="toggle">
-              <i data-lucide="scan"></i>See-through Earth<input type="checkbox" id="glass-earth" role="switch" />
-            </label>
-            <label class="toggle">
-              <i data-lucide="radio-tower"></i>Seismic stations<input type="checkbox" id="stations" role="switch" />
-            </label>
-            <label class="toggle">
-              <i data-lucide="waves"></i>Slab2 depth contours<input type="checkbox" id="slab-lines" role="switch" />
-            </label>
-            <label class="pick">
-              Map fill<select id="fill">
-                <option value="">None</option>
-                <option value="density">Earthquake density</option>
-                <option value="pinned">Default depths</option>
-                <option value="depth_error">Depth error</option>
-                <option value="completeness">Completeness</option>
-                <option value="station_km">Station spacing</option>
-              </select>
-            </label>
-            <div id="fill-key" hidden></div>
-            <div id="level-controls" hidden>
-              <div id="levels" class="segmented" aria-label="Model scale">
-                <button>Broad</button><button>Regional</button><button aria-pressed="true">Local</button>
+        <div class="map-panel">
+          <section class="glass" id="controls" aria-label="Map controls">
+            <div class="group">
+              <div class="section-head">
+                <h2>Layers</h2>
+                <button id="close-controls" aria-label="Close controls"><i data-lucide="x"></i></button>
               </div>
-              <div id="heat-key">
-                <div></div>
-                <span>0</span> <span>Curvature / 1,000 km</span> <span>3+</span>
+              <label class="toggle">
+                <svg viewBox="0 0 20 20" fill="#ff9555">
+                  <circle cx="4" cy="12" r="2" />
+                  <circle cx="7.5" cy="5" r="2.2" />
+                  <circle cx="14.7" cy="9" r="2.8" />
+                  <circle cx="10" cy="16" r="1.6" />
+                </svg>
+                Earthquakes<input type="checkbox" id="quakes" role="switch" checked />
+              </label>
+              <label class="toggle">
+                <svg
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="#65c7d8"
+                  stroke-linejoin="round"
+                  stroke-width="1.6"
+                >
+                  <path d="m2 16 5-7 5 2 6-8" stroke-dasharray="4 2.2" />
+                </svg>
+                Plate boundaries<input type="checkbox" id="plates" role="switch" checked />
+              </label>
+              <label class="toggle">
+                <i data-lucide="layers"></i>Surface curvature<input
+                  type="checkbox"
+                  id="features"
+                  role="switch"
+                />
+              </label>
+              <label class="toggle">
+                <svg viewBox="0 0 20 20" stroke="#5cf5c9" fill="none" stroke-width="1.7">
+                  <path d="M2 16Q4 3 18 4M2 5Q16 6 18 17" />
+                </svg>
+                Intersections<input type="checkbox" id="intersections" role="switch" />
+              </label>
+              <label class="toggle">
+                <i data-lucide="scan"></i>See-through Earth<input type="checkbox" id="glass-earth" role="switch" />
+              </label>
+              <label class="toggle">
+                <i data-lucide="radio-tower"></i>Seismic stations<input type="checkbox" id="stations" role="switch" />
+              </label>
+              <label class="toggle">
+                <i data-lucide="waves"></i>Slab2 depth contours<input type="checkbox" id="slab-lines" role="switch" />
+              </label>
+              <label class="pick">
+                Map fill<select id="fill">
+                  <option value="">None</option>
+                  <option value="density">Earthquake density</option>
+                  <option value="pinned">Default depths</option>
+                  <option value="depth_error">Depth error</option>
+                  <option value="completeness">Completeness</option>
+                  <option value="station_km">Station spacing</option>
+                </select>
+              </label>
+              <div id="fill-key" hidden></div>
+              <div id="level-controls" hidden>
+                <div id="levels" class="segmented" aria-label="Model scale">
+                  <button>Broad</button><button>Regional</button><button aria-pressed="true">Local</button>
+                </div>
+                <div id="heat-key">
+                  <div></div>
+                  <span>0</span> <span>Curvature / 1,000 km</span> <span>3+</span>
+                </div>
+                <button class="text-action" id="section">
+                  Inspect map center<i data-lucide="arrow-up-right"></i>
+                </button>
               </div>
-              <button class="text-action" id="section">
-                Inspect map center<i data-lucide="arrow-up-right"></i>
-              </button>
             </div>
-          </div>
-          <div class="group">
-            <div class="section-head">
-              <h2>Filters</h2>
-              <button id="reset"><i data-lucide="rotate-ccw"></i>Reset</button>
+            <div class="group">
+              <div class="section-head">
+                <h2>Filters</h2>
+                <button id="reset"><i data-lucide="rotate-ccw"></i>Reset</button>
+              </div>
+              <div class="row">
+                <label for="mag">Magnitude</label><output id="mag-out" for="mag">≥ 4.8</output>
+              </div>
+              <div class="track" id="mag-track">
+                <input id="mag" aria-label="Minimum magnitude" type="range" min="48" max="88" value="48" />
+              </div>
+              <div class="ruler"><span>4.8</span><span>8.8</span></div>
+              <div class="row">Depth<output id="depth-out" for="shallow deep">0 – 700 km</output></div>
+              <div class="track" id="depth-track">
+                <input
+                  id="shallow"
+                  aria-label="Minimum depth in km"
+                  type="range"
+                  min="0"
+                  max="700"
+                  step="5"
+                  value="0"
+                />
+                <input
+                  id="deep"
+                  aria-label="Maximum depth in km"
+                  type="range"
+                  min="0"
+                  max="700"
+                  step="5"
+                  value="700"
+                />
+              </div>
+              <div class="ruler"><span>0 km</span><span>700 km</span></div>
             </div>
-            <div class="row">
-              <label for="mag">Magnitude</label><output id="mag-out" for="mag">≥ 4.8</output>
-            </div>
-            <div class="track" id="mag-track">
-              <input id="mag" aria-label="Minimum magnitude" type="range" min="48" max="88" value="48" />
-            </div>
-            <div class="ruler"><span>4.8</span><span>8.8</span></div>
-            <div class="row">Depth<output id="depth-out" for="shallow deep">0 – 700 km</output></div>
-            <div class="track" id="depth-track">
-              <input
-                id="shallow"
-                aria-label="Minimum depth in km"
-                type="range"
-                min="0"
-                max="700"
-                step="5"
-                value="0"
-              />
-              <input
-                id="deep"
-                aria-label="Maximum depth in km"
-                type="range"
-                min="0"
-                max="700"
-                step="5"
-                value="700"
-              />
-            </div>
-            <div class="ruler"><span>0 km</span><span>700 km</span></div>
-          </div>
-        </section>
-        <button id="example" class="glass">
-          <i data-lucide="boxes"></i>Explore Tonga in 3D<i data-lucide="arrow-up-right"></i>
-        </button>
+          </section>
+          <button id="example" class="glass">
+            <i data-lucide="boxes"></i>Explore Tonga in 3D<i data-lucide="arrow-up-right"></i>
+          </button>
+        </div>
       </div>
       <button id="study" class="glass" hidden>2015–20 surfaces <span>Exit study ×</span></button>
       <div class="legend">
@@ -219,6 +222,7 @@
         <button id="close" aria-label="Close details"><i data-lucide="x"></i></button>
         <div id="detail"></div>
       </aside>
+      <section id="live" aria-label="Live forecast" hidden></section>
       <section class="glass timeline" aria-label="Earthquakes by month">
         <button id="play" aria-label="Play timeline">
           <i data-lucide="play"></i><i data-lucide="pause"></i>

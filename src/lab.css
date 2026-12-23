@@ -304,6 +304,12 @@ fieldset .fine + .toggle {
     min-height: 40px;
   }
 }
+@media (max-width: 900px) {
+  .github span,
+  .github .lucide {
+    display: none;
+  }
+}
 @media (max-width: 760px) {
   .brand {
     font-size: 0;
@@ -316,12 +322,12 @@ fieldset .fine + .toggle {
     margin: 0;
     flex: 1;
     justify-content: space-between;
-    gap: 6px;
-    padding-left: 18px;
+    gap: 4px;
+    padding-left: 8px;
   }
   nav button,
   nav #home {
     display: inline-flex;
-    font-size: clamp(11.5px, 3.4vw, 13px);
+    font-size: clamp(10px, 3.15vw, 13px);
   }
 }

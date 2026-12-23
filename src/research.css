@@ -277,14 +277,11 @@ dialog.report {
 @media (max-width: 760px) {
   #example {
     display: none;
+    flex: none;
+    background: #101621fa;
   }
   #controls.open ~ #example {
     display: flex;
-    position: absolute;
-    top: 475px;
-    right: 0;
-    max-width: 280px;
-    width: 100%;
   }
   #study {
     font-size: 12px;

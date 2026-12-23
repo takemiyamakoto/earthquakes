@@ -22,10 +22,12 @@ We label evidence in three ways:
 | Do the sheets really cross? | Not shown. Crossings seldom repeat | Exploratory |
 | Do bends or crossings help say where? | Barely, if at all | No gain in 2026 |
 | Do they help say when? | No | No gain in 2026 |
+| Can we forecast the next earthquakes? | Only as odds. [A folded surface](outlook.md) improves them a little | Exploratory |
 | Do sheets help say how deep an earthquake is? | A little, if it is not an aftershock | Exploratory |
 | Does bending stress explain deep Antarctic events? | Not supported by the few we could compare | Exploratory |
 
-None of this can predict earthquakes or measure hazard.
+Nobody can name the time, place and size of the next earthquake, and none of this
+measures hazard.
 
 ## Earthquakes trace curved sheets
 
@@ -177,6 +179,22 @@ fitted to the four years before.
 
 Aftershock clustering explains a great deal of timing. Sheets, bends and
 crossings add nothing we can measure, and before 2014 they made scores worse.
+
+## Folds in eleven dimensions sharpen the odds a little
+
+*Exploratory, 2000–2026.* The live forecast starts from ETAS and issues odds for the next
+24 hours, 7 days and 30 days. makoto-learn looks for folds in an eleven-dimensional
+description of each place and moment.
+
+| Nats/event | 24 hours | 7 days | 30 days |
+| --- | ---: | ---: | ---: |
+| Folded surface over ETAS | +0.064 [0.055, 0.075] | +0.035 [0.028, 0.042] | +0.031 [0.026, 0.036] |
+| Folds alone | +0.023 [0.018, 0.027] | +0.005 [0.000, 0.009] | +0.007 [0.005, 0.010] |
+| Adding sheets and direction | −0.002 [−0.006, 0.001] | +0.002 [−0.002, 0.006] | +0.001 [−0.002, 0.004] |
+
+The gain is steady and small beside the 0.826 nats that ETAS itself adds at 24 hours.
+Sheets add nothing here, and size stays unpredictable. [Live forecast](outlook.md)
+gives the method, a replay of 2026 and what we changed after seeing it.
 
 ## Sheets help say how deep an isolated earthquake is
 

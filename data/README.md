@@ -16,6 +16,10 @@ event at midnight on January 1 only in the year that begins then. We retain
 aftershocks and both automatic and reviewed events. No locations are inferred
 from place names.
 
+The website's Forecast page asks the same service for earthquakes of M5 and above
+since these tables end. It keeps time, place and magnitude in the browser and
+discards depth. Nothing is stored or sent anywhere else.
+
 ## Reading the data
 
 The UTF-8 CSV preserves seven [ComCat fields](https://earthquake.usgs.gov/data/comcat/data-eventterms.php),

@@ -49,7 +49,32 @@ a unique fault surface, hazard or future event times.
 - `research/protocol-2027.json` tests the depth forecast in `forecast.rs`, through
   `scripts/confirm_2027.py`. The project owner approved it and it was frozen in
   December 2026. Never edit it, its lock or `forecast-2027.json`, and never look
-  at 2027 earthquakes before the run date.
+  at the depths of 2027 earthquakes before the run date. The `#live` page may show
+  their epicenters and magnitudes, because it discards depth on arrival. Never use
+  what the page shows to change a 2027 test, and never download 2027 earthquakes
+  for analysis before the run date.
+- `research/outlook/` is a third Rust workspace, separate so that the frozen 2027
+  code stays untouched. It includes atlas modules by path and must never edit
+  them. It refits ETAS as a forecast issued ahead of time, asks makoto-learn for
+  creases in an eleven-dimensional space, and writes `outlook.json`,
+  `outlook-model.json` and `outlook-maps.bin`. ETAS fits are cached in
+  `.cache/outlook/`. `scripts/replay.mjs` then runs 2026 through the website's own
+  code. `npm run outlook` does both. See [docs/outlook.md](docs/outlook.md).
+- `research/protocol-outlook-2027.json` tests the live forecast on 2027, through
+  `scripts/confirm_outlook_2027.py` and `scripts/score_outlook.mjs`. The project
+  owner approved it and it was frozen in December 2026. Never edit the protocol, its
+  lock, `outlook-flat-2027.json`, or the model it tests
+  (`outlook-model.json`, `outlook-maps.bin` and `outlook-replay.json` in
+  `public/data/`), so don't run `npm run outlook` in this checkout. The run drops
+  depth before it saves or prints anything. Keep it that way, because the depth test
+  may not have run yet. `cargo run --release --locked --manifest-path
+  research/outlook/Cargo.toml -- past` rebuilds the model as it stood before each
+  past window, and `node scripts/score_outlook.mjs past` scores each year since 2000
+  into `outlook-years.json`.
+- `src/live.ts` is the `#live` view. `feed.ts` asks USGS for recent earthquakes
+  and discards their depth, and `outlook.ts` mirrors the Rust forecast. Keep the
+  two in step. This is the only view that needs the network, and it must say so
+  when USGS does not answer. Always show chances with their caveat.
 - `src/lab.ts` (regions), `src/antarctica.ts` and `src/findings.ts` with
   `story.ts` are the views behind `#lab/<region>`, `#antarctica` and
   `#findings`. `gl.ts` is the small WebGL renderer, `patches.ts` the sheet
@@ -113,10 +138,14 @@ version, write a second protocol for data no one has examined.
 Run the checks for this workspace with
 
 ```sh
-cargo fmt --all --check --manifest-path research/Cargo.toml
+(cd research && cargo fmt --check)
 cargo clippy --release --locked --workspace --all-targets --manifest-path research/Cargo.toml -- -D warnings
 cargo test --release --locked --workspace --manifest-path research/Cargo.toml
 ```
+
+Do the same in `research/outlook/`. Leave out `--all` from `cargo fmt`, because it
+also reaches Makoto, which does not follow rustfmt. Running it without `--check`
+rewrites `.deps/makoto`, and `setup-makoto.sh` then stops.
 
 Refresh the catalog only when updating the data intentionally. Use
 `python3 scripts/catalog.py --refresh`, review source changes, refit, and update
@@ -130,7 +159,7 @@ directory. Test the production build at a non-root path. Check desktop and
 phone layouts, keyboard navigation, globe rotation, layer controls, month and
 depth filters, an event link, hierarchy switching and the 3D view. Check the
 `#tonga`, `#results`, `#kamchatka`, `#model`, `#data`, `#lab/tonga`,
-`#antarctica` and `#findings/where` entry points, the exact-10 km switch, and
+`#antarctica`, `#live` and `#findings/where` entry points, the exact-10 km switch, and
 exiting the study. Exercise empty filters and groups where the baseline wins. Keep scientific caveats close
 to the results. Prefer reproducible examples with coordinates, time ranges and
 sample counts when discussing a discovery.

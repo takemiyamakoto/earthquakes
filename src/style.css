@@ -210,6 +210,9 @@ dialog {
 .toolbox > * {
   pointer-events: auto;
 }
+.map-panel {
+  display: contents;
+}
 .location {
   position: relative;
 }
@@ -1011,13 +1014,20 @@ td:nth-child(3) {
     width: 41px;
     height: 41px;
   }
-  #controls {
-    display: none;
+  /* The controls scroll when they and the button below don't both fit. */
+  .map-panel {
     position: absolute;
     right: 0;
     top: 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     max-height: calc(100dvh - 158px);
     width: min(280px, 100%);
+  }
+  #controls {
+    display: none;
+    max-height: none;
     background: #101621fa;
   }
   #controls.open {

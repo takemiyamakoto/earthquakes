@@ -23,8 +23,10 @@ import {
   Scan,
   RadioTower,
   Waves,
+  Activity,
 } from 'lucide'
 import csvUrl from '../data/catalog.csv?url'
+import recentUrl from '../data/confirm-2026.csv?url'
 import {
   parseCatalog,
   prepare,
@@ -39,10 +41,13 @@ import { initial, makeGlobe, $, type Layers as MapLayers } from './globe.ts'
 import { results, type Study } from './results.ts'
 import './research.css'
 import './lab.css'
+// Loaded early because the globe measures the forecast panel on phones.
+import './live.css'
 import { volume } from './volume.ts'
 import { filters } from './filters.ts'
 import { showInfo, showEvent, showSection } from './sections.ts'
 import { fill, fills, slabContours, stations, type Fill, type Overlay } from './overlays.ts'
+import type { Scene } from './live.ts'
 
 createIcons({
   icons: {
@@ -68,11 +73,12 @@ createIcons({
     Scan,
     RadioTower,
     Waves,
+    Activity,
   },
 })
 // Views other than the globe load their code and data on first visit.
-type View = 'lab' | 'antarctica' | 'findings'
-const tabs: Record<View, string> = { lab: 'open-lab', antarctica: 'open-antarctica', findings: 'open-findings' }
+type View = 'live' | 'lab' | 'antarctica' | 'findings'
+const tabs: Record<View, string> = { live: 'open-live', lab: 'open-lab', antarctica: 'open-antarctica', findings: 'open-findings' }
 const asked = () => {
   const name = location.hash.slice(1).split(/[/?]/)[0]
   return Object.hasOwn(tabs, name) ? (name as View) : undefined
@@ -81,7 +87,9 @@ const asked = () => {
 const early = asked()
 if (early) {
   $(early).hidden = false
-  $(early).innerHTML = '<p class="wait" role="status">Loading…</p>'
+  // The forecast shares the globe, which already says that it is loading.
+  if (early === 'live') document.body.classList.add('live')
+  else $(early).innerHTML = '<p class="wait" role="status">Loading…</p>'
   $('home').removeAttribute('aria-current')
   $(tabs[early]).setAttribute('aria-current', 'page')
 }
@@ -125,6 +133,8 @@ async function main() {
   let filling = 0
   let level = 2,
     focus: XYZ | undefined
+  // While the forecast is open it owns the globe's layers.
+  let scene: Scene | undefined
   const modal = document.querySelector('dialog')!
   const panel = $('inspect')
   const mobile = (open: boolean) => {
@@ -137,6 +147,12 @@ async function main() {
     if (open) mobile(false)
   }
   function sync() {
+    if (scene) {
+      Object.assign(layers, { events: [], features: [], bend: false, intersections: false, glass: false, plates: true, selected: undefined })
+      Object.assign(layers, scene)
+      globe.draw()
+      return
+    }
     layers.plates = checked('plates')
     layers.events = checked('quakes') ? filtered : []
     layers.bend = checked('features')
@@ -162,7 +178,7 @@ async function main() {
       return
     }
     const { overlay, top } = await fill(kind, filtered)
-    if (turn !== filling) return
+    if (turn !== filling || scene) return
     const { ends, about } = fills[kind]
     $('fill-key').innerHTML = `<div></div><span>${ends[0]}</span><span>${top || ends[1]}</span><p>${about}</p>`
     layers.fill = overlay
@@ -171,6 +187,7 @@ async function main() {
   const marks: Partial<Record<string, Overlay>> = {}
   async function mark(id: string, make: () => Promise<Overlay>) {
     if (checked(id)) marks[id] ??= await make()
+    if (scene) return
     layers.marks = ['slab-lines', 'stations'].flatMap((key) => (checked(key) && marks[key] ? [marks[key]!] : []))
     globe.draw()
   }
@@ -335,6 +352,7 @@ async function main() {
     visit()
     fly(0)
   }
+  $('open-live').onclick = open('live')
   $('open-lab').onclick = open('lab/tonga')
   $('open-antarctica').onclick = open('antarctica')
   $('open-findings').onclick = open('findings')
@@ -359,10 +377,24 @@ async function main() {
     .querySelectorAll<HTMLButtonElement>('#levels button')
     .forEach((b, i) => (b.onclick = () => changeLevel(i)))
   $('section').onclick = () => {
+    // Enter on the globe lands here too, and the forecast has no sections.
+    if (scene) return
     const p = xyz(globe.view.lat, globe.view.lon)
     select(route(p, levels[0])[level], p)
   }
-  const views: Partial<Record<View, Promise<{ stop?: () => void }>>> = {}
+  const views: Partial<Record<View, Promise<{ start?: () => void; stop?: () => void }>>> = {}
+  function release() {
+    if (document.body.classList.contains('live')) {
+      document.body.classList.remove('live')
+      globe.resize()
+    }
+    if (!scene) return
+    scene = undefined
+    layers.marks = []
+    sync()
+    mark('stations', stations)
+    mark('slab-lines', slabContours)
+  }
   async function visit() {
     if (modal.open) modal.close()
     const active = asked()
@@ -375,6 +407,7 @@ async function main() {
     }
     if (active) $('home').removeAttribute('aria-current')
     else $('home').setAttribute('aria-current', 'page')
+    if (active !== 'live') release()
     if (!active) {
       if (location.hash === '#tonga') $('example').click()
       if (location.hash === '#kamchatka') showMap(false, true)
@@ -386,7 +419,27 @@ async function main() {
     pause()
     const host = $(active)
     try {
-      if (active === 'lab') {
+      if (active === 'live') {
+        select()
+        document.body.classList.add('live')
+        globe.resize()
+        scene ??= { marks: [] }
+        sync()
+        if (views.live) (await views.live).start?.()
+        else {
+          host.innerHTML = '<p class="wait" role="status">Loading the forecast…</p>'
+          const stage = {
+            go: globe.go,
+            show(next: Scene) {
+              if (!scene) return
+              scene = { fill: undefined, ...next }
+              sync()
+            },
+          }
+          views.live = import('./live.ts').then((m) => m.live(host, events, recentUrl, stage))
+          await views.live
+        }
+      } else if (active === 'lab') {
         const { lab, parse } = await import('./lab.ts')
         const state = parse(location.hash) ?? parse('#lab')!
         const known = views.lab as ReturnType<typeof lab> | undefined

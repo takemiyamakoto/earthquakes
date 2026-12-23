@@ -1,0 +1,21 @@
+{
+ "frozen_at": "2026-12-23T09:27:42+00:00",
+ "node": "v26.15.1",
+ "files": {
+  "data/catalog.csv": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+  "data/confirm-2026.csv": "c8de35f06f4f7f824960ad01a06e4f01c46437c6943a69eb1edec98208a31eb0",
+  "public/data/outlook-maps.bin": "bf600c9facc086c091fb9580a6d3d3700ec46a09ab46caa5445a1928dc498ae2",
+  "public/data/outlook-model.json": "0bfd78b7db01770fcdf3ae9393464a76b1835fec1558be7751e43ad433caa6a1",
+  "public/data/outlook-replay.json": "85412edca8b1b8fd78a735b19b3ea2496b2da7ef76a49c05d6501e29088b45db",
+  "research/outlook-flat-2027.json": "83c6f5abeaf26e1c10a6d526870d84718b0eab3cd09c2b3b0382a76958797704",
+  "research/protocol-outlook-2027.json": "b4319e00b21c91caefda842c8fdf366588ce4813965d754c6870f9284d4f956d",
+  "scripts/confirm.py": "6a6b16f1d959e555efa45fc2111eb05b356c8b974522e120574cdae2e75d29aa",
+  "scripts/confirm_2027.py": "bc00e01f5ba7dc66aaa80e9007dcbcf2da62cc318f3922292530a2a5941ef3d6",
+  "scripts/confirm_outlook_2027.py": "99684b1c34de827f4467bd78e3d77f5591718cdafab10c8529162b0ed79d5a32",
+  "scripts/score_outlook.mjs": "88a02f38779c42acc2792bdbd8adb2666de3f83b1fb203522f462f22a2c7a4d9",
+  "scripts/sources.py": "318ef8d5bcf6e090dfcb4fc6e86162c6e1f9718c8fa83dc14b2271114d2e5348",
+  "src/catalog.ts": "048be6a38254d3b4b47770c411e4105616dde0a6d1bd6fe001a4217d1f5b9ce3",
+  "src/feed.ts": "d59543fa5b61d616ce222205dff7d2da3055d4f3e5db16bb363e7089db70028c",
+  "src/outlook.ts": "916a49894c0d3a8c5f61476484c90e1a03a48833c18ee0f2c59ab5fc934cac9c"
+ }
+}
