@@ -10,7 +10,7 @@ test('the findings page renders every published study without gaps', () => {
   const html = story({
     model: data('model'), study: data('occurrence'), depths: data('depths'), places: data('places'), sequences: data('sequences'),
     built: data('structures'), synthetic: data('synthetic'), observation: data('observation'), diagnosis: data('diagnosis'),
-    polar: data('antarctica'), confirmation: data('confirmation'),
+    polar: data('antarctica'), confirmation: data('confirmation'), forecast: data('forecast'),
   })
   assert.doesNotMatch(html, /NaN|undefined|null|Infinity|_TITLE|_PROSE|_BODY|LEDE|VERDICTS/)
   const ids = [...html.matchAll(/id="finding-(\w+)"/g)].map((m) => m[1])
@@ -36,6 +36,24 @@ test('home page claims match the published numbers', () => {
   assert(k.published.gain > 0 && k.without_sequence.gain < 0)
   const tide = data('antarctica').rhythm.find((r) => r.site === 'Whillans Ice Stream' && r.depths === 'subsurface')
   assert(tide.m2_tide < 1e-6 && tide.stands_out.m2_tide < 0.01)
+})
+
+test('depth forecast claims match the published numbers', () => {
+  const f = data('forecast')
+  const gain = (era, events, added) => f[era].find((g) => g.events === events).contrasts.find((c) => c.added === added && c.reference === 'history+sequence')
+  for (const era of ['retrospective', 'inspected', 'rehearsal']) {
+    const g = gain(era, 'isolated', 'history+sequence+sheets')
+    assert(g.depth_log.interval[0] > 0 && g.depth_crps.interval[0] > 0, era)
+    // Groups partition the scored events.
+    const n = Object.fromEntries(f[era].map((g) => [g.events, g.n]))
+    assert.equal(n.isolated + n.clustered, n.all)
+  }
+  assert(gain('retrospective', 'clustered', 'history+sequence+sheets+joint').depth_log.interval[0] < 0)
+  assert.equal(f.years.length, 25)
+  assert(f.years.every((y) => y.isolated.interval[0] > 0), 'every year gains')
+  assert(f.years.filter((y) => y.clustered.interval[0] > 0).length < 13)
+  // The site must not call this confirmed before the 2027 test has run.
+  assert.match(read('src/story.ts'), /Do sheets help say how deep\?', 'open'/)
 })
 
 test('the sheets in the regional view agree with the published fit', () => {

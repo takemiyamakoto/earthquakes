@@ -1,0 +1,118 @@
+{
+ "title": "Do fitted sheets help forecast how deep later earthquakes are?",
+ "status": "final",
+ "window": {
+  "history_from": "2026-12-22T00:00:00.000Z",
+  "start": "2027-01-01T00:00:00.000Z",
+  "end": "2028-01-01T00:00:00.000Z"
+ },
+ "run_from": "2028-03-01T00:00:00.000Z",
+ "source": {
+  "title": "ANSS ComCat, M4.8 and above, 2026-12-22 to 2027-12-31",
+  "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2026-12-22&endtime=2028-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+  "license": "U.S. public domain",
+  "citation": "U.S. Geological Survey, doi:10.5066/F7MS3QZH"
+ },
+ "data": "Reported depth 0 to 700 km, downloaded once. Only events from 2027 with measured depths are scored. Default depths, as defined by the pinned rule, are left out. Events from the last days of 2026 serve as history only.",
+ "training": "Every event from 1990 through December 21, 2026. Mixture weights and history settings come from 2025 and 2026, scored with sheets fitted before 2025. The freeze saves the fitted sheets, weights and settings in forecast-2027.json. The run reads that file and refits nothing.",
+ "groups": "An event is isolated if its nearest-neighbor proximity to earlier events lies above the threshold saved at the freeze. Otherwise it is clustered.",
+ "reference": "A mixture of the nearest earlier depths and an ETAS-weighted profile of the sequence in progress. Both update with every earlier 2027 event.",
+ "score": "Gain is the mean difference in log probability of the observed 1 km depth bin, in nats per event, or in continuous ranked probability score, in km. Ranges resample 5-degree cells by quarter 2,000 times.",
+ "rule": "A claim passes only if it has the minimum number of events and its 95% range lies above zero. With too few events it is inconclusive. All claims are reported whatever the outcome. The run happens once, with no interim looks. The primary claim decides the answer. The others give context and cannot rescue it.",
+ "power": "In each of the 25 years from 2002 through 2026, scored alone, the range for D1 lay above zero. Since 2014 a year has given a range of about 0.02 to 0.03 on either side. If the gain is half of what 2014-2025 showed, D1 has roughly an even chance of passing.",
+ "hypotheses": [
+  {
+   "id": "D1",
+   "primary": true,
+   "claim": "Sheets improve depth forecasts for isolated earthquakes",
+   "expected": "pass",
+   "minimum_events": 500,
+   "reason": "Gained 0.062 nats per event in 2014-2025 and 0.069 in the 2026 rehearsal.",
+   "requires": [
+    [
+     "groups",
+     {
+      "events": "isolated"
+     },
+     "contrasts",
+     {
+      "added": "history+sequence+sheets",
+      "reference": "history+sequence"
+     },
+     "depth_log"
+    ]
+   ]
+  },
+  {
+   "id": "D2",
+   "primary": false,
+   "claim": "The same gain shows in kilometers",
+   "expected": "fail",
+   "minimum_events": 500,
+   "reason": "The gain is about 0.4 km. One year leaves a range about twice that wide on either side. The 2026 rehearsal cleared zero only because its gain was unusually large, at 0.9 km.",
+   "requires": [
+    [
+     "groups",
+     {
+      "events": "isolated"
+     },
+     "contrasts",
+     {
+      "added": "history+sequence+sheets",
+      "reference": "history+sequence"
+     },
+     "depth_crps"
+    ]
+   ]
+  },
+  {
+   "id": "D3",
+   "primary": false,
+   "claim": "Sheets combined with the sequence improve depth forecasts for clustered earthquakes",
+   "expected": "fail",
+   "minimum_events": 200,
+   "reason": "The range lay above zero in only 10 of 25 single years, and showed no gain for 2002-2013.",
+   "requires": [
+    [
+     "groups",
+     {
+      "events": "clustered"
+     },
+     "contrasts",
+     {
+      "added": "history+sequence+sheets+joint",
+      "reference": "history+sequence"
+     },
+     "depth_log"
+    ]
+   ]
+  },
+  {
+   "id": "D4",
+   "primary": false,
+   "claim": "Control: the sequence in progress improves depth forecasts for clustered earthquakes",
+   "expected": "pass",
+   "minimum_events": 200,
+   "reason": "A known effect without sheets. If it fails, the test may be too weak or the catalog may have changed.",
+   "requires": [
+    [
+     "groups",
+     {
+      "events": "clustered"
+     },
+     "contrasts",
+     {
+      "added": "history+sequence",
+      "reference": "history"
+     },
+     "depth_log"
+    ]
+   ]
+  }
+ ],
+ "meaning": {
+  "D1 passes": "Sheets add depth information beyond past earthquakes. This would still say nothing about where or when earthquakes occur, and would not show that sheets are faults.",
+  "D1 fails": "We report that the gain did not hold and stop presenting the depth forecast as a result.",
+  "D1 is inconclusive": "We extend nothing after the fact. A new protocol would need a later window."
+ }
+}

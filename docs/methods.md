@@ -163,6 +163,35 @@ whose width grows with magnitude. We fit four years, then score the next two.
 Setting `β = 0` or `γ = 0` tests whether geometry changes the background or the
 number of aftershocks. The score is the point-process log likelihood per event.
 
+## How deep: a forecast for the next event
+
+Given the epicenter of an earthquake, [forecast.rs](../research/atlas/src/forecast.rs)
+gives a probability for each kilometer of depth. It mixes up to four profiles:
+
+| Part | Depth profile |
+| --- | --- |
+| History | Nearest earlier events, up to the moment of this one |
+| Sequence | Events within 300 km and two years, weighted by distance, age and size as in ETAS |
+| Sheets | The fitted sheets, conditioned on the epicenter |
+| Joint | Sheets multiplied by a broadened sequence profile |
+
+History and sequence form the reference, so it already sees the aftershocks in
+progress. The question is what sheets add.
+
+Each two-year window from 2002 is forecast from earlier events only:
+
+1. Fit sheets on events before the previous two years.
+2. On those two years, choose the history setting (4 to 60 neighbors, 4 to 20 km
+   of smoothing) that suits history alone. Then find the mixture weights by
+   expectation maximization. Isolated and clustered events get their own.
+3. Refit the sheets on everything before the window and score it.
+
+An event is *isolated* when its nearest-neighbor proximity, which looks only
+backward, lies above a threshold set before the window opened. Default depths
+are neither used nor scored. The sequence weights are rounded from the published
+ETAS fits. The forecast needs an epicenter, so it says nothing about where or
+when an earthquake will happen.
+
 ## Independent evidence
 
 None of these enter a fit.
@@ -205,3 +234,20 @@ mixed origin without labels. Its depth search stopped at about 100 km.
 Everything above used data through 2025. We wrote
 [protocol.json](../research/protocol.json) and froze its digest with the code
 before downloading any 2026 earthquakes. `scripts/confirm.py` runs it once.
+
+### The 2027 protocol
+
+[protocol-2027.json](../research/protocol-2027.json) tests the depth forecast. It was
+frozen in December 2026, and `protocol-2027.lock.json` records when. The rules
+differ from 2026 in four ways:
+
+- `python3 scripts/confirm_2027.py freeze` saves the forecast itself, with every
+  sheet and weight, and refuses to run after 2026 ends or while the protocol is
+  marked as a draft.
+- The run waits until the date in the protocol. There are no interim looks.
+- One claim is primary. A claim with too few events counts as inconclusive.
+- Earthquakes from the last days of 2026 are downloaded with the rest, used as
+  history and never scored.
+
+The run needs the frozen code. If the project has moved on, run it from the
+commit that added the lock.

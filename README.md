@@ -20,6 +20,7 @@ questions on 104,292 earthquakes from 1990 through 2025, then once more on 3,367
 | Do the sheets really cross? | **Not shown.** Crossings seldom reappear in a separate fit. Most in the first model lie near 10 km, a default depth. |
 | Do bends and crossings help say where? | **Barely, if at all.** A map of past earthquakes already holds nearly all the information. |
 | Do they help say when? | **No.** They add nothing to a standard aftershock model. |
+| Do sheets help say how deep? | **A little.** They improve depth forecasts for earthquakes that do not follow others, in every year since 2002. We will test this on 2027. |
 | Why did Kamchatka lead the first result? | One 2025 sequence struck where the first baseline remembered little activity. Leaving it out removes the gain, and a longer memory cuts it by two thirds. |
 | What about Antarctica? | Station coverage explains most of the pattern. Events under one ice stream follow the tides. We found no support for bending stress as a cause of deep events. |
 
@@ -91,8 +92,9 @@ revised studies, which can take a few hours, and writes one JSON file for each.
 To run one, name it: `sh scripts/experiments.sh depths`. To rebuild the input
 tables from their public sources, run `npm run data`.
 
-The 2026 test ran once under a protocol fixed beforehand. Check the record with
-`npm run confirm:check`.
+The 2026 test ran once under a protocol fixed beforehand. A
+[second protocol](research/protocol-2027.json), frozen in December 2026, will test
+the depth forecast on 2027 earthquakes. Check both with `npm run confirm:check`.
 
 | Path | Contents |
 | --- | --- |

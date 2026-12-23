@@ -4,7 +4,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 cargo build --release --locked --manifest-path research/Cargo.toml
-for study in ${*:-depths structures places sequences synthetic antarctica}; do
+for study in ${*:-depths structures places sequences forecast synthetic antarctica}; do
   research/target/release/atlas "$study"
 done
 node scripts/diagnose.mjs

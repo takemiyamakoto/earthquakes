@@ -5,7 +5,7 @@ const paper = (text: string, doi: string) => `<a href="https://doi.org/${doi}">$
 const months = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 
 export function story(all: Everything) {
-  const { depths, places, sequences, built, synthetic, observation, diagnosis, polar, confirmation, model, study } = all
+  const { depths, places, sequences, built, synthetic, observation, diagnosis, polar, confirmation, forecast, model, study } = all
   const [kam, decades, slab, seams] = [diagnosis.kamchatka, built.decades, built.slab2, built.decades.seams_repeated]
   const contrast = (added: string, reference: string, events = 'all') => depths.contrasts.find((c) => c.added === added && c.reference === reference && c.events === events)!
   const score = (name: string) => depths.scores.find((s) => s.model === name)!
@@ -28,6 +28,11 @@ export function story(all: Everything) {
   const confirmationRows = tested.flatMap((v) => v.estimates.slice(0, 2).map((g, i) => row(short[v.id] + (i ? ', declustered' : ''), g, { hollow: i === 1 })))
   const held = (id: string) => tested.find((v) => v.id === id)!.passed
 
+  // Gain in forecast depth over earlier events and the sequence in progress.
+  const deeper = (era: 'retrospective' | 'inspected' | 'rehearsal', events: string, joint = false) =>
+    forecast[era].find((g) => g.events === events)!.contrasts.find((c) => c.added === 'history+sequence+sheets' + (joint ? '+joint' : '') && c.reference === 'history+sequence')!
+  const steady = (group: 'isolated' | 'clustered') => forecast.years.filter((y) => y[group].interval[0] > 0).length
+
   const registered = (added: string, reference: string) => confirmation.depths.contrasts.find((c) => c.added === added && c.reference === reference && c.events === 'all')!
   const [bent, joined] = [registered('curved', 'flat'), registered('curved+history', 'history')]
   const answers = ([
@@ -38,6 +43,7 @@ export function story(all: Everything) {
     ['Do the sheets really cross?', 'no', 'Not shown', 'Crossings fitted to one period seldom reappear in another.', 'crossings'],
     ['Do bends and crossings help say where?', 'no', 'Barely, if at all', 'A map of past earthquakes already holds nearly all the information.', 'where'],
     ['Do they help say when?', 'no', 'No', 'They add nothing to a standard aftershock model.', 'when'],
+    ['Do sheets help say how deep?', 'open', 'A little', 'They improve depth forecasts for earthquakes that do not follow others. A test on 2027 is planned.', 'deep'],
     ['Does bending stress explain deep Antarctic events?', 'open', 'Not supported', 'The deep events we could compare lean the other way, but there are few of them.', 'antarctica'],
   ] as const).map(([q, kind, a, why, id]) => `<tr><th scope="row"><a href="#findings/${id}">${q}</a></th><td>${mark(kind, a)}</td><td>${why}</td></tr>`).join('')
 
@@ -200,6 +206,35 @@ export function story(all: Everything) {
       })}
       <p>ETAS itself gains ${plain(sequences.retrospective['etas over poisson'].gain, 1)} nats per event over a steady rate, because aftershocks cluster. Adding geometry to aftershock numbers lowered the score for 2000–2013 and made no clear difference after that. Nothing here says when an earthquake will happen.</p>`)],
 
+    ['deep', 'How deep', section('deep', 'Sheets help say how deep an isolated earthquake is', `
+      <p>Suppose an earthquake has just struck and we know only its place on the map. How deep is it? Earlier earthquakes nearby are a good guide, and so are the aftershocks in progress. We asked what sheets add once a forecast already uses both.</p>
+      ${intervals({
+        title: 'Gain in forecast depth from adding sheets',
+        note: 'Nats per event with 95% block resampling ranges, on earthquakes later than each fit. Hollow marks show clustered events, for the version that suited them best.',
+        unit: 'nats/event',
+        rows: ([['retrospective', '2002–13'], ['inspected', '2014–25'], ['rehearsal', '2026']] as const).flatMap(([era, years]) => [
+          row('Isolated, ' + years, deeper(era, 'isolated').depth_log),
+          row('Clustered, ' + years, deeper(era, 'clustered', true).depth_log, { hollow: true }),
+        ]),
+        better: 'Right favors sheets',
+      })}
+      ${plot({
+        title: 'The same gain in each year',
+        note: 'Average gain per event from adding sheets.',
+        x: forecast.years.map((y) => String(y.year)),
+        every: 4,
+        format: (v) => signed(v, 2),
+        series: [
+          { name: 'Isolated', color: ink.main, values: forecast.years.map((y) => y.isolated.gain) },
+          { name: 'Clustered', color: ink.other, values: forecast.years.map((y) => y.clustered.gain) },
+        ],
+      })}
+      <ul>
+        <li><strong>Isolated earthquakes gain a little, every year.</strong> The range lies above zero in ${steady('isolated')} of ${forecast.years.length} single years. In 2014–25 the depth score improved by ${plain(deeper('inspected', 'isolated').depth_crps.gain, 1)} km, about ${percent(deeper('inspected', 'isolated').depth_crps.gain / forecast.inspected[0].scores[1].depth_crps)}.</li>
+        <li><strong>Aftershocks gain little that lasts.</strong> The depths of the events before them already say most of it. The range lies above zero in ${steady('clustered')} of ${forecast.years.length} years.</li>
+      </ul>
+      <p>We designed this forecast after seeing results for 2002–2025, and had already examined 2026, so all of this is exploratory. A <a href="https://github.com/takemiyamakoto/earthquakes/blob/master/research/protocol-2027.json">written protocol</a> will test it on earthquakes from 2027. It assumes the place is known. It cannot say where or when an earthquake will happen.</p>`)],
+
     ['antarctica', 'Antarctica', section('antarctica', 'In Antarctica, instruments decide what we see', `
       <p>A ${paper('2024 catalog', '10.1785/0220240076')} lists ${count(polar.events)} Antarctic events from 2000 to 2020. ${count(polar.near_erebus)} of them lie within 50 km of Mount Erebus, beside a dense network. For at least a year in total, only ${percent(polar.coverage.share_watched_a_year[2])} of the continent had four stations within 200 km.</p>
       ${intervals({
@@ -278,7 +313,7 @@ export function story(all: Everything) {
       <p>Every number on this page comes from these files.</p>
       <ul class="files">${([
         ['structures.json', 'Sheets, crossings and comparisons'], ['depths.json', 'Location and depth scores'], ['places.json', 'Where: 26 years of windows'],
-        ['sequences.json', 'When: triggering models'], ['confirmation.json', 'The 2026 test'], ['diagnosis.json', 'Kamchatka and the first crossings'],
+        ['sequences.json', 'When: triggering models'], ['forecast.json', 'How deep: forecasts by year'], ['confirmation.json', 'The 2026 test'], ['diagnosis.json', 'Kamchatka and the first crossings'],
         ['synthetic.json', 'Synthetic recovery'], ['observation.json', 'Completeness and depth quality'], ['antarctica.json', 'Antarctic results'],
         ['antarctica-events.json', 'Antarctic events shown on the map'], ['model.json', 'First model'], ['occurrence.json', 'First occurrence study'],
       ] as const).map(([f, about]) => `<li><a href="./data/${f}" download>${f}</a><small>${about}</small></li>`).join('')}</ul>
