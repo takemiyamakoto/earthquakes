@@ -13,7 +13,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
-from scripts import confirm, confirm_2027, confirm_next_2027, confirm_outlook_2027, derive, observability, sources, web
+from scripts import confirm, confirm_2027, confirm_next_2027, confirm_outlook_2027, derive, observability, sky, sources, web
 
 
 class PreparationTests(unittest.TestCase):
@@ -361,7 +361,7 @@ class NextProtocol2027Tests(unittest.TestCase):
 class LedgerTests(unittest.TestCase):
     def test_every_source_states_license_citation_and_digest(self):
         book = json.loads(sources.LEDGER.read_text("utf-8"))
-        self.assertEqual(set(book), set(sources.SOURCES))
+        self.assertEqual(set(book), {*sources.SOURCES, *sky.SOURCES})
         for name, entry in book.items():
             with self.subTest(name=name):
                 self.assertTrue(entry["license"] and entry["citation"] and entry["use"])

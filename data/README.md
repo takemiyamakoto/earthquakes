@@ -89,6 +89,47 @@ We also compared sheets with [Global CMT](https://www.globalcmt.org)
 mechanisms. Its catalog is free for research with citation, so we publish the
 derived statistics and leave the catalog out.
 
+### Sun, solar wind and Earth rotation
+
+[sky.csv](sky.csv) has one row per UTC day from January 1, 1932 to December 22,
+2026. `python3 scripts/sky.py` fetches the sources, checks their digests and
+writes it. The providers extend and revise their files daily, so a new download
+stops with an error until `--refresh` records it.
+
+| Column | Meaning and unit | From | Source |
+| --- | --- | --- | --- |
+| `date` | UTC day | 1932 | |
+| `f107` | Radio flux of the Sun at 10.7 cm, adjusted to the mean distance from the Sun, solar flux units | 1947 | GFZ |
+| `ap` | Daily Ap index, the mean of eight 3-hour values | 1932 | GFZ |
+| `kp_max`, `kp_sum` | Largest and sum of the eight Kp values, as decimals (5+ is 5.333) | 1932 | GFZ |
+| `wind_speed` | Solar wind speed, km/s, daily mean | 1963 | OMNI2 |
+| `proton_density` | Protons per cm³, daily mean | 1963 | OMNI2 |
+| `pressure` | Flow pressure, nPa, daily mean | 1963 | OMNI2 |
+| `imf` | Average magnitude of the interplanetary magnetic field, nT. This is the mean of the magnitudes, not the magnitude of the mean vector | 1963 | OMNI2 |
+| `lod` | Length of day beyond 86,400 seconds, in milliseconds, at 0h UTC. Tides are included | 1973 | IERS |
+| `pole_x`, `pole_y` | Position of the pole at 0h UTC, arcseconds, toward Greenwich and 90° W | 1973 | IERS |
+| `wind_hours`, `imf_hours` | Hours of the day with solar wind and magnetic field data | 1963 | OMNI2 |
+
+An empty field means that the source has no value.
+
+- **GFZ** is the [Kp index file](https://kp.gfz.de/en/) of the GFZ Helmholtz Centre
+  for Geosciences, CC BY 4.0. Cite [Matzka et al. (2021)](https://doi.org/10.1029/2020SW002641).
+  We took daily maxima and sums and changed nothing else. Radio flux comes from the
+  Dominion Radio Astrophysical Observatory and Natural Resources Canada.
+- **OMNI2** is [NASA's OMNI daily data](https://doi.org/10.48322/5fmx-hv56), released under
+  CC0 by the [Space Physics Data Facility](https://spdf.gsfc.nasa.gov/data_use_policy.html).
+  We acknowledge use of its OMNIWeb service and OMNI data.
+- **IERS** is `finals.all` from the
+  [IERS Rapid Service/Prediction Center](https://maia.usno.navy.mil/products/bulletin-a)
+  at the U.S. Naval Observatory, approved for public release with unlimited
+  distribution. We drop its predictions.
+
+**Two columns are left out.** The international sunspot number from
+[SILSO](https://www.sidc.be/SILSO/infosndtot) is CC BY-NC 4.0, and
+[WDC Kyoto](https://wdc.kugi.kyoto-u.ac.jp/wdc/Sec3.html) does not allow commercial
+use of Dst. The script writes a second table that includes both, as `sunspots`
+and `dst`, to `.cache/sources/sky/sky.csv`, which Git ignores.
+
 ### What to watch for
 
 - **Missing errors.** Many older ComCat records have no depth error. A blank
@@ -98,6 +139,14 @@ derived statistics and leave the catalog out.
   2015–2025, with higher values in a few regions.
 - **Station lists.** EarthScope omits networks that do not share metadata
   there. A station on record may still have been silent.
+- **Solar wind gaps.** From 1982 through 1994 about a third of days have no data,
+  and many others have only a few hours. The wind speed is missing on October 29 and 30, 2003,
+  during one of the largest magnetic storms.
+- **Radio flux spikes.** One noon reading a day can catch a solar flare. March 7,
+  2011 reads 924, between days of 140 and 164.
+- **Recent days.** The last weeks of every column in `sky.csv` are provisional. The
+  older values were often revised after first release, so they are not exactly
+  what a forecaster saw at the time.
 - **Antarctic events.** Locations use one velocity model on a depth grid from 0
   to about 100 km. Events sit exactly on the surface or the lower limit when
   the search hit its edge. The catalog does not label tectonic, volcanic and

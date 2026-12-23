@@ -92,6 +92,15 @@ a unique fault surface, hazard or future event times.
   forecast in `research/next/2027/`, so don't run `next freeze` in this checkout: it writes
   over that folder. `rehearse` runs every step on 2026. The run drops depth before it
   saves or prints anything. Keep it that way, because the depth test may not have run yet.
+- `research/sky/` is a fifth Rust workspace, for signals from outside the Earth: the Sun's
+  activity, the magnetic field, tides, rotation and orbits. It reads atlas, outlook and next
+  modules by path and must never edit them. `scripts/sky.py` fetches the measured records,
+  apart from `sources.py`, whose digest the 2027 locks record. `data/sky.csv` leaves out
+  the sunspot number and Dst, whose terms bar commercial use. The study reads the full table
+  in the ignored `.cache/sources/sky/`. `sky dev <days>` scores 2000-2013 from the rows in
+  `.cache/next`. `sky final` opens later years and has been run once, so they are no longer
+  held back for these signals. Signals and forests are kept in `.cache/sky/`. No signal
+  passed. See [docs/sky.md](docs/sky.md).
 - `src/live.ts` is the `#live` view. `feed.ts` asks USGS for recent earthquakes
   and discards their depth, and `outlook.ts` mirrors the Rust forecast. Keep the
   two in step. This is the only view that needs the network, and it must say so
