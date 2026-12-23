@@ -129,10 +129,22 @@ header {
 }
 nav {
   height: 100%;
-  gap: 32px;
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+  gap: clamp(13px, 10vw - 79.5px, 32px);
+  position: relative;
+}
+/* The tabs sit in the center, and give way when the name needs the room. */
+@media (min-width: 761px) {
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    column-gap: 16px;
+  }
+  .brand {
+    white-space: nowrap;
+  }
+  .github {
+    justify-self: end;
+  }
 }
 nav button {
   height: 100%;
@@ -1035,9 +1047,6 @@ td:nth-child(3) {
   #gesture {
     display: none;
   }
-  nav {
-    gap: 16px;
-  }
   .brand {
     font-size: 19px;
     gap: 8px;
@@ -1061,7 +1070,6 @@ td:nth-child(3) {
   }
   nav {
     position: static;
-    transform: none;
     margin-left: auto;
     gap: 14px;
     margin-right: 16px;
