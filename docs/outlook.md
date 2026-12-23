@@ -164,8 +164,10 @@ have not happened yet can do that, so [2027](#the-2027-test) will.
 ## The 2027 test
 
 A [written protocol](../research/protocol-outlook-2027.json) asks whether the folded
-surface forecasts M5+ earthquakes in 2027 better than ETAS alone. It is a draft until the
-project owner approves it, and must be frozen before 2027 begins.
+surface forecasts M5+ earthquakes in 2027 better than ETAS alone. The project owner
+approved it and it was frozen in December 2026.
+[Its lock](../research/protocol-outlook-2027.lock.json) records when, with a digest of
+every file the result depends on.
 
 | Claim: the 95% range lies above zero | Typical gain in one year | Past years that would pass | Expected |
 | --- | ---: | ---: | --- |

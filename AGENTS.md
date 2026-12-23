@@ -62,8 +62,8 @@ a unique fault surface, hazard or future event times.
   code. `npm run outlook` does both. See [docs/outlook.md](docs/outlook.md).
 - `research/protocol-outlook-2027.json` tests the live forecast on 2027, through
   `scripts/confirm_outlook_2027.py` and `scripts/score_outlook.mjs`. The project
-  owner approves it before it is frozen. Once its lock exists, never edit the
-  protocol, the lock, `outlook-flat-2027.json`, or the model it tests
+  owner approved it and it was frozen in December 2026. Never edit the protocol, its
+  lock, `outlook-flat-2027.json`, or the model it tests
   (`outlook-model.json`, `outlook-maps.bin` and `outlook-replay.json` in
   `public/data/`), so don't run `npm run outlook` in this checkout. The run drops
   depth before it saves or prints anything. Keep it that way, because the depth test
