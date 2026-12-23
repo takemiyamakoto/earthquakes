@@ -233,6 +233,18 @@
         </button>
       </div>
       <div class="side">
+        <section class="glass" id="notice" aria-label="High odds this week" hidden>
+          <button id="notice-short" aria-expanded="false" aria-controls="notice-body">
+            <i></i><span></span><i data-lucide="chevron-down"></i>
+          </button>
+          <div id="notice-body">
+            <h2 id="notice-title"></h2>
+            <p id="notice-lead"></p>
+            <ol id="notice-list"></ol>
+            <p id="notice-text"></p>
+            <a href="#live">See the full forecast</a>
+          </div>
+        </section>
         <section class="glass empty" id="now" aria-label="Live earthquakes">
           <button id="now-latest" aria-expanded="false" aria-controls="now-body">
             <i class="beacon"></i><span>Live</span><i data-lucide="chevron-down"></i>

@@ -47,6 +47,7 @@ import './lab.css'
 // Loaded early because the globe measures the forecast panel on phones.
 import './live.css'
 import './now.css'
+import './notice.css'
 import { volume } from './volume.ts'
 import { filters } from './filters.ts'
 import { showInfo, showEvent, showSection } from './sections.ts'
@@ -55,6 +56,7 @@ import type { Scene } from './live.ts'
 import type { Live } from './pulses.ts'
 import { card } from './now.ts'
 import { watch } from './realtime.ts'
+import { notice, outlines } from './notice.ts'
 
 createIcons({
   icons: {
@@ -209,8 +211,12 @@ async function main() {
   const marks: Partial<Record<string, Overlay>> = {}
   async function mark(id: string, make: () => Promise<Overlay>) {
     if (checked(id)) marks[id] ??= await make()
+    remark()
+  }
+  function remark() {
     if (scene) return
     layers.marks = ['slab-lines', 'stations'].flatMap((key) => (checked(key) && marks[key] ? [marks[key]!] : []))
+    if (marks.notice) layers.marks.push(marks.notice)
     globe.draw()
   }
   $('stations').onchange = () => mark('stations', stations)
@@ -331,9 +337,24 @@ async function main() {
     },
     () => ask(),
   )
+  const full = (path: string) => new URL(path, document.baseURI).href
+  const odds = notice(
+    { data: full('./data/'), catalog: full(csvUrl), recent: full(recentUrl) },
+    ({ lat, lon }) => {
+      odds.close()
+      globe.spin(false)
+      globe.go({ lat, lon, zoom: Math.max(2.4, globe.view.zoom) })
+    },
+    (list) => {
+      marks.notice = list.length ? outlines(list) : undefined
+      remark()
+    },
+  )
   const ask = watch((news) => {
     recent = news.list
     today.update(news)
+    // Other views cover the notice, so its odds can wait.
+    if (!asked()) odds.check(news)
     if (scene) return
     sync()
     if (checked('live-quakes')) news.added.forEach(globe.ping)
@@ -367,7 +388,8 @@ async function main() {
     const target = e.target as Element
     if (!target.closest('.location')) locations(false)
     if (!target.closest('.toolbox')) mobile(false)
-    if (!target.closest('.side')) today.close()
+    if (!target.closest('#now')) today.close()
+    if (!target.closest('#notice')) odds.close()
     if (target === modal) {
       const rect = modal.getBoundingClientRect()
       if (
@@ -384,6 +406,7 @@ async function main() {
     if (!$('locations').hidden) locations(false)
     else if ($('controls').classList.contains('open')) mobile(false)
     else if ($('now').classList.contains('open')) today.close()
+    else if ($('notice').classList.contains('open')) odds.close()
     else select()
   }
   $('close').onclick = () => select()

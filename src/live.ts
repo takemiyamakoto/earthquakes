@@ -1,23 +1,17 @@
 // The live forecast: where, when and how large, as chances. The page fetches
 // recent earthquakes and applies a model fitted beforehand by research/outlook.
 import { count, xyz, type Quake, type XYZ } from './catalog.ts'
-import { day, latest, near, reports, type Report } from './feed.ts'
+import { day, latest, reports, type Report } from './feed.ts'
 import { ramp } from './curvature-map.ts'
 import { get, type Overlay } from './overlays.ts'
+import { circle, join, label, overlap, percent } from './odds.ts'
 import type { Live } from './pulses.ts'
 import { arrivals, chance, Forecaster, hotspots, type Outlook, type OutlookModel, type Spot } from './outlook.ts'
 
-const circle = 300
 const refresh = 5 * 60_000
+export { join, label, overlap, percent } from './odds.ts'
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
 
-/** Whole percents, with honest ends. */
-export function percent(p: number) {
-  if (p > 0.99) return 'over 99%'
-  if (p >= 0.0995) return Math.round(100 * p) + '%'
-  if (p >= 0.001) return (100 * p).toFixed(1) + '%'
-  return 'under 0.1%'
-}
 export function wait(inDays: number) {
   if (inDays < 1 / 24) return Math.max(1, Math.round(inDays * 1440)) + ' minutes'
   if (inDays < 2) return plural(Math.round(inDays * 24), 'hour')
@@ -29,20 +23,6 @@ const date = (time: number) => new Date(time * day).toLocaleDateString('en-US', 
 const plural = (n: number, unit: string) => count(n) + ' ' + unit + (n === 1 ? '' : 's')
 const spans: Record<number, string> = { 1: '24 hours', 7: '7 days', 30: '30 days' }
 
-/** Name a circle after the recorded earthquake closest to its center. */
-export function label(spot: { lat: number; lon: number }, known: Report[]) {
-  const c = xyz(spot.lat, spot.lon)
-  let best = '',
-    most = -2
-  for (const e of known) {
-    if (!e.place) continue
-    const p = xyz(e.lat, e.lon)
-    const d = p[0] * c[0] + p[1] * c[1] + p[2] * c[2]
-    if (d > most) [best, most] = [e.place, d]
-  }
-  return near(best) || Math.abs(spot.lat).toFixed(1) + '°' + (spot.lat < 0 ? 'S' : 'N')
-}
-
 /** The busiest cells that together hold `part` of all expected events. */
 export function busiest(f: Outlook, part: number) {
   const order = Array.from(f.rate.keys()).sort((a, b) => f.rate[b] - f.rate[a])
@@ -52,11 +32,6 @@ export function busiest(f: Outlook, part: number) {
   while (sum < goal && n < order.length) sum += f.rate[order[n++]]
   return order.slice(0, n)
 }
-
-/** Ask USGS for the past month even where bundled records reach further.
- * Its copy has place names and later corrections. */
-export const overlap = (end: number, now: number) => Math.min(end, now - 31)
-export const join = (bundled: Report[], fresh: Report[], since: number) => [...bundled.filter((e) => e.time < since), ...fresh.filter((e) => e.time >= since)]
 
 /** Compare a finished forecast with what was then recorded. */
 export function review(forecaster: Forecaster, known: Report[], now: number, span: number) {

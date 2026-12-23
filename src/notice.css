@@ -1,0 +1,140 @@
+/* Places with high odds this week, above the Live card. */
+#notice {
+  flex: none;
+  padding: 16px 18px 14px;
+}
+#notice[data-kind='some'] {
+  border-color: #ff844b80;
+}
+#notice h2 {
+  color: #fff;
+}
+#notice:not([data-kind='some']) h2 {
+  color: var(--sub);
+}
+#notice p {
+  margin: 7px 0 0;
+  font-size: 12px;
+  line-height: 1.42;
+  color: var(--sub);
+}
+#notice :is(#notice-lead, #notice-list):empty {
+  display: none;
+}
+#notice a {
+  display: inline-block;
+  margin-top: 9px;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#notice-short {
+  display: none;
+}
+#notice-short i:first-child {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff844b;
+}
+#notice-list {
+  list-style: none;
+  margin: 8px -8px 0;
+  padding: 0;
+}
+#notice-list button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1px 10px;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 8px;
+  text-align: left;
+  justify-content: stretch;
+  outline-offset: -2px;
+  transition: background-color 0.15s;
+}
+#notice-list button:hover {
+  background: #ffffff0f;
+}
+#notice-list b {
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.35;
+}
+#notice-list strong {
+  font: 13px/1.35 var(--mono);
+  color: #ffb08a;
+}
+#notice-list small {
+  grid-column: 1/-1;
+  font-size: 12px;
+  color: var(--sub);
+}
+/* The column holds three cards only on a tall screen. */
+@media (max-height: 1110px) {
+  #notice[data-kind='some']:not([hidden]) ~ #highlights {
+    display: none;
+  }
+}
+/* Small screens keep one line, which opens the rest. With nothing to list,
+   the line would only take room from the globe. */
+@media (max-width: 1080px), (max-height: 959px) {
+  #notice {
+    padding: 0;
+    overflow: hidden;
+  }
+  #notice:not([data-kind='some']) {
+    display: none;
+  }
+  #notice.open {
+    width: 290px;
+    flex: 0 1 auto;
+    overflow: auto;
+  }
+  #notice-short {
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+    height: 41px;
+    padding: 0 13px 0 15px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  #notice-short .lucide {
+    width: 15px;
+    margin-left: auto;
+    color: var(--sub);
+    transition: rotate 0.25s var(--ease);
+  }
+  #notice.open #notice-short .lucide {
+    rotate: 180deg;
+  }
+  #notice-body {
+    display: none;
+    padding: 2px 18px 14px;
+  }
+  #notice.open #notice-body {
+    display: block;
+    animation: reveal 0.3s var(--ease);
+  }
+  #notice-title {
+    display: none;
+  }
+  .side:has(#notice.open) #now {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  #notice-short {
+    height: 34px;
+    font-size: 12px;
+    padding: 0 10px 0 12px;
+  }
+  #notice.open {
+    width: min(300px, calc(100vw - 2 * var(--edge)));
+    background: #101621f7;
+  }
+}

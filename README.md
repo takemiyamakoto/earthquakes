@@ -35,8 +35,8 @@ or hazard assessments.
 ## Look around
 
 You need Node 24 to run the site yourself. It works from the files in this
-repository. Only the Live card and the Forecast page use the network, to ask USGS for
-recent earthquakes. Everything else works offline.
+repository. Only the Live card, the high odds notice and the Forecast page use the
+network, to ask USGS for recent earthquakes. Everything else works offline.
 
 ```sh
 npm ci --ignore-scripts
@@ -47,7 +47,9 @@ npm run dev
   sequence. The **Live** card lists what USGS has just recorded, checked every minute.
   Green marks show the past week, and those from the past day pulse. Shading shows
   where it is night now. Turn on **See-through Earth** to see deep earthquakes, or
-  choose a **Map fill** to see how well each region is recorded.
+  choose a **Map fill** to see how well each region is recorded. **High odds this week**
+  names places with at least an 80% chance of an M5+ in the next 7 days. These are odds,
+  not warnings: [how such odds fared](docs/outlook.md#the-notice-on-the-main-page).
 - **Forecast.** See where earthquakes of M5, M6 or M7 and above are most likely in
   the next day, week or month, from live USGS data. Compare last week's forecast
   with what happened.

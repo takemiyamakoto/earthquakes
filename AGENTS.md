@@ -83,6 +83,12 @@ a unique fault surface, hazard or future event times.
   and discards their depth, and `outlook.ts` mirrors the Rust forecast. Keep the
   two in step. This is the only view that needs the network, and it must say so
   when USGS does not answer. Always show chances with their caveat.
+- `src/notice.ts` names places on the main page whose 7-day chance of an M5+ is at
+  least 80%. `odds-worker.ts` works them out in the background, and `odds.ts` holds
+  what it shares with `live.ts`. `scripts/notice.mjs` measures how such odds fared
+  since 2000 and writes `public/data/notice.json`, which the card quotes. Call them
+  odds, never alerts or predictions, and keep the missed M7+ count on the card. Do not
+  add M6+ chances: those stated above a half came true too seldom.
 - `src/lab.ts` (regions), `src/antarctica.ts` and `src/findings.ts` with
   `story.ts` are the views behind `#lab/<region>`, `#antarctica` and
   `#findings`. `gl.ts` is the small WebGL renderer, `patches.ts` the sheet

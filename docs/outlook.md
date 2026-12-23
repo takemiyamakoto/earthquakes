@@ -133,6 +133,38 @@ arrival, because the [2027 test](methods.md#the-2027-protocol) scores depths tha
 nobody here should see early. If USGS does not answer, the page
 says so and shows the date of the forecast it falls back on.
 
+### The notice on the main page
+
+The Explorer names a place when its chance of an M5+ within 300 km in the next 7 days
+is at least 80%. It uses the same model, data and circles as the Forecast page.
+We forecast every week from 2000 to December 21, 2026, each with a model fitted to
+earlier years only, and looked at what followed
+([notice.json](../public/data/notice.json)).
+
+| Weekly forecasts, 2000–2026 | |
+| --- | ---: |
+| Weeks in which some place was named | 306 of 1,402 |
+| Places named | 362 |
+| Average stated chance | 92% |
+| **Had an M5+ within the week** | **324, or 90% [85, 93]** |
+| The same since 2014 | 158 of 185, or 85% |
+| Had an M6+ nearby in the month before | 340 |
+| M7+ earthquakes that struck elsewhere | 377 of 400 |
+
+- **It mostly marks aftershock zones.** High odds nearly always follow a large
+  earthquake. They rarely come before one.
+- **Silence is no sign of safety.** The notice would have missed 94% of M7+ earthquakes.
+- **It covers M5+ only.** For M6+, chances stated above 50% came true less often than
+  stated: 43 of 93 times, against an average stated chance of 67%.
+
+This is exploratory. We chose the 80% limit after seeing these numbers, and the size of
+a bunch was set on 2024–2025. The brackets resample whole quarters. The test used later,
+corrected records, so live odds are somewhat worse right after a large earthquake.
+
+The browser works the odds out again every hour, and within a minute or so of USGS
+listing a new M5+. It never shows odds more than three hours old. `node scripts/notice.mjs`
+repeats the measurement.
+
 ### From counts to chances
 
 Ten expected aftershocks are not ten separate chances to see one, because they come in
