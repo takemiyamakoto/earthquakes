@@ -43,6 +43,28 @@ interface DepthGroup {
 export type DepthForecast = Record<'retrospective' | 'inspected' | 'rehearsal', DepthGroup[]> & {
   years: { year: number; isolated: Gain; clustered: Gain }[]
 }
+type Contrast = 'etas over steady' | 'flat over etas' | 'folded over etas' | 'folded over flat' | 'shape, flat' | 'shape, folded' | 'all over etas'
+type Horizon = Record<'pooled' | 'retrospective' | 'inspected' | 'rehearsal', Record<Contrast, Gain>> & {
+  windows: { start: number; n: number; expected: number; etas: number; gains: number[]; creases: number }[]
+}
+/** Models are listed as flat, folded, flat with shape, folded with shape. */
+export type OutlookStudy = Record<'1' | '7' | '30', Horizon> & { size: Record<'pooled' | 'retrospective' | 'inspected' | 'rehearsal', Record<string, Gain>> }
+export interface Replay {
+  window: [string, string]
+  radius_km: number
+  listed: number
+  horizons: {
+    days: number
+    bunch: number
+    issues: number
+    events: number
+    expected: number
+    gain_over_etas: number
+    large: { expected: number; recorded: number; quiet: number }
+    reliability: { n: number; forecast: number; observed: number }[]
+    world: { magnitude: number; forecast: number; observed: number }[]
+  }[]
+}
 interface Built extends Structures {
   longer_record: { recent: { depth_mae: number }; all: { depth_mae: number }; place: Gain; depth_crps: Gain }
   decades: {
@@ -104,7 +126,7 @@ const row = (label: string, g: Gain, more: Partial<Row> = {}): Row => ({ label, 
 const odds = (p: number) => (p < 0.001 ? 'p < 0.001' : 'p = ' + plain(p, p < 0.095 ? 3 : 2))
 
 export async function findings(host: HTMLElement, model: Model, study: Study) {
-  const [depths, places, sequences, built, synthetic, observation, diagnosis, polar, confirmation, forecast] = await Promise.all([
+  const [depths, places, sequences, built, synthetic, observation, diagnosis, polar, confirmation, forecast, outlook, replay] = await Promise.all([
     get<Depths>('depths.json'),
     get<Places>('places.json'),
     get<Sequences>('sequences.json'),
@@ -115,11 +137,13 @@ export async function findings(host: HTMLElement, model: Model, study: Study) {
     get<Polar>('antarctica.json'),
     get<Confirmation>('confirmation.json'),
     get<DepthForecast>('forecast.json'),
+    get<OutlookStudy>('outlook.json'),
+    get<Replay>('outlook-replay.json'),
   ])
   const text = await import('./story.ts')
-  host.innerHTML = text.story({ model, study, depths, places, sequences, built, synthetic, observation, diagnosis, polar, confirmation, forecast })
+  host.innerHTML = text.story({ model, study, depths, places, sequences, built, synthetic, observation, diagnosis, polar, confirmation, forecast, outlook, replay })
   readouts(host)
   return { stop: () => {} }
 }
-export type Everything = { model: Model; study: Study; depths: Depths; places: Places; sequences: Sequences; built: Built; synthetic: Synthetic; observation: Observation; diagnosis: Diagnosis; polar: Polar; confirmation: Confirmation; forecast: DepthForecast }
+export type Everything = { model: Model; study: Study; depths: Depths; places: Places; sequences: Sequences; built: Built; synthetic: Synthetic; observation: Observation; diagnosis: Diagnosis; polar: Polar; confirmation: Confirmation; forecast: DepthForecast; outlook: OutlookStudy; replay: Replay }
 export { count, ink, intervals, odds, percent, plain, plot, row, section, signed }

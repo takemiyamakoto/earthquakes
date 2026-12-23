@@ -5,7 +5,7 @@ const paper = (text: string, doi: string) => `<a href="https://doi.org/${doi}">$
 const months = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 
 export function story(all: Everything) {
-  const { depths, places, sequences, built, synthetic, observation, diagnosis, polar, confirmation, forecast, model, study } = all
+  const { depths, places, sequences, built, synthetic, observation, diagnosis, polar, confirmation, forecast, outlook, replay, model, study } = all
   const [kam, decades, slab, seams] = [diagnosis.kamchatka, built.decades, built.slab2, built.decades.seams_repeated]
   const contrast = (added: string, reference: string, events = 'all') => depths.contrasts.find((c) => c.added === added && c.reference === reference && c.events === events)!
   const score = (name: string) => depths.scores.find((s) => s.model === name)!
@@ -33,6 +33,16 @@ export function story(all: Everything) {
     forecast[era].find((g) => g.events === events)!.contrasts.find((c) => c.added === 'history+sequence+sheets' + (joint ? '+joint' : '') && c.reference === 'history+sequence')!
   const steady = (group: 'isolated' | 'clustered') => forecast.years.filter((y) => y[group].interval[0] > 0).length
 
+  const spans = [['1', '24 hours'], ['7', '7 days'], ['30', '30 days']] as const
+  const daily = replay.horizons[0]
+  // Pool the replay's circles over all three time windows.
+  const circles = Array.from({ length: 10 }, (_, i) => {
+    const bins = replay.horizons.flatMap((h) => h.reliability).filter((b) => Math.min(9, Math.floor(10 * b.forecast)) === i)
+    const n = bins.reduce((a, b) => a + b.n, 0)
+    const mean = (f: (b: { forecast: number; observed: number }) => number) => (n ? bins.reduce((a, b) => a + b.n * f(b), 0) / n : null)
+    return { label: `${10 * i}–${10 * i + 10}%`, n, forecast: mean((b) => b.forecast), observed: mean((b) => b.observed) }
+  }).filter((c) => c.n >= 20)
+
   const registered = (added: string, reference: string) => confirmation.depths.contrasts.find((c) => c.added === added && c.reference === reference && c.events === 'all')!
   const [bent, joined] = [registered('curved', 'flat'), registered('curved+history', 'history')]
   const answers = ([
@@ -43,6 +53,7 @@ export function story(all: Everything) {
     ['Do the sheets really cross?', 'no', 'Not shown', 'Crossings fitted to one period seldom reappear in another.', 'crossings'],
     ['Do bends and crossings help say where?', 'no', 'Barely, if at all', 'A map of past earthquakes already holds nearly all the information.', 'where'],
     ['Do they help say when?', 'no', 'No', 'They add nothing to a standard aftershock model.', 'when'],
+    ['Can we forecast the next earthquakes?', 'open', 'Only as odds', 'Recent activity says where chances rise. Nobody can name the time, place and size of the next one.', 'outlook'],
     ['Do sheets help say how deep?', 'open', 'A little', 'They improve depth forecasts for earthquakes that do not follow others. A test on 2027 is planned.', 'deep'],
     ['Does bending stress explain deep Antarctic events?', 'open', 'Not supported', 'The deep events we could compare lean the other way, but there are few of them.', 'antarctica'],
   ] as const).map(([q, kind, a, why, id]) => `<tr><th scope="row"><a href="#findings/${id}">${q}</a></th><td>${mark(kind, a)}</td><td>${why}</td></tr>`).join('')
@@ -206,6 +217,51 @@ export function story(all: Everything) {
       })}
       <p>ETAS itself gains ${plain(sequences.retrospective['etas over poisson'].gain, 1)} nats per event over a steady rate, because aftershocks cluster. Adding geometry to aftershock numbers lowered the score for 2000–2013 and made no clear difference after that. Nothing here says when an earthquake will happen.</p>`)],
 
+    ['outlook', 'Live forecast', section('outlook', 'Folds in eleven dimensions sharpen the odds a little', `
+      <p>The <a href="#live">Forecast</a> page starts from the aftershock model above and issues odds ahead of time. We asked whether a richer description of each place and moment improves them. Eleven numbers cover recent activity, long-run rates, typical depth and clustering, so every place and moment is a point in eleven dimensions. makoto-learn searched that space for folds: lines past which the standard model runs too high or too low.</p>
+      ${intervals({
+        title: 'What each part adds to the forecast, 2000–2026',
+        note: 'Nats per event with 95% block resampling ranges, magnitude 5 and above. Each two-year window is scored with a model fitted to earlier years.',
+        unit: 'nats/event',
+        rows: spans.flatMap(([h, span]) => [
+          row('Surface over ETAS, ' + span, outlook[h].pooled['folded over etas']),
+          row('Folds alone, ' + span, outlook[h].pooled['folded over flat'], { hollow: true }),
+          row('Adding sheets, ' + span, outlook[h].pooled['shape, folded'], { color: ink.other }),
+        ]),
+        better: 'Right is better',
+      })}
+      ${plot({
+        title: 'Gain over ETAS in each two-year window',
+        note: 'Average per event. The last window ends in December 2026.',
+        x: outlook['1'].windows.map((w) => String(w.start)),
+        every: 2,
+        format: (v) => signed(v, 2),
+        series: spans.map(([h, span], i) => ({ name: span, color: [ink.main, ink.other, ink.third][i], values: outlook[h].windows.map((w) => w.gains[1]) })),
+      })}
+      <ul>
+        <li><strong>The surface helps a little.</strong> Over 24 hours it raised the probability of what happened by ${percent(Math.exp(outlook['1'].pooled['folded over etas'].gain) - 1)} on average. ETAS alone raises it ${plain(Math.exp(outlook['1'].pooled['etas over steady'].gain), 1)} times over a steady rate. The surface gained in ${spans.map(([h, span]) => `${outlook[h].windows.filter((w) => w.gains[1] > 0).length} of ${outlook[h].windows.length} windows at ${span}`).join(', ')}.</li>
+        <li><strong>Folds give part of that.</strong> They supply ${percent(outlook['1'].pooled['folded over flat'].gain / outlook['1'].pooled['folded over etas'].gain)} of the gain at 24 hours and less at longer times. A flat surface over the same eleven numbers gives the rest.</li>
+        <li><strong>Sheets add nothing we can measure.</strong> We also tried their number, curvature, crossings and strike, with the trend of past epicenters. Every range spans zero, so the live forecast leaves them out.</li>
+        <li><strong>Size stays unpredictable.</strong> Letting the same space favor larger or smaller earthquakes gained ${plain(outlook.size.pooled.folded.gain, 3)} nats per event, under 1%. The page uses one size distribution for the whole Earth.</li>
+      </ul>
+      <h3>Do the stated chances come true?</h3>
+      <p>We replayed 2026 through the code this website runs, with a model fitted only through 2025. The daily forecasts expected ${count(Math.round(daily.expected))} earthquakes of magnitude 5 and above, and ${count(daily.events)} came. They expected ${plain(daily.large.expected, 0)} of magnitude 6 and above, and ${daily.large.recorded} came. Aftershocks arrive in bunches, which leaves fewer separate chances to see one. We allow for that, with the size of a bunch set on 2024–2025.</p>
+      ${plot({
+        title: 'Stated chance against how often an earthquake came',
+        note: `The ${replay.listed} listed circles of ${replay.radius_km} km in every 2026 forecast, for all three time windows. Groups with fewer than 20 circles are left out.`,
+        x: circles.map((c) => c.label),
+        every: 1,
+        kind: 'bar',
+        range: [0, 1],
+        format: percent,
+        series: [
+          { name: 'Stated chance', color: ink.other, values: circles.map((c) => c.forecast) },
+          { name: 'Earthquake came', color: ink.main, values: circles.map((c) => c.observed) },
+        ],
+      })}
+      <p>All of this is exploratory. We had already examined these years, including 2026, and corrected the model after a first replay showed chances set too high. A chance is not a warning. Of the ${daily.large.recorded} earthquakes of magnitude 6 and above in the replay, ${daily.large.quiet} struck where the odds that day stood below twice their usual level.</p>
+      <p><a class="action" href="#live">Open the live forecast →</a><a class="action" href="https://github.com/takemiyamakoto/earthquakes/blob/master/docs/outlook.md">Read the method →</a></p>`)],
+
     ['deep', 'How deep', section('deep', 'Sheets help say how deep an isolated earthquake is', `
       <p>Suppose an earthquake has just struck and we know only its place on the map. How deep is it? Earlier earthquakes nearby are a good guide, and so are the aftershocks in progress. We asked what sheets add once a forecast already uses both.</p>
       ${intervals({
@@ -313,7 +369,7 @@ export function story(all: Everything) {
       <p>Every number on this page comes from these files.</p>
       <ul class="files">${([
         ['structures.json', 'Sheets, crossings and comparisons'], ['depths.json', 'Location and depth scores'], ['places.json', 'Where: 26 years of windows'],
-        ['sequences.json', 'When: triggering models'], ['forecast.json', 'How deep: forecasts by year'], ['confirmation.json', 'The 2026 test'], ['diagnosis.json', 'Kamchatka and the first crossings'],
+        ['sequences.json', 'When: triggering models'], ['forecast.json', 'How deep: forecasts by year'], ['outlook.json', 'Live forecast: scores by window'], ['outlook-replay.json', 'Live forecast: 2026 replayed'], ['confirmation.json', 'The 2026 test'], ['diagnosis.json', 'Kamchatka and the first crossings'],
         ['synthetic.json', 'Synthetic recovery'], ['observation.json', 'Completeness and depth quality'], ['antarctica.json', 'Antarctic results'],
         ['antarctica-events.json', 'Antarctic events shown on the map'], ['model.json', 'First model'], ['occurrence.json', 'First occurrence study'],
       ] as const).map(([f, about]) => `<li><a href="./data/${f}" download>${f}</a><small>${about}</small></li>`).join('')}</ul>

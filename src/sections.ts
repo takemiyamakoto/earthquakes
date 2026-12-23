@@ -31,7 +31,7 @@ export function showInfo(model: Model, local: Feature[], data: boolean, csv: str
     ? `
     <h2>Open data</h2><h1 id="title">Data &amp; credits</h1>
     <h3>Earthquake catalog</h3>
-    <p>${link('https://doi.org/10.5066/F7MS3QZH', 'USGS ANSS ComCat')} · ${count(model.train + model.test)} earthquakes of magnitude 4.8 or greater from January 2015 through December 2025 UTC. This snapshot may differ from later revisions.</p>
+    <p>${link('https://doi.org/10.5066/F7MS3QZH', 'USGS ANSS ComCat')} · ${count(model.train + model.test)} earthquakes of magnitude 4.8 or greater from January 2015 through December 2025 UTC. This snapshot may differ from later revisions. The Forecast page also asks USGS for recent earthquakes when you open it, and every five minutes while it stays open.</p>
     <p>Each dot marks an epicenter. Larger dots mean higher magnitude. Color shows reported depth. About 45% have a depth of exactly 10 km, a value sometimes assigned when depth is uncertain. See ${terms}.</p>
     <div class="downloads"><a download="catalog.csv" href="${csv}">Catalog CSV ↓</a><a download href="./data/model.json">Depth model ↓</a><a download href="./data/early.json">Early surfaces ↓</a><a download href="./data/occurrence.json">First study ↓</a></div>
     <p>All other results are listed under <a href="#findings/data">Findings → Downloads</a>.</p>

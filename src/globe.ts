@@ -254,9 +254,10 @@ export async function makeGlobe(layers: Layers, select: (v?: Feature | Quake) =>
   function resize() {
     const width = canvas.clientWidth,
       height = canvas.clientHeight
-    const tl = document.querySelector('.timeline')!.getBoundingClientRect()
-    const free = tl.top - canvas.getBoundingClientRect().top
     const mobile = width <= 760
+    // On a phone the forecast panel covers more of the globe than the timeline.
+    const below = mobile && document.body.classList.contains('live') ? '#live' : '.timeline'
+    const free = document.querySelector(below)!.getBoundingClientRect().top - canvas.getBoundingClientRect().top
     const left = mobile ? 0 : $('controls').getBoundingClientRect().right
     const gap = mobile ? 0 : Math.min((width - left) * 0.19, 145)
     const top = mobile ? 62 : 0
@@ -422,5 +423,5 @@ export async function makeGlobe(layers: Layers, select: (v?: Feature | Quake) =>
   }
   canvas.onpointerup = canvas.onpointercancel = end
   canvas.onpointerleave = () => (tooltip.hidden = true)
-  return { view, go, zoom, draw }
+  return { view, go, zoom, draw, resize }
 }

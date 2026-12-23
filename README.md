@@ -20,19 +20,22 @@ questions on 104,292 earthquakes from 1990 through 2025, then once more on 3,367
 | Do the sheets really cross? | **Not shown.** Crossings seldom reappear in a separate fit. Most in the first model lie near 10 km, a default depth. |
 | Do bends and crossings help say where? | **Barely, if at all.** A map of past earthquakes already holds nearly all the information. |
 | Do they help say when? | **No.** They add nothing to a standard aftershock model. |
+| Can we forecast the next earthquakes? | **Only as odds.** Folds that makoto-learn finds in an eleven-dimensional description of recent activity improve on the standard aftershock model a little. Sheets add nothing there. The size of the next one stays unpredictable. |
 | Do sheets help say how deep? | **A little.** They improve depth forecasts for earthquakes that do not follow others, in every year since 2002. We will test this on 2027. |
 | Why did Kamchatka lead the first result? | One 2025 sequence struck where the first baseline remembered little activity. Leaving it out removes the gain, and a longer memory cuts it by two thirds. |
 | What about Antarctica? | Station coverage explains most of the pattern. Events under one ice stream follow the tides. We found no support for bending stress as a cause of deep events. |
 
 The [findings](docs/findings.md) give numbers, ranges, failed ideas and open
-questions. None of this can predict earthquakes or measure hazard.
+questions. Nobody can name the time, place and size of the next earthquake. The live
+[forecast](docs/outlook.md) gives odds, and is no substitute for official warnings
+or hazard assessments.
 
 ![Fitted sheets and the independent Slab2 surface beneath Tonga](docs/tonga.png)
 
 ## Look around
 
-You need Node 24 to run the site yourself. It works offline from the files in
-this repository.
+You need Node 24 to run the site yourself. It works from the files in this
+repository. Only the Forecast page uses the network, to ask USGS for recent earthquakes.
 
 ```sh
 npm ci --ignore-scripts
@@ -42,6 +45,9 @@ npm run dev
 - **Explorer.** Spin the globe, filter by time, depth and magnitude, and play the
   sequence. Turn on **See-through Earth** to see deep earthquakes, or choose a
   **Map fill** to see how well each region is recorded.
+- **Forecast.** See where earthquakes of M5, M6 or M7 and above are most likely in
+  the next day, week or month, from live USGS data. Compare last week's forecast
+  with what happened.
 - **Regions.** Rotate Tonga, Japan, Indonesia, Kamchatka, Mariana or the Andes.
   Color the sheets by curvature, dip or uncertainty, cut the volume open, and
   compare with USGS Slab2. **Copy link** saves the exact view.
@@ -50,7 +56,7 @@ npm run dev
 - **Findings.** Read the results with charts, tables and plain explanations of
   the math.
 
-Links such as `#lab/japan?color=dip`, `#findings/kamchatka`, `#antarctica`,
+Links such as `#live`, `#lab/japan?color=dip`, `#findings/kamchatka`, `#antarctica`,
 `#tonga` and `#results` open a view directly.
 
 ## How it works
@@ -92,6 +98,9 @@ revised studies, which can take a few hours, and writes one JSON file for each.
 To run one, name it: `sh scripts/experiments.sh depths`. To rebuild the input
 tables from their public sources, run `npm run data`.
 
+`npm run outlook` refits the live forecast and replays 2026 through it, in about
+20 minutes.
+
 The 2026 test ran once under a protocol fixed beforehand. A
 [second protocol](research/protocol-2027.json), frozen in December 2026, will test
 the depth forecast on 2027 earthquakes. Check both with `npm run confirm:check`.
@@ -102,6 +111,7 @@ the depth forecast on 2027 earthquakes. Check both with `npm run confirm:check`.
 | [model](model) | First model, in Rust |
 | [research/patches](research/patches) | Reusable curved-sheet fitting, independent of earthquakes |
 | [research/atlas](research/atlas) | Experiments |
+| [research/outlook](research/outlook) | Live forecast model and its tests |
 | [public/data](public/data) | Published results, also used by the site |
 | [src](src) | Website, in TypeScript |
 

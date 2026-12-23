@@ -11,6 +11,7 @@ test('the findings page renders every published study without gaps', () => {
     model: data('model'), study: data('occurrence'), depths: data('depths'), places: data('places'), sequences: data('sequences'),
     built: data('structures'), synthetic: data('synthetic'), observation: data('observation'), diagnosis: data('diagnosis'),
     polar: data('antarctica'), confirmation: data('confirmation'), forecast: data('forecast'),
+    outlook: data('outlook'), replay: data('outlook-replay'),
   })
   assert.doesNotMatch(html, /NaN|undefined|null|Infinity|_TITLE|_PROSE|_BODY|LEDE|VERDICTS/)
   const ids = [...html.matchAll(/id="finding-(\w+)"/g)].map((m) => m[1])
@@ -54,6 +55,42 @@ test('depth forecast claims match the published numbers', () => {
   assert(f.years.filter((y) => y.clustered.interval[0] > 0).length < 13)
   // The site must not call this confirmed before the 2027 test has run.
   assert.match(read('src/story.ts'), /Do sheets help say how deep\?', 'open'/)
+})
+
+test('live forecast claims match the published numbers', () => {
+  const o = data('outlook'),
+    r = data('outlook-replay'),
+    model = data('outlook-model')
+  for (const h of ['1', '7', '30']) {
+    const g = o[h].pooled
+    // The surface helps, folds are part of why, and sheets are not.
+    assert(g['folded over etas'].interval[0] > 0 && g['folded over flat'].interval[0] > 0, h)
+    assert(o[h].windows.filter((w) => w.gains[1] <= 0).length <= (h === '1' ? 0 : 1), h + ': nearly every window gains')
+    assert(g['shape, folded'].interval[0] < 0 && g['shape, folded'].interval[1] > 0, h)
+    assert.equal(o[h].windows.reduce((a, w) => a + w.n, 0), g['folded over etas'].n)
+    assert(g['etas over steady'].gain > 5 * g['folded over etas'].gain, 'ETAS does most of the work')
+  }
+  assert(o.size.pooled.folded.gain < 0.01, 'size stays unpredictable')
+  // The page must ship the tested model: folded, without the shape group.
+  const shape = ['trend', 'sheets', 'curvature', 'crossing', 'strike']
+  for (const h of model.horizons) {
+    assert(h.surface.creases.length > 0)
+    assert(h.surface.columns.every((c) => !shape.includes(model.features[c])))
+  }
+  assert.equal(model.trained_through, '2026-12-22T00:00:00.000Z')
+  // Replayed through the website's code, the surface still beats ETAS.
+  for (const h of r.horizons) {
+    assert(h.gain_over_etas > 0)
+    // Rust and TypeScript must be scoring the same forecast.
+    const rust = o[h.days].rehearsal['folded over etas']
+    assert(Math.abs(h.gain_over_etas - rust.gain) < 0.01 && h.events === rust.n, `${h.days} days: ${h.gain_over_etas} against ${rust.gain}`)
+    assert(h.bunch > 1)
+    for (const w of h.world) assert(Math.abs(w.forecast - w.observed) < 0.1, `M${w.magnitude} in ${h.days} days`)
+    const n = h.reliability.reduce((a, b) => a + b.n, 0)
+    assert.equal(n, h.issues * r.listed)
+    const gap = h.reliability.reduce((a, b) => a + b.n * (b.forecast - b.observed), 0) / n
+    assert(Math.abs(gap) < 0.05, `${h.days} days: chances off by ${gap}`)
+  }
 })
 
 test('the sheets in the regional view agree with the published fit', () => {
