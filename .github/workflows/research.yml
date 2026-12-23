@@ -13,12 +13,16 @@ permissions:
 jobs:
   rust:
     runs-on: ubuntu-latest
+    # Makoto is checked too, so a newer formatter or linter can fail on code we pin.
+    env:
+      RUSTUP_TOOLCHAIN: 1.95.0
     strategy:
+      fail-fast: false
       matrix:
         crate: [model, research]
     steps:
       - uses: actions/checkout@v6
-      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
+      - run: rustup toolchain install 1.95.0 --profile minimal --component rustfmt,clippy
       - run: sh scripts/setup-makoto.sh
       - run: cargo fmt --all --check --manifest-path ${{ matrix.crate }}/Cargo.toml
       - run: cargo clippy --release --locked --workspace --all-targets --manifest-path ${{ matrix.crate }}/Cargo.toml -- -D warnings
