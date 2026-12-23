@@ -35,7 +35,7 @@ a unique fault surface, hazard or future event times.
 - `research/` is a second Rust workspace. `patches/` fits mixtures of curved
   sheets in Earth-centered coordinates and knows nothing about earthquakes.
   `atlas/` runs the experiments: `depths`, `structures`, `places`, `sequences`,
-  `synthetic`, `antarctica` and `confirm`. Each writes one file in
+  `forecast`, `synthetic`, `antarctica` and `confirm`. Each writes one file in
   `public/data/`. Fits are cached in the ignored `.cache/worlds/`. Delete it
   after changing how patches are fitted.
 - `scripts/sources.py` downloads third-party inputs with recorded digests,
@@ -46,6 +46,10 @@ a unique fault surface, hazard or future event times.
   `scripts/confirm.py`. The lock records a digest of the protocol, research code
   and training data. `confirm.py check` fails if the protocol, reserved events
   or verdicts change, and lists any code that has moved on since.
+- `research/protocol-2027.json` tests the depth forecast in `forecast.rs`, through
+  `scripts/confirm_2027.py`. The project owner approved it and it was frozen in
+  December 2026. Never edit it, its lock or `forecast-2027.json`, and never look
+  at 2027 earthquakes before the run date.
 - `src/lab.ts` (regions), `src/antarctica.ts` and `src/findings.ts` with
   `story.ts` are the views behind `#lab/<region>`, `#antarctica` and
   `#findings`. `gl.ts` is the small WebGL renderer, `patches.ts` the sheet

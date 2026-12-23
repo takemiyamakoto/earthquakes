@@ -22,6 +22,7 @@ We label evidence in three ways:
 | Do the sheets really cross? | Not shown. Crossings seldom repeat | Exploratory |
 | Do bends or crossings help say where? | Barely, if at all | No gain in 2026 |
 | Do they help say when? | No | No gain in 2026 |
+| Do sheets help say how deep an earthquake is? | A little, if it is not an aftershock | Exploratory |
 | Does bending stress explain deep Antarctic events? | Not supported by the few we could compare | Exploratory |
 
 None of this can predict earthquakes or measure hazard.
@@ -177,6 +178,37 @@ fitted to the four years before.
 Aftershock clustering explains a great deal of timing. Sheets, bends and
 crossings add nothing we can measure, and before 2014 they made scores worse.
 
+## Sheets help say how deep an isolated earthquake is
+
+*Exploratory, 2002–2026.* Given an epicenter, we forecast depth from the nearest
+earlier events and the sequence in progress, then added sheets. Every window was
+forecast from earlier events only. Isolated events are those that no earlier event
+makes likely.
+
+| Adding sheets, isolated events | Events | Log score, nats/event | Depth score, km |
+| --- | ---: | ---: | ---: |
+| 2002–2013 | 15,386 | +0.054 [0.047, 0.061] | +0.27 [0.10, 0.45] |
+| 2014–2025 | 13,879 | +0.062 [0.055, 0.069] | +0.36 [0.21, 0.52] |
+| 2026, a rehearsal | 967 | +0.069 [0.040, 0.101] | +0.89 [0.14, 1.77] |
+
+- **Steady but small.** In all 25 years, scored alone, the range for the log score
+  lies above zero. The 2014–2025 gain is about 6% more probability on the observed
+  depth, or 2% on the depth score.
+- **Little for aftershocks.** Knowing the sequence helps clustered events a lot, by
+  0.115 nats [0.094, 0.138] in 2014–2025. Sheets then add 0.009 [0.005, 0.014].
+  Multiplying the sheets by the sequence raises that to 0.026 [0.019, 0.034], but
+  the same version gained nothing in 2002–2013 (−0.001 [−0.018, 0.013]).
+- **Unclear for larger events.** For isolated events of M5.5 and above in 2014–2025,
+  the log score rose by 0.045 [0.027, 0.064]. The depth score did not
+  (−0.01 km [−0.43, 0.42]).
+- **Tails too heavy.** The forecast puts too much weight on great depths. In
+  2014–2025, 4% of isolated events fell in its deepest tenth.
+
+We chose the parts of this forecast after a first look at 2002–2025, and had already
+examined 2026. A [protocol for 2027](../research/protocol-2027.json), frozen in December 2026,
+will test it.
+Only events with measured depths count, and the epicenter must be known.
+
 ## Antarctica
 
 *Exploratory, 2000–2020.* The catalog has 60,006 events. 47,969 lie within 50 km of
@@ -280,4 +312,6 @@ Only events with resolved depths enter the first two claims. Of 3,367 events,
    separate tectonic from glacial sources?
 4. Would per-event location errors sharpen the global sheets?
 5. Does sheet geometry help forecast the depth of aftershocks within hours of
-   a mainshock, when catalogs still carry default depths?
+   a mainshock, when catalogs still carry default depths? With final depths, it
+   added little in the week after M6.5 and larger events.
+6. Would catalogs with better depths, such as ISC-EHB, sharpen the sheets?

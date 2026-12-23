@@ -62,7 +62,7 @@ pub fn profile(train: &[Quake]) -> Vec<f64> {
     bins.iter().map(|b| (b + 0.1) / total).collect()
 }
 
-fn smear(bins: &mut [f64], z: f64, s: f64, w: f64) {
+pub fn smear(bins: &mut [f64], z: f64, s: f64, w: f64) {
     let (a, b) = (
         ((z - 4. * s).max(0.)) as usize,
         ((z + 4. * s) as usize).min(BINS - 1),
@@ -100,11 +100,16 @@ pub fn nearby(train: &[Quake], e: &Quake, k: Local) -> Vec<f64> {
         .iter()
         .map(|t| (arc(t.unit, e.unit), t.depth))
         .collect();
+    blend(&mut d, k)
+}
+
+/// The same from distances and depths already collected. Reorders the list.
+pub fn blend(d: &mut [(f64, f64)], k: Local) -> Vec<f64> {
     let k_index = k.neighbors.min(d.len()) - 1;
     d.select_nth_unstable_by(k_index, |a, b| a.0.total_cmp(&b.0));
     let h = d[k_index].0.max(5.) / 1.5;
     let mut bins = vec![0.; BINS];
-    for &(r, z) in &d {
+    for &(r, z) in d.iter() {
         if r < 4. * h {
             smear(&mut bins, z, k.blur, (-0.5 * (r / h).powi(2)).exp());
         }

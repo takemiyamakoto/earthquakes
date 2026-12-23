@@ -6,8 +6,10 @@ import math
 import random
 import struct
 import unittest
+from datetime import datetime, timedelta, timezone
+from unittest import mock
 
-from scripts import confirm, derive, observability, sources, web
+from scripts import confirm, confirm_2027, derive, observability, sources, web
 
 
 class PreparationTests(unittest.TestCase):
@@ -99,6 +101,52 @@ class ProtocolTests(unittest.TestCase):
 
     def test_protocol_data_and_verdicts_still_match_the_lock(self):
         confirm.check()
+
+
+class Protocol2027Tests(unittest.TestCase):
+    def setUp(self):
+        self.protocol = confirm_2027.read(confirm_2027.PROTOCOL)
+
+    def test_the_draft_or_freeze_is_consistent(self):
+        confirm_2027.check()
+
+    def test_the_download_covers_history_and_the_whole_window(self):
+        window, url = self.protocol["window"], self.protocol["source"]["url"]
+        self.assertEqual((window["start"], window["end"]), ("2027-01-01T00:00:00.000Z", "2028-01-01T00:00:00.000Z"))
+        # History picks up on the day the 2026 table stops.
+        with confirm.RESERVED.open(encoding="utf-8", newline="") as stream:
+            last = [r["time"] for r in csv.DictReader(stream)][-1]
+        gap = confirm_2027.moment(window["history_from"]) - confirm_2027.moment(last)
+        self.assertTrue(timedelta(0) < gap < timedelta(days=1))
+        self.assertIn(f"starttime={window['history_from'][:10]}&endtime={window['end'][:10]}&minmagnitude=4.8", url)
+        self.assertGreater(self.protocol["run_from"], window["end"])
+        self.assertEqual([h["primary"] for h in self.protocol["hypotheses"]].count(True), 1)
+
+    def test_a_freeze_needs_review_and_a_closed_window(self):
+        early, late = (datetime(y, m, 1, tzinfo=timezone.utc) for y, m in ((2026, 12), (2027, 1)))
+        final, draft = {**self.protocol, "status": "final"}, {**self.protocol, "status": "draft"}
+        absent = confirm_2027.ROOT / "absent"
+        with mock.patch.multiple(confirm_2027, LOCK=absent, RESERVED=absent, RESULT=absent):
+            self.assertEqual(confirm_2027.blockers(final, early), [])
+            self.assertIn("draft", confirm_2027.blockers(draft, early)[0])
+            self.assertIn("opened", confirm_2027.blockers(final, late)[0])
+        with mock.patch.multiple(confirm_2027, LOCK=absent, RESERVED=confirm_2027.PROTOCOL, RESULT=absent):
+            self.assertEqual(len(confirm_2027.blockers(final, early)), 1)
+
+    def test_verdicts_need_enough_events(self):
+        protocol = {"hypotheses": [{"id": "a", "claim": "x", "primary": True, "expected": "pass", "minimum_events": 100, "requires": [["g"]]}]}
+
+        def verdict(n, low):
+            return confirm_2027.judge(protocol, {"g": {"n": n, "gain": 1, "interval": [low, 2]}})[0]["verdict"]
+
+        self.assertEqual([verdict(100, 0.1), verdict(100, 0), verdict(99, 0.1), verdict(99, -1)], ["pass", "fail", "inconclusive", "inconclusive"])
+
+    def test_reserved_rows_keep_late_2026_as_history_and_stop_at_the_end(self):
+        rows = [("e", "2028-01-01T00:00:00.000Z", 9, 5), ("c", "2027-06-01T00:00:00.000Z", 9, 5), ("a", "2026-12-21T23:59:59.000Z", 9, 5),
+                ("b", "2026-12-25T00:00:00.000Z", 9, 5), ("d", "2027-07-01T00:00:00.000Z", "", 5), ("f", "2027-08-01T00:00:00.000Z", -1, 5)]
+        raw = "time,latitude,longitude,depth,mag,id\n" + "".join(f"{t},1,2,{z},{m},{i}\n" for i, t, z, m in rows)
+        kept, dropped = confirm_2027.reserve(raw.encode(), self.protocol)
+        self.assertEqual(([r[0] for r in kept], dropped), (["b", "c"], 4))
 
 
 class LedgerTests(unittest.TestCase):
