@@ -35,7 +35,8 @@ or hazard assessments.
 ## Look around
 
 You need Node 24 to run the site yourself. It works from the files in this
-repository. Only the Forecast page uses the network, to ask USGS for recent earthquakes.
+repository. Only the Live card and the Forecast page use the network, to ask USGS for
+recent earthquakes. Everything else works offline.
 
 ```sh
 npm ci --ignore-scripts
@@ -43,8 +44,10 @@ npm run dev
 ```
 
 - **Explorer.** Spin the globe, filter by time, depth and magnitude, and play the
-  sequence. Turn on **See-through Earth** to see deep earthquakes, or choose a
-  **Map fill** to see how well each region is recorded.
+  sequence. The **Live** card lists what USGS has just recorded, checked every minute.
+  Green marks show the past week, and those from the past day pulse. Shading shows
+  where it is night now. Turn on **See-through Earth** to see deep earthquakes, or
+  choose a **Map fill** to see how well each region is recorded.
 - **Forecast.** See where earthquakes of M5, M6 or M7 and above are most likely in
   the next day, week or month, from live USGS data. Compare last week's forecast
   with what happened.

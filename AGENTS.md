@@ -49,10 +49,11 @@ a unique fault surface, hazard or future event times.
 - `research/protocol-2027.json` tests the depth forecast in `forecast.rs`, through
   `scripts/confirm_2027.py`. The project owner approved it and it was frozen in
   December 2026. Never edit it, its lock or `forecast-2027.json`, and never look
-  at the depths of 2027 earthquakes before the run date. The `#live` page may show
-  their epicenters and magnitudes, because it discards depth on arrival. Never use
-  what the page shows to change a 2027 test, and never download 2027 earthquakes
-  for analysis before the run date.
+  at the depths of 2027 earthquakes before the run date. The `#live` page and the
+  Explorer's Live card may show their epicenters and magnitudes, because both read
+  them through `feed.ts`, which discards depth on arrival. Never link either to USGS
+  event pages, which show depth. Never use what they show to change a 2027 test,
+  and never download 2027 earthquakes for analysis before the run date.
 - `research/outlook/` is a third Rust workspace, separate so that the frozen 2027
   code stays untouched. It includes atlas modules by path and must never edit
   them. It refits ETAS as a forecast issued ahead of time, asks makoto-learn for
@@ -71,6 +72,13 @@ a unique fault surface, hazard or future event times.
   research/outlook/Cargo.toml -- past` rebuilds the model as it stood before each
   past window, and `node scripts/score_outlook.mjs past` scores each year since 2000
   into `outlook-years.json`.
+- `globe.ts` runs one animation loop that stops when nothing moves. `sphere.ts` draws
+  stars, Earth and earthquake dots with WebGL 2, and `earth.ts` is the software
+  renderer for browsers without it. Keep both working. `sun.ts` places the night side.
+  Skip motion when the reader prefers less.
+- `src/realtime.ts` asks the USGS summary feed for the past week once a minute.
+  `now.ts` shows it in the Live card and `pulses.ts` on the globe. The Explorer must
+  work without an answer, and the card must say when USGS does not give one.
 - `src/live.ts` is the `#live` view. `feed.ts` asks USGS for recent earthquakes
   and discards their depth, and `outlook.ts` mirrors the Rust forecast. Keep the
   two in step. This is the only view that needs the network, and it must say so

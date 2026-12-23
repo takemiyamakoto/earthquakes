@@ -1,6 +1,10 @@
 import { crossings, seamColor, sheetColors, supportXY } from './manifolds.ts'
 import { Earth, loadTerrain, type View, type Scene } from './earth.ts'
 import type { Overlay } from './overlays.ts'
+import { core, liveColor, Pulses, type Live } from './pulses.ts'
+import { ago } from './realtime.ts'
+import { dots, sky } from './sphere.ts'
+import { sunlight } from './sun.ts'
 import {
   band,
   clamp,
@@ -30,6 +34,10 @@ export interface Layers {
   /** Colored cells below the graticule, then marks above it. */
   fill?: Overlay
   marks?: Overlay[]
+  /** Recent earthquakes, which pulse above everything else. */
+  live?: Live[]
+  /** Shade the half of Earth where it is night now. */
+  daylight?: boolean
 }
 type Hit = { x: number; y: number; item: Quake | Feature }
 const tau = 2 * Math.PI
@@ -53,7 +61,6 @@ function sprite(color: string) {
   c.fillRect(0, 0, 48, 48)
   return canvas
 }
-const sprites = colors.map(sprite)
 const names: [string, number, number][] = [
   ['ASIA', 42, 100],
   ['AUSTRALIA', -24, 133],
@@ -67,17 +74,34 @@ const names: [string, number, number][] = [
   ['ANTARCTICA', -80, 30],
 ]
 
-export async function makeGlobe(layers: Layers, select: (v?: Feature | Quake) => void) {
+export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Feature | Quake) => void) {
   const canvas = $<HTMLCanvasElement>('globe')
-  const terrain = $<HTMLCanvasElement>('terrain')
+  let terrain = $<HTMLCanvasElement>('terrain')
   const stars = $<HTMLCanvasElement>('stars')
+  const under = $<HTMLCanvasElement>('lines')
+  const over = $<HTMLCanvasElement>('pulses')
   const ctx = canvas.getContext('2d')!
-  const earth = new Earth()
-  const [map, plates] = await Promise.all([
-    loadTerrain(),
+  const low = under.getContext('2d')!
+  const [relief, plates] = await Promise.all([
+    fetch('./earth/elevation.png').then(async (r) => createImageBitmap(await r.blob(), { colorSpaceConversion: 'none' })),
     fetch('./plates/PB2002_boundaries.json').then((r) => r.json()),
   ])
-  earth.terrain = map
+  let sprites: HTMLCanvasElement[] = []
+  let gpu: { sky: ReturnType<typeof sky>; dots: ReturnType<typeof dots> } | undefined
+  const earth = new Earth()
+  try {
+    gpu = { sky: sky(terrain, relief, () => draw()), dots: dots($<HTMLCanvasElement>('dots'), events, () => draw()) }
+  } catch (error) {
+    // The software renderer needs a canvas that never held a WebGL context.
+    console.info('Drawing the globe without WebGL 2.', error)
+    const fresh = terrain.cloneNode() as HTMLCanvasElement
+    terrain.replaceWith(fresh)
+    terrain = fresh
+    earth.terrain = await loadTerrain()
+    sprites = colors.map(sprite)
+  }
+  document.body.classList.toggle('software', !gpu)
+  const pulses = new Pulses()
   const lines: XYZ[][] = plates.features.map((f: { geometry: { coordinates: [number, number][] } }) =>
     f.geometry.coordinates.map(([lon, lat]) => xyz(lat, lon)),
   )
@@ -94,27 +118,35 @@ export async function makeGlobe(layers: Layers, select: (v?: Feature | Quake) =>
   }
   const view: Scene = { ...initial, x: 0, y: 0, width: 0, height: 0, r: 1 }
   let baseRadius = 1,
-    dpr = 1,
-    animation = 0,
-    queue = 0
+    dpr = 1
   let hits: Hit[] = []
   let dragging = false
   const tooltip = $('tip')
-  function draw(moving = false) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)')
+  let axes: [XYZ, XYZ, XYZ] = [xyz(0, 90), xyz(90, 0), xyz(0, 0)]
+  const dotScale = () => clamp(Math.sqrt(view.r / 400), 0.85, 2.65)
+  let day = 0
+  function paint(moving = false) {
     const { x, y, width, height, lat, lon } = view
     view.r = baseRadius * view.zoom
     const r = view.r
-    earth.setCurvature(layers.bend ? layers.features : undefined)
-    earth.draw(terrain.getContext('2d')!, view, moving, dpr)
+    const heat = layers.bend ? layers.features : undefined
+    if (gpu) gpu.sky.draw(view, dpr, sunlight(Date.now()), day, heat)
+    else {
+      earth.setCurvature(heat)
+      earth.draw(terrain.getContext('2d')!, view, moving, dpr)
+    }
     terrain.style.opacity = layers.glass ? '0.2' : ''
     ctx.clearRect(0, 0, width, height)
+    low.clearRect(0, 0, width, height)
     const center = xyz(lat, lon)
     const east = xyz(0, lon + 90),
       north = xyz(lat + 90, lon)
+    axes = [east, north, center]
     const X = (p: XYZ) => x + dot(p, east) * r
     const Y = (p: XYZ) => y - dot(p, north) * r
     const front = (p: XYZ) => dot(p, center) > 0
-    function path(points: XYZ[]) {
+    const trace = (ctx: CanvasRenderingContext2D) => (points: XYZ[]) => {
       let pen = false,
         all = true
       for (const p of points) {
@@ -129,21 +161,23 @@ export async function makeGlobe(layers: Layers, select: (v?: Feature | Quake) =>
       }
       return all
     }
-    const pen = { ctx, X, Y, front, path, r }
+    const path = trace(ctx),
+      line = trace(low)
+    const pen = { ctx: low, X, Y, front, path: line, r }
     layers.fill?.(pen)
-    ctx.beginPath()
-    grid.forEach(path)
-    ctx.lineWidth = 0.65
-    ctx.strokeStyle = '#a1c3e32b'
-    ctx.stroke()
+    low.beginPath()
+    grid.forEach(line)
+    low.lineWidth = 0.65
+    low.strokeStyle = '#a1c3e322'
+    low.stroke()
     if (layers.plates) {
-      ctx.beginPath()
-      lines.forEach(path)
-      ctx.lineWidth = 1.05
-      ctx.strokeStyle = '#65dcedc0'
-      ctx.setLineDash([4, 3])
-      ctx.stroke()
-      ctx.setLineDash([])
+      low.beginPath()
+      lines.forEach(line)
+      low.lineWidth = 1.05
+      low.strokeStyle = '#65dcedb8'
+      low.setLineDash([4, 3])
+      low.stroke()
+      low.setLineDash([])
     }
     layers.marks?.forEach((mark) => mark(pen))
     const displays = [...layers.features]
@@ -168,8 +202,10 @@ export async function makeGlobe(layers: Layers, select: (v?: Feature | Quake) =>
       ctx.restore()
     }
     hits = []
-    const size = clamp(Math.sqrt(r / 400), 0.85, 2.65)
-    for (const event of layers.events) {
+    const size = dotScale()
+    gpu?.dots.draw(view, dpr, size, Boolean(layers.glass))
+    // The GPU draws the dots. Here they only need to be found by the pointer.
+    for (const event of gpu && moving ? [] : layers.events) {
       const p = event.point
       const near = front(p)
       if (!near && !layers.glass) continue
@@ -178,8 +214,10 @@ export async function makeGlobe(layers: Layers, select: (v?: Feature | Quake) =>
         v = y + (Y(p) - y) * deep
       if (u < -30 || u > width + 30 || v < -30 || v > height + 30) continue
       const s = (4.1 + (event.mag - 4.8) ** 1.6 * 1.4) * size
-      ctx.globalAlpha = near ? 1 : 0.22
-      ctx.drawImage(sprites[band(event.depth)], u - s, v - s, 2 * s, 2 * s)
+      if (!gpu) {
+        ctx.globalAlpha = near ? 1 : 0.22
+        ctx.drawImage(sprites[band(event.depth)], u - s, v - s, 2 * s, 2 * s)
+      }
       if (!moving && near) hits.push({ x: u, y: v, item: event })
     }
     ctx.globalAlpha = 1
@@ -251,14 +289,20 @@ export async function makeGlobe(layers: Layers, select: (v?: Feature | Quake) =>
     }
     $('coords').textContent = formatCoordinate(lat, lon)
   }
+  /** Position inside <main>, ignoring transforms, so panels may slide in. */
+  function edge(el: HTMLElement, side: 'offsetLeft' | 'offsetTop') {
+    let n = 0
+    for (let e: HTMLElement | null = el; e && e.tagName !== 'MAIN'; e = e.offsetParent as HTMLElement | null) n += e[side]
+    return n
+  }
   function resize() {
     const width = canvas.clientWidth,
       height = canvas.clientHeight
     const mobile = width <= 760
     // On a phone the forecast panel covers more of the globe than the timeline.
     const below = mobile && document.body.classList.contains('live') ? '#live' : '.timeline'
-    const free = document.querySelector(below)!.getBoundingClientRect().top - canvas.getBoundingClientRect().top
-    const left = mobile ? 0 : $('controls').getBoundingClientRect().right
+    const free = edge(document.querySelector<HTMLElement>(below)!, 'offsetTop')
+    const left = mobile ? 0 : edge($('controls'), 'offsetLeft') + $('controls').offsetWidth
     const gap = mobile ? 0 : Math.min((width - left) * 0.19, 145)
     const top = mobile ? 62 : 0
     baseRadius = Math.max(
@@ -267,57 +311,173 @@ export async function makeGlobe(layers: Layers, select: (v?: Feature | Quake) =>
     )
     Object.assign(view, { width, height, x: (width + left - gap) / 2, y: (free + top) / 2 })
     dpr = Math.min(window.devicePixelRatio, 2)
-    for (const layer of [canvas, terrain, stars]) {
+    for (const layer of [canvas, terrain, stars, under, over, $<HTMLCanvasElement>('dots')]) {
       layer.width = width * dpr
       layer.height = height * dpr
-      layer.getContext('2d')!.scale(dpr, dpr)
     }
-    earth.key = ''
-    const bg = stars.getContext('2d')!
-    let seed = 77
-    const next = () => (seed = (seed * 16807) % 2147483647) / 2147483647
-    for (let i = 0; i < (width * height) / 1000; i++) {
-      const s = next() ** 3
-      bg.fillStyle = 'rgba(173,208,255,' + (0.08 + s * 0.54) + ')'
-      bg.beginPath()
-      bg.arc(next() * width, next() * height, 0.25 + s * 0.57, 0, tau)
-      bg.fill()
+    for (const flat of [ctx, low, over.getContext('2d')!]) flat.scale(dpr, dpr)
+    if (!gpu) {
+      terrain.getContext('2d')!.scale(dpr, dpr)
+      earth.key = ''
+      const bg = stars.getContext('2d')!
+      bg.scale(dpr, dpr)
+      let seed = 77
+      const next = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+      for (let i = 0; i < (width * height) / 1000; i++) {
+        const s = next() ** 3
+        bg.fillStyle = 'rgba(173,208,255,' + (0.08 + s * 0.54) + ')'
+        bg.beginPath()
+        bg.arc(next() * width, next() * height, 0.25 + s * 0.57, 0, tau)
+        bg.fill()
+      }
     }
-    draw()
+    paint()
+    wake()
+  }
+
+  // Everything that moves shares one loop, which stops when nothing does.
+  let loop = 0,
+    last = 0,
+    dirty = true,
+    settled = false,
+    movedAt = 0,
+    beat = 0,
+    aim = view.zoom,
+    asleep = false
+  let flight: { from: View; to: View; start: number; time: number } | undefined
+  const drift = { lat: 0, lon: 0 } // Degrees per millisecond after a flick.
+  let spinning = false,
+    hovering = false
+  const dialog = document.querySelector('dialog')!
+
+  function advance(now: number, dt: number) {
+    const { lat, lon, zoom } = view
+    if (flight) {
+      const { from, to, start, time } = flight
+      const t = time ? clamp((now - start) / time, 0, 1) : 1
+      const k = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2
+      view.lon = wrap(from.lon + wrap(to.lon - from.lon) * k)
+      view.lat = from.lat + (to.lat - from.lat) * k
+      // Pull back on the way, more for a longer trip at closer range.
+      const far = Math.hypot(wrap(to.lon - from.lon), to.lat - from.lat) / 180
+      const lift = Math.min(0.55, far * Math.max(0, Math.min(from.zoom, to.zoom) - 0.9))
+      view.zoom = from.zoom ** (1 - k) * to.zoom ** k * (1 - lift * Math.sin(Math.PI * k))
+      aim = view.zoom
+      if (t === 1) flight = undefined
+    } else {
+      if (Math.abs(aim / view.zoom - 1) > 0.001) view.zoom *= (aim / view.zoom) ** (calm.matches ? 1 : 1 - Math.exp(-dt / 85))
+      else view.zoom = aim
+      if (!dragging && (drift.lat || drift.lon)) {
+        view.lon = wrap(view.lon + drift.lon * dt)
+        view.lat = clamp(view.lat + drift.lat * dt, -90, 90)
+        const fade = Math.exp(-dt / 330)
+        drift.lon *= fade
+        drift.lat *= fade
+        if (Math.hypot(drift.lon, drift.lat) * view.zoom < 0.0015) drift.lat = drift.lon = 0
+      }
+      if (turning()) view.lon = wrap(view.lon - 0.0024 * dt)
+    }
+    const want = layers.daylight && gpu ? 1 : 0
+    if (day !== want) {
+      day = calm.matches ? want : clamp(day + (Math.sign(want - day) * dt) / 500, 0, 1)
+      dirty = true
+    }
+    return lat !== view.lat || lon !== view.lon || zoom !== view.zoom
+  }
+  const turning = () => spinning && !hovering && !dragging && !layers.selected && !dialog.open
+  function tick(now: number) {
+    loop = 0
+    if (asleep) return
+    const dt = clamp(now - last, 0, 50)
+    last = now
+    const moved = advance(now, dt)
+    if (moved) {
+      movedAt = now
+      settled = false
+      tooltip.hidden = true
+    }
+    const flaring = Boolean(gpu?.dots.busy())
+    if (moved || dirty) {
+      paint(moved)
+      dirty = false
+      // A still frame has full detail and can be pointed at.
+      if (!moved) settled = true
+    } else if (!settled && now - movedAt > 120) {
+      paint()
+      settled = true
+    } else if (flaring) gpu!.dots.draw(view, dpr, dotScale(), Boolean(layers.glass))
+    pulses.live = layers.live ?? []
+    const beating = pulses.active(now, Date.now(), calm.matches)
+    // Pulses are slow, so half the frames are enough while the globe rests.
+    if (moved || now - beat > 30) {
+      beat = now
+      pulses.draw(over.getContext('2d')!, view, axes, dotScale(), now, Date.now(), calm.matches)
+    }
+    if (moved || !settled || flaring || beating || turning() || dragging) wake()
+  }
+  function wake() {
+    if (!loop && !asleep) loop = requestAnimationFrame(tick)
+  }
+  function draw() {
+    if (gpu) {
+      const added = gpu.dots.show(layers.events, calm.matches, spread())
+      // Name the largest as playback or a filter reaches them.
+      if (added.length < 1500 && !calm.matches)
+        for (const e of added) if (e.mag >= 7.8) pulses.ripple(e.point, colors[band(e.depth)], 74, `M${e.mag.toFixed(1)} · ${e.time.slice(0, 4)}`)
+    }
+    dirty = true
+    wake()
+  }
+  let first = true
+  function spread() {
+    if (!layers.events.length) return 0.2
+    const seconds = first ? 2.1 : 0.2
+    first = false
+    return seconds
   }
   resize()
   new ResizeObserver(resize).observe(canvas)
-  function go(v: View) {
-    cancelAnimationFrame(animation)
-    const from = { ...view },
-      start = performance.now()
-    const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 480
-    tooltip.hidden = true
-    function move(t: number) {
-      const k = duration ? 1 - (1 - clamp((t - start) / duration, 0, 1)) ** 3 : 1
-      view.lon = wrap(from.lon + wrap(v.lon - from.lon) * k)
-      view.lat = from.lat + (v.lat - from.lat) * k
-      view.zoom = from.zoom + (v.zoom - from.zoom) * k
-      draw(k < 1)
-      if (k < 1) animation = requestAnimationFrame(move)
+  function go(v: View, time?: number) {
+    const far = Math.hypot(wrap(v.lon - view.lon) * Math.cos(v.lat * rad), v.lat - view.lat) / 180
+    const deep = Math.abs(Math.log(v.zoom / view.zoom))
+    drift.lat = drift.lon = 0
+    flight = {
+      from: { lat: view.lat, lon: view.lon, zoom: view.zoom },
+      to: v,
+      start: performance.now(),
+      time: calm.matches ? 0 : (time ?? Math.min(1700, 520 + 1100 * far + 260 * deep)),
     }
-    animation = requestAnimationFrame(move)
+    wake()
   }
-  let timer = 0
+  function spin(on: boolean) {
+    spinning = on && Boolean(gpu) && !calm.matches
+    $('spin').setAttribute('aria-pressed', String(spinning))
+    wake()
+  }
+  $('spin').hidden = !gpu || calm.matches
+  $('spin').onclick = () => {
+    hovering = false
+    spin(!spinning)
+  }
+  /** Taking hold of the globe ends flights and rotation. */
+  function hold() {
+    flight = undefined
+    drift.lat = drift.lon = 0
+    aim = view.zoom
+    if (spinning) spin(false)
+  }
   function refresh() {
-    cancelAnimationFrame(animation)
     tooltip.hidden = true
-    if (!queue)
-      queue = requestAnimationFrame(() => {
-        queue = 0
-        draw(true)
-      })
-    clearTimeout(timer)
-    timer = window.setTimeout(() => draw(), 120)
+    settled = false
+    movedAt = performance.now()
+    dirty = true
+    wake()
   }
-  function zoom(k: number) {
-    view.zoom = clamp(view.zoom * k, 0.75, 14)
-    refresh()
+  function zoom(k: number, at = aim) {
+    flight = undefined
+    if (spinning) spin(false)
+    aim = clamp(at * k, 0.75, 14)
+    wake()
   }
   canvas.onwheel = (e) => {
     e.preventDefault()
@@ -325,18 +485,19 @@ export async function makeGlobe(layers: Layers, select: (v?: Feature | Quake) =>
   }
   canvas.onkeydown = (e) => {
     const step = 10 / view.zoom
+    const to = { lat: flight?.to.lat ?? view.lat, lon: flight?.to.lon ?? view.lon, zoom: aim }
     switch (e.key) {
       case 'ArrowLeft':
-        view.lon = wrap(view.lon - step)
+        to.lon = wrap(to.lon - step)
         break
       case 'ArrowRight':
-        view.lon = wrap(view.lon + step)
+        to.lon = wrap(to.lon + step)
         break
       case 'ArrowUp':
-        view.lat = clamp(view.lat + step, -90, 90)
+        to.lat = clamp(to.lat + step, -90, 90)
         break
       case 'ArrowDown':
-        view.lat = clamp(view.lat - step, -90, 90)
+        to.lat = clamp(to.lat - step, -90, 90)
         break
       case '+':
       case '=':
@@ -352,7 +513,18 @@ export async function makeGlobe(layers: Layers, select: (v?: Feature | Quake) =>
         return
     }
     e.preventDefault()
-    refresh()
+    if (spinning) spin(false)
+    go(to, 240)
+  }
+  /** The recent earthquake under the pointer. Bigger ones win. */
+  function recent(x: number, y: number) {
+    let best: Live | undefined
+    for (const e of layers.live ?? []) {
+      if (dot(e.point, axes[2]) < 0.02 || (best && best.mag > e.mag)) continue
+      const d = Math.hypot(view.x + dot(e.point, axes[0]) * view.r - x, view.y - dot(e.point, axes[1]) * view.r - y)
+      if (d < Math.max(7, core(e.mag, dotScale()) + 3)) best = e
+    }
+    return best
   }
   function hit(x: number, y: number) {
     let min = 100,
@@ -373,9 +545,11 @@ export async function makeGlobe(layers: Layers, select: (v?: Feature | Quake) =>
     const [a, b] = [...pointers.values()]
     return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)
   }
+  let flick = 0
   canvas.onpointerdown = (e) => {
     canvas.setPointerCapture(e.pointerId)
     pointers.set(e.pointerId, e)
+    hold()
     dragging = true
     moved = pointers.size === 1 ? 0 : 10
     tooltip.hidden = true
@@ -384,18 +558,23 @@ export async function makeGlobe(layers: Layers, select: (v?: Feature | Quake) =>
     const old = pointers.get(e.pointerId)
     if (!old) {
       if (dragging || e.pointerType !== 'mouse') return
-      const target = hit(e.offsetX, e.offsetY)
+      hovering = true
+      const fresh = recent(e.offsetX, e.offsetY)
+      const target = fresh ?? hit(e.offsetX, e.offsetY)
       canvas.style.cursor = target ? 'pointer' : 'grab'
       tooltip.hidden = !target
       if (!target) return
-      tooltip.textContent =
-        'plane' in target
-          ? 'Group ' +
-            target.id +
-            ' · ' +
-            (target.surface.sheets.length === 2 ? '2 sheets' : '1 sheet') +
-            (crossings(target).length ? ' · intersection' : '')
-          : 'M' + target.mag.toFixed(1) + ' · ' + target.depth + ' km · ' + target.place
+      const [title, about] = fresh
+        ? [`M${fresh.mag.toFixed(1)} · ${ago(Date.now() - fresh.time)}`, fresh.place]
+        : 'plane' in target
+          ? [`Group ${target.id}`, (target.surface.sheets.length === 2 ? '2 sheets' : '1 sheet') + (crossings(target).length ? ' · intersection' : '')]
+          : 'depth' in target
+            ? [`M${target.mag.toFixed(1)} · ${target.depth} km deep`, `${target.place} · ${target.time.slice(0, 10)}`]
+            : ['', '']
+      tooltip.classList.toggle('fresh', Boolean(fresh))
+      const head = document.createElement('b')
+      head.textContent = title
+      tooltip.replaceChildren(head, about)
       tooltip.style.left = Math.min(view.width - tooltip.offsetWidth - 12, e.offsetX + 14) + 'px'
       tooltip.style.top = Math.max(6, e.offsetY - tooltip.offsetHeight - 12) + 'px'
       return
@@ -403,7 +582,8 @@ export async function makeGlobe(layers: Layers, select: (v?: Feature | Quake) =>
     const prev = pointers.size === 2 ? distance() : 0
     pointers.set(e.pointerId, e)
     if (prev) {
-      zoom(distance() / prev)
+      aim = view.zoom = clamp(view.zoom * (distance() / prev), 0.75, 14)
+      refresh()
       return
     }
     const dx = e.clientX - old.clientX,
@@ -411,17 +591,53 @@ export async function makeGlobe(layers: Layers, select: (v?: Feature | Quake) =>
     moved += Math.hypot(dx, dy)
     if (moved < 3) return
     canvas.style.cursor = 'grabbing'
-    view.lon = wrap(view.lon - dx / (view.r * rad * Math.max(0.3, Math.cos(view.lat * rad))))
-    view.lat = clamp(view.lat + dy / (view.r * rad), -90, 90)
+    const turn = -dx / (view.r * rad * Math.max(0.3, Math.cos(view.lat * rad))),
+      tip = dy / (view.r * rad)
+    view.lon = wrap(view.lon + turn)
+    view.lat = clamp(view.lat + tip, -90, 90)
+    // Average the last few moves, so a flick keeps its speed.
+    const dt = Math.max(4, e.timeStamp - flick)
+    flick = e.timeStamp
+    const mix = dt > 80 ? 1 : 0.35
+    drift.lon += (turn / dt - drift.lon) * mix
+    drift.lat += (tip / dt - drift.lat) * mix
     refresh()
   }
   function end(e: PointerEvent) {
     pointers.delete(e.pointerId)
     dragging = pointers.size > 0
     if (!dragging) canvas.style.cursor = 'grab'
-    if (e.type === 'pointerup' && moved < 3) select(hit(e.offsetX, e.offsetY))
+    // Holding still before letting go means stay here.
+    if (calm.matches || dragging || e.timeStamp - flick > 60) drift.lat = drift.lon = 0
+    wake()
+    if (e.type !== 'pointerup' || moved >= 3) return
+    const fresh = recent(e.offsetX, e.offsetY)
+    if (fresh) ping(fresh)
+    else select(hit(e.offsetX, e.offsetY))
   }
   canvas.onpointerup = canvas.onpointercancel = end
-  canvas.onpointerleave = () => (tooltip.hidden = true)
-  return { view, go, zoom, draw, resize }
+  canvas.onpointerleave = () => {
+    tooltip.hidden = true
+    hovering = false
+    wake()
+  }
+  /** Draw the eye to a recent earthquake. */
+  function ping(e: Live) {
+    pulses.ripple(e.point, liveColor, 58, `M${e.mag.toFixed(1)} · ${ago(Date.now() - e.time)}`)
+    wake()
+  }
+  /** Arrive from farther out the first time the globe is seen. */
+  function arrive() {
+    if (!gpu || calm.matches) return
+    Object.assign(view, { lon: wrap(initial.lon + 95), lat: 24, zoom: 0.62 })
+    go(initial, 2300)
+    spin(true)
+  }
+  /** Stop drawing while another view covers the globe. */
+  function rest(on: boolean) {
+    asleep = on
+    dirty = true
+    wake()
+  }
+  return { view, go, zoom, draw, resize, ping, spin, arrive, rest, gpu: Boolean(gpu) }
 }

@@ -3,7 +3,7 @@
 body.live .toolbox,
 body.live .legend,
 body.live .timeline,
-body.live #highlights,
+body.live .side,
 body.live #inspect,
 body.live #study {
   visibility: hidden;
@@ -64,7 +64,7 @@ body.live .timeline * {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #58d8a5;
+  background: var(--live);
   margin-right: 7px;
 }
 .live-status.off {
@@ -147,6 +147,37 @@ body.live .timeline * {
   border-radius: 2px;
   background: var(--accent);
 }
+/* Bars grow when the odds change, not when a place is picked. */
+.live-spots.grow .bar span {
+  animation: grow 0.7s var(--ease) backwards;
+  transform-origin: left;
+}
+.live-spots.grow li {
+  animation: enter 0.5s var(--ease) backwards;
+}
+.live-spots.grow li:nth-child(n + 3),
+.live-spots.grow li:nth-child(n + 3) .bar span {
+  animation-delay: 0.06s;
+}
+.live-spots.grow li:nth-child(n + 5),
+.live-spots.grow li:nth-child(n + 5) .bar span {
+  animation-delay: 0.12s;
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+.live-main,
+.live-side,
+.live-key {
+  animation: enter 0.7s var(--ease) backwards;
+  --from: -28px 0;
+}
+.live-side,
+.live-key {
+  --from: 28px 0;
+}
 .live-spots small {
   grid-column: 2 / -1;
   font-size: 12px;
@@ -220,6 +251,7 @@ body.live .readout {
 @media (min-width: 1151px) {
   body.live .map-buttons {
     right: calc(var(--edge) + 302px);
+    bottom: calc(var(--foot) + 12px);
   }
 }
 @media (max-height: 810px) and (min-width: 761px) {

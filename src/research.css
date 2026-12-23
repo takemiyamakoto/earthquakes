@@ -393,19 +393,15 @@ dialog.report {
 }
 
 #highlights {
-  position: absolute;
-  top: var(--edge);
-  right: var(--edge);
-  width: 290px;
-  padding: 16px 18px 7px;
-  font-size: 13px;
+  padding: 13px 18px 4px;
+  font-size: 12.5px;
 }
 #highlights h2 {
   margin-bottom: 6px;
 }
 #highlights a {
   display: block;
-  padding: 9px 0;
+  padding: 6.5px 0;
   border-top: 1px solid var(--line);
 }
 #highlights h2 + a {

@@ -41,14 +41,22 @@
       <div id="stage">
         <canvas id="stars" aria-hidden="true"></canvas>
         <canvas id="terrain" aria-hidden="true"></canvas>
+        <canvas id="lines" aria-hidden="true"></canvas>
+        <canvas id="dots" aria-hidden="true"></canvas>
         <canvas
           id="globe"
           tabindex="0"
           role="application"
           aria-label="Earthquake globe. Drag or use arrow keys to rotate. Use plus and minus to zoom. Press Enter to inspect the feature at the center."
         ></canvas>
+        <canvas id="pulses" aria-hidden="true"></canvas>
         <div id="tip" class="glass" hidden></div>
-        <div id="loading" role="status">Loading seismic atlas…</div>
+        <div id="loading" role="status">
+          <svg viewBox="0 0 240 48" fill="none" aria-hidden="true">
+            <path pathLength="1" d="M0 24h62l5-4 5 8 6-16 6 26 7-36 8 44 7-34 6 20 6-12 5 6 5-2h22l4-4 4 7 4-3h78" />
+          </svg>
+          <span>Loading seismic atlas…</span>
+        </div>
       </div>
       <div class="toolbox">
         <div class="location">
@@ -83,6 +91,14 @@
                 Earthquakes<input type="checkbox" id="quakes" role="switch" checked />
               </label>
               <label class="toggle">
+                <svg viewBox="0 0 20 20" fill="none" stroke="#d6ff3d" stroke-width="1.5">
+                  <circle cx="10" cy="10" r="2.4" fill="#d6ff3d" />
+                  <circle cx="10" cy="10" r="5.4" opacity=".65" />
+                  <circle cx="10" cy="10" r="8.4" opacity=".3" />
+                </svg>
+                Live, past 7 days<input type="checkbox" id="live-quakes" role="switch" checked />
+              </label>
+              <label class="toggle">
                 <svg
                   viewBox="0 0 20 20"
                   fill="none"
@@ -109,6 +125,9 @@
               </label>
               <label class="toggle">
                 <i data-lucide="scan"></i>See-through Earth<input type="checkbox" id="glass-earth" role="switch" />
+              </label>
+              <label class="toggle" id="daylight-row">
+                <i data-lucide="sun-moon"></i>Day and night now<input type="checkbox" id="daylight" role="switch" checked />
               </label>
               <label class="toggle">
                 <i data-lucide="radio-tower"></i>Seismic stations<input type="checkbox" id="stations" role="switch" />
@@ -203,6 +222,9 @@
           <button id="in" title="Zoom in" aria-label="Zoom in"><i data-lucide="plus"></i></button>
           <button id="out" title="Zoom out" aria-label="Zoom out"><i data-lucide="minus"></i></button>
         </div>
+        <button class="glass" id="spin" title="Rotate automatically" aria-label="Rotate automatically" aria-pressed="false" hidden>
+          <i data-lucide="rotate-3d"></i>
+        </button>
         <button class="glass" id="center" title="Reset view" aria-label="Reset view">
           <i data-lucide="locate-fixed"></i>
         </button>
@@ -210,13 +232,33 @@
           <i data-lucide="maximize"></i>
         </button>
       </div>
-      <section class="glass" id="highlights" aria-label="Findings to explore">
-        <h2>Start here</h2>
-        <a href="#findings/confirm"><b>Fitted sheets sharpened our map of 2026 earthquakes</b></a>
-        <a href="#findings/kamchatka"><b>One sequence made the first model look good</b></a>
-        <a href="#findings/antarctica"><b>An Antarctic ice stream shakes with the tides</b></a>
-        <a href="#lab/tonga"><b>Turn seven regions around in 3D</b></a>
-      </section>
+      <div class="side">
+        <section class="glass empty" id="now" aria-label="Live earthquakes">
+          <button id="now-latest" aria-expanded="false" aria-controls="now-body">
+            <i class="beacon"></i><span>Live</span><i data-lucide="chevron-down"></i>
+          </button>
+          <div id="now-body">
+            <h2><i class="beacon"></i>Live</h2>
+            <p id="now-status" role="status">Asking USGS…</p>
+            <p id="now-note">Outside the US, few below M4.5 are listed.</p>
+            <div class="now-day">
+              <strong id="now-count">–</strong>
+              <p>earthquakes of M2.5+ in 24 hours. <span id="now-top"></span></p>
+            </div>
+            <svg id="now-drum" viewBox="0 0 254 54" preserveAspectRatio="none" role="img" aria-label="Earthquakes in the past 24 hours by time and magnitude. The list below names the latest."></svg>
+            <div id="now-axis"></div>
+            <ol id="now-list"></ol>
+            <p id="now-news" class="unseen" aria-live="polite"></p>
+          </div>
+        </section>
+        <section class="glass" id="highlights" aria-label="Findings to explore">
+          <h2>Start here</h2>
+          <a href="#findings/confirm"><b>Fitted sheets sharpened our map of 2026 earthquakes</b></a>
+          <a href="#findings/kamchatka"><b>One sequence made the first model look good</b></a>
+          <a href="#findings/antarctica"><b>An Antarctic ice stream shakes with the tides</b></a>
+          <a href="#lab/tonga"><b>Turn seven regions around in 3D</b></a>
+        </section>
+      </div>
       <div class="readout" id="coords"></div>
       <aside id="inspect" class="glass" hidden aria-label="Selection">
         <button id="close" aria-label="Close details"><i data-lucide="x"></i></button>
