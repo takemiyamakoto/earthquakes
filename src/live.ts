@@ -4,6 +4,7 @@ import { count, xyz, type Quake, type XYZ } from './catalog.ts'
 import { day, latest, near, reports, type Report } from './feed.ts'
 import { ramp } from './curvature-map.ts'
 import { get, type Overlay } from './overlays.ts'
+import type { Live } from './pulses.ts'
 import { arrivals, chance, Forecaster, hotspots, type Outlook, type OutlookModel, type Spot } from './outlook.ts'
 
 const circle = 300
@@ -74,6 +75,8 @@ export function review(forecaster: Forecaster, known: Report[], now: number, spa
 export interface Scene {
   fill?: Overlay
   marks: Overlay[]
+  /** Earthquakes that pulse because they are less than a day old. */
+  live?: Live[]
 }
 export interface Stage {
   show: (scene: Scene) => void
@@ -132,7 +135,7 @@ export async function live(host: HTMLElement, events: Quake[], recentUrl: string
   function shade(f: Outlook): Overlay {
     const list = busiest(f, 0.9)
     part('live-key').querySelector('p')!.textContent =
-      `Shading holds 90% of expected earthquakes on ${(100 * (list.length / cells.n)).toFixed(0)}% of Earth. Rings are earthquakes from the past 30 days.`
+      `Shading holds 90% of expected earthquakes on ${(100 * (list.length / cells.n)).toFixed(0)}% of Earth. Rings are earthquakes from the past 30 days. Those from the past day pulse.`
     const [high, low] = [Math.log(f.rate[list[Math.min(list.length - 1, 20)]]), Math.log(f.rate[list[list.length - 1]])]
     const shapes = list.map((i) => {
       const ring = cells.rings.find((r) => i < r.start + r.width)!
@@ -199,7 +202,7 @@ export async function live(host: HTMLElement, events: Quake[], recentUrl: string
   let scene: Scene = { marks: [] }
   let fill: Overlay | undefined, circles: Overlay
 
-  function draw() {
+  function draw(grow = false) {
     const f = forecast(state.days)
     const share = forecaster.larger(state.magnitude)
     const all = f.rate.reduce((a, b) => a + b, 0)
@@ -221,6 +224,7 @@ export async function live(host: HTMLElement, events: Quake[], recentUrl: string
     const top = odds(spots[0].expected, spots[0].usual)
     // Redrawing the list would drop keyboard focus, so follow the same place.
     const focused = part('live-spots').contains(document.activeElement) ? Number((document.activeElement as HTMLElement).dataset.cell) : -1
+    part('live-spots').classList.toggle('grow', grow)
     part('live-spots').innerHTML = spots
       .map((s, i) => {
         const p = odds(s.expected, s.usual),
@@ -239,14 +243,17 @@ export async function live(host: HTMLElement, events: Quake[], recentUrl: string
         }),
     )
     if (focused >= 0) host.querySelector<HTMLElement>(`[data-cell="${focused}"]`)?.focus({ preventScroll: true })
-    scene = { fill, marks: [circles, numbers()] }
+    const live = known
+      .filter((e) => online && e.time > now - 1 && e.time <= now && e.mag >= 5)
+      .map((e) => ({ id: e.id, point: xyz(e.lat, e.lon), mag: e.mag, time: e.time * day, place: e.place }))
+    scene = { fill, marks: [circles, numbers()], live }
     stage.show(scene)
   }
   function choose() {
     const f = forecast(state.days)
     spots = hotspots(cells, f, circle, 8)
     ;[fill, circles] = [shade(f), rings()]
-    draw()
+    draw(true)
   }
   function recent() {
     const list = known.filter((e) => e.time > now - 7 && e.time <= now && e.mag >= 5)
@@ -304,7 +311,7 @@ export async function live(host: HTMLElement, events: Quake[], recentUrl: string
     (b) =>
       (b.onclick = () => {
         state.magnitude = +b.dataset.mag!
-        draw()
+        draw(true)
       }),
   )
   let active = true

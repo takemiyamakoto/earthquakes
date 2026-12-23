@@ -27,6 +27,36 @@ export function filters(events: Quake[], update: (list: Quake[]) => void) {
     span.textContent = String(firstYear + i)
     $('years').append(span)
   }
+  // Bars ease toward their counts, and the scale toward the tallest bar.
+  const shown = new Array<number>(months).fill(0)
+  let peak = 1,
+    frame = 0,
+    then = 0,
+    over = -1
+  const calm = matchMedia('(prefers-reduced-motion: reduce)')
+  function ease(now: number) {
+    frame = 0
+    const k = calm.matches ? 1 : 1 - Math.exp(-Math.min(50, now - then) / 90)
+    then = now
+    const max = Math.max(...bins, 1)
+    peak += (max - peak) * k
+    let far = Math.abs(max - peak) > 0.3
+    for (let i = 0; i < months; i++) {
+      shown[i] += (bins[i] - shown[i]) * k
+      if (Math.abs(bins[i] - shown[i]) > 0.3) far = true
+    }
+    if (!far) {
+      peak = max
+      bins.forEach((n, i) => (shown[i] = n))
+    }
+    draw()
+    if (far) frame = requestAnimationFrame(ease)
+  }
+  function move() {
+    if (frame) return
+    then = performance.now()
+    frame = requestAnimationFrame(ease)
+  }
   function draw() {
     const w = canvas.clientWidth,
       h = canvas.clientHeight
@@ -35,20 +65,47 @@ export function filters(events: Quake[], update: (list: Quake[]) => void) {
     canvas.height = h * dpr
     const ctx = canvas.getContext('2d')!
     ctx.scale(dpr, dpr)
-    const dx = w / months,
-      max = Math.max(...bins, 1)
+    const dx = w / months
     const a = +start.value * dx,
       b = +end.value * dx
-    ctx.fillStyle = '#ff824609'
+    const wash = ctx.createLinearGradient(0, 0, 0, h)
+    wash.addColorStop(0, '#ff824600')
+    wash.addColorStop(1, '#ff824624')
+    ctx.fillStyle = wash
     ctx.fillRect(a, 0, b - a, h)
+    const lit = ctx.createLinearGradient(0, 0, 0, h)
+    lit.addColorStop(0, '#ffc29a')
+    lit.addColorStop(0.5, '#ff8a52')
+    lit.addColorStop(1, '#b9512a')
     for (let i = 0; i < months; i++) {
-      const height = (bins[i] * (h - 2)) / max
-      ctx.fillStyle = i >= +start.value && i < +end.value ? '#ee8855' : '#394351'
-      ctx.fillRect((i + 0.12) * dx, h - height, dx * 0.76, height)
+      const height = (shown[i] * (h - 4)) / peak
+      if (height < 0.3) continue
+      ctx.fillStyle = i === over ? '#fff' : i >= +start.value && i < +end.value ? lit : '#333d4b'
+      ctx.beginPath()
+      ctx.roundRect((i + 0.14) * dx, h - height, dx * 0.72, height, [Math.min(2, dx * 0.3), Math.min(2, dx * 0.3), 0, 0])
+      ctx.fill()
     }
+    ctx.strokeStyle = '#ffffff2e'
+    ctx.lineWidth = 1
+    ctx.beginPath()
+    ctx.moveTo(0, h - 0.5)
+    ctx.lineTo(w, h - 0.5)
+    ctx.stroke()
     ctx.strokeStyle = '#ff965e'
-    ctx.lineWidth = 1.5
-    ctx.strokeRect(a, 0.5, b - a, h - 1)
+    ctx.lineWidth = 2
+    ctx.beginPath()
+    ctx.moveTo(a, h - 1)
+    ctx.lineTo(b, h - 1)
+    ctx.stroke()
+    if (!timer) return
+    // A glowing edge marks the month being played.
+    ctx.shadowColor = '#ff844b'
+    ctx.shadowBlur = 12 * dpr
+    ctx.strokeStyle = '#ffe0cd'
+    ctx.beginPath()
+    ctx.moveTo(b, 0)
+    ctx.lineTo(b, h)
+    ctx.stroke()
   }
   function apply() {
     const a = +start.value,
@@ -80,12 +137,13 @@ export function filters(events: Quake[], update: (list: Quake[]) => void) {
     $('total').textContent = count(visible.length)
     $('total').parentElement!.lastChild!.textContent =
       visible.length === 1 ? ' earthquake' : ' earthquakes'
-    draw()
+    move()
     update(visible)
   }
   function pause() {
     clearTimeout(timer)
     timer = 0
+    move()
     $('play').classList.remove('playing')
     $('play').setAttribute('aria-label', 'Play timeline')
   }
@@ -140,9 +198,17 @@ export function filters(events: Quake[], update: (list: Quake[]) => void) {
     const i = clamp(Math.floor((x / rect.width) * months), 0, months - 1)
     label.textContent = month(i) + ' · ' + count(bins[i]) + ' events'
     label.hidden = false
+    if (over !== i) {
+      over = i
+      move()
+    }
     label.style.left = clamp(x - label.offsetWidth / 2, 0, rect.width - label.offsetWidth) + 'px'
   }
-  histogram.onpointerleave = () => (label.hidden = true)
+  histogram.onpointerleave = () => {
+    label.hidden = true
+    over = -1
+    move()
+  }
   $('reset').onclick = () => {
     pause()
     for (const el of [mag, low, high, start, end]) el.value = el.defaultValue

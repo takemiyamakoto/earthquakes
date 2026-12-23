@@ -11,7 +11,10 @@
 }
 :root {
   color-scheme: dark;
-  --bg: #060910;
+  --bg: #05080e;
+  --live: #d6ff3d;
+  --glass: rgb(13 18 27 / 0.7);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --line: #ffffff1a;
   --sub: #a1adbd;
   --dim: #8895a7;
@@ -61,6 +64,13 @@ button {
   align-items: center;
   justify-content: center;
   gap: 8px;
+  transition:
+    color 0.15s,
+    background-color 0.15s,
+    scale 0.2s var(--ease);
+}
+button:active {
+  scale: 0.96;
 }
 button,
 a,
@@ -106,7 +116,7 @@ header {
   height: var(--header);
   padding: 0 var(--edge);
   border-bottom: 1px solid var(--line);
-  background: #090d14;
+  background: linear-gradient(#0a0e16, #070b12);
   justify-content: space-between;
   position: relative;
   z-index: 5;
@@ -135,12 +145,19 @@ nav button {
 nav button[aria-current] {
   color: #fff;
 }
-nav button[aria-current]:after {
+/* One underline slides between tabs. main.ts sets its place. */
+nav:after {
   content: '';
   position: absolute;
-  inset: auto 0 0;
+  left: 0;
+  bottom: 0;
+  width: 1px;
   height: 2px;
   background: var(--accent);
+  box-shadow: 0 0 14px 1px #ff844b80;
+  transform-origin: left;
+  transform: translateX(var(--at, 0)) scaleX(var(--wide, 0));
+  transition: transform 0.45s var(--ease);
 }
 nav button[aria-current] svg {
   color: var(--accent);
@@ -167,7 +184,25 @@ main {
 }
 #stage {
   overflow: hidden;
-  background: radial-gradient(ellipse at 54% 44%, #0b1726 0%, #060a12 55%, #05080e 90%);
+  background: radial-gradient(ellipse at 54% 44%, #0a1624 0%, #060a12 52%, #04070c 90%);
+}
+#stage canvas {
+  pointer-events: none;
+}
+#stage #globe {
+  pointer-events: auto;
+}
+#terrain {
+  transition: opacity 0.4s;
+}
+/* Keeps the footer legible when a close view fills the screen. */
+#stage:after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--foot) + 30px);
+  background: linear-gradient(transparent, #05080ef0 62%);
+  pointer-events: none;
 }
 #globe {
   cursor: grab;
@@ -185,16 +220,37 @@ main {
   color: #c9d4e2;
   font: 13px var(--mono);
   pointer-events: none;
+  text-align: center;
+}
+#loading svg {
+  display: block;
+  width: 240px;
+  margin-bottom: 14px;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+#loading path {
+  stroke-dasharray: 0.45 1;
+  animation: trace 1.9s linear infinite;
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 0.45;
+  }
+  to {
+    stroke-dashoffset: -1;
+  }
 }
 .glass,
 dialog {
-  border: 1px solid #ffffff21;
+  border: 1px solid #ffffff17;
   border-radius: 14px;
-  background: rgba(15, 20, 29, 0.9);
-  backdrop-filter: blur(18px);
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(1.5);
   box-shadow:
-    0 6px 24px #0002,
-    inset 0 1px 0 #ffffff03;
+    0 12px 36px #0000004d,
+    inset 0 1px 0 #ffffff1c;
 }
 .toolbox {
   position: absolute;
@@ -332,7 +388,7 @@ input[role='switch'] {
   height: 18px;
   border-radius: 10px;
   background: #394353;
-  transition: 0.15s;
+  transition: background-color 0.25s;
   margin-left: auto;
   position: relative;
 }
@@ -344,7 +400,7 @@ input[role='switch']:before {
   height: 12px;
   border-radius: 50%;
   margin: 3px;
-  transition: 0.16s;
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 input[role='switch']:checked {
   background: var(--accent);
@@ -413,6 +469,12 @@ input[type='range']::-webkit-slider-thumb {
   width: 13px;
   border: 2px solid #ffad79;
   box-shadow: 0 0 0 2px #0c111a;
+  transition: box-shadow 0.2s;
+}
+input[type='range']::-webkit-slider-thumb:hover {
+  box-shadow:
+    0 0 0 2px #0c111a,
+    0 0 0 7px #ff844b38;
 }
 input[type='range']::-moz-range-thumb {
   pointer-events: auto;
@@ -507,8 +569,7 @@ input[type='range']:focus-visible {
   top: calc((100% - var(--foot) - var(--bar)) / 2);
   transform: translateY(-50%);
   right: var(--edge);
-  flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 .map-buttons button,
 #mobile {
@@ -521,22 +582,26 @@ input[type='range']:focus-visible {
   height: 19px;
 }
 .zoom {
-  flex-direction: column;
   border-radius: 10px;
 }
-.zoom button {
+.map-buttons .zoom button {
   width: 41px;
+  height: 41px;
 }
 .zoom button + button {
-  border-top: 1px solid var(--line);
-  border-radius: 0 0 10px 10px;
+  border-left: 1px solid var(--line);
+  border-radius: 0 10px 10px 0;
 }
 .map-buttons .compass {
   flex-direction: column;
-  height: 60px;
-  gap: 4px;
-  font: 11px var(--mono);
-  margin-bottom: 4px;
+  gap: 1px;
+  font: 10px/1 var(--mono);
+}
+.compass svg {
+  height: 20px;
+}
+#spin[aria-pressed='true'] {
+  color: var(--live);
 }
 .timeline {
   position: absolute;
@@ -553,11 +618,26 @@ input[type='range']:focus-visible {
   background: var(--accent);
   border-radius: 50%;
   color: #140f0b;
-  transition: 0.2s;
+  position: relative;
 }
 #play:hover {
   background: #ffa476;
-  transform: scale(1.06);
+  color: #140f0b;
+  scale: 1.06;
+}
+#play.playing:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  animation: swell 1.6s ease-out infinite;
+}
+@keyframes swell {
+  to {
+    transform: scale(1.55);
+    opacity: 0;
+  }
 }
 #play svg {
   fill: currentColor;
@@ -617,13 +697,13 @@ input[type='range']:focus-visible {
   width: calc(100% + 10px);
 }
 .histogram input[type='range']::-webkit-slider-thumb {
-  background: linear-gradient(90deg, #ff894d 40%, #66341e 40% 60%, #ff894d 60%);
+  background: linear-gradient(90deg, #ffa06f 40%, #66341e 40% 60%, #ffa06f 60%);
   width: 10px;
-  height: 26px;
-  border: solid #ff894d;
-  border-width: 6px 2px;
-  box-shadow: none;
-  border-radius: 3px;
+  height: 28px;
+  border: solid #ffa06f;
+  border-width: 7px 2px;
+  box-shadow: 0 0 16px #ff844b73;
+  border-radius: 4px;
 }
 .histogram input[type='range']::-moz-range-thumb {
   background: #ff894d;
@@ -677,6 +757,7 @@ footer a {
   font-size: 12px;
   z-index: 3;
   max-width: 235px;
+  color: #c4ccd8;
 }
 #month-label {
   bottom: 105%;
@@ -685,6 +766,11 @@ footer a {
 #tip b {
   display: block;
   margin-bottom: 3px;
+  color: #fff;
+  font-weight: 560;
+}
+#tip.fresh {
+  border-color: #d6ff3d80;
 }
 #inspect,
 dialog {
@@ -704,12 +790,20 @@ dialog {
 #inspect:not([hidden]),
 dialog[open],
 #locations:not([hidden]) {
-  animation: reveal 0.2s ease-out;
+  animation: reveal 0.35s var(--ease);
 }
 @keyframes reveal {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px) scale(0.985);
+  }
+}
+dialog[open]::backdrop {
+  animation: veil 0.35s ease-out;
+}
+@keyframes veil {
+  from {
+    opacity: 0;
   }
 }
 #close,
@@ -1041,20 +1135,12 @@ td:nth-child(3) {
     right: var(--edge);
     top: auto;
     bottom: calc(var(--foot) + var(--bar) + 64px);
-    flex-direction: row;
     transform: none;
-    gap: 8px;
   }
-  .zoom {
-    flex-direction: row;
-  }
-  .map-buttons button {
+  .map-buttons button,
+  .map-buttons .zoom button {
     width: 36px;
     height: 36px;
-  }
-  .zoom button + button {
-    border-left: 1px solid var(--line);
-    border-top: none;
   }
   .legend {
     bottom: calc(var(--foot) + var(--bar) + 21px);
@@ -1220,7 +1306,9 @@ td:nth-child(3) {
 }
 @media (prefers-reduced-motion: reduce) {
   *,
-  *:before {
+  *:before,
+  *:after,
+  ::backdrop {
     animation: none !important;
     transition: none !important;
   }
@@ -1324,15 +1412,49 @@ dialog.volume {
     width: min(700px, 96vw);
   }
 }
-#stage.ready #globe,
-#stage.ready #terrain {
-  animation: arrive 0.65s ease both;
+/* Panels slide in at once and the globe fades in when it is ready. globe.ts
+   measures them without transforms, so it never sees them out of place. */
+#stage canvas {
+  opacity: 0;
 }
-@keyframes arrive {
+.ready #stage canvas {
+  opacity: 1;
+  animation: veil 0.9s ease;
+}
+.toolbox,
+.side,
+.timeline,
+.map-buttons,
+.legend,
+.readout {
+  animation: enter 0.8s var(--ease) backwards;
+}
+.side {
+  --from: 28px 0;
+}
+.toolbox,
+.legend {
+  --from: -28px 0;
+}
+.timeline {
+  --from: 0 34px;
+}
+.map-buttons,
+.readout {
+  animation-delay: 0.15s;
+}
+@keyframes enter {
   from {
     opacity: 0;
-    transform: scale(0.975);
+    translate: var(--from, 0 12px);
   }
+}
+/* Views cover the globe at once. Only what they hold moves. */
+.view > * {
+  animation: enter 0.5s var(--ease);
+}
+#findings > * {
+  animation-name: veil;
 }
 #detail h2 {
   min-height: 16px;

@@ -31,7 +31,8 @@ export function showInfo(model: Model, local: Feature[], data: boolean, csv: str
     ? `
     <h2>Open data</h2><h1 id="title">Data &amp; credits</h1>
     <h3>Earthquake catalog</h3>
-    <p>${link('https://doi.org/10.5066/F7MS3QZH', 'USGS ANSS ComCat')} · ${count(model.train + model.test)} earthquakes of magnitude 4.8 or greater from January 2015 through December 2025 UTC. This snapshot may differ from later revisions. The Forecast page also asks USGS for recent earthquakes when you open it, and every five minutes while it stays open.</p>
+    <p>${link('https://doi.org/10.5066/F7MS3QZH', 'USGS ANSS ComCat')} · ${count(model.train + model.test)} earthquakes of magnitude 4.8 or greater from January 2015 through December 2025 UTC. This snapshot may differ from later revisions.</p>
+    <p>The Live card asks USGS for the past week of earthquakes, M2.5 and larger, once a minute while the page is visible. The Forecast page asks again for M5 and larger every five minutes. These are first reports, so sizes and places can change. The map filters don't apply to them. We drop their depth on arrival, because our <a href="#findings/deep">2027 test</a> scores depths that nobody here may see early.</p>
     <p>Each dot marks an epicenter. Larger dots mean higher magnitude. Color shows reported depth. About 45% have a depth of exactly 10 km, a value sometimes assigned when depth is uncertain. See ${terms}.</p>
     <div class="downloads"><a download="catalog.csv" href="${csv}">Catalog CSV ↓</a><a download href="./data/model.json">Depth model ↓</a><a download href="./data/early.json">Early surfaces ↓</a><a download href="./data/occurrence.json">First study ↓</a></div>
     <p>All other results are listed under <a href="#findings/data">Findings → Downloads</a>.</p>
@@ -48,7 +49,7 @@ export function showInfo(model: Model, local: Feature[], data: boolean, csv: str
       <li>Mantle temperature from ${link('https://doi.org/10.5281/zenodo.11516434', 'Li et al. (2025)')}, CC BY 4.0, resampled.</li>
       <li>Bedrock from ETOPO 2022, resampled.</li>
     </ul>
-    <h3>Map credits</h3><p>Terrain and seafloor relief from ${link('https://doi.org/10.25921/fd45-gt74', 'NOAA NCEI ETOPO 2022')}, resampled for display. Dashed lines show the ${link('https://doi.org/10.1029/2001GC000252', 'PB2002')} plate boundaries by Peter Bird, via Hugo Ahlenius, Nordpil and csterling, ${link('https://github.com/fraxen/tectonicplates', 'tectonicplates')} under ${link('https://opendatacommons.org/licenses/by/1-0/', 'ODC-By 1.0')}. Neither layer enters the fit.</p>
+    <h3>Map credits</h3><p>Terrain and seafloor relief from ${link('https://doi.org/10.25921/fd45-gt74', 'NOAA NCEI ETOPO 2022')}, resampled for display. The night side follows the Sun's position now. Dashed lines show the ${link('https://doi.org/10.1029/2001GC000252', 'PB2002')} plate boundaries by Peter Bird, via Hugo Ahlenius, Nordpil and csterling, ${link('https://github.com/fraxen/tectonicplates', 'tectonicplates')} under ${link('https://opendatacommons.org/licenses/by/1-0/', 'ODC-By 1.0')}. Neither layer enters the fit.</p>
     <h3>Reproduce the analysis</h3><p>Find the acquisition scripts, Rust fitter, tests and methodology in the ${link('https://github.com/takemiyamakoto/earthquakes', 'public repository')}. Code is licensed under Apache 2.0.</p>
   `
     : `

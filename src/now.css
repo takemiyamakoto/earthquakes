@@ -1,0 +1,291 @@
+/* The Live card and the right-hand column it shares with the findings. */
+.side {
+  position: absolute;
+  top: var(--edge);
+  right: var(--edge);
+  width: 290px;
+  /* Leaves room for the map buttons and coordinates below. */
+  max-height: calc(100% - var(--edge) - var(--foot) - var(--bar) - 118px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 1;
+}
+#now {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+  min-height: 210px;
+  overflow: hidden;
+}
+#now-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 16px 18px 6px;
+}
+/* Only the list gives way when space is short. */
+#now-body > :not(#now-list) {
+  flex: none;
+}
+#now-latest {
+  display: none;
+}
+#now h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #fff;
+}
+#now p {
+  margin: 0;
+}
+.beacon {
+  position: relative;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--live);
+}
+.beacon:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--live);
+  animation: beacon 2.4s ease-out infinite;
+}
+.off .beacon {
+  background: #ffc48a;
+}
+.off .beacon:before {
+  display: none;
+}
+@keyframes beacon {
+  to {
+    transform: scale(3.1);
+    opacity: 0;
+  }
+}
+#now :is(#now-status, #now-note) {
+  font-size: 12px;
+  line-height: 1.42;
+  color: var(--sub);
+}
+#now #now-status {
+  margin-top: 7px;
+}
+#now.off #now-status {
+  color: #ffc48a;
+}
+/* Without an answer there is nothing to chart. */
+#now.empty {
+  min-height: 0;
+}
+#now.empty #now-body > :not(h2, #now-status, #now-news) {
+  display: none;
+}
+#now-status button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.now-day {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: center;
+  margin: 12px 0 12px;
+}
+.now-day strong {
+  font-size: 38px;
+  font-weight: 540;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.now-day p {
+  font-size: 12px;
+  line-height: 1.42;
+}
+#now-drum {
+  display: block;
+  width: 100%;
+  height: 54px;
+  cursor: crosshair;
+  overflow: visible;
+}
+#now-drum path {
+  stroke: #d6ff3d70;
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+#now-drum .big path {
+  stroke: var(--live);
+  stroke-width: 2;
+}
+#now-drum circle {
+  fill: var(--live);
+}
+#now-drum .hour {
+  stroke: #ffffff12;
+  stroke-width: 1;
+}
+#now-drum .base {
+  stroke: #ffffff33;
+  stroke-width: 1;
+}
+#now-axis {
+  display: flex;
+  justify-content: space-between;
+  font: 11px/1.4 var(--mono);
+  color: var(--dim);
+  margin-top: 5px;
+  height: 16px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#now-list {
+  list-style: none;
+  margin: 9px -8px 0;
+  padding: 0;
+  overflow: auto;
+  min-height: 72px;
+  scrollbar-width: thin;
+  scrollbar-color: #394453 transparent;
+  mask-image: linear-gradient(#000 calc(100% - 22px), transparent);
+}
+#now-list li:last-child {
+  padding-bottom: 14px;
+}
+#now-list button {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 8px;
+  text-align: left;
+  justify-content: stretch;
+  font-size: 13px;
+  outline-offset: -2px;
+  transition: background-color 0.15s;
+}
+#now-list button:hover {
+  background: #ffffff0f;
+  color: #fff;
+}
+#now-list b {
+  font: 12px/21px var(--mono);
+  text-align: center;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--live) calc(9% + 28% * var(--size)), transparent);
+}
+#now-list span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #dfe5ed;
+}
+#now-list small {
+  font-size: 12px;
+  color: var(--sub);
+}
+#now-list .new button {
+  animation: land 2.6s var(--ease);
+}
+@keyframes land {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  18% {
+    opacity: 1;
+    transform: none;
+    background: #d6ff3d33;
+  }
+}
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#highlights {
+  flex: none;
+}
+@media (max-height: 960px) {
+  #highlights a:last-child {
+    display: none;
+  }
+}
+/* Narrow screens keep one line, which opens the rest. */
+@media (max-width: 1080px) {
+  .side {
+    width: auto;
+    align-items: flex-end;
+    max-height: calc(100% - var(--edge) - var(--foot) - var(--bar) - 122px);
+    z-index: 2;
+  }
+  #now {
+    min-height: 0;
+    flex: 0 1 auto;
+  }
+  #now.open {
+    width: 290px;
+    min-height: 0;
+  }
+  #now-latest {
+    display: flex;
+    flex: none;
+    justify-content: flex-start;
+    gap: 10px;
+    height: 41px;
+    padding: 0 13px 0 15px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  #now-latest .lucide {
+    width: 15px;
+    margin-left: auto;
+    color: var(--sub);
+    transition: rotate 0.25s var(--ease);
+  }
+  #now.open #now-latest .lucide {
+    rotate: 180deg;
+  }
+  #now-body {
+    display: none;
+    padding-top: 4px;
+  }
+  #now.open #now-body {
+    display: flex;
+    animation: reveal 0.3s var(--ease);
+  }
+  #now h2 {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .side {
+    top: 63px;
+    left: var(--edge);
+    right: auto;
+    align-items: flex-start;
+    max-height: calc(100% - 63px - var(--foot) - var(--bar) - 16px);
+  }
+  #now-latest {
+    height: 34px;
+    font-size: 12px;
+    padding: 0 10px 0 12px;
+  }
+  #now.open {
+    width: min(300px, calc(100vw - 2 * var(--edge)));
+    background: #101621f7;
+  }
+  #study:not([hidden]) ~ .side {
+    display: none;
+  }
+}

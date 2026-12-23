@@ -24,12 +24,15 @@ import {
   RadioTower,
   Waves,
   Activity,
+  Rotate3d,
+  SunMoon,
 } from 'lucide'
 import csvUrl from '../data/catalog.csv?url'
 import recentUrl from '../data/confirm-2026.csv?url'
 import {
   parseCatalog,
   prepare,
+  rad,
   route,
   xyz,
   type Quake,
@@ -43,11 +46,15 @@ import './research.css'
 import './lab.css'
 // Loaded early because the globe measures the forecast panel on phones.
 import './live.css'
+import './now.css'
 import { volume } from './volume.ts'
 import { filters } from './filters.ts'
 import { showInfo, showEvent, showSection } from './sections.ts'
 import { fill, fills, slabContours, stations, type Fill, type Overlay } from './overlays.ts'
 import type { Scene } from './live.ts'
+import type { Live } from './pulses.ts'
+import { card } from './now.ts'
+import { watch } from './realtime.ts'
 
 createIcons({
   icons: {
@@ -74,6 +81,8 @@ createIcons({
     RadioTower,
     Waves,
     Activity,
+    Rotate3d,
+    SunMoon,
   },
 })
 // Views other than the globe load their code and data on first visit.
@@ -107,6 +116,15 @@ const regions: [string, number, number, number][] = [
   ['Mediterranean', 38, 23, 2.8],
   ['Mid-Atlantic Ridge', 11, -35, 1.65],
 ]
+/** Slide the underline to the current tab. */
+function indicate() {
+  const nav = document.querySelector('nav')!
+  const tab = nav.querySelector<HTMLElement>('[aria-current]')
+  if (!tab) return
+  nav.style.setProperty('--at', tab.offsetLeft + 'px')
+  nav.style.setProperty('--wide', String(tab.offsetWidth))
+}
+new ResizeObserver(indicate).observe(document.querySelector('nav')!)
 const checked = (key: string) => $<HTMLInputElement>(key).checked
 async function main() {
   const [csv, model, early, study]: [
@@ -126,11 +144,13 @@ async function main() {
   if (events.length !== model.train + model.test)
     throw new Error('Inconsistent catalog and fitted model')
   const layers: MapLayers = { events: [], plates: true, features: [], bend: false, intersections: false }
-  const globe = await makeGlobe(layers, select)
+  const globe = await makeGlobe(layers, events, select)
   $('loading').hidden = true
-  $('stage').classList.add('ready')
+  document.body.classList.add('ready')
+  $('daylight-row').hidden = !globe.gpu
   let filtered = events
   let filling = 0
+  let recent: Live[] = []
   let level = 2,
     focus: XYZ | undefined
   // While the forecast is open it owns the globe's layers.
@@ -148,13 +168,15 @@ async function main() {
   }
   function sync() {
     if (scene) {
-      Object.assign(layers, { events: [], features: [], bend: false, intersections: false, glass: false, plates: true, selected: undefined })
+      Object.assign(layers, { events: [], features: [], bend: false, intersections: false, glass: false, plates: true, live: undefined, daylight: false, selected: undefined })
       Object.assign(layers, scene)
       globe.draw()
       return
     }
     layers.plates = checked('plates')
     layers.events = checked('quakes') ? filtered : []
+    layers.live = checked('live-quakes') ? recent : []
+    layers.daylight = checked('daylight')
     layers.bend = checked('features')
     layers.intersections = checked('intersections')
     layers.features = layers.bend || layers.intersections ? levels[level] : []
@@ -193,11 +215,11 @@ async function main() {
   }
   $('stations').onchange = () => mark('stations', stations)
   $('slab-lines').onchange = () => mark('slab-lines', slabContours)
-  $('glass-earth').onchange = $('fill').onchange = () => sync()
+  $('glass-earth').onchange = $('fill').onchange = $('live-quakes').onchange = $('daylight').onchange = () => sync()
   function detail() {
     const target = layers.selected
     panel.hidden = !target
-    $('highlights').hidden = Boolean(target)
+    document.querySelector<HTMLElement>('.side')!.hidden = Boolean(target)
     if (!target) return
     if ('plane' in target) {
       const run = levels === models[1] ? study : levels === models[2] ? study.sensitivity : undefined
@@ -221,6 +243,7 @@ async function main() {
     layers.selected = item
     if (item) {
       pause()
+      today.close()
       mobile(false)
       locations(false)
       if ('plane' in item && !checked('features') && !checked('intersections')) {
@@ -297,6 +320,24 @@ async function main() {
     detail()
     sync()
   })
+  const today = card(
+    (e) => {
+      if (!checked('live-quakes')) $('live-quakes').click()
+      today.close()
+      const [x, y, z] = e.point
+      globe.spin(false)
+      globe.go({ lat: Math.asin(z) / rad, lon: Math.atan2(y, x) / rad, zoom: Math.max(2.4, globe.view.zoom) })
+      globe.ping(e)
+    },
+    () => ask(),
+  )
+  const ask = watch((news) => {
+    recent = news.list
+    today.update(news)
+    if (scene) return
+    sync()
+    if (checked('live-quakes')) news.added.forEach(globe.ping)
+  })
   $('mobile').onclick = () => {
     locations(false)
     mobile(!$('controls').classList.contains('open'))
@@ -312,6 +353,7 @@ async function main() {
     select()
     mobile(false)
     locations(false)
+    if (index) globe.spin(false)
     globe.go({ lat, lon, zoom })
   }
   regions.forEach(([name], i) => {
@@ -325,6 +367,7 @@ async function main() {
     const target = e.target as Element
     if (!target.closest('.location')) locations(false)
     if (!target.closest('.toolbox')) mobile(false)
+    if (!target.closest('.side')) today.close()
     if (target === modal) {
       const rect = modal.getBoundingClientRect()
       if (
@@ -340,6 +383,7 @@ async function main() {
     if (e.key !== 'Escape' || modal.open) return
     if (!$('locations').hidden) locations(false)
     else if ($('controls').classList.contains('open')) mobile(false)
+    else if ($('now').classList.contains('open')) today.close()
     else select()
   }
   $('close').onclick = () => select()
@@ -408,6 +452,9 @@ async function main() {
     if (active) $('home').removeAttribute('aria-current')
     else $('home').setAttribute('aria-current', 'page')
     if (active !== 'live') release()
+    // Other views cover the globe, so it can stop drawing.
+    globe.rest(Boolean(active) && active !== 'live')
+    indicate()
     if (!active) {
       if (location.hash === '#tonga') $('example').click()
       if (location.hash === '#kamchatka') showMap(false, true)
@@ -421,6 +468,7 @@ async function main() {
     try {
       if (active === 'live') {
         select()
+        globe.spin(false)
         document.body.classList.add('live')
         globe.resize()
         scene ??= { marks: [] }
@@ -473,6 +521,7 @@ async function main() {
     }
   }
   window.addEventListener('hashchange', visit)
+  if (!location.hash) globe.arrive()
   visit()
 }
 main().catch((e) => {
