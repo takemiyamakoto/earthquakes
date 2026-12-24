@@ -13,6 +13,7 @@
   color-scheme: dark;
   --bg: #05080e;
   --live: #d6ff3d;
+  --alert: #ff5d57;
   --glass: rgb(13 18 27 / 0.7);
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --line: #ffffff1a;
@@ -121,6 +122,51 @@ header {
   position: relative;
   z-index: 5;
 }
+/* The mark is a seismogram, so it moves when the ground does. */
+.brand path {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.ready .brand path {
+  animation: quake 1.5s var(--ease);
+}
+.shaken .brand path {
+  animation: shake 2.6s ease-out;
+}
+.brand path:nth-child(3n + 1) {
+  animation-delay: 0.08s !important;
+}
+.brand path:nth-child(3n + 2) {
+  animation-delay: 0.16s !important;
+}
+@keyframes quake {
+  0% {
+    transform: scaleY(0.1);
+  }
+  40% {
+    transform: scaleY(1.35);
+  }
+  65% {
+    transform: scaleY(0.8);
+  }
+}
+@keyframes shake {
+  8%,
+  26%,
+  44%,
+  62% {
+    transform: scaleY(0.35);
+  }
+  17%,
+  35%,
+  53% {
+    transform: scaleY(1.45);
+    stroke: var(--live);
+  }
+  80% {
+    transform: scaleY(1.12);
+  }
+}
 .brand {
   font-size: 22px;
   letter-spacing: -0.8px;
@@ -192,8 +238,20 @@ main {
 #stage #globe {
   pointer-events: auto;
 }
-#terrain {
+#terrain,
+#dots {
   transition: opacity 0.4s;
+}
+/* A replay is about the past week, so eleven years of dots step back. */
+.ready.replaying #stage #dots {
+  opacity: 0.08;
+}
+.timeline,
+.legend {
+  transition: opacity 0.4s;
+}
+.replaying :is(.timeline, .legend) {
+  opacity: 0.35;
 }
 /* Keeps the footer legible when a close view fills the screen. */
 #stage:after {
@@ -771,6 +829,9 @@ footer a {
 }
 #tip.fresh {
   border-color: #d6ff3d80;
+}
+#tip.spot {
+  border-color: #ff5d57a0;
 }
 #inspect,
 dialog {

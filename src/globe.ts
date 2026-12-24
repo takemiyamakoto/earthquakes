@@ -1,7 +1,8 @@
 import { crossings, seamColor, sheetColors, supportXY } from './manifolds.ts'
 import { Earth, loadTerrain, type View, type Scene } from './earth.ts'
 import type { Overlay } from './overlays.ts'
-import { core, liveColor, Pulses, type Live } from './pulses.ts'
+import { beam, core, liveColor, Pulses, type Live } from './pulses.ts'
+import { alertColor, zoneRadius, type Raised, type Sparks } from './signals.ts'
 import { ago } from './realtime.ts'
 import { dots, sky } from './sphere.ts'
 import { sunlight } from './sun.ts'
@@ -38,6 +39,12 @@ export interface Layers {
   live?: Live[]
   /** Shade the half of Earth where it is night now. */
   daylight?: boolean
+  /** Places where the forecast stands out, with the picked one by cell. */
+  raised?: Raised[]
+  picked?: number
+  raisedColor?: string
+  /** Random draws from the forecast. */
+  sparks?: Sparks
 }
 type Hit = { x: number; y: number; item: Quake | Feature }
 const tau = 2 * Math.PI
@@ -74,7 +81,7 @@ const names: [string, number, number][] = [
   ['ANTARCTICA', -80, 30],
 ]
 
-export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Feature | Quake) => void) {
+export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Feature | Quake) => void, choose: (v: Raised) => void) {
   const canvas = $<HTMLCanvasElement>('globe')
   let terrain = $<HTMLCanvasElement>('terrain')
   const stars = $<HTMLCanvasElement>('stars')
@@ -126,12 +133,17 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
   let axes: [XYZ, XYZ, XYZ] = [xyz(0, 90), xyz(90, 0), xyz(0, 0)]
   const dotScale = () => clamp(Math.sqrt(view.r / 400), 0.85, 2.65)
   let day = 0
+  // Plate boundaries draw themselves once, as the globe arrives.
+  let drawn = 1
+  // A replay moves this clock through the past week. Everything live reads it.
+  let replay: { from: number; to: number; start: number; time: number; step: (clock: number) => void; done: () => void } | undefined
+  let clock = Date.now()
   function paint(moving = false) {
     const { x, y, width, height, lat, lon } = view
     view.r = baseRadius * view.zoom
     const r = view.r
     const heat = layers.bend ? layers.features : undefined
-    if (gpu) gpu.sky.draw(view, dpr, sunlight(Date.now()), day, heat)
+    if (gpu) gpu.sky.draw(view, dpr, sunlight(calm.matches ? Date.now() : clock), day, heat)
     else {
       earth.setCurvature(heat)
       earth.draw(terrain.getContext('2d')!, view, moving, dpr)
@@ -172,7 +184,8 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     low.stroke()
     if (layers.plates) {
       low.beginPath()
-      lines.forEach(line)
+      if (drawn === 1) lines.forEach(line)
+      else for (const points of lines) line(points.slice(0, Math.ceil(points.length * drawn)))
       low.lineWidth = 1.05
       low.strokeStyle = '#65dcedb8'
       low.setLineDash([4, 3])
@@ -303,13 +316,17 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     const below = mobile && document.body.classList.contains('live') ? '#live' : '.timeline'
     const free = edge(document.querySelector<HTMLElement>(below)!, 'offsetTop')
     const left = mobile ? 0 : edge($('controls'), 'offsetLeft') + $('controls').offsetWidth
-    const gap = mobile ? 0 : Math.min((width - left) * 0.19, 145)
+    // Center between the columns where both are open.
+    const gap = mobile ? 0 : width > 1080 ? 286 : Math.min((width - left) * 0.19, 145)
     const top = mobile ? 62 : 0
     baseRadius = Math.max(
       60,
-      Math.min((free - top) * 0.465, (width - left - gap) * (mobile ? 0.474 : 0.48)),
+      Math.min((free - top) * (mobile ? 0.465 : 0.43), (width - left - gap) * (mobile ? 0.474 : 0.445)),
     )
     Object.assign(view, { width, height, x: (width + left - gap) / 2, y: (free + top) / 2 })
+    // The dial needs space around the globe, which phones don't have.
+    pulses.right = width > 1080 ? width - 290 - $('controls').parentElement!.parentElement!.offsetLeft : width
+    pulses.room = mobile ? 0 : Math.min((free - top) / 2 - baseRadius - 6, 46)
     dpr = Math.min(window.devicePixelRatio, 2)
     for (const layer of [canvas, terrain, stars, under, over, $<HTMLCanvasElement>('dots')]) {
       layer.width = width * dpr
@@ -377,6 +394,18 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
       }
       if (turning()) view.lon = wrap(view.lon - 0.0024 * dt)
     }
+    if (drawn < 1) {
+      drawn = Math.min(1, drawn + dt / 2100)
+      dirty = true
+    }
+    clock = Date.now()
+    if (replay) {
+      const t = clamp((now - replay.start) / replay.time, 0, 1)
+      clock = replay.from + (replay.to - replay.from) * t
+      replay.step(clock)
+      dirty = true
+      if (t === 1) finish()
+    }
     const want = layers.daylight && gpu ? 1 : 0
     if (day !== want) {
       day = calm.matches ? want : clamp(day + (Math.sign(want - day) * dt) / 500, 0, 1)
@@ -398,22 +427,35 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     }
     const flaring = Boolean(gpu?.dots.busy())
     if (moved || dirty) {
-      paint(moved)
+      const busy = moved || Boolean(replay)
+      paint(busy)
       dirty = false
       // A still frame has full detail and can be pointed at.
-      if (!moved) settled = true
+      settled = !busy
     } else if (!settled && now - movedAt > 120) {
       paint()
       settled = true
     } else if (flaring) gpu!.dots.draw(view, dpr, dotScale(), Boolean(layers.glass))
     pulses.live = layers.live ?? []
-    const beating = pulses.active(now, Date.now(), calm.matches)
+    pulses.raised = layers.raised ?? []
+    pulses.picked = layers.picked ?? -1
+    pulses.raisedColor = layers.raisedColor ?? alertColor
+    pulses.sparks = layers.sparks
+    pulses.replaying = Boolean(replay)
+    const beating = pulses.active(now, clock, calm.matches)
     // Pulses are slow, so half the frames are enough while the globe rests.
     if (moved || now - beat > 30) {
       beat = now
-      pulses.draw(over.getContext('2d')!, view, axes, dotScale(), now, Date.now(), calm.matches)
+      pulses.draw(over.getContext('2d')!, view, axes, dotScale(), now, clock, calm.matches)
     }
-    if (moved || !settled || flaring || beating || turning() || dragging) wake()
+    if (moved || !settled || flaring || beating || replay || turning() || dragging) wake()
+  }
+  function finish() {
+    const { done } = replay!
+    replay = undefined
+    clock = Date.now()
+    dirty = true
+    done()
   }
   function wake() {
     if (!loop && !asleep) loop = requestAnimationFrame(tick)
@@ -520,11 +562,19 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
   function recent(x: number, y: number) {
     let best: Live | undefined
     for (const e of layers.live ?? []) {
-      if (dot(e.point, axes[2]) < 0.02 || (best && best.mag > e.mag)) continue
-      const d = Math.hypot(view.x + dot(e.point, axes[0]) * view.r - x, view.y - dot(e.point, axes[1]) * view.r - y)
+      if (dot(e.point, axes[2]) < 0.02 || e.time > clock || (best && best.mag > e.mag)) continue
+      const [u, w] = [dot(e.point, axes[0]) * view.r, dot(e.point, axes[1]) * view.r]
+      // The tip of a beam counts as the earthquake too.
+      const d = Math.min(...[0, beam(e.mag)].map((h) => Math.hypot(view.x + u * (1 + h) - x, view.y - w * (1 + h) - y)))
       if (d < Math.max(7, core(e.mag, dotScale()) + 3)) best = e
     }
     return best
+  }
+  /** The raised place under the pointer, unless an earthquake is closer. */
+  function place(x: number, y: number) {
+    if (replay) return
+    const size = zoneRadius(view.r) + 4
+    return layers.raised?.find((e) => dot(e.point, axes[2]) > 0.06 && Math.hypot(view.x + dot(e.point, axes[0]) * view.r - x, view.y - dot(e.point, axes[1]) * view.r - y) < size)
   }
   function hit(x: number, y: number) {
     let min = 100,
@@ -560,18 +610,22 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
       if (dragging || e.pointerType !== 'mouse') return
       hovering = true
       const fresh = recent(e.offsetX, e.offsetY)
-      const target = fresh ?? hit(e.offsetX, e.offsetY)
+      const spot = fresh ? undefined : place(e.offsetX, e.offsetY)
+      const target = fresh ?? spot ?? hit(e.offsetX, e.offsetY)
       canvas.style.cursor = target ? 'pointer' : 'grab'
       tooltip.hidden = !target
       if (!target) return
       const [title, about] = fresh
-        ? [`M${fresh.mag.toFixed(1)} · ${ago(Date.now() - fresh.time)}`, fresh.place]
+        ? [`M${fresh.mag.toFixed(1)} · ${ago(clock - fresh.time)}`, fresh.place]
+        : spot
+          ? [spot.name, `${spot.chance} chance of ${spot.size}`]
         : 'plane' in target
           ? [`Group ${target.id}`, (target.surface.sheets.length === 2 ? '2 sheets' : '1 sheet') + (crossings(target).length ? ' · intersection' : '')]
           : 'depth' in target
             ? [`M${target.mag.toFixed(1)} · ${target.depth} km deep`, `${target.place} · ${target.time.slice(0, 10)}`]
             : ['', '']
       tooltip.classList.toggle('fresh', Boolean(fresh))
+      tooltip.classList.toggle('spot', Boolean(spot))
       const head = document.createElement('b')
       head.textContent = title
       tooltip.replaceChildren(head, about)
@@ -612,7 +666,9 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     wake()
     if (e.type !== 'pointerup' || moved >= 3) return
     const fresh = recent(e.offsetX, e.offsetY)
+    const spot = fresh ? undefined : place(e.offsetX, e.offsetY)
     if (fresh) ping(fresh)
+    else if (spot) choose(spot)
     else select(hit(e.offsetX, e.offsetY))
   }
   canvas.onpointerup = canvas.onpointercancel = end
@@ -621,15 +677,26 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     hovering = false
     wake()
   }
-  /** Draw the eye to a recent earthquake. */
+  /** Draw the eye to a recent earthquake. Larger ones send waves around Earth. */
   function ping(e: Live) {
-    pulses.ripple(e.point, liveColor, 58, `M${e.mag.toFixed(1)} · ${ago(Date.now() - e.time)}`)
+    pulses.ripple(e.point, liveColor, 58, `M${e.mag.toFixed(1)} · ${replay ? e.place : ago(clock - e.time)}`)
+    if (e.mag >= 4.5 && !replay) pulses.wave(e.point)
     wake()
+  }
+  /** Play recent days back. Returns a way to stop early. */
+  function play(from: number, to: number, time: number, step: (clock: number) => void, done: () => void) {
+    replay = { from, to, start: performance.now(), time, step, done }
+    wake()
+    return () => {
+      if (replay?.done === done) finish()
+      wake()
+    }
   }
   /** Arrive from farther out the first time the globe is seen. */
   function arrive() {
     if (!gpu || calm.matches) return
     Object.assign(view, { lon: wrap(initial.lon + 95), lat: 24, zoom: 0.62 })
+    drawn = 0
     go(initial, 2300)
     spin(true)
   }
@@ -639,5 +706,5 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     dirty = true
     wake()
   }
-  return { view, go, zoom, draw, resize, ping, spin, arrive, rest, gpu: Boolean(gpu) }
+  return { view, go, zoom, draw, resize, ping, play, spin, arrive, rest, gpu: Boolean(gpu) }
 }

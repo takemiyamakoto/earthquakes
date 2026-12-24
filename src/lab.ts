@@ -2,6 +2,7 @@
 // in one rotatable volume. Horizontal distances use an azimuthal equidistant
 // projection about the region center, and depth is measured from sea level.
 import './lab.css'
+import { calm } from './motion.ts'
 import { band, clamp, colors, count, frame, rad, type Feature, type Quake, type XYZ } from './catalog.ts'
 import { ramp } from './curvature-map.ts'
 import { orbit, project, Renderer, type Camera, type Dots, type Limits, type Mesh } from './gl.ts'
@@ -214,7 +215,26 @@ export async function lab(host: HTMLElement, events: Quake[], first: Feature[], 
   let matrix: number[] = []
   let queue = 0,
     timer = 0
-  const redraw = () => (queue ||= requestAnimationFrame(() => ((queue = 0), draw())))
+  const redraw = () =>
+    (queue ||= requestAnimationFrame((now) => {
+      queue = 0
+      if (flight) {
+        const { from, start } = flight
+        const t = clamp((now - start) / 1500, 0, 1),
+          k = 1 - (1 - t) ** 3
+        const to = { yaw: region.yaw, tilt: 0.42, zoom: 1.3 }
+        camera = { yaw: from.yaw + (to.yaw - from.yaw) * k, tilt: from.tilt + (to.tilt - from.tilt) * k, zoom: from.zoom + (to.zoom - from.zoom) * k }
+        if (t === 1) flight = undefined
+        else redraw()
+      }
+      draw()
+    }))
+  // The camera swings into a region's opening view. Any touch takes over.
+  let flight: { from: Camera; start: number } | undefined
+  function glide(from: Camera) {
+    flight = { from: { ...from }, start: calm.matches ? -1e9 : performance.now() }
+    redraw()
+  }
 
   function limits(): Limits {
     const r = region.radius
@@ -468,7 +488,7 @@ export async function lab(host: HTMLElement, events: Quake[], first: Feature[], 
     if (old.region !== state.region || !shown.length) {
       region = regions[state.region]
       cutAngle = Math.PI - region.yaw
-      camera = { yaw: region.yaw, tilt: 0.42, zoom: 1.3 }
+      glide({ yaw: region.yaw - 1.1, tilt: 1.05, zoom: 0.8 })
       el('lab-name').textContent = region.name
       el('lab-look').textContent = region.look
       floor()
@@ -507,7 +527,7 @@ export async function lab(host: HTMLElement, events: Quake[], first: Feature[], 
   slide('lab-months', (months) => (play(false), { months }))
   el('lab-play').onclick = () => play(!timer)
   el('lab-home').onclick = () => {
-    camera = { yaw: region.yaw, tilt: 0.42, zoom: 1.3 }
+    glide(camera)
     apply(defaults(state.region))
   }
   el('lab-share').onclick = async () => {
@@ -522,11 +542,13 @@ export async function lab(host: HTMLElement, events: Quake[], first: Feature[], 
   }
 
   const turn = (dx: number, dy: number) => {
+    flight = undefined
     camera.yaw += dx
     camera.tilt = clamp(camera.tilt + dy, 0, Math.PI / 2)
     redraw()
   }
   const zoom = (k: number) => {
+    flight = undefined
     camera.zoom = clamp(camera.zoom * k, 0.6, 8)
     redraw()
   }
@@ -539,6 +561,7 @@ export async function lab(host: HTMLElement, events: Quake[], first: Feature[], 
   canvas.onpointerdown = (e) => {
     canvas.setPointerCapture(e.pointerId)
     pointers.set(e.pointerId, e)
+    flight = undefined
     tip.hidden = true
   }
   canvas.onpointerup = canvas.onpointercancel = (e) => pointers.delete(e.pointerId)

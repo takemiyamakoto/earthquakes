@@ -133,6 +133,17 @@ arrival, because the [2027 test](methods.md#the-2027-protocol) scores depths tha
 nobody here should see early. If USGS does not answer, the page
 says so and shows the date of the forecast it falls back on.
 
+The calculation runs in a [worker](../src/ahead.worker.ts), so the page keeps moving
+meanwhile. The Explorer uses the same one. It marks up to five of the page's 24-hour
+circles where at least 1.5 times as many M5+ events are expected as in the quiet part of
+the forecast, in order of how many extra events that means. We picked 1.5 to keep the
+list short, and have not tested it as an alarm. A raised chance is often still small,
+such as 7%, up from 1.8% when quiet. The Explorer marks nothing when USGS does not
+answer.
+
+Flickers on the Forecast globe are random draws from the forecast. They show how
+chances are spread and are not predictions of single earthquakes.
+
 ### From counts to chances
 
 Ten expected aftershocks are not ten separate chances to see one, because they come in

@@ -25,17 +25,65 @@
   padding: 16px 18px 6px;
 }
 /* Only the list gives way when space is short. */
-#now-body > :not(#now-list) {
+#now-body > :not(#now-list, #now-odds) {
   flex: none;
 }
 #now-latest {
   display: none;
+}
+.now-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 #now h2 {
   display: flex;
   align-items: center;
   gap: 9px;
   color: #fff;
+}
+#replay,
+#tour {
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px 0 8px;
+  border: 1px solid #ffffff24;
+  border-radius: 13px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #e6ebf2;
+}
+#replay svg,
+#tour svg {
+  width: 14px;
+  height: 14px;
+}
+#replay svg {
+  color: var(--live);
+}
+#replay:hover svg {
+  animation: turn-back 0.7s var(--ease);
+}
+@keyframes turn-back {
+  to {
+    rotate: -360deg;
+  }
+}
+#replay:hover,
+#replay[aria-pressed='true'] {
+  color: #fff;
+  border-color: #d6ff3d99;
+  background: #d6ff3d1a;
+}
+#tour svg {
+  color: var(--alert);
+}
+#tour:hover,
+#tour[aria-pressed='true'] {
+  color: #fff;
+  border-color: #ff5d57b0;
+  background: #ff5d5724;
 }
 #now p {
   margin: 0;
@@ -68,12 +116,10 @@
     opacity: 0;
   }
 }
-#now :is(#now-status, #now-note) {
+#now #now-status {
   font-size: 12px;
   line-height: 1.42;
   color: var(--sub);
-}
-#now #now-status {
   margin-top: 7px;
 }
 #now.off #now-status {
@@ -116,16 +162,28 @@
   overflow: visible;
 }
 #now-drum path {
-  stroke: #d6ff3d70;
-  stroke-width: 1.4;
+  stroke: #d6ff3d4d;
+  stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
 #now-drum .big path {
-  stroke: var(--live);
-  stroke-width: 2;
+  stroke: #d6ff3dd9;
+  stroke-width: 1.6;
 }
 #now-drum circle {
   fill: var(--live);
+}
+#now-drum circle {
+  stroke: #0d121b;
+}
+#now-drum .cursor {
+  stroke: #fff;
+  stroke-width: 1.6;
+  filter: drop-shadow(0 0 4px var(--live));
+}
+/* During a replay, marks wait for the cursor. --x and --at run from 0 to 1. */
+#now-drum.replaying g {
+  opacity: clamp(0.16, (var(--at) - var(--x)) * 999, 1);
 }
 #now-drum .hour {
   stroke: #ffffff12;
@@ -145,6 +203,292 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+#now-tabs {
+  margin-top: 10px;
+}
+#now-odds {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+#now #odds-note {
+  font-size: 12px;
+  line-height: 1.42;
+  color: var(--sub);
+  margin-top: 10px;
+}
+#odds-care {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0 7px;
+  border-top: 1px solid var(--line);
+}
+#now #odds-care p {
+  font-size: 12px;
+  line-height: 1.4;
+}
+#odds-care b {
+  display: block;
+  color: #fff;
+  font-weight: 550;
+}
+#now-odds > :not(#odds-list) {
+  flex: none;
+}
+#odds-list,
+.live-spots,
+.live-recent {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#odds-list {
+  margin: 6px -8px 0;
+  overflow: auto;
+  min-height: 92px;
+  scrollbar-width: thin;
+  scrollbar-color: #394453 transparent;
+}
+/* One row design for listed places, on the Explorer and the Forecast page. */
+:is(#odds-list, .live-spots) button {
+  display: grid;
+  grid-template-columns: 21px 1fr auto;
+  gap: 5px 8px;
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  text-align: left;
+  align-items: center;
+  justify-content: stretch;
+  outline-offset: -2px;
+}
+:is(#odds-list, .live-spots) button:hover {
+  background: #ffffff0a;
+  color: inherit;
+}
+:is(#odds-list, .live-spots) button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--spot) 15%, transparent);
+  color: inherit;
+}
+:is(#odds-list, .live-spots) i {
+  font: 600 11px Geist;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--spot);
+  border-radius: 50%;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+:is(#odds-list, .live-spots) button[aria-pressed='true'] i {
+  background: var(--spot);
+  color: #140a08;
+}
+:is(#odds-list, .live-spots) b {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:is(#odds-list, .live-spots) strong {
+  font: 14px var(--mono);
+}
+/* The bar is the chance now, and the notch its quiet level. */
+.bar {
+  position: relative;
+  grid-column: 2 / -1;
+  height: 4px;
+  border-radius: 2px;
+  background: #ffffff14;
+}
+.bar:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--spot) 55%, #000), var(--spot));
+  transform: scaleX(var(--p));
+  transform-origin: left;
+}
+.bar:after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: calc(100% * var(--q));
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: #fff;
+  box-shadow: 0 0 0 1.5px #0d121b;
+}
+:is(#odds-list, .live-spots) small {
+  grid-column: 2 / -1;
+  font-size: 12px;
+  color: var(--sub);
+}
+/* What was recorded there opens with the row. */
+:is(#odds-list, .live-spots) .about {
+  color: #dfe5ed;
+  height: 0;
+  margin-top: -5px;
+  overflow: hidden;
+  opacity: 0;
+  interpolate-size: allow-keywords;
+  transition:
+    height 0.35s var(--ease),
+    margin 0.35s var(--ease),
+    opacity 0.25s;
+}
+:is(#odds-list, .live-spots) button[aria-pressed='true'] .about {
+  height: auto;
+  margin-top: 0;
+  opacity: 1;
+}
+#odds-list {
+  --spot: var(--alert);
+}
+#odds-list li {
+  animation: enter 0.5s var(--ease) backwards;
+}
+#odds-list .bar:before {
+  animation: grow 0.9s var(--ease) backwards;
+}
+:is(#odds-list, .live-spots.grow) li:nth-child(2) {
+  animation-delay: 0.05s;
+}
+:is(#odds-list, .live-spots.grow) li:nth-child(3) {
+  animation-delay: 0.1s;
+}
+:is(#odds-list, .live-spots.grow) li:nth-child(n + 4) {
+  animation-delay: 0.15s;
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+/* The odds are for now, so they step back while the past plays. */
+#now-odds {
+  transition: opacity 0.4s;
+}
+.replaying #now-odds {
+  opacity: 0.35;
+}
+/* A light runs around the card when something new arrives. */
+@property --spin {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+#now:before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--spin), transparent 62%, var(--live) 96%, transparent);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0;
+  pointer-events: none;
+}
+#now {
+  position: relative;
+}
+#now.jolt:before {
+  animation: lap 2.2s ease-in-out 2;
+}
+@keyframes lap {
+  0% {
+    --spin: 0deg;
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    --spin: 360deg;
+    opacity: 0;
+  }
+}
+#flash {
+  position: absolute;
+  top: 18px;
+  left: calc((100% + var(--edge) + var(--tool) - 290px - var(--edge)) / 2);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(460px, calc(100vw - 2 * var(--edge)));
+  padding: 9px 8px 9px 16px;
+  border-radius: 12px;
+  border-color: #d6ff3d66;
+  background: #10160ef2;
+  z-index: 3;
+  animation: drop 0.6s var(--ease);
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -130%);
+  }
+}
+#flash span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#flash b {
+  font-weight: 600;
+  color: var(--live);
+}
+#flash button {
+  flex: none;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 8px;
+  background: var(--live);
+  color: #11160a;
+  font-size: 13px;
+  font-weight: 550;
+}
+#flash button:last-child {
+  padding: 0 6px;
+  background: none;
+  color: var(--sub);
+}
+#highlights .dots {
+  display: flex;
+  gap: 2px;
+  position: absolute;
+  top: 9px;
+  right: 12px;
+}
+.dots button {
+  width: 18px;
+  height: 20px;
+}
+.dots button:before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: #ffffff38;
+  transition:
+    width 0.35s var(--ease),
+    background-color 0.35s;
+}
+.dots button[aria-pressed='true']:before {
+  width: 14px;
+  background: var(--accent);
 }
 #now-list {
   list-style: none;
@@ -214,12 +558,44 @@
   clip-path: inset(50%);
 }
 #highlights {
+  position: relative;
   flex: none;
 }
 @media (max-height: 960px) {
-  #highlights a:last-child {
+  #highlights {
     display: none;
   }
+}
+/* On short screens the week strip shrinks, so that a listed place and the
+ * caveat below it always fit. */
+@media (max-height: 780px) {
+  #now-drum {
+    height: 34px;
+  }
+  #now-axis {
+    display: none;
+  }
+  .now-day {
+    margin: 8px 0;
+  }
+  #odds-list {
+    min-height: 66px;
+  }
+}
+@media (max-height: 690px) {
+  #now-drum {
+    display: none;
+  }
+}
+@media (max-height: 620px) {
+  .now-day {
+    display: none;
+  }
+}
+#highlights a {
+  border: 0;
+  min-height: 46px;
+  animation: enter 0.5s var(--ease);
 }
 /* Narrow screens keep one line, which opens the rest. */
 @media (max-width: 1080px) {
@@ -267,6 +643,9 @@
   #now h2 {
     display: none;
   }
+  #flash {
+    left: 50%;
+  }
 }
 @media (max-width: 760px) {
   .side {
@@ -287,5 +666,9 @@
   }
   #study:not([hidden]) ~ .side {
     display: none;
+  }
+  #flash {
+    top: 10px;
+    width: calc(100vw - 2 * var(--edge));
   }
 }

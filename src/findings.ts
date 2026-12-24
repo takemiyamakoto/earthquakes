@@ -4,6 +4,7 @@ import './findings.css'
 import { count, type Model } from './catalog.ts'
 import { get } from './overlays.ts'
 import { ink, intervals, plain, plot, readouts, signed, type Row } from './charts.ts'
+import { appear } from './motion.ts'
 import type { Study } from './results.ts'
 import type { Polar } from './antarctica.ts'
 import type { Structures } from './lab.ts'
@@ -143,6 +144,7 @@ export async function findings(host: HTMLElement, model: Model, study: Study) {
   const text = await import('./story.ts')
   host.innerHTML = text.story({ model, study, depths, places, sequences, built, synthetic, observation, diagnosis, polar, confirmation, forecast, outlook, replay })
   readouts(host)
+  appear(host, '.story section > *, .verdicts tbody tr')
   return { stop: () => {} }
 }
 export type Everything = { model: Model; study: Study; depths: Depths; places: Places; sequences: Sequences; built: Built; synthetic: Synthetic; observation: Observation; diagnosis: Diagnosis; polar: Polar; confirmation: Confirmation; forecast: DepthForecast; outlook: OutlookStudy; replay: Replay }

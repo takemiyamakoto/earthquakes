@@ -79,6 +79,11 @@ a unique fault surface, hazard or future event times.
 - `src/realtime.ts` asks the USGS summary feed for the past week once a minute.
   `now.ts` shows it in the Live card and `pulses.ts` on the globe. The Explorer must
   work without an answer, and the card must say when USGS does not give one.
+- `src/signals.ts` draws the globe's other moving marks: places with raised odds, surface
+  waves at 3.8 km/s, random draws from the forecast and the 24-hour dial. Each stands for
+  something measured or computed, so don't add motion there for decoration. Green means
+  recorded, red and orange mean odds. Labels never cover each other. `motion.ts` holds the
+  interface's small animations and `calm`, which says whether the reader prefers less.
 - `research/next/` is a fourth Rust workspace, for experiments that try to beat the
   live forecast. It reads atlas and outlook modules by path and must never edit them.
   `next dev <days>` scores ideas on 2000-2013. `next final <days>` scores the chosen
@@ -133,7 +138,11 @@ a unique fault surface, hazard or future event times.
 - `src/live.ts` is the `#live` view. `feed.ts` asks USGS for recent earthquakes
   and discards their depth, and `outlook.ts` mirrors the Rust forecast. Keep the
   two in step. This is the only view that needs the network, and it must say so
-  when USGS does not answer. Always show chances with their caveat.
+  when USGS does not answer. Always show chances with their caveat, on short screens too.
+- `src/source.ts` runs that forecast in `ahead.worker.ts` for both the `#live` view and the
+  Explorer's Live card, so that they name the same places. `ahead.ts` holds the plain
+  functions behind it: which places stand above their quiet level, what was recorded there,
+  and how chances read. Say "raised odds", never "threat", "risk" or "warning".
 - `src/lab.ts` (regions), `src/antarctica.ts` and `src/findings.ts` with
   `story.ts` are the views behind `#lab/<region>`, `#antarctica` and
   `#findings`. `gl.ts` is the small WebGL renderer, `patches.ts` the sheet

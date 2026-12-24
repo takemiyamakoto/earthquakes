@@ -102,12 +102,12 @@ export function plot(o: { title: string; note: string; x: string[]; series: Seri
             const [a, b] = [Y(Math.max(0, v)), Y(Math.min(0, v))]
             const r = Math.min(4, thick / 2, b - a)
             const shape = v >= 0 ? `M${x} ${b}V${a + r}q0 ${-r} ${r} ${-r}h${thick - 2 * r}q${r} 0 ${r} ${r}V${b}z` : `M${x} ${a}V${b - r}q0 ${r} ${r} ${r}h${thick - 2 * r}q${r} 0 ${r} ${-r}V${a}z`
-            return `<path d="${shape}" fill="${s.color}"/>`
+            return `<path class="${v >= 0 ? 'up' : 'down'}" style="--i:${i}" d="${shape}" fill="${s.color}"/>`
           })
           .join('')
       let pen = false
       const d = s.values.map((v, i) => (v === null ? ((pen = false), '') : `${pen ? 'L' : ((pen = true), 'M')}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`)).join('')
-      return `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`
+      return `<path class="ink" pathLength="1" d="${d}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`
     })
     .join('')
   const hits = o.x
