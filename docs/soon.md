@@ -282,8 +282,9 @@ Replace 1 by 7 or 30 for the other time windows, and run 30 last. Scores are in
 [research/soon/results](../research/soon/results), and `final` refuses to write over
 them. Slow steps are kept in `.cache/soon`. The notes of each experiment, with the
 mathematics and every variant tried, are in [research/soon/notes](../research/soon/notes).
-The ideas that were not kept ran in scratch copies of this crate, which are not part of
-it. The crate holds what the design, each step of the second table and the checks need.
+The ideas that were not kept ran in scratch copies of this crate. Seven of them are kept
+beside it, as `research/soon-small` and so on, and are not part of it. The crate holds
+what the design, each step of the second table and the checks need.
 
 ## What to try next
 
