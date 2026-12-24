@@ -1,0 +1,13 @@
+Gain per event | without the 10 best and 10 worst issue days
+2000-2013, 7 days, over the forests, every event: +0.0034 [-0.0016, +0.0083] n=25561 | +0.0026
+2000-2013, 7 days, over the forests, each cell once: +0.0027 [+0.0003, +0.0051] n=19777 | +0.0025
+2000-2013, 7 days, over the control, every event: -0.0010 [-0.0048, +0.0023] n=25561 | -0.0007
+2000-2013, 7 days, over the control, each cell once: -0.0032 [-0.0050, -0.0015] n=19777 | -0.0022
+2014-2025, 7 days, over the forests, every event: +0.0036 [+0.0007, +0.0071] n=20761 | +0.0035
+2014-2025, 7 days, over the forests, each cell once: +0.0056 [+0.0034, +0.0078] n=16357 | +0.0056
+2014-2025, 7 days, over the control, every event: +0.0013 [-0.0011, +0.0038] n=20761 | +0.0009
+2014-2025, 7 days, over the control, each cell once: +0.0037 [+0.0023, +0.0050] n=16357 | +0.0034
+2026, 7 days, over the forests, every event: +0.0038 [-0.0074, +0.0136] n=1949 | too few days
+2026, 7 days, over the forests, each cell once: +0.0087 [+0.0025, +0.0149] n=1494 | too few days
+2026, 7 days, over the control, every event: -0.0009 [-0.0077, +0.0048] n=1949 | too few days
+2026, 7 days, over the control, each cell once: +0.0032 [-0.0009, +0.0071] n=1494 | too few days
