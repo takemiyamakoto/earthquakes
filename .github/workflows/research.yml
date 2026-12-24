@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        crate: [model, research, research/outlook, research/next, research/sky]
+        crate: [model, research, research/outlook, research/next, research/sky, research/soon, research/latent]
     steps:
       - uses: actions/checkout@v6
       - run: rustup toolchain install 1.95.0 --profile minimal --component rustfmt,clippy
