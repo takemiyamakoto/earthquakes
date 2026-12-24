@@ -101,6 +101,16 @@ a unique fault surface, hazard or future event times.
   `.cache/next`. `sky final` opens later years and has been run once, so they are no longer
   held back for these signals. Signals and forests are kept in `.cache/sky/`. No signal
   passed. See [docs/sky.md](docs/sky.md).
+- `research/soon/` is a sixth Rust workspace, for the forecast's first week. It reads atlas
+  and outlook modules by path and must never edit them. It reads the cells, fits and forests
+  that `research/next` left in `.cache/next` and never writes there. `scripts/small.py`
+  fetches M4.0+ earthquakes since 1990 and M4.8+ of 1973-1989, apart from `sources.py`,
+  whose digest the 2027 locks record, and writes two tables to the ignored `.cache/soon/`.
+  `soon dev <days>` and `soon mix <days>` score 2000-2013. `soon final <days>` scored one
+  design through 2026 and has been run once, so later years are no longer held back for
+  it, and it refuses to write over `research/soon/results/`. Slow steps are kept in
+  `.cache/soon/` by name, so a changed variant needs a new name. The website does not use
+  any of it. See [docs/soon.md](docs/soon.md).
 - `src/live.ts` is the `#live` view. `feed.ts` asks USGS for recent earthquakes
   and discards their depth, and `outlook.ts` mirrors the Rust forecast. Keep the
   two in step. This is the only view that needs the network, and it must say so
