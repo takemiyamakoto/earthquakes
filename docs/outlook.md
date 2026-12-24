@@ -144,6 +144,9 @@ answer.
 Flickers on the Forecast globe are random draws from the forecast. They show how
 chances are spread and are not predictions of single earthquakes.
 
+A switch on the page offers the newer [first-week design](soon.md#on-the-website) as an
+experiment. This forecast stays the default.
+
 ### From counts to chances
 
 Ten expected aftershocks are not ten separate chances to see one, because they come in

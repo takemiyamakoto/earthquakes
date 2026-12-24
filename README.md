@@ -55,7 +55,9 @@ npm run dev
 - **Forecast.** See where earthquakes of M5, M6 or M7 and above are most likely in
   the next day, week or month, from live USGS data. Flickers are random draws from the
   forecast, so they gather where chances are higher. Compare last week's forecast with
-  what happened.
+  what happened. Choose **First-week design** to try an
+  [experimental forecast](docs/soon.md#on-the-website) that also learns from earthquakes
+  down to M4.0.
 - **Regions.** Rotate Tonga, Japan, Indonesia, Kamchatka, Mariana or the Andes.
   Color the sheets by curvature, dip or uncertainty, cut the volume open, and
   compare with USGS Slab2. **Copy link** saves the exact view.
@@ -130,6 +132,7 @@ whether a [new design](docs/next.md) beats the live forecast. A
 | [research/latent](research/latent) | [Test](docs/latent.md) of learned latent features in the forecast |
 | [research/sky](research/sky) | [Test](docs/sky.md) of the Sun, tides and orbits in the forecast |
 | [research/soon](research/soon) | [Experiments](docs/soon.md) toward a better forecast for the first week |
+| [research/first-week](research/first-week) | Writes that design in the form the site reads |
 | [public/data](public/data) | Published results, also used by the site |
 | [src](src) | Website, in TypeScript |
 

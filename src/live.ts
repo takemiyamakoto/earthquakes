@@ -4,6 +4,7 @@ import { around, busiest, change, circle, date, label, odds, percent, wait } fro
 import type { Ahead } from './ahead.worker.ts'
 import { xyz, type Quake, type XYZ } from './catalog.ts'
 import { ramp } from './curvature-map.ts'
+import { experiment } from './experiment.ts'
 import { day, type Report } from './feed.ts'
 import { roll } from './motion.ts'
 import { arrivals, chance, type Outlook } from './outlook.ts'
@@ -12,6 +13,8 @@ import { Sparks, type Raised } from './signals.ts'
 import { source } from './source.ts'
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
+/** What the first-week design is and what is not known about it. */
+const trial = `<b>Experimental.</b> This design also learns from earthquakes down to M4.0. On corrected records of 2014–2025 it gave what happened 20% more probability than the live forecast at 24 hours, 11% at 7 days and 7% at 30. In 2026 it was 10%, 8% and 2%. A live feed reports small earthquakes late, so expect less here. How much less has not been measured. A test on 2027 is under way. <a href="https://github.com/takemiyamakoto/earthquakes/blob/master/docs/soon.md">How it was made</a>`
 const spans: Record<number, string> = { 1: '24 hours', 7: '7 days', 30: '30 days' }
 
 export interface Scene {
@@ -33,13 +36,15 @@ export interface Stage {
 export async function live(host: HTMLElement, events: Quake[], recentUrl: string, stage: Stage) {
   const feed = await source(events, recentUrl)
   const { model, cells } = feed
-  const state = { days: 1, magnitude: 5, picked: -1 /* a cell */ }
+  const state = { days: 1, magnitude: 5, picked: -1 /* a cell */, design: 'live' as 'live' | 'first' }
   let ahead: Ahead | undefined
 
   host.innerHTML = `
     <div class="live-panels"><section class="glass live-main" aria-label="Forecast">
       <h1>Where earthquakes are most likely next</h1>
       <p class="live-status" role="status"></p>
+      <div class="segmented" role="group" aria-label="Forecast design"><button data-design="live">Live forecast</button><button data-design="first">First-week design</button></div>
+      <p class="live-design" role="status" hidden></p>
       <div class="segmented" role="group" aria-label="Time window">${model.horizons.map((h) => `<button data-days="${h.days}">${spans[h.days]}</button>`).join('')}</div>
       <div class="segmented" role="group" aria-label="Minimum size">${[5, 6, 7].map((m) => `<button data-mag="${m}">M${m}+</button>`).join('')}</div>
       <div class="live-world">
@@ -155,6 +160,24 @@ export async function live(host: HTMLElement, events: Quake[], recentUrl: string
     if (spot) stage.go({ lat: spot.lat, lon: spot.lon, zoom: 2.6 })
     draw()
   }
+  /** Whatever answers for the chosen design. Both take the same questions. */
+  const design = async () => (state.design === 'live' ? feed : experiment(feed))
+  function explain(trouble = '') {
+    host.querySelectorAll<HTMLButtonElement>('[data-design]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.design === state.design)))
+    const box = part('live-design')
+    box.hidden = state.design === 'live' && !trouble
+    box.innerHTML = trouble || trial
+  }
+  /** Take the numbers of one design away before the other's arrive. */
+  function clear() {
+    ahead = undefined
+    scene = { marks: [], raised: [] }
+    stage.show(scene)
+    const world = part('live-world')
+    world.querySelector('strong')!.textContent = ''
+    world.querySelector('div + span')!.textContent = state.design === 'live' ? 'Working out the odds…' : 'Loading a few megabytes and working out the odds. This can take several seconds.'
+    part('live-spots').replaceChildren()
+  }
   // A later choice wins when answers overlap.
   let turn = 0
   async function choose() {
@@ -162,7 +185,18 @@ export async function live(host: HTMLElement, events: Quake[], recentUrl: string
     host.querySelectorAll<HTMLButtonElement>('[data-days]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.days! === state.days)))
     // Numbers of another window fade. A note in their place stays readable.
     host.classList.toggle('working', !!ahead)
-    const next = await feed.at(state.days)
+    let next: Ahead
+    try {
+      next = await (await design()).at(state.days)
+    } catch (error) {
+      if (mine !== turn || state.design === 'live') throw error
+      console.warn(error)
+      // Say so, and go back to the forecast that needs no small earthquakes.
+      state.design = 'live'
+      clear()
+      explain('The first-week design could not load. It needs earthquakes down to M4.0 from USGS and a few megabytes of data. This is the live forecast.')
+      return choose()
+    }
     if (mine !== turn) return
     host.classList.remove('working')
     ahead = next
@@ -180,8 +214,9 @@ export async function live(host: HTMLElement, events: Quake[], recentUrl: string
         .map((e, i) => `<li><button data-event="${i}" title="Show it on the globe"><b>M${e.mag.toFixed(1)}</b><span>${esc(e.place || 'Unnamed place')}</span><small>${online ? wait(now - e.time) + ' ago' : date(e.time)}</small></button></li>`)
         .join('') || '<li>None of M5 or larger.</li>'
     host.querySelectorAll<HTMLButtonElement>('[data-event]').forEach((b) => (b.onclick = () => stage.visit(list[+b.dataset.event!])))
-    const r = await feed.review(7)
-    if (now !== feed.now) return
+    const asked = state.design
+    const r = await (await design()).review(7)
+    if (now !== feed.now || asked !== state.design) return
     part('live-review').innerHTML = `Seven days earlier this model expected <b>${Math.round(r.expected)}</b> earthquakes of M5+. USGS recorded <b>${r.recorded}</b>, with <b>${r.inside}</b> inside the shaded ${(100 * r.area).toFixed(0)}% of Earth.`
   }
   function status() {
@@ -208,6 +243,21 @@ export async function live(host: HTMLElement, events: Quake[], recentUrl: string
         choose().catch(console.error)
       }),
   )
+  host.querySelectorAll<HTMLButtonElement>('[data-design]').forEach(
+    (b) =>
+      (b.onclick = () => {
+        if (state.design === b.dataset.design) return
+        state.design = b.dataset.design as typeof state.design
+        state.picked = -1
+        explain()
+        clear()
+        part('live-review').textContent = 'Checking it against what USGS recorded…'
+        choose()
+          .then(recent)
+          .catch(console.error)
+      }),
+  )
+  explain()
   host.querySelectorAll<HTMLButtonElement>('[data-mag]').forEach(
     (b) =>
       (b.onclick = () => {

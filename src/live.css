@@ -55,6 +55,15 @@ body.live .timeline * {
   text-transform: none;
   font-weight: 400;
 }
+.live-design {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--dim);
+}
+.live-design b {
+  color: #ff844b;
+}
 .live-status {
   font-size: 12.5px;
   margin: 8px 0 14px;

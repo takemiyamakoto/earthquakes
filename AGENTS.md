@@ -114,10 +114,11 @@ a unique fault surface, hazard or future event times.
   `soon dev <days>` and `soon mix <days>` score 2000-2013. `soon final <days>` scored one
   design through 2026 and has been run once, so later years are no longer held back for
   it, and it refuses to write over `research/soon/results/`. Slow steps are kept in
-  `.cache/soon/` by name, so a changed variant needs a new name. The website does not use
-  any of it. See [docs/soon.md](docs/soon.md). The seven `research/soon-*` folders beside
-  it are the scratch copies in which single experiments ran, kept as a record with their
-  notes. Nothing builds on them, and CI does not test them.
+  `.cache/soon/` by name, so a changed variant needs a new name. The website offers
+  the frozen design as an experimental choice, through `research/first-week/`. See
+  [docs/soon.md](docs/soon.md). The seven `research/soon-*` folders beside it are the scratch
+  copies in which single experiments ran, kept as a record with their notes. Nothing builds
+  on them, and CI does not test them.
 - `research/protocol-soon-2027.json` tests that design against the earlier design and the
   live forecast in 2027, through `scripts/confirm_soon_2027.py` and
   `scripts/score_soon.mjs`. The project owner approved it and it was frozen in December
@@ -143,6 +144,15 @@ a unique fault surface, hazard or future event times.
   Explorer's Live card, so that they name the same places. `ahead.ts` holds the plain
   functions behind it: which places stand above their quiet level, what was recorded there,
   and how chances read. Say "raised odds", never "threat", "risk" or "warning".
+- `src/first-week.ts` runs the frozen first-week design in the browser, as an experimental
+  choice on the Forecast page. The live forecast stays the default, and the Explorer reads
+  only that. `experiment.ts` loads it on demand and asks USGS for M4.0+ earthquakes, without
+  depth. `first-week.worker.ts` runs it. It mirrors `research/soon`, so keep the two in step.
+  `research/first-week/` is a small Rust crate that reads soon, atlas and outlook modules by
+  path, must never edit them, and writes `public/data/first-week*`. It fits nothing.
+  `scripts/check-first-week.mjs` compares the browser with the frozen code cell by cell, and
+  `scripts/replay-first-week.mjs` replays 2026 through the page's own code. See the end of
+  [docs/soon.md](docs/soon.md).
 - `src/lab.ts` (regions), `src/antarctica.ts` and `src/findings.ts` with
   `story.ts` are the views behind `#lab/<region>`, `#antarctica` and
   `#findings`. `gl.ts` is the small WebGL renderer, `patches.ts` the sheet
