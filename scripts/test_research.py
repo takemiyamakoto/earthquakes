@@ -221,10 +221,12 @@ class ForecastProtocol2027Tests(unittest.TestCase):
 
     def test_a_changed_forecast_fails_the_check(self):
         lock = {"frozen_at": "2026-12-24T00:00:00+00:00", "files": {**self.test.digests(), "public/data/outlook-maps.bin": "0" * 64}}
+        # As before the run. Once the result is in, the website's model may change.
+        absent = self.test.ROOT / "absent"
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "lock.json"
             path.write_text(json.dumps(lock), "utf-8")
-            with mock.patch.object(self.test, "LOCK", path), self.assertRaises(SystemExit) as stop:
+            with mock.patch.multiple(self.test, LOCK=path, RESERVED=absent, RESULT=absent), self.assertRaises(SystemExit) as stop:
                 self.test.check()
         self.assertIn("outlook-maps.bin", str(stop.exception))
         self.assertNotIn("catalog", str(stop.exception))
