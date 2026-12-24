@@ -135,7 +135,9 @@ and `dst`, to `.cache/sources/sky/sky.csv`, which Git ignores.
 `python3 scripts/small.py` fetches two more sets from USGS ComCat, public domain, for the
 study in [docs/soon.md](../docs/soon.md). It records every file's digest in
 [sources.json](sources.json) and requests nothing after December 21, 2026. The tables are
-derived, not committed: Git ignores `.cache/soon/`.
+derived, and Git ignores `.cache/soon/`. The forecast saved for the 2027 test in
+[research/soon/2027](../research/soon/2027) carries a copy of both, byte for byte, because
+USGS revises its records and a later download would differ.
 
 | Table | Rows | Contents |
 | --- | ---: | --- |

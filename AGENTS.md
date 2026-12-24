@@ -113,6 +113,23 @@ a unique fault surface, hazard or future event times.
   any of it. See [docs/soon.md](docs/soon.md). The seven `research/soon-*` folders beside
   it are the scratch copies in which single experiments ran, kept as a record with their
   notes. Nothing builds on them, and CI does not test them.
+- `research/protocol-soon-2027.json` tests that design against the earlier design and the
+  live forecast in 2027, through `scripts/confirm_soon_2027.py` and
+  `scripts/score_soon.mjs`. The project owner approved it and it was frozen in December
+  2026. Never edit the protocol, its lock or the forecast in `research/soon/2027/`, which
+  holds the smaller and older earthquakes that it reads. Don't run `soon freeze`: it fitted
+  that forecast, and refuses to run now that the lock exists. `rehearse` runs every step on
+  2026, from the forecast as it stood before that year in `.cache/soon/2026/`. The run drops
+  depth before it saves or prints anything. Keep it that way, because the depth test may
+  not have run yet.
+- `research/latent/` is a seventh Rust workspace, for features that a small neural net
+  learns from the raw past. It reads atlas, outlook and next modules by path and must never
+  edit them. It reads the rows and forests that `research/next` left in `.cache/next` and
+  never writes there. `latent dev <days>` scores 2000-2013. `latent final <days>` scored one
+  design through 2026, so later years are no longer held back for it. Slow steps are kept in
+  `.cache/latent/`. Bump `VERSION` in `trial.rs` after changing how a net is fitted. Printed
+  scores are in `research/latent/results/`. The gain was tiny, and the website does not use
+  any of it. See [docs/latent.md](docs/latent.md).
 - `src/live.ts` is the `#live` view. `feed.ts` asks USGS for recent earthquakes
   and discards their depth, and `outlook.ts` mirrors the Rust forecast. Keep the
   two in step. This is the only view that needs the network, and it must say so

@@ -3,7 +3,8 @@
 //! Small earthquakes trigger and are counted against what the record should
 //! hold (gap.rs, learn.rs). Earthquakes of 1973-1989 sharpen the background maps
 //! (old.rs). Whole designs are scored against each other on 2000-2013 (mix.rs),
-//! and one of them once on the years held back (held.rs).
+//! and one of them once on the years held back (held.rs). That one is saved as a
+//! forecast fixed in advance (freeze.rs), and frozen.rs issues what was saved.
 //!
 //! The 2027 tests froze ../atlas and the live model in ../outlook. Their
 //! modules are read from there and must not be edited for this crate's sake.
@@ -24,6 +25,8 @@ mod features;
 #[allow(dead_code)]
 #[path = "../../outlook/src/fold.rs"]
 mod fold;
+mod freeze;
+mod frozen;
 mod gap;
 #[allow(dead_code)]
 #[path = "../../atlas/src/geo.rs"]
@@ -79,7 +82,11 @@ pub struct Event {
 fn main() -> data::Result<()> {
     let clock = std::time::Instant::now();
     let args: Vec<String> = std::env::args().skip(1).collect();
-    trial::run(&args)?;
+    if args.first().is_some_and(|a| a == "issue") {
+        frozen::run(&args[1..])?;
+    } else {
+        trial::run(&args)?;
+    }
     println!("{:.1} s", clock.elapsed().as_secs_f64());
     Ok(())
 }

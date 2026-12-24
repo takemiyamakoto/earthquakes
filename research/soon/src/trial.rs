@@ -6,7 +6,9 @@
 //! that read small earthquakes too. To compare finished designs with enough
 //! forests, use `soon mix` (mix.rs). The years from 2014 are for
 //! `soon final` alone (held.rs). `cut` deletes the future of one issue and
-//! checks that nothing before the forests changes.
+//! checks that nothing before the forests changes. `freeze` saves the design as
+//! a forecast fixed in advance (freeze.rs), and `issue` makes its forecasts
+//! (frozen.rs).
 use crate::data::{threshold, year, Quake, Result};
 use crate::engine::{
     self, count, fit, offspring, Block, Book, Kernels, Maps, Theta, Trait, Vector, LESS,
@@ -44,7 +46,7 @@ const ALL: f64 = 4.75;
 const FIVE: f64 = 4.95;
 
 /// M4.0 to M4.7 since 1990, from scripts/small.py.
-const SMALL: &str = ".cache/soon/small.csv";
+pub const SMALL: &str = ".cache/soon/small.csv";
 
 /// Where slow results are kept.
 const CACHE: &str = ".cache/soon";
@@ -126,6 +128,8 @@ pub struct Setup {
     pub maps: Vec<Arc<Maps>>,
     /// Fitted to 1992-1999, a good place for later fits to begin.
     pub early: Vector,
+    /// Whether slow steps are read from the cache and left there.
+    keep: bool,
 }
 
 /// Kernel sums of a count and a value, pooled by cell first.
@@ -240,6 +244,7 @@ impl Setup {
             ends,
             maps: found.into_iter().map(Arc::new).collect(),
             early: engine::START,
+            keep: true,
         };
         // The same steps as in docs/next.md, so they are kept once.
         let (x, found): (Vec<f64>, Vec<Vec<f64>>) =
@@ -250,12 +255,43 @@ impl Setup {
         }
         Ok(set)
     }
+    /// The windows behind a saved forecast, up to `end`, with its early fit.
+    /// Fits nothing and leaves the cache alone. `w` may hold earthquakes after
+    /// the last window starts. No map reads them.
+    pub fn given(
+        w: World,
+        [little, before]: [Vec<Quake>; 2],
+        starts: &[f64],
+        end: f64,
+        early: Vector,
+    ) -> Result<Self> {
+        let book = Book::new(&w.grid, w.all.clone());
+        let mut set = Self {
+            maps: parallel::map(starts, |&s| Arc::new(maps(&w, &book, s))),
+            w,
+            book,
+            little,
+            before,
+            starts: starts.to_vec(),
+            ends: starts[1..].iter().copied().chain([end]).collect(),
+            early,
+            keep: false,
+        };
+        let found = set.regions(&set.regional_blocks(), &early);
+        for (m, region) in set.maps.iter_mut().zip(found) {
+            Arc::get_mut(m).ok_or("a map is still in use")?.region = region;
+        }
+        Ok(set)
+    }
+    fn regional_blocks(&self) -> Vec<Block> {
+        self.blocks(&self.book, &self.maps, 1., ALL, Trait::Place)
+    }
     /// The early fit and a regional map for the start of each window.
     fn regional(&self) -> (Vec<f64>, Vec<Vec<f64>>) {
         let set = self;
         // Attribute aftershocks with one early model, so that no regional map
         // depends on anything a later window will be scored on.
-        let blocks = set.blocks(&set.book, &set.maps, 1., ALL, Trait::Place);
+        let blocks = set.regional_blocks();
         let early: Vec<&Block> = blocks[..TESTED].iter().collect();
         let x = fit(
             &set.book,
@@ -263,13 +299,17 @@ impl Setup {
             engine::START,
             &[0, 1, 2, 3, 4, 5, 6, 7, 12, 13],
         );
-        let t = Theta::new(&x);
+        let found = set.regions(&blocks, &x);
+        (x.to_vec(), found)
+    }
+    /// A regional map for the start of each window, given the early fit.
+    fn regions(&self, blocks: &[Block], x: &Vector) -> Vec<Vec<f64>> {
+        let t = Theta::new(x);
         let every: Vec<&Block> = blocks.iter().collect();
         let end = every.last().map_or(0, |b| b.parents().end);
-        let k = Kernels::new(&set.book, &t, 0..end);
-        let links = Links::new(&set.book, &t, &k, &every, Honest::default());
-        let found = parallel::map(&set.starts, |&s| regions(set, &t, &links, s));
-        (x.to_vec(), found)
+        let k = Kernels::new(&self.book, &t, 0..end);
+        let links = Links::new(&self.book, &t, &k, &every, Honest::default());
+        parallel::map(&self.starts, |&s| regions(self, &t, &links, s))
     }
     pub fn blocks(
         &self,
@@ -314,11 +354,16 @@ impl Setup {
         all.extend(self.merged(floor));
         all.retain(|e| e.time < end);
         let from = if long { "1973-" } else { "" };
-        let near = kept(&format!("proximity-{from}{floor}-{}", all.len()), || {
+        let make = || {
             let mut v = crate::sharp::isolation(&all);
             v[0] = f64::MAX;
             v
-        });
+        };
+        let near = if self.keep {
+            kept(&format!("proximity-{from}{floor}-{}", all.len()), make)
+        } else {
+            make()
+        };
         let since = if long { year(LATER) } else { f64::NEG_INFINITY };
         Record { all, near, since }
     }
@@ -542,7 +587,7 @@ fn surface(start: f64, days: f64) -> Result<Surface> {
 }
 
 /// One version of the physics-based part.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Variant {
     pub name: &'static str,
     pub smallest: f64,
@@ -1377,9 +1422,10 @@ pub fn run(args: &[String]) -> Result<()> {
     let until = match task {
         "check" | "whole" | "sums" | "told" | "cut" | "dev" | "mix" | "level" | "dry" => 2012,
         "ready" => return held::ready(days),
+        "freeze" => return crate::freeze::run(days, &note),
         "final" => 2026,
         _ => {
-            let tasks = "check|whole|sums|told|cut|dev|mix|level|dry|ready|final";
+            let tasks = "check|whole|sums|told|cut|dev|mix|level|dry|ready|final|freeze";
             return Err(format!("usage: soon {tasks} <days> [variants]").into());
         }
     };

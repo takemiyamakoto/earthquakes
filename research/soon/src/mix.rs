@@ -47,7 +47,7 @@ pub fn variant(name: &str) -> Variant {
     found.unwrap_or_else(|| panic!("no variant {name}"))
 }
 /// The physics of a variant, after that of the one whose fits it takes.
-fn physics(set: &Setup, spots: &[Vec<Spot>], v: &Variant, days: f64) -> Vec<Seen> {
+pub fn physics(set: &Setup, spots: &[Vec<Spot>], v: &Variant, days: f64) -> Vec<Seen> {
     if let Some(w) = v.like {
         look(set, spots, &variant(w), days, TRAINED);
     }

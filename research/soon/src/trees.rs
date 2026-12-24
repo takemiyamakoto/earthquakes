@@ -80,6 +80,37 @@ impl Forest {
         let sum: f64 = self.trees.iter().map(|t| walk(t, |c| bins[c])).sum();
         (self.bias + sum).clamp(-3., 3.)
     }
+    /// `log` for many places at once, given their bins column by column. Node
+    /// after node, every place that has come to it moves on to one of its
+    /// children. That takes a few steps for sixteen places at a time.
+    fn logs(&self, places: usize, bins: &[Vec<u8>]) -> Vec<f64> {
+        let mut sum = vec![0.; places];
+        let mut at = vec![0_u8; places];
+        for t in &self.trees {
+            assert!(t.len() <= usize::from(u8::MAX));
+            at.fill(0);
+            // Children come after their parent.
+            for (i, n) in t.iter().enumerate().filter(|v| v.1.child != 0) {
+                let (here, child) = (i as u8, n.child as u8);
+                for (at, bin) in at.iter_mut().zip(&bins[n.column]) {
+                    let next = child + u8::from(*bin > n.cut);
+                    *at = if *at == here { next } else { *at };
+                }
+            }
+            for (s, at) in sum.iter_mut().zip(&at) {
+                *s += t[usize::from(*at)].value;
+            }
+        }
+        sum.iter().map(|s| (self.bias + s).clamp(-3., 3.)).collect()
+    }
+    fn bins(&self, x: &[Vec<f64>]) -> Vec<Vec<u8>> {
+        let each = self.columns.iter().zip(&self.edges);
+        each.map(|(&c, e)| {
+            let bin = |x: &Vec<f64>| e.partition_point(|v| *v < x[c]) as u8;
+            x.iter().map(bin).collect()
+        })
+        .collect()
+    }
 }
 
 struct Table<'a> {
@@ -336,7 +367,6 @@ impl Grove {
     }
     /// The same with the number of trees, `shape.most`, already chosen. Trials
     /// read `stages` instead. A model to publish needs the forests themselves.
-    #[allow(dead_code)]
     pub fn grow(
         rows: &[&Row],
         groups: &[u32],
@@ -352,6 +382,21 @@ impl Grove {
     }
     pub fn log(&self, x: &[f64]) -> f64 {
         self.0.iter().map(|f| f.log(x)).sum::<f64>() / self.0.len() as f64
+    }
+    /// `log` for many places at once.
+    pub fn logs(&self, x: &[Vec<f64>]) -> Vec<f64> {
+        let mut sum = vec![0.; x.len()];
+        let mut last: Option<(&Forest, Vec<Vec<u8>>)> = None;
+        for f in &self.0 {
+            // Forests grown on the same rows share their bins.
+            let same = |v: &(&Forest, _)| v.0.columns == f.columns && v.0.edges == f.edges;
+            let bins = last.take().filter(same);
+            let bins = bins.map_or_else(|| f.bins(x), |v| v.1);
+            let logs = f.logs(x.len(), &bins);
+            sum.iter_mut().zip(logs).for_each(|(a, v)| *a += v);
+            last = Some((f, bins));
+        }
+        sum.iter().map(|s| s / self.0.len() as f64).collect()
     }
 }
 
@@ -415,8 +460,10 @@ mod tests {
             for (most, read) in [(10, &read[1]), (30, &read[3])] {
                 let of = Shape { most, ..PLAIN };
                 let g = Grove::grow(&a, &groups, &columns, &of, 5, 1);
-                for (r, v) in b.iter().zip(read) {
+                let many: Vec<Vec<f64>> = b.iter().map(|r| r.x.clone()).collect();
+                for ((r, v), all) in b.iter().zip(read).zip(g.logs(&many)) {
                     assert!((g.log(&r.x) - v).abs() < 1e-12);
+                    assert_eq!(g.log(&r.x), all);
                 }
             }
         }
