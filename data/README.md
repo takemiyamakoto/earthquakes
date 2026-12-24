@@ -130,6 +130,22 @@ An empty field means that the source has no value.
 use of Dst. The script writes a second table that includes both, as `sunspots`
 and `dst`, to `.cache/sources/sky/sky.csv`, which Git ignores.
 
+### Smaller and older earthquakes
+
+`python3 scripts/small.py` fetches two more sets from USGS ComCat, public domain, for the
+study in [docs/soon.md](../docs/soon.md). It records every file's digest in
+[sources.json](sources.json) and requests nothing after December 21, 2026. The tables are
+derived, not committed: Git ignores `.cache/soon/`.
+
+| Table | Rows | Contents |
+| --- | ---: | --- |
+| `.cache/soon/small.csv` | 343,414 | M4.0 to M4.7, January 1, 1990 to December 21, 2026, that the tables above do not hold |
+| `.cache/soon/old.csv` | 41,202 | M4.8 and above, 1973 to 1989 |
+
+Both keep depths from 0 to 700 km only. Below M4.5 the record is far from complete and
+changes from year to year. `python3 scripts/small.py --verify` checks the downloaded
+files offline.
+
 ### What to watch for
 
 - **Missing errors.** Many older ComCat records have no depth error. A blank

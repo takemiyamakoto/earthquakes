@@ -122,7 +122,9 @@ whether a [new design](docs/next.md) beats the live forecast. Check all four wit
 | [research/atlas](research/atlas) | Experiments |
 | [research/outlook](research/outlook) | Live forecast model and its tests |
 | [research/next](research/next) | [Experiments](docs/next.md) toward a better forecast |
+| [research/latent](research/latent) | [Test](docs/latent.md) of learned latent features in the forecast |
 | [research/sky](research/sky) | [Test](docs/sky.md) of the Sun, tides and orbits in the forecast |
+| [research/soon](research/soon) | [Experiments](docs/soon.md) toward a better forecast for the first week |
 | [public/data](public/data) | Published results, also used by the site |
 | [src](src) | Website, in TypeScript |
 

@@ -491,6 +491,756 @@
    }
   }
  },
+ "comcat_old": {
+  "title": "ANSS ComCat, M4.8 and above, 1973-1989, all fields",
+  "license": "U.S. public domain",
+  "citation": "U.S. Geological Survey, doi:10.5066/F7MS3QZH",
+  "use": "A longer record behind the background maps, exploratory",
+  "files": {
+   "m48_1973.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1973-01-01&endtime=1974-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 318160,
+    "sha256": "6968720158ff2590ca86738913579e842875d1c1adec1b287fe99bda2c0b79cc",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m48_1974.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1974-01-01&endtime=1975-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 322705,
+    "sha256": "ab80bfc3f0c405d977676edf10659d034409270280792484edf3408eb15e2736",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m48_1975.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1975-01-01&endtime=1976-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 365901,
+    "sha256": "3ebf6d4c947f393b8432b7132bb23e35e7e9f1f621811b6eaf981b44b7f35a35",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m48_1976.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1976-01-01&endtime=1977-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 407108,
+    "sha256": "93fd6f06346fe7b609c6dbab5f6fbc941f94e0ff1e655a7d2edd5bf7082de49d",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m48_1977.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1977-01-01&endtime=1978-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 403202,
+    "sha256": "ccb0dea510b0f00beccef16a58e3f118e27f3a0857978f894cb0469aa33b7ed4",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m48_1978.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1978-01-01&endtime=1979-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 354983,
+    "sha256": "5af4dbc1842dc21434d755952ef69602d44a8b0dc92cf1174d8a7efdf33cba39",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m48_1979.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1979-01-01&endtime=1980-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 338076,
+    "sha256": "b2ee50c72be8394d8af7b5c5c276ada747e8e0bccc611021a4ed5618090397f0",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m48_1980.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1980-01-01&endtime=1981-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 351387,
+    "sha256": "563436f484f57c7119f098d871ff7bcfc412c058f299d1a2af9a8e54e227d069",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m48_1981.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1981-01-01&endtime=1982-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 316709,
+    "sha256": "237d09e2a1ab415794e5aa46778e186447a91f8cacb621f829e7194a47bad62f",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m48_1982.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1982-01-01&endtime=1983-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 371123,
+    "sha256": "3452ffccf70bf5d9c1b18bb2afce808b26d46d7659a7f13bbfe59fe8559b759a",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m48_1983.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1983-01-01&endtime=1984-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 444511,
+    "sha256": "150ac08555210f681ee8d6a10eee2b87e369c336847e0391ffe4b916eef69ef8",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m48_1984.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1984-01-01&endtime=1985-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 436552,
+    "sha256": "efc908c0e78869dfac82eecdf7b6eab18dac7ac4fc9065c00da935da58c67891",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m48_1985.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1985-01-01&endtime=1986-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 464698,
+    "sha256": "75277f2fcb97d6342968f5661f7e589cf2dc993271dff524efb80a2adc3b5b26",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m48_1986.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1986-01-01&endtime=1987-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 457055,
+    "sha256": "8f0a545d6fd0bfc4a9b101a7796f5bf17def82e828cfbbba76ea2311b8cfa289",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m48_1987.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1987-01-01&endtime=1988-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 397635,
+    "sha256": "8e0e05d38801663ad959a89aa9173365f37b378c420f3c553d60ca4aefa5e7ae",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m48_1988.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1988-01-01&endtime=1989-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 401016,
+    "sha256": "925ec7f18a7f747667e196bc0a5a8b4bfc593916c1d375c48287846d1fb374ea",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m48_1989.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1989-01-01&endtime=1990-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+    "bytes": 408879,
+    "sha256": "093eb129196add0f2d38b43dd1d56200aff20ec709ab33220bfc14967c846246",
+    "retrieved_utc": "2026-12-23"
+   }
+  }
+ },
+ "comcat_small": {
+  "title": "ANSS ComCat, M4.0 and above, 1990-2014, all fields",
+  "license": "U.S. public domain",
+  "citation": "U.S. Geological Survey, doi:10.5066/F7MS3QZH",
+  "use": "Earthquakes below M4.8 as triggers and for background maps, exploratory",
+  "files": {
+   "m40_1990q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1990-01-01&endtime=1990-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 237361,
+    "sha256": "bb2492e199690f28044f5e6a5bc632f8cc6de3ae90fd8e48576834adf7c8510b",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1990q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1990-04-01&endtime=1990-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 269820,
+    "sha256": "a1235e7cbf601805ba5332c32c0c4bcc4f3e13eec588e5e4b22b634cf6204aa2",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1990q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1990-07-01&endtime=1990-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 269128,
+    "sha256": "5f6561c55f3d3a015eea406cada9ca22e796b027a0013ae3d3dfedb0226d507d",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1990q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1990-10-01&endtime=1991-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 229611,
+    "sha256": "45dd8eb01bf8e8b91a2566915ff0308bcf6e160854c63fc795fd4f4c1770f4b7",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1991q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1991-01-01&endtime=1991-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 230583,
+    "sha256": "6c226173a1e7615afd9cafaa856f77d227ee388007049c07301b98bd7e1b8fce",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1991q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1991-04-01&endtime=1991-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 242087,
+    "sha256": "4965a65ed74f8ec1e0101e8b6a132fc088b5d896d1dcc2c87ab85ccc077ea40f",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1991q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1991-07-01&endtime=1991-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 222840,
+    "sha256": "79faf42debbfff77b7c177d0a981aa7a9d005f6b784fa73d80980eecb73a3631",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1991q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1991-10-01&endtime=1992-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 256235,
+    "sha256": "b2e5c5686adf5df1421b6c5f43cee49083ca79fb2e3d892d3403ae5886902fb4",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1992q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1992-01-01&endtime=1992-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 236720,
+    "sha256": "bfbe8489d06a9ea53b3f69d9afbfa4e936084db916805cc46a8a4d1d6fdad3fe",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1992q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1992-04-01&endtime=1992-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 303238,
+    "sha256": "9cf08ed42403a76f5c8dba7e43522f4346fba20da143581532c9416cbfd6a1ac",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1992q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1992-07-01&endtime=1992-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 286711,
+    "sha256": "0ca401ba4f2e12be7fa9ab232262fbd090bc9129bb2c1daed57dfe4f91781a0d",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1992q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1992-10-01&endtime=1993-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 281731,
+    "sha256": "7311034758cd1418c7e750abf3d75e387149ebc9d017b7014aca6cc6bdb3652d",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1993q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1993-01-01&endtime=1993-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 259782,
+    "sha256": "29153f99509940a8709e1a910b0673ea3d55b0f39e31e42926be35489f025f8a",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1993q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1993-04-01&endtime=1993-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 261072,
+    "sha256": "a1f0e56307ac93326b196457a3ff5adcc63d191e7e20c5ed3966a6cb23fed730",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1993q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1993-07-01&endtime=1993-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 289350,
+    "sha256": "82827eec8d4e6aab380d2f27def1d1dccbc823780618a2b9d637140e9d4bb0eb",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1993q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1993-10-01&endtime=1994-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 246211,
+    "sha256": "aa15347444feb23008f5fd26fbca610b6ef07db0c1f8442525d901e0f99c4bcc",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1994q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1994-01-01&endtime=1994-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 211257,
+    "sha256": "829b23ca4f6a4ceafab3d75323782674665dcd7e3ffdae9d6d3bff43630d8091",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1994q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1994-04-01&endtime=1994-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 252775,
+    "sha256": "0eee2b5e5b4b80ad20948ee0f3b72e1ba6cebbf2bc6afef8dbb42ada24fd950c",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1994q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1994-07-01&endtime=1994-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 248028,
+    "sha256": "b6b0440faa50bad5147519b0afa4e662b692b6aff1dc52485805fa4d3f6adacf",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1994q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1994-10-01&endtime=1995-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 281942,
+    "sha256": "b0a1e4bca3feb0d353d42e9028a71ad5a117cd5207a8609dfcd7379ee0ef4b3c",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1995q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1995-01-01&endtime=1995-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 316017,
+    "sha256": "761e64a9e544e34e45dec31c52559c0a77d98f3ba3d967ec1d9a674b5fdffd36",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1995q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1995-04-01&endtime=1995-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 422721,
+    "sha256": "c27211765624c412242fa2cd3025cc183b4a03f5eb9abbf99c3bce38080057b6",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1995q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1995-07-01&endtime=1995-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 360452,
+    "sha256": "4de7c0ea5d684777e092b9fba21826e268b72cd05fe6c84f191e159ce075e16e",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1995q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1995-10-01&endtime=1996-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 441527,
+    "sha256": "b6f5a0bf617c715f211d2448fdbbac142dd3b2fad59ee4aef00daa35ddfc9e06",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1996q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1996-01-01&endtime=1996-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 449633,
+    "sha256": "00640e5486faf8fde4b2a3d7b91796eb817b6098bf4c1d973491fc5880097f75",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1996q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1996-04-01&endtime=1996-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 372137,
+    "sha256": "ddc6a1823d2f57207817c003c2671d05379fa9e35a06c59456b5f578508d2344",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1996q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1996-07-01&endtime=1996-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 405724,
+    "sha256": "944b045f4e4268917698b2e2cf2154f97baeab628240404517994deceb1f9747",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1996q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1996-10-01&endtime=1997-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 398078,
+    "sha256": "b8853a4caecfdeeb737a2778efea55bc5d9b67238b8be1ec59618108602f98a5",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1997q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1997-01-01&endtime=1997-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 333984,
+    "sha256": "c803145d02e873ca5431395e5ac6dfb37bd2bc9265f3526311b3f42d42e0d6d5",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1997q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1997-04-01&endtime=1997-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 364970,
+    "sha256": "b4adef5a00e4927a30e015aba607c91c2b48941105b8ea78eb1a8cd32b5123a4",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1997q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1997-07-01&endtime=1997-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 333371,
+    "sha256": "45dcc2bf31004908fc0b8d58864789460a7e620faa2631fd6d7275615b7b4664",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1997q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1997-10-01&endtime=1998-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 444368,
+    "sha256": "d4728ea5f93a5e331b7182a8ca5914bccec1c528237f92b9b1b2d96a2b02d6af",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1998q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1998-01-01&endtime=1998-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 335911,
+    "sha256": "fddd2f3cae0a6cd3afe7059884da5062f06f0236f21839cd7f79415aeb7b75be",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1998q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1998-04-01&endtime=1998-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 332558,
+    "sha256": "97a5ac2552a8ca13109d9dcfd1b301e807ed889a8eba1374d71845424e178f5d",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1998q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1998-07-01&endtime=1998-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 356259,
+    "sha256": "9f13c609bdf8de2d9b21ce81a7ec2503302709478a1cc3608dec95933330b2fe",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1998q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1998-10-01&endtime=1999-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 322228,
+    "sha256": "9209077d3e7b5a06a1347ee8c0463466d39888ee03fab51d780eec51c5115601",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1999q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1999-01-01&endtime=1999-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 349108,
+    "sha256": "97daf386ce6ffaf789f9ad5c3842b5bc85c53c305427a1335d98c80cf52b891d",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1999q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1999-04-01&endtime=1999-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 335744,
+    "sha256": "fd25937ab09d0628446914313c74a4d7b32e5f8cd817512d4ab58cc36f089da2",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1999q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1999-07-01&endtime=1999-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 313057,
+    "sha256": "33851a03ca02c496d17269ac4904001767bdea990b6cfd77bd79871bf29787d2",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_1999q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1999-10-01&endtime=2000-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 334233,
+    "sha256": "3c628d504052509c1881ac65c3bab77147d6059a4805755d2a95b64e41cbaeba",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2000q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2000-01-01&endtime=2000-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 300096,
+    "sha256": "40c47153009e64adcb8e56bd0468b638e93597fc1478c0512c280c09e6d866f1",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2000q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2000-04-01&endtime=2000-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 385434,
+    "sha256": "4cb4251b6cd6476839ce22e89c7f216d8ea048b052e1866fe4432e86b4731806",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2000q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2000-07-01&endtime=2000-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 436658,
+    "sha256": "4930d348c44a12c730233efa2f0dd1b5f6c3094c40a3253831ac300f5e7d0655",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2000q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2000-10-01&endtime=2001-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 428271,
+    "sha256": "c89c8aaf5d770c094bf9c5513552d098630bb73d46e75009a56188e004227946",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2001q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2001-01-01&endtime=2001-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 350689,
+    "sha256": "49cd4cef17d292205643bd5abddff3b581b23ac8f6a21c59b45c09055144d20a",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2001q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2001-04-01&endtime=2001-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 397886,
+    "sha256": "00b966c5fa10b1e170a1ac5be665a514493da3abc272a43cb170945b64119f29",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2001q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2001-07-01&endtime=2001-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 398481,
+    "sha256": "9ee1023af978f67722bd1ab630ca701f163905d9fc2db992496f0c9f6d99dac9",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2001q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2001-10-01&endtime=2002-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 385519,
+    "sha256": "235181a5e69d363a07ffe2ee7e5c993cebd9d4b4afdf021040d2b3d378ab6d03",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2002q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2002-01-01&endtime=2002-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 399507,
+    "sha256": "f72c85006be006b1671574d6d2b01f864154c18dfaebc674948144815b660839",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2002q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2002-04-01&endtime=2002-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 374158,
+    "sha256": "621ede2751c1e401b3116f1da4048b1f3aaa056d2fb61218a99a9c34ea6646ff",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2002q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2002-07-01&endtime=2002-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 379798,
+    "sha256": "477462718f42eae4410aef93dde695c73163f17e5e9f4b01843c98ca4da6fde8",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2002q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2002-10-01&endtime=2003-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 453372,
+    "sha256": "5bf62929bafc2b4e040e707d672d808836d24d89071b7de27c429a158a1058d4",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2003q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2003-01-01&endtime=2003-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 349748,
+    "sha256": "1e6ef8e759f96c5e8e4650b7f2b3c2da419c06d1fdbf1aa63f0d7f106e143d64",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2003q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2003-04-01&endtime=2003-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 394335,
+    "sha256": "07d6cf0e4bf2e63b3d03f0b18fbee3d0d3a4e4421dee44dd3033e742e1d27a22",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2003q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2003-07-01&endtime=2003-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 430214,
+    "sha256": "9b73be055bde7eef87f2029c6dbf04b8c2ef8ed8b64c5daa8e518561cf70ec84",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2003q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2003-10-01&endtime=2004-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 473061,
+    "sha256": "0975da10602c4acdb3fbe9102906f8c70f5a33da365d76de0e4d9e8fbd853f93",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2004q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2004-01-01&endtime=2004-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 444561,
+    "sha256": "6f7cdb004c45ef412e07bf3f98fca284fae41fdb5a788a7cad143f26366b65fd",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2004q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2004-04-01&endtime=2004-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 507986,
+    "sha256": "725391cc8b11a35670add3fef7483a91d22790edf05891b7453e42fc62b94937",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2004q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2004-07-01&endtime=2004-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 486067,
+    "sha256": "5e69c96a23df9e8e2ab185db3f17270fc7fb2067fca2b15557a2f2b874447e2e",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2004q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2004-10-01&endtime=2005-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 690430,
+    "sha256": "092917936f51b697f809092110a60850abea1d394e5c66b4bb8332e7e66c664b",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2005q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2005-01-01&endtime=2005-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 799396,
+    "sha256": "427d4f2bc0f6d384d3afa7bc9bc6d616b780e30433413f5d4ee8566c966deb92",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2005q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2005-04-01&endtime=2005-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 734351,
+    "sha256": "d216102cd08210ff768913e3a6603f2c485771d21ea0ac5fdfc37357d3853efd",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2005q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2005-07-01&endtime=2005-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 574725,
+    "sha256": "f994dbd121e5c344ff5f1a37cb2939db43882ad60c7228e4e3d9f08caa1f0061",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2005q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2005-10-01&endtime=2006-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 551263,
+    "sha256": "65accac7cc2f76cb2438bd7794ab0ddbfa83fb605ce4b8364e5312e3afedd06b",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2006q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2006-01-01&endtime=2006-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 545422,
+    "sha256": "126bbc7e272d88451b35e82f07fe0a5a7d907e0c28a266683e10f65847656804",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2006q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2006-04-01&endtime=2006-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 640241,
+    "sha256": "94c45382fe4a8fd88e0c0ba8914f94bd2b7a09961f4ebc6c2bd5b56f9427ff4d",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2006q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2006-07-01&endtime=2006-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 607056,
+    "sha256": "0dfeff3db2b4d82f7c49ab9a39964bdddc343f5f6d3e749e5e9535ee571fcbf6",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2006q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2006-10-01&endtime=2007-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 688051,
+    "sha256": "2b828fe88dd305c123fe0d470b992760f59db0502d1d70b4888bad0c015176d9",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2007q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2007-01-01&endtime=2007-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 586825,
+    "sha256": "bc0bb7ff8f6011653c0bffea3a319dc29c8f0cd33522d09a74ce4c54c482d9ee",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2007q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2007-04-01&endtime=2007-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 623525,
+    "sha256": "283f834021a6dec8290f8375c35ff81c434180d81523d5284f035fc4597e245a",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2007q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2007-07-01&endtime=2007-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 668313,
+    "sha256": "556f4e1be5b250f59965ea01046b8dfa764cdc91ab78889b8eafa9664d705d41",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2007q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2007-10-01&endtime=2008-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 553596,
+    "sha256": "197771b25b1b1f818eb36c326864d9dea57955b85c4277e2c2948e47d8f13c59",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2008q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2008-01-01&endtime=2008-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 552024,
+    "sha256": "359ff0ecc898bd2515bb812afdc782cbeb5fc0b51318bdab77bb9e8b90fd7591",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2008q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2008-04-01&endtime=2008-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 699350,
+    "sha256": "e20f864c8a371b7f05b94f4daec60401a1f9342bc947df36861bf5a7bea18cb8",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2008q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2008-07-01&endtime=2008-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 570683,
+    "sha256": "c0decfba622a3fac8d6abb26dc46bf43ff0adb0e0053ddc1aaacd3597d86a743",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2008q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2008-10-01&endtime=2009-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 590351,
+    "sha256": "c8c4dd77cc31bbd48bba860e4a2d8305bb4629b915ca3f72b1f43633f9054875",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2009q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2009-01-01&endtime=2009-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 432056,
+    "sha256": "00bc516d9f4f235f9eb7a72cb344432c6092f70c04086d54b56bd9ca1022f514",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2009q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2009-04-01&endtime=2009-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 318287,
+    "sha256": "a7e76c21669e659d1e6abc88bfacf39fdf72ada644b90e439c4c77057a90630e",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2009q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2009-07-01&endtime=2009-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 370053,
+    "sha256": "b65944ceb2edf85f9e39ee906fe7819358b65cf25470cab32bf1c621db9079dd",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2009q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2009-10-01&endtime=2010-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 388056,
+    "sha256": "264448823b5e1dd1e3a859b037ccf9871136c4becf3cdfbd3f0b5720763e3471",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2010q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2010-01-01&endtime=2010-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 601493,
+    "sha256": "c7430da3df87d9c0496205c8615968fce890eb42e7b12820014fb92b3d3e543c",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2010q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2010-04-01&endtime=2010-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 441869,
+    "sha256": "be029b6cf936446dbc8bbcdaeae3f9d59b24f9b059636054a5f0e431a3d6d08f",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2010q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2010-07-01&endtime=2010-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 504367,
+    "sha256": "adef17e03bd8bbdb46daca95474e19ea864a4b11987e2d89fec8896b7a54199b",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2010q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2010-10-01&endtime=2011-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 576967,
+    "sha256": "b57afde604a95d63f09f99dd9de0e38cdb9eeb1040eff20ea6c2619291ec2f90",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2011q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2011-01-01&endtime=2011-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 976554,
+    "sha256": "724492f4e361e7b5d3a65ffeab61f0cf1fa4586ac4dd276e83b81bd92be63b4c",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2011q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2011-04-01&endtime=2011-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 656121,
+    "sha256": "1dea1e67a3a3a34a5ffa4a2ebac412a55fe2580393750e061f83fe2f6c88c5b9",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2011q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2011-07-01&endtime=2011-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 547100,
+    "sha256": "b579a8db1e822f07fa94cf7e118c06b6c1bccf8b05e438edfed5a4a6e8f3943b",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2011q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2011-10-01&endtime=2012-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 495652,
+    "sha256": "d68d58d02bb61ea537804545720df2a5d134cf0d37e4b1575ae293b58808c44b",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2012q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2012-01-01&endtime=2012-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 549236,
+    "sha256": "7f2a7d8ec4c9d3373a9b592a0c816a0f6e98c76681d0ca7eeb0f1067474f4eda",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2012q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2012-04-01&endtime=2012-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 566820,
+    "sha256": "722f8756990a99c4bcaf2005ee4deb47fb24641fe89dfdc894f5ffe8380aaeec",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2012q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2012-07-01&endtime=2012-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 518083,
+    "sha256": "ffd22737bfa9b24738eb86fb1e2dc03c8bfe1adc0ecc7d5f39c6faee3cecd2ca",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2012q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2012-10-01&endtime=2013-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 516235,
+    "sha256": "dff3f9371b8d66ff5e221ffe8e7d9f5a395ab38e6724c3b02c0710199d3bccce",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2013q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2013-01-01&endtime=2013-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 566836,
+    "sha256": "93fbcbfc28d097d8118aaebede38581adb6d8ac5ebce3da9b2fac59ee74d1745",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2013q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2013-04-01&endtime=2013-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 525979,
+    "sha256": "fc1d7f538e332de7fc2ebde03099241264260af7bcd0f8fc1cec170ff6585574",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2013q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2013-07-01&endtime=2013-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 548901,
+    "sha256": "9d16b62e13a0b476cc54e13a6851b19b173cd905f8fe5f4c07698f729256ee66",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2013q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2013-10-01&endtime=2014-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 693613,
+    "sha256": "4df6b0b10d522c38d9117c2bed6888644cc3f05f8acdaa2b4fbb354350e9d1ca",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2014q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2014-01-01&endtime=2014-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 704130,
+    "sha256": "8ab4a854f3341a1256f16f16849e82cdcb9865ef53ddc7db78586cd86299abae",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2014q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2014-04-01&endtime=2014-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 927979,
+    "sha256": "95c43735248ddba35c2dccf195065259ca22e7ea384fc54c6db6e05991ddc528",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2014q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2014-07-01&endtime=2014-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 737844,
+    "sha256": "64d2430e063e38ea1832ca1aad4b5799314ba22fe9f32954fd7c4f9af6f2e321",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2014q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2014-10-01&endtime=2015-01-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 805486,
+    "sha256": "8843ce9b383abba22ce880defafa1fa4b3130676d964580c548b1e3a80533140",
+    "retrieved_utc": "2026-12-23"
+   }
+  }
+ },
+ "comcat_small_2026": {
+  "title": "ANSS ComCat, M4.0 and above, 2026-01-01 to 2026-12-21, all fields",
+  "license": "U.S. public domain",
+  "citation": "U.S. Geological Survey, doi:10.5066/F7MS3QZH",
+  "use": "Earthquakes below M4.8 for the 2026 rehearsal, exploratory. 2026 was already inspected.",
+  "files": {
+   "m40_2026q1.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2026-01-01&endtime=2026-04-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 699909,
+    "sha256": "c401b2d0e92d021bc199e02b9d3bb924d1f1a1f3b8d18fded8b6128455212587",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2026q2.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2026-04-01&endtime=2026-07-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 797007,
+    "sha256": "cdbefa54a474f5cf411e54a0c5f1b940e4fb0e7d24c8a8e6aaecbef9349da395",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2026q3.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2026-07-01&endtime=2026-10-01&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 844635,
+    "sha256": "a0efdfbdb02ec299864c581e03ae7438e5771e91d5d722f8da5bb8475184eda3",
+    "retrieved_utc": "2026-12-23"
+   },
+   "m40_2026q4.csv": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2026-10-01&endtime=2026-12-22&minmagnitude=4.0&eventtype=earthquake&orderby=time-asc",
+    "bytes": 656760,
+    "sha256": "0e66c49466e607527779022015ccd0c9aa89d61584f1bf64dd041bf606f7f40a",
+    "retrieved_utc": "2026-12-23"
+   }
+  }
+ },
  "gcmt": {
   "title": "Global CMT catalog, 1976-2020",
   "license": "Free for research with citation. Only derived statistics are redistributed.",
