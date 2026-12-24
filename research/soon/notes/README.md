@@ -13,6 +13,7 @@ it ran in December 2026. They hold the mathematics, every variant tried and the 
 | [old.md](old.md) | Earthquakes of 1973–1989 behind the maps | Kept |
 | [mix.md](mix.md) | Combining what passed, and the held-back score | The design |
 | [dense.md](dense.md) | Denser training cells | Failed at 7 days |
+| [frozen.md](frozen.md) | The design saved as a forecast for 2027 | Repeats the study's counts |
 
 Each experiment ran in a scratch copy of this crate, named `soon-small`, `soon-mix` and so
 on, with a cache folder of the same name. The notes keep those names. What was kept is in

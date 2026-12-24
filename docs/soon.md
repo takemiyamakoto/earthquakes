@@ -4,7 +4,8 @@
 behind the background maps, adds +0.095 nats per earthquake at 24 hours and +0.057 at
 7 days to the design in [Toward a better forecast](next.md), on years held back while
 designing it. That is 10% and 6% more probability for what happened, and about twice that
-design's edge over the live forecast.
+design's edge over the live forecast. A [test on 2027](#the-2027-test), frozen
+in December 2026, compares the two.
 
 Experiments that try to beat the design in [Toward a better forecast](next.md) at 24 hours
 and 7 days. *Everything here is exploratory.* The 2027 tests use frozen models, and nothing
@@ -39,7 +40,9 @@ anything below.
 
 The catalog in `data/` starts at M4.8 in 1990. Two tables were added for this study, both
 from ANSS ComCat through [scripts/small.py](../scripts/small.py), which records their
-digests in `data/sources.json`. Neither is committed.
+digests in `data/sources.json`. Neither is committed under `data/`. The forecast saved for
+[the 2027 test](#the-2027-test) carries a copy of both, because USGS revises its
+records and a later download would differ.
 
 | Table | Earthquakes | Used for |
 | --- | ---: | --- |
@@ -161,7 +164,9 @@ out.
 In the code these are `m40 old quiet recent weigh + m40 old quiet`, and the same with
 `joint` in both parts. Fixed at 2026-12-24T00:33:15Z with code digest
 `ba6643be4a385249e1e8436ff908710a83b38adf548d390faf1adba70252ccf2`, from
-`cat Cargo.toml Cargo.lock src/*.rs | shasum -a 256` in research/soon.
+`cat Cargo.toml Cargo.lock src/*.rs | shasum -a 256` in research/soon. The crate has since
+gained the two steps of [the 2027 test](#the-2027-test), so its digest has changed.
+They change no score: `soon dry 7` still writes the same file, byte for byte.
 
 Written before the run:
 
@@ -205,6 +210,7 @@ It ran once, on 2026-12-24. Gain in nats per event over all cells. Ranges in bra
 | 2000–2013, used to choose it | +0.105 | +0.080 | +0.080 |
 | 2026 | +0.088 [0.053, 0.126] | +0.056 [0.030, 0.083] | +0.024 [−0.000, 0.048] |
 | 2026, 60 new cells | +0.047 [0.010, 0.082] | +0.050 [0.026, 0.076] | +0.019 [−0.002, 0.039] |
+| 2026, every cell, from [the rehearsal below](#the-2027-test) | +0.051 [0.015, 0.088] | +0.050 [0.028, 0.076] | +0.020 [0.000, 0.042] |
 | Years ahead, of 27 | 27 | 27 | 27 |
 | Years whose range lies above zero | 26 | 24 | 25 |
 | The same among the 12 held back | 12 | 10 | 12 |
@@ -222,7 +228,8 @@ It ran once, on 2026-12-24. Gain in nats per event over all cells. Ranges in bra
   +0.033 and +0.035, against +0.045, +0.029 and +0.024 in the old design.
 - **The steadier number at 24 hours is the lower one.** On 60 new cells per earthquake the
   gain is +0.086, and +0.047 in 2026 alone. The two sets of cells estimate the same thing,
-  and their ranges overlap.
+  and their ranges overlap. Counting every cell, which was done later and only for 2026,
+  gives +0.051 there. So +0.086 is the better guide to the held-back years than +0.095.
 - **The largest earthquakes gain less**: about +0.04 for M6 and above at every time window.
 - **It is still only odds.** The size of the next earthquake stays unpredictable, and
   nothing here tests a named place and time.
@@ -230,6 +237,89 @@ It ran once, on 2026-12-24. Gain in nats per event over all cells. Ranges in bra
 The earlier design scores here exactly as on its own page, at all three time windows,
 which checks that it was read correctly. The run's own scores for 2000–2013 equal the
 dry run made before it to the last digit.
+
+## The 2027 test
+
+A [written protocol](../research/protocol-soon-2027.json) asks whether this design forecasts
+M5+ earthquakes in 2027 better than the design in [next.md](next.md). The project owner
+approved it and it was frozen in December 2026. [Its lock](../research/protocol-soon-2027.lock.json)
+records when, with a digest of every file the result depends on.
+
+| Claim: the 95% range lies above zero | Typical gain in one year | Past years that would pass | Expected |
+| --- | ---: | ---: | --- |
+| **W1, primary: new design over the design in next.md, at 24 hours and at 7 days** | **0.090 and 0.073** | **25 of 27** | **pass** |
+| W2: the same, 24 hours alone | 0.090 | 27 of 27 | pass |
+| W3: the same, 7 days alone | 0.073 | 25 of 27 | pass |
+| W4: the same, 30 days | 0.062 | 25 of 27 | pass |
+| W5: new design over the live forecast, 24 hours | 0.169 | 27 of 27 | pass |
+| W6: the same, 7 days | 0.106 | 26 of 27 | pass |
+| W7, control: new design over ETAS, 24 hours | 0.226 | 27 of 27 | pass |
+
+Past years are counted on 60 new cells per earthquake, the steadier of the two counts
+above. W1 decides the answer. It needs both ranges above zero, because the rule set before
+scoring asked for both time windows.
+
+**The chance of passing** is about 80% for W1, which is a judgment. All 12 held-back years
+would have passed. If the true gain is half of what they showed, 9 would have. With no
+lasting gain, a year could still pass by luck about 1 time in 12.
+
+- **The forecast is fixed.** [research/soon/2027](../research/soon/2027) holds its fits,
+  forests and maps, fitted through December 21, 2026, and the two tables of smaller and
+  older earthquakes, 24 MB in all. It still learns from each sequence and corrects its level
+  during the year, as designed, from earthquakes before each issue time.
+- **Both opponents are already frozen.** The design in [next.md](next.md) is issued from
+  [research/next/2027](../research/next/2027), and the live forecast by the website's own
+  code. Blocks and resampling come from [the live forecast's test](outlook.md#the-2027-test).
+  All three tests score the same earthquakes, so their answers are not independent.
+- **It runs once**, in March 2028 or later, on M4.0 and above downloaded in monthly
+  parts. Depth is dropped before anything is saved or printed, and the design needs none.
+- **The saved forecast is the one studied.** Read back from its files and run over the whole
+  globe, it repeats the study's counts within one part in a million at all 80,052 cells and
+  times drawn from 2025 and 2026.
+- **It reads nothing ahead.** With every earthquake after a date deleted from the tables,
+  forecasts issued up to that date come out the same byte for byte, and all later ones
+  change.
+
+Every step was rehearsed on 2026, with all three forecasts fitted through 2025 and every
+cell counted:
+
+| 2026 | 24 hours | 7 days | 30 days |
+| --- | ---: | ---: | ---: |
+| W2 to W4: new design over the design in next.md | +0.051 [0.015, 0.088] | +0.050 [0.028, 0.076] | +0.020 [0.000, 0.042] |
+| W5, W6: new design over the live forecast | +0.094 [0.050, 0.141] | +0.081 [0.037, 0.131] | +0.016 [−0.011, 0.043] |
+| W7: new design over ETAS | +0.177 [0.124, 0.228] | +0.146 [0.089, 0.207] | +0.073 [0.035, 0.112] |
+| Design in next.md over the live forecast | +0.043 [0.018, 0.071] | +0.031 [−0.007, 0.075] | −0.005 [−0.029, 0.019] |
+
+All seven claims would have passed, W4 by a hair. The last row repeats the earlier design's own
+rehearsal, which checks that it was issued and scored correctly. None of this is evidence,
+because 2026 had already been scored. It does show which count of the study to trust at
+24 hours: every cell gives +0.051, the 60 new cells gave +0.047 and the six scored cells
++0.088.
+
+**If W1 passes**, this design is the better of the two within a week, on corrected
+records. Moving the Forecast page to it would still need a feed of smaller earthquakes and
+a check against what the feed held at each issue time. **If it fails**, we say so.
+
+```sh
+python3 scripts/confirm_soon_2027.py check
+python3 scripts/confirm_soon_2027.py rehearse   # 40 minutes. Needs .cache/soon/2026 from `soon freeze`
+```
+
+`soon freeze <days>` fitted and saved the forecast. It refuses to run now that the lock
+exists.
+
+On the day of the run, the frozen script will not catch everything:
+
+- **Run it from the commit that added the lock**, in a fresh worktree, with
+  `CARGO_TARGET_DIR` unset.
+- **Read the number of events it prints before the result.** The years 2014–2026 hold 13,100
+  to 18,300 earthquakes of M4.0 and above each. Far fewer, an empty month or many dropped
+  rows mean that the download is broken, and the script does not stop on them.
+- **Commit `data/confirm-soon-2027.csv` and the updated lock** as soon as they are written. If
+  that table were lost, the script would download another in its place without saying so.
+- **Check that no gain, range or expected count in the result is `null`.** The scorer does not
+  stop on a forecast that is zero or not a number, and a verdict resting on one would mean
+  nothing.
 
 ## Limits
 
@@ -288,8 +378,8 @@ what the design, each step of the second table and the checks need.
 
 ## What to try next
 
-1. A test on earthquakes that have not happened yet, with 60 or more cells per earthquake
-   drawn from the new design's own rates.
+1. [The 2027 test](#the-2027-test), in March 2028 or later. It scores every cell, not a
+   sample.
 2. Saved copies of the live feed, to learn how much of the gain survives late and revised
    reports.
 3. Why denser training cells help at 24 hours and hurt at 7 days.

@@ -111,7 +111,9 @@ The 2026 test ran once under a protocol fixed beforehand. A
 the depth forecast on 2027 earthquakes. A [third](research/protocol-outlook-2027.json),
 frozen the same month, asks whether the live forecast beats the standard aftershock
 model that year. A [fourth](research/protocol-next-2027.json), also frozen that month, asks
-whether a [new design](docs/next.md) beats the live forecast. Check all four with
+whether a [new design](docs/next.md) beats the live forecast. A
+[fifth](research/protocol-soon-2027.json), frozen that month too, asks whether the
+[first-week design](docs/soon.md) beats that new design. Check all five with
 `npm run confirm:check`.
 
 | Path | Contents |

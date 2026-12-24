@@ -8,7 +8,7 @@
 //! number of trees is the one that would have forecast those earlier windows
 //! best, each from the windows before it.
 use crate::fold::{likelihood, Row};
-use crate::trees::{stages, Shape, PLAIN};
+use crate::trees::{stages, Grove, Shape, PLAIN};
 use curved_patches::parallel;
 
 /// Forests of each kind.
@@ -56,6 +56,52 @@ fn features(h: &Horizon, one: Option<usize>, x: &[f64]) -> Vec<f64> {
 /// The log correction of each row after 0, STEP, 2 STEP, ... trees.
 type Reading = Vec<Vec<f64>>;
 
+fn seed(o: usize, k: u64) -> u64 {
+    100 + o as u64 + 7919 * k
+}
+/// One forest trained on windows before `o`, read at the places of each
+/// horizon that it serves, one after another.
+fn forest(
+    horizons: &[Horizon],
+    shape: &Shape,
+    (one, seed): (Option<usize>, u64),
+    o: usize,
+    places: &[Vec<Row>],
+) -> Reading {
+    let train = before(horizons, one, o);
+    let train: Vec<&Row> = train.iter().collect();
+    let columns: Vec<usize> = (0..train[0].x.len()).collect();
+    let mine = horizons.iter().zip(places).enumerate();
+    let mine = mine.filter(|(i, _)| one.is_none_or(|k| k == *i));
+    let ask: Vec<Row> = mine
+        .flat_map(|(_, (h, places))| {
+            places.iter().map(move |r| Row {
+                x: features(h, one, &r.x),
+                ..*r
+            })
+        })
+        .collect();
+    let ask: Vec<&Row> = ask.iter().collect();
+    stages((&train, &[]), &columns, shape, seed, STEP, &ask)
+}
+/// The mean of some forests for `n` rows from one on.
+fn mean(forests: &[Reading], from: usize, n: usize) -> Reading {
+    (0..forests[0].len())
+        .map(|s| {
+            (from..from + n)
+                .map(|i| forests.iter().map(|f| f[s][i]).sum::<f64>() / forests.len() as f64)
+                .collect()
+        })
+        .collect()
+}
+
+fn same(r: &Row) -> Row {
+    Row {
+        x: r.x.clone(),
+        ..*r
+    }
+}
+
 /// How forests trained on windows before `o` read window `o`: for each horizon
 /// its own forests, then the shared ones.
 fn read(
@@ -74,47 +120,16 @@ fn read(
         more.map_or(vec![], |m| m.iter().map(blank).collect())
     };
     let places: Vec<Vec<Row>> = (horizons.iter())
-        .map(|h| {
-            let same = |r: &Row| Row {
-                x: r.x.clone(),
-                ..*r
-            };
-            h.rows[o].iter().map(same).chain(also(h)).collect()
-        })
+        .map(|h| h.rows[o].iter().map(same).chain(also(h)).collect())
         .collect();
     let kinds: Vec<Option<usize>> = std::iter::once(None)
         .chain((0..horizons.len()).map(Some))
         .collect();
     let jobs: Vec<(Option<usize>, u64)> = kinds
         .iter()
-        .flat_map(|&one| (0..forests).map(move |k| (one, 100 + o as u64 + 7919 * k)))
+        .flat_map(|&one| (0..forests).map(move |k| (one, seed(o, k))))
         .collect();
-    let found = parallel::map(&jobs, |&(one, seed)| {
-        let train = before(horizons, one, o);
-        let train: Vec<&Row> = train.iter().collect();
-        let columns: Vec<usize> = (0..train[0].x.len()).collect();
-        let mine = horizons.iter().zip(&places).enumerate();
-        let mine = mine.filter(|(i, _)| one.is_none_or(|k| k == *i));
-        let ask: Vec<Row> = mine
-            .flat_map(|(_, (h, places))| {
-                places.iter().map(move |r| Row {
-                    x: features(h, one, &r.x),
-                    ..*r
-                })
-            })
-            .collect();
-        let ask: Vec<&Row> = ask.iter().collect();
-        stages((&train, &[]), &columns, shape, seed, STEP, &ask)
-    });
-    let mean = |forests: &[Reading], from: usize, n: usize| -> Reading {
-        (0..forests[0].len())
-            .map(|s| {
-                (from..from + n)
-                    .map(|i| forests.iter().map(|f| f[s][i]).sum::<f64>() / forests.len() as f64)
-                    .collect()
-            })
-            .collect()
-    };
+    let found = parallel::map(&jobs, |&job| forest(horizons, shape, job, o, &places));
     let mut groups = found.chunks(forests as usize);
     let shared = groups.next().expect("shared forests");
     let mut from = 0;
@@ -127,6 +142,11 @@ fn read(
             [mean(own, 0, n), mean(shared, from - n, n)]
         })
         .collect()
+}
+
+/// The reading that forecast some windows best, given its likelihood there.
+fn best(sum: &[f64]) -> usize {
+    (0..sum.len()).fold(0, |a, s| if sum[s] > sum[a] { s } else { a })
 }
 
 /// Logs of the correction for each horizon and window from `first` on, which
@@ -149,9 +169,8 @@ fn grown(horizons: &[Horizon], first: usize, shape: &Shape, forests: u64) -> Vec
             for (reading, sum) in kinds.iter().zip(sums) {
                 // Choose before this window's own earthquakes are counted.
                 if o >= first {
-                    let best = (0..sum.len()).fold(0, |a, s| if sum[s] > sum[a] { s } else { a });
                     log.iter_mut()
-                        .zip(&reading[best])
+                        .zip(&reading[best(sum)])
                         .for_each(|(a, v)| *a += 0.5 * v);
                 }
                 sum.resize(reading.len(), 0.);
@@ -167,14 +186,56 @@ fn grown(horizons: &[Horizon], first: usize, shape: &Shape, forests: u64) -> Vec
     out
 }
 
+/// Likelihood of window `o` of one horizon by the number of trees, read by its
+/// own forests and by the shared ones.
+pub type Trial = [Vec<f64>; 2];
+
+/// Try forests trained on windows before `o` on window `o` of horizon `which`.
+pub fn attempt(horizons: &[Horizon], which: usize, o: usize) -> Trial {
+    let rows: Vec<&Row> = horizons[which].rows[o].iter().collect();
+    let mut places: Vec<Vec<Row>> = horizons.iter().map(|_| vec![]).collect();
+    places[which] = rows.iter().map(|r| same(r)).collect();
+    // The shared forests are the largest, so they start first.
+    let jobs: Vec<(Option<usize>, u64)> = [None, Some(which)]
+        .into_iter()
+        .flat_map(|one| (0..FORESTS).map(move |k| (one, seed(o, k))))
+        .collect();
+    let found = parallel::map(&jobs, |&job| forest(horizons, &PLAIN, job, o, &places));
+    let of = |forests: &[Reading]| -> Vec<f64> {
+        let mean = mean(forests, 0, rows.len());
+        mean.iter().map(|eta| likelihood(&rows, eta)).collect()
+    };
+    let (shared, own) = found.split_at(FORESTS as usize);
+    [of(own), of(shared)]
+}
+/// The forests behind `logs` for window `o` of horizon `which`: its own, then
+/// the shared ones. `trials` holds those of every window before `o` but the first.
+pub fn groves(horizons: &[Horizon], which: usize, o: usize, trials: &[Trial]) -> [Grove; 2] {
+    assert_eq!(trials.len() + 1, o, "a trial for each window but the first");
+    [Some(which), None].map(|one| {
+        let mut sum = vec![0.; trials[0][0].len()];
+        for t in trials {
+            let t = &t[usize::from(one.is_none())];
+            sum.iter_mut().zip(t).for_each(|(a, v)| *a += v);
+        }
+        let shape = Shape {
+            most: STEP * best(&sum),
+            ..PLAIN
+        };
+        let train = before(horizons, one, o);
+        let train: Vec<&Row> = train.iter().collect();
+        let columns: Vec<usize> = (0..train[0].x.len()).collect();
+        Grove::grow(&train, &[], &columns, &shape, seed(o, 0), FORESTS)
+    })
+}
 #[cfg(test)]
-mod tests {
+pub mod tests {
     use super::*;
     use curved_patches::rng::Rng;
 
     /// Two horizons and five windows with the same bend in both. From window
     /// `late` on, nothing happens where it did before.
-    fn world(late: usize) -> Vec<Horizon> {
+    pub fn world(late: usize) -> Vec<Horizon> {
         let mut rng = Rng::new(9);
         [1., 7.]
             .map(|days| Horizon {
