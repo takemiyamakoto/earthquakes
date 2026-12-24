@@ -1,0 +1,36 @@
+ 148.2 s  ready
+  2000 recorded 2843. No learning: exact 2956.6, new cells 2953.1
+       m40 early physics 2728 +- 3, was 2760; forests 2405 +- 3, was 2441
+       lean physics 2811 +- 3, was 2821; forests 2520 +- 3, was 2528
+ 215.4 s  2000
+  2002 recorded 2673. No learning: exact 2921.7, new cells 2916.8
+       m40 early physics 2637 +- 3, was 2603; forests 2395 +- 3, was 2368
+       lean physics 2638 +- 3, was 2617; forests 2453 +- 3, was 2437
+ 283.3 s  2002
+  2004 recorded 3514. No learning: exact 3168.7, new cells 3168.5
+       m40 early physics 3188 +- 3, was 3189; forests 2952 +- 4, was 2931
+       lean physics 3045 +- 3, was 3040; forests 2738 +- 4, was 2726
+ 401.5 s  2004
+  2006 recorded 4163. No learning: exact 3294.4, new cells 3290.4
+       m40 early physics 3457 +- 3, was 3445; forests 3389 +- 4, was 3382
+       lean physics 3518 +- 4, was 3529; forests 3544 +- 5, was 3566
+ 539.3 s  2006
+  2008 recorded 4036. No learning: exact 3349.0, new cells 3348.9
+       m40 early physics 3517 +- 3, was 3525; forests 3910 +- 6, was 3895
+       lean physics 3678 +- 3, was 3733; forests 3813 +- 5, was 3846
+ 739.1 s  2008
+  2010 recorded 5098. No learning: exact 4028.7, new cells 4026.0
+       m40 early physics 4641 +- 4, was 4685; forests 4985 +- 5, was 4994
+       lean physics 4550 +- 4, was 4568; forests 4641 +- 5, was 4652
+1008.3 s  2010
+  2012 recorded 3308. No learning: exact 3970.0, new cells 3970.9
+       m40 early physics 4343 +- 3, was 4312; forests 4489 +- 5, was 4440
+       lean physics 4171 +- 4, was 4172; forests 4184 +- 5, was 4202
+1195.2 s  2012
+1 days, 60 new cells for each earthquake
+  physics over lean                  +0.0812 [+0.0653, +0.0965]  n 25635
+  forests, no level                  +0.0784 [+0.0639, +0.0926]  n 25635
+  full, level as it was              +0.0797 [+0.0655, +0.0939]  n 25635
+  full, level from the new cells     +0.0798 [+0.0655, +0.0940]  n 25635
+  the level moves by at most 0.0970 in the log for m40 early, 0.0387 for lean
+1203.2 s

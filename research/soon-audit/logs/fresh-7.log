@@ -1,0 +1,36 @@
+ 127.7 s  ready
+  2000 recorded 2838. No learning: exact 2950.9, new cells 2947.4
+       m40 early physics 2709 +- 2, was 2718; forests 2301 +- 2, was 2301
+       lean physics 2785 +- 2, was 2801; forests 2289 +- 3, was 2293
+ 208.9 s  2000
+  2002 recorded 2665. No learning: exact 2922.0, new cells 2914.9
+       m40 early physics 2603 +- 2, was 2614; forests 2222 +- 2, was 2232
+       lean physics 2602 +- 2, was 2626; forests 2264 +- 2, was 2279
+ 271.4 s  2002
+  2004 recorded 3508. No learning: exact 3113.6, new cells 3113.8
+       m40 early physics 3023 +- 2, was 3042; forests 2758 +- 2, was 2766
+       lean physics 2895 +- 2, was 2911; forests 2624 +- 3, was 2628
+ 369.8 s  2004
+  2006 recorded 4157. No learning: exact 3229.9, new cells 3224.0
+       m40 early physics 3358 +- 2, was 3396; forests 3259 +- 4, was 3289
+       lean physics 3391 +- 3, was 3409; forests 3208 +- 4, was 3209
+ 479.4 s  2006
+  2008 recorded 4016. No learning: exact 3345.3, new cells 3344.9
+       m40 early physics 3486 +- 2, was 3480; forests 3361 +- 3, was 3368
+       lean physics 3656 +- 3, was 3645; forests 3828 +- 3, was 3823
+ 602.2 s  2008
+  2010 recorded 5084. No learning: exact 3920.1, new cells 3916.1
+       m40 early physics 4372 +- 3, was 4378; forests 4525 +- 4, was 4557
+       lean physics 4403 +- 3, was 4415; forests 4883 +- 4, was 4932
+ 781.9 s  2010
+  2012 recorded 3293. No learning: exact 4018.1, new cells 4019.1
+       m40 early physics 4423 +- 2, was 4428; forests 4337 +- 4, was 4364
+       lean physics 4319 +- 3, was 4336; forests 4332 +- 5, was 4368
+ 969.2 s  2012
+7 days, 60 new cells for each earthquake
+  physics over lean                  +0.0518 [+0.0353, +0.0698]  n 25561
+  forests, no level                  +0.0550 [+0.0390, +0.0728]  n 25561
+  full, level as it was              +0.0564 [+0.0418, +0.0725]  n 25561
+  full, level from the new cells     +0.0565 [+0.0418, +0.0726]  n 25561
+  the level moves by at most 0.0228 in the log for m40 early, 0.0229 for lean
+983.0 s

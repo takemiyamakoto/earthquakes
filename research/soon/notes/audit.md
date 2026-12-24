@@ -26,7 +26,8 @@ the notes of `soon-small` also give twelve (+0.0847, +0.0555, +0.0533).
   `audit-designs`, `audit-exact`.
 - The cache began empty except for hard links from `.cache/next` to the scored cells
   (`spots-*`) and the files of `lean` and its forests.
-- Logs and the Python checks are in `.cache/soon-audit/logs`.
+- Logs and the Python checks are in [research/soon-audit/logs](../../soon-audit/logs). They first lay
+  in `.cache/soon-audit/logs`.
 
 ## Findings
 

@@ -1,0 +1,480 @@
+  71.3 s  whole
+ 137.7 s  forecast from everything
+ 414.8 s  fits
+ 504.5 s  forecast from the past
+
+2011-03-18, 7 days, window 2010: events whole 67286 + 182737, cut 57737 + 154906; forests regrown match the kept counts to 5.6e-16
+    stage                                entries        abs        rel    >1e-6
+    proximity M4.8+                        57736     0.00e0     0.00e0        0
+    proximity M4.0+                    LENGTHS DIFFER 212642 195513
+    proximity M4.0+                       212642     0.00e0     0.00e0        0
+    lone M4.8+                             52313     0.00e0     0.00e0        0
+    lone M4.0+                            195514     0.00e0     0.00e0        0
+    map first                             130392     0.00e0     0.00e0        0
+    map second                            130392     0.00e0     0.00e0        0
+    map third                             130392     0.00e0     0.00e0        0
+    map fourth                            130392     0.00e0     0.00e0        0
+    map depth                             130392     0.00e0     0.00e0        0
+    map clustering                        130392     0.00e0     0.00e0        0
+    map regional                          130392     0.00e0     0.00e0        0
+    early fit                                 19     0.00e0     0.00e0        0
+    fit                                       19     0.00e0     0.00e0        0
+    pace                                       5     0.00e0     0.00e0        0
+    small per larger, events              212643     0.00e0     0.00e0        0
+    gap, events                           212643     0.00e0     0.00e0        0
+    offspring seen, events                212643     0.00e0     0.00e0        0
+    offspring due, events                 212643     0.00e0     0.00e0        0
+    count, no learning                    130392     0.00e0     0.00e0        0
+    count, physics                        130392     0.00e0     0.00e0        0
+    feature 0 triggered share             130392     0.00e0     0.00e0        0
+    feature 1 background                  130392     0.00e0     0.00e0        0
+    feature 2 history                     130392     0.00e0     0.00e0        0
+    feature 3 broad history               130392     0.00e0     0.00e0        0
+    feature 4 depth                       130392     0.00e0     0.00e0        0
+    feature 5 clustering                  130392     0.00e0     0.00e0        0
+    feature 6 past month                  130392     0.00e0     0.00e0        0
+    feature 7 past year                   130392     0.00e0     0.00e0        0
+    feature 8 quiet time                  130392     0.00e0     0.00e0        0
+    feature 9 largest recent              130392     0.00e0     0.00e0        0
+    feature 10 reach                      130392     0.00e0     0.00e0        0
+    feature 11 past day                   130392     0.00e0     0.00e0        0
+    feature 12 past week                  130392     0.00e0     0.00e0        0
+    feature 13 past decade                130392     0.00e0     0.00e0        0
+    feature 14 learned growth             130392     0.00e0     0.00e0        0
+    feature 15 regional productivity      130392     0.00e0     0.00e0        0
+    feature 16 share from large           130392     0.00e0     0.00e0        0
+    feature 17 age of sources             130392     0.00e0     0.00e0        0
+    feature 18 size mix                   130392     0.00e0     0.00e0        0
+    feature 19 expected count             130392     0.00e0     0.00e0        0
+    feature 20 small, past day            130392     0.00e0     0.00e0        0
+    feature 21 small, past week           130392     0.00e0     0.00e0        0
+    feature 22 small, past month          130392     0.00e0     0.00e0        0
+    feature 23 small per larger           130392     0.00e0     0.00e0        0
+    feature 24 gap in the record          130392     0.00e0     0.00e0        0
+    feature 25 sharp background           130392     0.00e0     0.00e0        0
+    forests, log                          130392     0.00e0     0.00e0        0
+    count, forests                        130392     0.00e0     0.00e0        0
+    level                                      1     0.00e0     0.00e0        0
+    FORECAST                              130392     0.00e0     0.00e0        0
+    expected worldwide 124.186653 and 124.186653
+    control: without the 141 earthquakes of the last day before the issue, some cell changes by a factor of 155.05, and the total from 124.1867 to 97.4580
+ 552.9 s  2011-03-18
+ 576.3 s  forecast from everything
+ 723.2 s  fits
+ 770.7 s  forecast from the past
+
+2004-12-30, 7 days, window 2004: events whole 67286 + 182737, cut 35371 + 92090; forests regrown match the kept counts to 6.7e-16
+    stage                                entries        abs        rel    >1e-6
+    proximity M4.8+                        35370     0.00e0     0.00e0        0
+    proximity M4.0+                    LENGTHS DIFFER 127460 115017
+    proximity M4.0+                       127460     0.00e0     0.00e0        0
+    lone M4.8+                             32659     0.00e0     0.00e0        0
+    lone M4.0+                            115018     0.00e0     0.00e0        0
+    map first                             130392     0.00e0     0.00e0        0
+    map second                            130392     0.00e0     0.00e0        0
+    map third                             130392     0.00e0     0.00e0        0
+    map fourth                            130392     0.00e0     0.00e0        0
+    map depth                             130392     0.00e0     0.00e0        0
+    map clustering                        130392     0.00e0     0.00e0        0
+    map regional                          130392     0.00e0     0.00e0        0
+    early fit                                 19     0.00e0     0.00e0        0
+    fit                                       19     0.00e0     0.00e0        0
+    pace                                       5     0.00e0     0.00e0        0
+    small per larger, events              127461     0.00e0     0.00e0        0
+    gap, events                           127461     0.00e0     0.00e0        0
+    offspring seen, events                127461     0.00e0     0.00e0        0
+    offspring due, events                 127461     0.00e0     0.00e0        0
+    count, no learning                    130392     0.00e0     0.00e0        0
+    count, physics                        130392     0.00e0     0.00e0        0
+    feature 0 triggered share             130392     0.00e0     0.00e0        0
+    feature 1 background                  130392     0.00e0     0.00e0        0
+    feature 2 history                     130392     0.00e0     0.00e0        0
+    feature 3 broad history               130392     0.00e0     0.00e0        0
+    feature 4 depth                       130392     0.00e0     0.00e0        0
+    feature 5 clustering                  130392     0.00e0     0.00e0        0
+    feature 6 past month                  130392     0.00e0     0.00e0        0
+    feature 7 past year                   130392     0.00e0     0.00e0        0
+    feature 8 quiet time                  130392     0.00e0     0.00e0        0
+    feature 9 largest recent              130392     0.00e0     0.00e0        0
+    feature 10 reach                      130392     0.00e0     0.00e0        0
+    feature 11 past day                   130392     0.00e0     0.00e0        0
+    feature 12 past week                  130392     0.00e0     0.00e0        0
+    feature 13 past decade                130392     0.00e0     0.00e0        0
+    feature 14 learned growth             130392     0.00e0     0.00e0        0
+    feature 15 regional productivity      130392     0.00e0     0.00e0        0
+    feature 16 share from large           130392     0.00e0     0.00e0        0
+    feature 17 age of sources             130392     0.00e0     0.00e0        0
+    feature 18 size mix                   130392     0.00e0     0.00e0        0
+    feature 19 expected count             130392     0.00e0     0.00e0        0
+    feature 20 small, past day            130392     0.00e0     0.00e0        0
+    feature 21 small, past week           130392     0.00e0     0.00e0        0
+    feature 22 small, past month          130392     0.00e0     0.00e0        0
+    feature 23 small per larger           130392     0.00e0     0.00e0        0
+    feature 24 gap in the record          130392     0.00e0     0.00e0        0
+    feature 25 sharp background           130392     0.00e0     0.00e0        0
+    forests, log                          130392     0.00e0     0.00e0        0
+    count, forests                        130392     0.00e0     0.00e0        0
+    level                                      1     0.00e0     0.00e0        0
+    FORECAST                              130392     0.00e0     0.00e0        0
+    expected worldwide 57.054531 and 57.054531
+    control: without the 60 earthquakes of the last day before the issue, some cell changes by a factor of 150.09, and the total from 57.0545 to 48.9386
+ 793.5 s  2004-12-30
+ 867.4 s  forecast from everything
+1121.6 s  fits
+1209.2 s  forecast from the past
+
+2010-03-05, 7 days, window 2010: events whole 67286 + 182737, cut 53226 + 144673; forests regrown match the kept counts to 5.6e-16
+    stage                                entries        abs        rel    >1e-6
+    proximity M4.8+                        53225     0.00e0     0.00e0        0
+    proximity M4.0+                    LENGTHS DIFFER 197898 195513
+    proximity M4.0+                       197898     0.00e0     0.00e0        0
+    lone M4.8+                             52313     0.00e0     0.00e0        0
+    lone M4.0+                            195514     0.00e0     0.00e0        0
+    map first                             130392     0.00e0     0.00e0        0
+    map second                            130392     0.00e0     0.00e0        0
+    map third                             130392     0.00e0     0.00e0        0
+    map fourth                            130392     0.00e0     0.00e0        0
+    map depth                             130392     0.00e0     0.00e0        0
+    map clustering                        130392     0.00e0     0.00e0        0
+    map regional                          130392     0.00e0     0.00e0        0
+    early fit                                 19     0.00e0     0.00e0        0
+    fit                                       19     0.00e0     0.00e0        0
+    pace                                       5     0.00e0     0.00e0        0
+    small per larger, events              197899     0.00e0     0.00e0        0
+    gap, events                           197899     0.00e0     0.00e0        0
+    offspring seen, events                197899     0.00e0     0.00e0        0
+    offspring due, events                 197899     0.00e0     0.00e0        0
+    count, no learning                    130392     0.00e0     0.00e0        0
+    count, physics                        130392     0.00e0     0.00e0        0
+    feature 0 triggered share             130392     0.00e0     0.00e0        0
+    feature 1 background                  130392     0.00e0     0.00e0        0
+    feature 2 history                     130392     0.00e0     0.00e0        0
+    feature 3 broad history               130392     0.00e0     0.00e0        0
+    feature 4 depth                       130392     0.00e0     0.00e0        0
+    feature 5 clustering                  130392     0.00e0     0.00e0        0
+    feature 6 past month                  130392     0.00e0     0.00e0        0
+    feature 7 past year                   130392     0.00e0     0.00e0        0
+    feature 8 quiet time                  130392     0.00e0     0.00e0        0
+    feature 9 largest recent              130392     0.00e0     0.00e0        0
+    feature 10 reach                      130392     0.00e0     0.00e0        0
+    feature 11 past day                   130392     0.00e0     0.00e0        0
+    feature 12 past week                  130392     0.00e0     0.00e0        0
+    feature 13 past decade                130392     0.00e0     0.00e0        0
+    feature 14 learned growth             130392     0.00e0     0.00e0        0
+    feature 15 regional productivity      130392     0.00e0     0.00e0        0
+    feature 16 share from large           130392     0.00e0     0.00e0        0
+    feature 17 age of sources             130392     0.00e0     0.00e0        0
+    feature 18 size mix                   130392     0.00e0     0.00e0        0
+    feature 19 expected count             130392     0.00e0     0.00e0        0
+    feature 20 small, past day            130392     0.00e0     0.00e0        0
+    feature 21 small, past week           130392     0.00e0     0.00e0        0
+    feature 22 small, past month          130392     0.00e0     0.00e0        0
+    feature 23 small per larger           130392     0.00e0     0.00e0        0
+    feature 24 gap in the record          130392     0.00e0     0.00e0        0
+    feature 25 sharp background           130392     0.00e0     0.00e0        0
+    forests, log                          130392     0.00e0     0.00e0        0
+    count, forests                        130392     0.00e0     0.00e0        0
+    level                                      1     0.00e0     0.00e0        0
+    FORECAST                              130392     0.00e0     0.00e0        0
+    expected worldwide 92.595201 and 92.595201
+    control: without the 69 earthquakes of the last day before the issue, some cell changes by a factor of 261.23, and the total from 92.5952 to 76.5926
+1255.6 s  2010-03-05
+1294.9 s  forecast from everything
+1456.0 s  fits
+1506.3 s  forecast from the past
+
+2006-01-01, 7 days, window 2006: events whole 67286 + 182737, cut 38839 + 104456; forests regrown match the kept counts to 5.6e-16
+    stage                                entries        abs        rel    >1e-6
+    proximity M4.8+                        38838     0.00e0     0.00e0        0
+    proximity M4.0+                       143294     0.00e0     0.00e0        0
+    lone M4.8+                             38839     0.00e0     0.00e0        0
+    lone M4.0+                            143295     0.00e0     0.00e0        0
+    map first                             130392     0.00e0     0.00e0        0
+    map second                            130392     0.00e0     0.00e0        0
+    map third                             130392     0.00e0     0.00e0        0
+    map fourth                            130392     0.00e0     0.00e0        0
+    map depth                             130392     0.00e0     0.00e0        0
+    map clustering                        130392     0.00e0     0.00e0        0
+    map regional                          130392     0.00e0     0.00e0        0
+    early fit                                 19     0.00e0     0.00e0        0
+    fit                                       19     0.00e0     0.00e0        0
+    pace                                       5     0.00e0     0.00e0        0
+    small per larger, events              143295     0.00e0     0.00e0        0
+    gap, events                           143295     0.00e0     0.00e0        0
+    offspring seen, events                143295     0.00e0     0.00e0        0
+    offspring due, events                 143295     0.00e0     0.00e0        0
+    count, no learning                    130392     0.00e0     0.00e0        0
+    count, physics                        130392     0.00e0     0.00e0        0
+    feature 0 triggered share             130392     0.00e0     0.00e0        0
+    feature 1 background                  130392     0.00e0     0.00e0        0
+    feature 2 history                     130392     0.00e0     0.00e0        0
+    feature 3 broad history               130392     0.00e0     0.00e0        0
+    feature 4 depth                       130392     0.00e0     0.00e0        0
+    feature 5 clustering                  130392     0.00e0     0.00e0        0
+    feature 6 past month                  130392     0.00e0     0.00e0        0
+    feature 7 past year                   130392     0.00e0     0.00e0        0
+    feature 8 quiet time                  130392     0.00e0     0.00e0        0
+    feature 9 largest recent              130392     0.00e0     0.00e0        0
+    feature 10 reach                      130392     0.00e0     0.00e0        0
+    feature 11 past day                   130392     0.00e0     0.00e0        0
+    feature 12 past week                  130392     0.00e0     0.00e0        0
+    feature 13 past decade                130392     0.00e0     0.00e0        0
+    feature 14 learned growth             130392     0.00e0     0.00e0        0
+    feature 15 regional productivity      130392     0.00e0     0.00e0        0
+    feature 16 share from large           130392     0.00e0     0.00e0        0
+    feature 17 age of sources             130392     0.00e0     0.00e0        0
+    feature 18 size mix                   130392     0.00e0     0.00e0        0
+    feature 19 expected count             130392     0.00e0     0.00e0        0
+    feature 20 small, past day            130392     0.00e0     0.00e0        0
+    feature 21 small, past week           130392     0.00e0     0.00e0        0
+    feature 22 small, past month          130392     0.00e0     0.00e0        0
+    feature 23 small per larger           130392     0.00e0     0.00e0        0
+    feature 24 gap in the record          130392     0.00e0     0.00e0        0
+    feature 25 sharp background           130392     0.00e0     0.00e0        0
+    forests, log                          130392     0.00e0     0.00e0        0
+    count, forests                        130392     0.00e0     0.00e0        0
+    level                                      1     0.00e0     0.00e0        0
+    FORECAST                              130392     0.00e0     0.00e0        0
+    expected worldwide 32.266858 and 32.266858
+    control: without the 34 earthquakes of the last day before the issue, some cell changes by a factor of 126.05, and the total from 32.2669 to 31.5082
+1529.2 s  2006-01-01
+1577.8 s  forecast from everything
+1815.1 s  fits
+1899.0 s  forecast from the past
+
+2009-12-22, 7 days, window 2008: events whole 67286 + 182737, cut 52223 + 143085; forests regrown match the kept counts to 6.7e-16
+    stage                                entries        abs        rel    >1e-6
+    proximity M4.8+                        52222     0.00e0     0.00e0        0
+    proximity M4.0+                    LENGTHS DIFFER 195307 172371
+    proximity M4.0+                       195307     0.00e0     0.00e0        0
+    lone M4.8+                             45899     0.00e0     0.00e0        0
+    lone M4.0+                            172372     0.00e0     0.00e0        0
+    map first                             130392     0.00e0     0.00e0        0
+    map second                            130392     0.00e0     0.00e0        0
+    map third                             130392     0.00e0     0.00e0        0
+    map fourth                            130392     0.00e0     0.00e0        0
+    map depth                             130392     0.00e0     0.00e0        0
+    map clustering                        130392     0.00e0     0.00e0        0
+    map regional                          130392     0.00e0     0.00e0        0
+    early fit                                 19     0.00e0     0.00e0        0
+    fit                                       19     0.00e0     0.00e0        0
+    pace                                       5     0.00e0     0.00e0        0
+    small per larger, events              195308     0.00e0     0.00e0        0
+    gap, events                           195308     0.00e0     0.00e0        0
+    offspring seen, events                195308     0.00e0     0.00e0        0
+    offspring due, events                 195308     0.00e0     0.00e0        0
+    count, no learning                    130392     0.00e0     0.00e0        0
+    count, physics                        130392     0.00e0     0.00e0        0
+    feature 0 triggered share             130392     0.00e0     0.00e0        0
+    feature 1 background                  130392     0.00e0     0.00e0        0
+    feature 2 history                     130392     0.00e0     0.00e0        0
+    feature 3 broad history               130392     0.00e0     0.00e0        0
+    feature 4 depth                       130392     0.00e0     0.00e0        0
+    feature 5 clustering                  130392     0.00e0     0.00e0        0
+    feature 6 past month                  130392     0.00e0     0.00e0        0
+    feature 7 past year                   130392     0.00e0     0.00e0        0
+    feature 8 quiet time                  130392     0.00e0     0.00e0        0
+    feature 9 largest recent              130392     0.00e0     0.00e0        0
+    feature 10 reach                      130392     0.00e0     0.00e0        0
+    feature 11 past day                   130392     0.00e0     0.00e0        0
+    feature 12 past week                  130392     0.00e0     0.00e0        0
+    feature 13 past decade                130392     0.00e0     0.00e0        0
+    feature 14 learned growth             130392     0.00e0     0.00e0        0
+    feature 15 regional productivity      130392     0.00e0     0.00e0        0
+    feature 16 share from large           130392     0.00e0     0.00e0        0
+    feature 17 age of sources             130392     0.00e0     0.00e0        0
+    feature 18 size mix                   130392     0.00e0     0.00e0        0
+    feature 19 expected count             130392     0.00e0     0.00e0        0
+    feature 20 small, past day            130392     0.00e0     0.00e0        0
+    feature 21 small, past week           130392     0.00e0     0.00e0        0
+    feature 22 small, past month          130392     0.00e0     0.00e0        0
+    feature 23 small per larger           130392     0.00e0     0.00e0        0
+    feature 24 gap in the record          130392     0.00e0     0.00e0        0
+    feature 25 sharp background           130392     0.00e0     0.00e0        0
+    forests, log                          130392     0.00e0     0.00e0        0
+    count, forests                        130392     0.00e0     0.00e0        0
+    level                                      1     0.00e0     0.00e0        0
+    FORECAST                              130392     0.00e0     0.00e0        0
+    expected worldwide 36.772312 and 36.772312
+    control: without the 15 earthquakes of the last day before the issue, some cell changes by a factor of 18.93, and the total from 36.7723 to 36.3597
+1942.8 s  2009-12-22
+1964.0 s  forecast from everything
+2066.9 s  fits
+2087.2 s  forecast from the past
+
+2002-07-16, 7 days, window 2002: events whole 67286 + 182737, cut 29151 + 71316; forests regrown match the kept counts to 5.6e-16
+    stage                                entries        abs        rel    >1e-6
+    proximity M4.8+                        29150     0.00e0     0.00e0        0
+    proximity M4.0+                    LENGTHS DIFFER 100466 95419
+    proximity M4.0+                       100466     0.00e0     0.00e0        0
+    lone M4.8+                             28080     0.00e0     0.00e0        0
+    lone M4.0+                             95420     0.00e0     0.00e0        0
+    map first                             130392     0.00e0     0.00e0        0
+    map second                            130392     0.00e0     0.00e0        0
+    map third                             130392     0.00e0     0.00e0        0
+    map fourth                            130392     0.00e0     0.00e0        0
+    map depth                             130392     0.00e0     0.00e0        0
+    map clustering                        130392     0.00e0     0.00e0        0
+    map regional                          130392     0.00e0     0.00e0        0
+    early fit                                 19     0.00e0     0.00e0        0
+    fit                                       19     0.00e0     0.00e0        0
+    pace                                       5     0.00e0     0.00e0        0
+    small per larger, events              100467     0.00e0     0.00e0        0
+    gap, events                           100467     0.00e0     0.00e0        0
+    offspring seen, events                100467     0.00e0     0.00e0        0
+    offspring due, events                 100467     0.00e0     0.00e0        0
+    count, no learning                    130392     0.00e0     0.00e0        0
+    count, physics                        130392     0.00e0     0.00e0        0
+    feature 0 triggered share             130392     0.00e0     0.00e0        0
+    feature 1 background                  130392     0.00e0     0.00e0        0
+    feature 2 history                     130392     0.00e0     0.00e0        0
+    feature 3 broad history               130392     0.00e0     0.00e0        0
+    feature 4 depth                       130392     0.00e0     0.00e0        0
+    feature 5 clustering                  130392     0.00e0     0.00e0        0
+    feature 6 past month                  130392     0.00e0     0.00e0        0
+    feature 7 past year                   130392     0.00e0     0.00e0        0
+    feature 8 quiet time                  130392     0.00e0     0.00e0        0
+    feature 9 largest recent              130392     0.00e0     0.00e0        0
+    feature 10 reach                      130392     0.00e0     0.00e0        0
+    feature 11 past day                   130392     0.00e0     0.00e0        0
+    feature 12 past week                  130392     0.00e0     0.00e0        0
+    feature 13 past decade                130392     0.00e0     0.00e0        0
+    feature 14 learned growth             130392     0.00e0     0.00e0        0
+    feature 15 regional productivity      130392     0.00e0     0.00e0        0
+    feature 16 share from large           130392     0.00e0     0.00e0        0
+    feature 17 age of sources             130392     0.00e0     0.00e0        0
+    feature 18 size mix                   130392     0.00e0     0.00e0        0
+    feature 19 expected count             130392     0.00e0     0.00e0        0
+    feature 20 small, past day            130392     0.00e0     0.00e0        0
+    feature 21 small, past week           130392     0.00e0     0.00e0        0
+    feature 22 small, past month          130392     0.00e0     0.00e0        0
+    feature 23 small per larger           130392     0.00e0     0.00e0        0
+    feature 24 gap in the record          130392     0.00e0     0.00e0        0
+    feature 25 sharp background           130392     0.00e0     0.00e0        0
+    forests, log                          130392     0.00e0     0.00e0        0
+    count, forests                        130392     0.00e0     0.00e0        0
+    level                                      1     0.00e0     0.00e0        0
+    FORECAST                              130392     0.00e0     0.00e0        0
+    expected worldwide 21.662782 and 21.662782
+    control: without the 23 earthquakes of the last day before the issue, some cell changes by a factor of 31.39, and the total from 21.6628 to 20.9937
+2099.0 s  2002-07-16
+2132.5 s  forecast from everything
+2296.5 s  fits
+2352.5 s  forecast from the past
+
+2007-06-03, 7 days, window 2006: events whole 67286 + 182737, cut 43757 + 120450; forests regrown match the kept counts to 5.6e-16
+    stage                                entries        abs        rel    >1e-6
+    proximity M4.8+                        43756     0.00e0     0.00e0        0
+    proximity M4.0+                    LENGTHS DIFFER 164206 143294
+    proximity M4.0+                       164206     0.00e0     0.00e0        0
+    lone M4.8+                             38839     0.00e0     0.00e0        0
+    lone M4.0+                            143295     0.00e0     0.00e0        0
+    map first                             130392     0.00e0     0.00e0        0
+    map second                            130392     0.00e0     0.00e0        0
+    map third                             130392     0.00e0     0.00e0        0
+    map fourth                            130392     0.00e0     0.00e0        0
+    map depth                             130392     0.00e0     0.00e0        0
+    map clustering                        130392     0.00e0     0.00e0        0
+    map regional                          130392     0.00e0     0.00e0        0
+    early fit                                 19     0.00e0     0.00e0        0
+    fit                                       19     0.00e0     0.00e0        0
+    pace                                       5     0.00e0     0.00e0        0
+    small per larger, events              164207     0.00e0     0.00e0        0
+    gap, events                           164207     0.00e0     0.00e0        0
+    offspring seen, events                164207     0.00e0     0.00e0        0
+    offspring due, events                 164207     0.00e0     0.00e0        0
+    count, no learning                    130392     0.00e0     0.00e0        0
+    count, physics                        130392     0.00e0     0.00e0        0
+    feature 0 triggered share             130392     0.00e0     0.00e0        0
+    feature 1 background                  130392     0.00e0     0.00e0        0
+    feature 2 history                     130392     0.00e0     0.00e0        0
+    feature 3 broad history               130392     0.00e0     0.00e0        0
+    feature 4 depth                       130392     0.00e0     0.00e0        0
+    feature 5 clustering                  130392     0.00e0     0.00e0        0
+    feature 6 past month                  130392     0.00e0     0.00e0        0
+    feature 7 past year                   130392     0.00e0     0.00e0        0
+    feature 8 quiet time                  130392     0.00e0     0.00e0        0
+    feature 9 largest recent              130392     0.00e0     0.00e0        0
+    feature 10 reach                      130392     0.00e0     0.00e0        0
+    feature 11 past day                   130392     0.00e0     0.00e0        0
+    feature 12 past week                  130392     0.00e0     0.00e0        0
+    feature 13 past decade                130392     0.00e0     0.00e0        0
+    feature 14 learned growth             130392     0.00e0     0.00e0        0
+    feature 15 regional productivity      130392     0.00e0     0.00e0        0
+    feature 16 share from large           130392     0.00e0     0.00e0        0
+    feature 17 age of sources             130392     0.00e0     0.00e0        0
+    feature 18 size mix                   130392     0.00e0     0.00e0        0
+    feature 19 expected count             130392     0.00e0     0.00e0        0
+    feature 20 small, past day            130392     0.00e0     0.00e0        0
+    feature 21 small, past week           130392     0.00e0     0.00e0        0
+    feature 22 small, past month          130392     0.00e0     0.00e0        0
+    feature 23 small per larger           130392     0.00e0     0.00e0        0
+    feature 24 gap in the record          130392     0.00e0     0.00e0        0
+    feature 25 sharp background           130392     0.00e0     0.00e0        0
+    forests, log                          130392     0.00e0     0.00e0        0
+    count, forests                        130392     0.00e0     0.00e0        0
+    level                                      1     0.00e0     0.00e0        0
+    FORECAST                              130392     0.00e0     0.00e0        0
+    expected worldwide 35.025704 and 35.025704
+    control: without the 46 earthquakes of the last day before the issue, some cell changes by a factor of 1663.23, and the total from 35.0257 to 32.9198
+2379.0 s  2007-06-03
+2443.8 s  forecast from everything
+2705.0 s  fits
+2812.3 s  forecast from the past
+
+2013-06-30, 7 days, window 2012: events whole 67286 + 182737, cut 65881 + 177056; forests regrown match the kept counts to 6.7e-16
+    stage                                entries        abs        rel    >1e-6
+    proximity M4.8+                        65880     0.00e0     0.00e0        0
+    proximity M4.0+                       223875     0.00e0     0.00e0        0
+    lone M4.8+                             60992     0.00e0     0.00e0        0
+    lone M4.0+                            223876     0.00e0     0.00e0        0
+    map first                             130392     0.00e0     0.00e0        0
+    map second                            130392     0.00e0     0.00e0        0
+    map third                             130392     0.00e0     0.00e0        0
+    map fourth                            130392     0.00e0     0.00e0        0
+    map depth                             130392     0.00e0     0.00e0        0
+    map clustering                        130392     0.00e0     0.00e0        0
+    map regional                          130392     0.00e0     0.00e0        0
+    early fit                                 19     0.00e0     0.00e0        0
+    fit                                       19     0.00e0     0.00e0        0
+    pace                                       5     0.00e0     0.00e0        0
+    small per larger, events              242937     0.00e0     0.00e0        0
+    gap, events                           242937     0.00e0     0.00e0        0
+    offspring seen, events                242937     0.00e0     0.00e0        0
+    offspring due, events                 242937     0.00e0     0.00e0        0
+    count, no learning                    130392     0.00e0     0.00e0        0
+    count, physics                        130392     0.00e0     0.00e0        0
+    feature 0 triggered share             130392     0.00e0     0.00e0        0
+    feature 1 background                  130392     0.00e0     0.00e0        0
+    feature 2 history                     130392     0.00e0     0.00e0        0
+    feature 3 broad history               130392     0.00e0     0.00e0        0
+    feature 4 depth                       130392     0.00e0     0.00e0        0
+    feature 5 clustering                  130392     0.00e0     0.00e0        0
+    feature 6 past month                  130392     0.00e0     0.00e0        0
+    feature 7 past year                   130392     0.00e0     0.00e0        0
+    feature 8 quiet time                  130392     0.00e0     0.00e0        0
+    feature 9 largest recent              130392     0.00e0     0.00e0        0
+    feature 10 reach                      130392     0.00e0     0.00e0        0
+    feature 11 past day                   130392     0.00e0     0.00e0        0
+    feature 12 past week                  130392     0.00e0     0.00e0        0
+    feature 13 past decade                130392     0.00e0     0.00e0        0
+    feature 14 learned growth             130392     0.00e0     0.00e0        0
+    feature 15 regional productivity      130392     0.00e0     0.00e0        0
+    feature 16 share from large           130392     0.00e0     0.00e0        0
+    feature 17 age of sources             130392     0.00e0     0.00e0        0
+    feature 18 size mix                   130392     0.00e0     0.00e0        0
+    feature 19 expected count             130392     0.00e0     0.00e0        0
+    feature 20 small, past day            130392     0.00e0     0.00e0        0
+    feature 21 small, past week           130392     0.00e0     0.00e0        0
+    feature 22 small, past month          130392     0.00e0     0.00e0        0
+    feature 23 small per larger           130392     0.00e0     0.00e0        0
+    feature 24 gap in the record          130392     0.00e0     0.00e0        0
+    feature 25 sharp background           130392     0.00e0     0.00e0        0
+    forests, log                          130392     0.00e0     0.00e0        0
+    count, forests                        130392     0.00e0     0.00e0        0
+    level                                      1     0.00e0     0.00e0        0
+    FORECAST                              130392     0.00e0     0.00e0        0
+    expected worldwide 29.411558 and 29.411558
+    control: without the 35 earthquakes of the last day before the issue, some cell changes by a factor of 27.52, and the total from 29.4116 to 28.5088
+2894.3 s  2013-06-30
+2895.9 s

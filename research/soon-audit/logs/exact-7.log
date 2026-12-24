@@ -1,0 +1,16 @@
+  2000 13 issues, every cell / scored cells: 339.1 / 340.7   286.2 / 287.8   351.1 / 353.1   286.1 / 287.4
+ 174.8 s  2000
+  2002 13 issues, every cell / scored cells: 318.3 / 322.6   270.9 / 274.9   320.0 / 327.8   276.6 / 283.4
+ 213.3 s  2002
+  2004 13 issues, every cell / scored cells: 373.1 / 382.8   339.9 / 347.3   355.4 / 363.4   319.5 / 325.5
+ 254.6 s  2004
+  2006 13 issues, every cell / scored cells: 413.4 / 413.7   392.6 / 391.1   416.7 / 410.0   387.8 / 380.3
+ 305.0 s  2006
+  2008 13 issues, every cell / scored cells: 437.0 / 440.0   419.5 / 423.4   458.0 / 462.1   477.9 / 485.1
+ 351.6 s  2008
+  2010 13 issues, every cell / scored cells: 552.5 / 558.6   569.5 / 581.0   559.2 / 560.3   617.9 / 625.6
+ 431.6 s  2010
+  2012 13 issues, every cell / scored cells: 542.5 / 564.9   528.5 / 548.0   529.1 / 549.9   521.3 / 540.2
+ 541.9 s  2012
+  all: m40 early physics, forests, lean physics, forests: 2975.9 / 3023.3   2807.1 / 2853.6   2989.4 / 3026.7   2887.2 / 2927.6
+542.6 s
