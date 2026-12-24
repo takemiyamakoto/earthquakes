@@ -110,7 +110,9 @@ a unique fault surface, hazard or future event times.
   design through 2026 and has been run once, so later years are no longer held back for
   it, and it refuses to write over `research/soon/results/`. Slow steps are kept in
   `.cache/soon/` by name, so a changed variant needs a new name. The website does not use
-  any of it. See [docs/soon.md](docs/soon.md).
+  any of it. See [docs/soon.md](docs/soon.md). The seven `research/soon-*` folders beside
+  it are the scratch copies in which single experiments ran, kept as a record with their
+  notes. Nothing builds on them, and CI does not test them.
 - `src/live.ts` is the `#live` view. `feed.ts` asks USGS for recent earthquakes
   and discards their depth, and `outlook.ts` mirrors the Rust forecast. Keep the
   two in step. This is the only view that needs the network, and it must say so

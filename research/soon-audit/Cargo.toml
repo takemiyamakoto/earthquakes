@@ -1,0 +1,25 @@
+# A workspace of its own. The 2027 tests froze atlas, patches and the live
+# model in outlook, so this crate reads their modules and changes none of them.
+[workspace]
+
+[package]
+name = "soon-audit"
+description = "Experiments toward a better forecast for the first week"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+curved-patches = { path = "../patches" }
+makoto-learn = { path = "../../.deps/makoto/crates/makoto-learn" }
+csv = "1.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Matrix code reads better with explicit indices.
+[lints.clippy]
+needless_range_loop = "allow"
+
+[profile.release]
+debug = 1

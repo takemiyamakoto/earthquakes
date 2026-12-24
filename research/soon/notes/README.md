@@ -17,7 +17,9 @@ it ran in December 2026. They hold the mathematics, every variant tried and the 
 Each experiment ran in a scratch copy of this crate, named `soon-small`, `soon-mix` and so
 on, with a cache folder of the same name. The notes keep those names. What was kept is in
 this crate, whose binary is `soon` and whose cache is `.cache/soon`. Commands that name
-another crate need that scratch copy.
+another crate need that scratch copy. Seven of them are kept beside this crate, as
+`research/soon-small` and so on. `soon-mix` is not among them, because it became this
+crate.
 
 The scores for "new cells" in mix.md read those cells through 32-bit numbers, while the
 forests had learned from 64-bit ones. Read in full, they move by up to 0.003. Its scores on
