@@ -173,8 +173,12 @@
   }
 }
 @media (max-height: 650px) {
-  #notice[data-kind='some']:not([hidden]) ~ #now:has(#now-odds:not([hidden])) #now-status {
+  #notice[data-kind='some']:not([hidden]) ~ #now:not(.off):has(#now-odds:not([hidden])) #now-status,
+  #notice[data-kind='some']:not([hidden]) ~ #now.off:has(#now-odds:not([hidden])) .now-head {
     display: none;
+  }
+  #notice[data-kind='some']:not([hidden]) ~ #now.off:has(#now-odds:not([hidden])) #now-status {
+    margin-top: -8px;
   }
 }
 @media (max-height: 610px) {

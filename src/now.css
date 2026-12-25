@@ -592,9 +592,16 @@
     display: none;
   }
 }
+/* The shortest screens have room for the heading or for the line about USGS.
+ * The line wins when USGS does not answer, because the card must say so. Pulled
+ * up a little, it takes the heading's height, so the caveat still fits. */
 @media (max-height: 590px) {
-  #now:has(#now-odds:not([hidden])) #now-status {
+  #now:not(.off):has(#now-odds:not([hidden])) #now-status,
+  #now.off:has(#now-odds:not([hidden])) .now-head {
     display: none;
+  }
+  #now.off:has(#now-odds:not([hidden])) #now-status {
+    margin-top: -8px;
   }
 }
 #highlights a {
