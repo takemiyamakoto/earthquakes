@@ -105,7 +105,9 @@ a unique fault surface, hazard or future event times.
   in the ignored `.cache/sources/sky/`. `sky dev <days>` scores 2000-2013 from the rows in
   `.cache/next`. `sky final` opens later years and has been run once, so they are no longer
   held back for these signals. Signals and forests are kept in `.cache/sky/`. No signal
-  passed. See [docs/sky.md](docs/sky.md).
+  passed. `sky lags <days>` scans delays on 2000-2013 only, and none passed either, nor did
+  storms by place or the Earth's main field (`sky lags <days> storms` and `field`). See
+  [docs/sky.md](docs/sky.md).
 - `research/soon/` is a sixth Rust workspace, for the forecast's first week. It reads atlas
   and outlook modules by path and must never edit them. It reads the cells, fits and forests
   that `research/next` left in `.cache/next` and never writes there. `scripts/small.py`

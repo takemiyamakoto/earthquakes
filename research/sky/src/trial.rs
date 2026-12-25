@@ -760,6 +760,7 @@ pub mod tests {
         // Nothing else in this crate names a file of ../next.
         for (file, text) in [
             ("gain.rs", include_str!("gain.rs")),
+            ("lag.rs", include_str!("lag.rs")),
             ("main.rs", include_str!("main.rs")),
             ("phase.rs", include_str!("phase.rs")),
             ("planted.rs", include_str!("planted.rs")),

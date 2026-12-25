@@ -4,7 +4,10 @@
 tides, the Earth's rotation and orbit and the planets were each tried two ways on 2000–2013.
 All 36 scores fell below the best design so far, and real skies did no better than false
 ones. A tidal effect of 10% would have shown. One of 2%, or a slow effect of the sunspot
-cycle, could not have.
+cycle, could not have. Waiting does not help either: 1,803 pairs of a signal and a
+[delay](#specific-delays) did no better than under false skies. They include magnetic storms
+where they are felt, and the Earth's own magnetic field and its drift. A delayed effect of 10%
+would very likely have shown, but not one of 5%.
 
 Do the Sun's activity, the magnetic field, tides or the Earth's rotation and orbit improve
 the forecast? This page builds on the design in [Toward a better forecast](next.md).
@@ -239,6 +242,188 @@ The best at all three was the 27-day mean of the radio flux, with fewer earthqua
 Sun is active. The same signal lost at all three on 2000–2013. One such signal among 47 is
 what chance gives.
 
+## Specific delays
+
+Would a signal help if the forecast waited for it? The study above read the latest day and
+averages that end there. An average blurs an effect that comes ten days later, and nothing
+looked back more than two years. This scan tries each delay by itself.
+
+### Rules set before scoring
+
+Written on 2026-12-24, after the results above and before any score below. **Exploratory:**
+2000–2013 has now been used many times. The years from 2014 are not opened again.
+
+A delay of `d` days uses the value measured `d` days before the forecast begins. The rule for
+measurements above allows 2 days or more. Delays of 0 and 1 are reported, and cannot pass.
+
+| Group | Signals | Delays |
+| --- | --- | --- |
+| Days | One day of sunspots, radio flux, ap, highest Kp, Dst, length of day, and the wind's speed, density, pressure and field | 2 to 60 days, one by one |
+| Months | 27-day means of the same, without Kp | 2 days to 9.5 years, in steps of 27 days. The wind only to 11 months, because its record has gaps before 1995 |
+| Positions | Distance of the Moon and its spring phase. Distance of the Sun, and the five signals of the planets | 0 to 28 days for the Moon, 0 to 360 days in steps of 10 for the others |
+| Tides | Swing of the solid-Earth tide at each cell | 0 to 28 days |
+
+Each signal at each delay is a tilt with one coefficient, fitted and scored as above. Two
+questions follow, for each group.
+
+1. **Does any delay stand out?** The best gain over all signals and delays of a group is
+   compared with the best gain that the same search finds under false skies. That charges the
+   search for every delay it tried. Four groups at three time windows make 12 comparisons, so
+   one stands out if at most 0.4% of false skies do as well.
+2. **Would a forecaster have gained?** Nobody knows the best delay beforehand. Before each
+   window, take the signal and delay with the highest likelihood in earlier windows, and
+   forecast with it. This passes if it beats the finished design at 24 hours and at 7 days,
+   with a 95% range above zero at one of them or more, costs at most 0.005 nats at 30 days,
+   and, wherever its range lies above zero, beats 95% of the false skies that choose in the
+   same way.
+
+**False skies.** Measured records are moved by a random number of days, at least 400, and
+wrapped around: 999 times, all signals together. A moved rhythm is only another delay, so
+positions and tides run at a wrong speed instead, 0.6 to 0.9 or 1.1 to 1.4 times the true
+one: 499 times for positions and 249 for tides.
+
+The tide's swing is tabulated for bands of latitude 2° wide, the same north and south and at
+every longitude, because over a whole day it hardly depends on longitude.
+
+A record moved by years meets another part of the solar cycle, which for the longest delays
+is again another delay. The scan of months can therefore miss a true effect of the cycle.
+
+### Storms where they are felt: rules
+
+Written on 2026-12-25, when Days had been scored at 24 hours and 7 days, and Months and
+Positions at 7 days, and before any score of this group. ap, Kp and Dst describe the whole
+Earth. A magnetic storm is felt most in two belts: near the magnetic equator, below the ring
+current that Dst measures, and near 65° of magnetic latitude, below the aurora. So a fifth
+group gives each cell its own share.
+
+| Signal | At a cell of magnetic latitude λ |
+| --- | --- |
+| Level | Dst times cos λ, the northward field of the ring current at the ground |
+| Change | Size of the change of Dst since the day before, times cos λ. Changing fields drive currents in the ground |
+| Aurora | ap times a bell of width 10° centred on 65° |
+
+Each index is taken less its mean over the 365 days that end on the same day, so that no
+signal is a map of latitude. Latitudes follow the dipole of 2000, in bands of 10°, north and
+south together. Delays, false skies and both questions are those of Days. This makes 15
+comparisons, so here a delay stands out if at most 0.3% of false skies do as well.
+
+### The Earth's own field: rules
+
+Written on 2026-12-25, after all scores of the five groups above and before any score of this
+one. Storms ride on a field that the Earth makes itself, hundreds of times stronger, which
+differs from place to place and drifts over years. A sixth group reads it from the
+International Geomagnetic Reference Field, 14th generation, which gives the field every five
+years since 1900.
+
+| Signal | At each cell, at the surface |
+| --- | --- |
+| Strength | Size of the field |
+| Change | Change of that size over the last five years of the model |
+| Drift | Size of the change of the field as an arrow, over the same years |
+| Turn | That change of size, less the one of the five years before. Sudden turns are called geomagnetic jerks |
+| Turn of drift | Size of the change of the arrow's drift |
+
+- **What a forecast may read.** The model at the last year divisible by five, and those before
+  it. An issue in 2003 reads 2000, 1995 and 1990. The values are as revised later.
+- **Delays** are 0, 5, 10, 15 and 20 years. The years that hold the issue itself, such as 2000 to
+  2005 in 2003, are reported as a delay of −5 and cannot pass, because they end after it.
+- **False fields.** These signals are maps, and a smooth map can match where earthquakes are
+  by accident, or make up for a flaw of the forecast in some region. So the false field is the
+  true one turned about the Earth's axis by 30° to 330°, and taken from 0 to 65 years earlier.
+  It keeps the smoothness and the pattern by latitude. There are 999.
+- Both questions are those of Days. This makes 18 comparisons, so a delay stands out here if
+  at most 0.27% of false fields do as well.
+- **What it could have seen** is fixed beforehand this time. Effects of 5, 10, 15 and 20% of
+  Change are planted along false fields. An effect is called very unlikely if it leaves more
+  than the best gain found in 95% of 400 worlds, at 24 hours.
+
+Fields are computed at the centres of boxes of 2° by 2°. The maps change only twice between
+2000 and 2013, so this is mostly a test of places and hardly one of times.
+
+### What the scan found
+
+**No delay helps.** 1,803 pairs of a signal and a delay were scored at each time window. None
+stands out, and no group passes. The best gain of each search, beside the best that the same
+search finds under a typical false sky:
+
+| Group | Window | Best signal and delay | Gain | Typical false sky | False skies as good |
+| --- | --- | --- | ---: | ---: | ---: |
+| Days | 24 hours | ap, 10 days | +0.0011 | +0.0008 | 24% |
+| Days | 7 days | wind speed, 6 days | +0.0013 | +0.0021 | 90% |
+| Days | 30 days | wind pressure, 21 days | +0.0050 | +0.0030 | 10% |
+| Months | 24 hours | length of day, 27-day mean, 1,298 days | +0.0012 | +0.0013 | 79% |
+| Months | 7 days | length of day, 27-day mean, 1,298 days | +0.0017 | +0.0024 | 86% |
+| Months | 30 days | ap, 27-day mean, 1,730 days | +0.0021 | +0.0032 | 97% |
+| Positions | 24 hours | the Sun's distance, 160 days | +0.0002 | +0.0006 | 99% |
+| Positions | 7 days | planets in line, 150 days | +0.0007 | +0.0012 | 94% |
+| Positions | 30 days | the Sun's distance, 160 days | +0.0012 | +0.0017 | 87% |
+| Tides | 24 hours | tidal swing, 28 days | +0.0000 | +0.0001 | 73% |
+| Tides | 7 days | tidal swing, 12 days | +0.0004 | +0.0005 | 65% |
+| Tides | 30 days | tidal swing, 22 days | +0.0004 | −0.0001 | 20% |
+| Storms | 24 hours | level, 9 days | +0.0011 | +0.0006 | 7% |
+| Storms | 7 days | level, 7 days | +0.0014 | +0.0013 | 46% |
+| Storms | 30 days | change, 20 days | +0.0043 | +0.0021 | 7% |
+| Field | 24 hours | turn of drift, 15 years | +0.0002 | +0.0005 | 81% |
+| Field | 7 days | turn of drift, 15 years | +0.0003 | +0.0007 | 79% |
+| Field | 30 days | turn of drift, 15 years | +0.0001 | +0.0008 | 88% |
+
+To stand out took 0.4% or less, 0.3% for Storms and 0.27% for Field.
+
+What a forecaster would have gained who chose the signal and delay from the past alone:
+
+| Group | 24 hours | 7 days | 30 days |
+| --- | ---: | ---: | ---: |
+| Days | −0.0016 [−0.0034, +0.0000] | −0.0027 [−0.0062, +0.0004] | −0.0016 [−0.0089, +0.0055] |
+| Months | −0.0016 [−0.0034, +0.0001] | −0.0044 [−0.0089, −0.0003] | −0.0018 [−0.0072, +0.0034] |
+| Positions | −0.0005 [−0.0015, +0.0005] | −0.0006 [−0.0024, +0.0011] | −0.0002 [−0.0029, +0.0024] |
+| Tides | −0.0013 [−0.0023, −0.0004] | −0.0021 [−0.0044, +0.0000] | +0.0001 [−0.0015, +0.0016] |
+| Storms | −0.0006 [−0.0025, +0.0012] | −0.0020 [−0.0043, +0.0006] | −0.0015 [−0.0074, +0.0040] |
+| Field | −0.0031 [−0.0057, −0.0007] | −0.0035 [−0.0076, +0.0001] | −0.0060 [−0.0113, −0.0009] |
+
+- **Every group lost at 24 hours and at 7 days**, so none passes the second question. The
+  choice kept moving. For Days at 24 hours it went from the wind to the radio flux and then to
+  the length of day, at seven different delays.
+- **Signals did no better one by one.** Each signal's best delay was also compared with its
+  own false records. Of 108 such comparisons 3 fell at or below 5%, where chance gives about 5.
+
+### Looked at after the scores
+
+- **Wind pressure 21 days before, at 30 days.** Against its own false records alone none of
+  999 did as well, but 10% of the full searches did. The earthquakes it speaks for come 21 to
+  50 days later, and at 7 days the link has the opposite sign at 23 of those 30 delays. A
+  forecast for 30 days reads the pressure of one day in thirty, so few days decide it. We take
+  it for chance.
+- **ap and Dst 8 to 10 days before, at 24 hours and 7 days.** More earthquakes followed
+  magnetic storms than usual, by 7% for each unit of spread of ap at 10 days. That falls to 4%
+  without the aftershocks of two earthquakes, New Ireland in 2000 and Tohoku in 2011. A
+  quarter of the false skies do as well.
+
+### What the scan could have seen
+
+Earthquakes were thinned at random, as above, to plant an effect at one delay of a moved
+record. Its size is for each unit of spread of the signal. Gain that the effect leaves at its
+own delay at 24 hours, in 400 worlds:
+
+| Planted effect | 5%: middle, and more than this in 95% | 10% | 20% |
+| --- | ---: | ---: | ---: |
+| ap after 10 days | +0.0006, −0.0004 | +0.0040, +0.0018 | +0.0193, +0.0125 |
+| Wind density after 3 days | +0.0009, −0.0002 | +0.0044, +0.0020 | +0.0181, +0.0125 |
+| Spring phase after 5 days | +0.0010, −0.0002 | +0.0043, +0.0018 | +0.0164, +0.0113 |
+| Sunspots, 27-day mean after 2 years | −0.0006, −0.0019 | +0.0000, −0.0016 | +0.0027, −0.0001 |
+
+- **A delayed effect of 10% is very unlikely** for signals that change from day to day. It
+  would have left more than +0.0018 in 95% of worlds. The best of all Days was +0.0011, and
+  of all Positions +0.0002.
+- **One of 5% could hide.** It leaves no more than chance does.
+- **A slow effect of sunspots cannot be seen**, even at 20%, as before.
+- **The Earth's own field shows nothing at 10% either.** By the rule set beforehand, an effect
+  of 10% of Change would have left more than +0.0005 in 95% of worlds, and the best of all
+  Field was +0.0002. One of 5% could hide, since it often leaves no gain at all. Reading
+  ahead, to the end of the years that hold the issue, gained at most +0.0004.
+- **Standing out was too much to ask.** With 10% planted at 24 hours, only 5 and 7 of 20 worlds
+  passed the rule of 0.4%, for ap and wind density. So the gains above are the better evidence,
+  and not that nothing stood out. Those in the table were computed after the scores were known.
+
 ## Checks
 
 - **The harness repeats the finished design.** From the cached cells it gives +0.130, +0.096
@@ -249,6 +434,13 @@ what chance gives.
   0.05°.
 - **No measured signal reads ahead.** Changing every value after the last readable day
   changes no signal, for the real record and each placebo.
+- **The Earth's field matches known points.** At both magnetic poles of 2020 a needle hangs
+  within 2 nT of straight down, of 57,000 and 67,000. The weakest spot is 22,224 nT, over South
+  America.
+- **The scan of delays repeats the study.** Its faster fit gives 45 earlier scores again to
+  within 1e-8 nats, at a delay of 2 days. Tidal swings by band of latitude correlate at
+  0.99 with exact ones. The Earth's own field scores the same on every row as on sums over
+  years.
 - **The lunar phase result was recomputed apart from the study's code.** A few lines from
   the catalog alone give 0.0176 at +137° for new and full moon, against 0.0174 at +136°.
 
@@ -260,6 +452,8 @@ what chance gives.
 - **The solar wind is read too soon.** Its source publishes weeks late, and the rule assumed
   one day. A real-time feed exists but was not used.
 - **Values are as revised today**, not as first published.
+- **The Earth's own field is smooth and slow here.** The model has one map every five years, down
+  to features of about 3,000 km, and none of the magnetism of rocks in the crust.
 - **Rotation starts in 1973**, from the U.S. Naval Observatory's series. Its daily value
   still holds the tides in the length of day.
 - **Twelve ideas and 47 signals were tried.** Any single gain here would need new
@@ -284,6 +478,13 @@ research/sky/target/release/sky phase
 research/sky/target/release/sky planted
 research/sky/target/release/sky final 1 orbit:tilt   # the held-back years
 research/sky/target/release/sky moons 2024           # to look at the positions
+research/sky/target/release/sky lags check 1         # the fast way against the results of dev
+research/sky/target/release/sky lags planted 1       # what a delayed effect would look like
+research/sky/target/release/sky lags least 1         # the least gain that it would leave
+research/sky/target/release/sky lags 1               # every delay on 2000-2013
+research/sky/target/release/sky lags 1 storms        # storms where they are felt
+research/sky/target/release/sky lags 1 field         # the field of the Earth itself
+research/sky/target/release/sky lags least 1 field   # the least gain that it would leave
 ```
 
 Replace 1 by 7 or 30 for the other time windows. Scores are in

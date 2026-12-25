@@ -624,6 +624,7 @@ pub fn run(args: &[&str]) -> Result<()> {
         ["together", words @ ..] => together(words)?,
         ["phase"] => crate::phase::run()?,
         ["planted"] => crate::planted::run()?,
+        ["lags", words @ ..] => crate::lag::run(words)?,
         ["rehearse", d, words @ ..] => finish(Stage::Dev, days(d)?, words)?,
         ["final", d, words @ ..] => finish(Stage::Final, days(d)?, words)?,
         _ => return Err("no such command".into()),

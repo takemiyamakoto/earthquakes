@@ -20,6 +20,7 @@ mod ephem;
 #[allow(dead_code)]
 #[path = "../../atlas/src/features.rs"]
 mod features;
+mod field;
 #[allow(dead_code)]
 #[path = "../../outlook/src/fold.rs"]
 mod fold;
@@ -33,6 +34,7 @@ mod geometry;
 #[allow(dead_code)]
 #[path = "../../atlas/src/grid.rs"]
 mod grid;
+mod lag;
 #[allow(dead_code)]
 #[path = "../../next/src/level.rs"]
 mod level;
@@ -86,6 +88,12 @@ sky rule                              the two tests for every idea, from the res
 sky together <best idea> <ideas...>   ideas that passed, such as tides:tilt sun:forests
 sky phase                             the tide at the moment of each earthquake
 sky planted                           what the study would find if there were an effect
+sky lags <days> [storms or field]     every signal after each delay, on 2000-2013, or
+                                      magnetic storms where they are felt, or the
+                                      field of the Earth itself
+sky lags check <days>                 the fast way to score against the results of dev
+sky lags least <days>                 the least gain that a real effect would leave
+sky lags planted <days> [groups]      what lags would find if there were a delayed effect
 sky rehearse <days> <ideas...>        the steps of final, on 2000-2013
 sky final <days> <ideas...>           OPENS 2014-2026, once, for one finished design
 
@@ -100,9 +108,8 @@ fn main() -> Result<()> {
         ["tide", lat, lon, t, hours] => tides(place(lat, lon)?, time(t)?, hours.parse()?),
         ["signals", lat, lon, t, days] => every_signal(place(lat, lon)?, time(t)?, days.parse()?)?,
         ["moons", year] => moons(year.parse()?),
-        ["check" | "dev" | "rule" | "together" | "phase" | "planted" | "rehearse" | "final", ..] => {
-            study::run(&args)?
-        }
+        ["check" | "dev" | "rule" | "together" | "phase" | "planted" | "lags" | "rehearse"
+        | "final", ..] => study::run(&args)?,
         _ => {
             eprintln!("{USAGE}");
             std::process::exit(2);

@@ -1,0 +1,146 @@
+[
+  {
+    "delay": 10,
+    "effect": 0.05,
+    "group": "days",
+    "middle": 0.0002621206511340669,
+    "more_in_95": -0.0011999548689266245,
+    "signal": "ap",
+    "worlds": 400
+  },
+  {
+    "delay": 10,
+    "effect": 0.1,
+    "group": "days",
+    "middle": 0.0037133689651735343,
+    "more_in_95": 0.0005870054809226389,
+    "signal": "ap",
+    "worlds": 400
+  },
+  {
+    "delay": 10,
+    "effect": 0.15,
+    "group": "days",
+    "middle": 0.009867916782437189,
+    "more_in_95": 0.004400891838423695,
+    "signal": "ap",
+    "worlds": 400
+  },
+  {
+    "delay": 10,
+    "effect": 0.2,
+    "group": "days",
+    "middle": 0.018781106523923893,
+    "more_in_95": 0.010379672770351112,
+    "signal": "ap",
+    "worlds": 400
+  },
+  {
+    "delay": 3,
+    "effect": 0.05,
+    "group": "days",
+    "middle": 0.0004905113077545654,
+    "more_in_95": -0.0009281323499815483,
+    "signal": "proton_density",
+    "worlds": 400
+  },
+  {
+    "delay": 3,
+    "effect": 0.1,
+    "group": "days",
+    "middle": 0.003919642521904277,
+    "more_in_95": 0.0006911148298315981,
+    "signal": "proton_density",
+    "worlds": 400
+  },
+  {
+    "delay": 3,
+    "effect": 0.15,
+    "group": "days",
+    "middle": 0.009567189808056837,
+    "more_in_95": 0.0044647418990953775,
+    "signal": "proton_density",
+    "worlds": 400
+  },
+  {
+    "delay": 3,
+    "effect": 0.2,
+    "group": "days",
+    "middle": 0.01741632338244416,
+    "more_in_95": 0.010329829370898446,
+    "signal": "proton_density",
+    "worlds": 400
+  },
+  {
+    "delay": 731,
+    "effect": 0.05,
+    "group": "months",
+    "middle": -0.000979893306643504,
+    "more_in_95": -0.0027638897557687165,
+    "signal": "sunspots_27",
+    "worlds": 400
+  },
+  {
+    "delay": 731,
+    "effect": 0.1,
+    "group": "months",
+    "middle": -0.000398820121375896,
+    "more_in_95": -0.002612945852421356,
+    "signal": "sunspots_27",
+    "worlds": 400
+  },
+  {
+    "delay": 731,
+    "effect": 0.15,
+    "group": "months",
+    "middle": 0.0006300648377659595,
+    "more_in_95": -0.0017833829731520984,
+    "signal": "sunspots_27",
+    "worlds": 400
+  },
+  {
+    "delay": 731,
+    "effect": 0.2,
+    "group": "months",
+    "middle": 0.0022225973614006136,
+    "more_in_95": -0.0010019685086492727,
+    "signal": "sunspots_27",
+    "worlds": 400
+  },
+  {
+    "delay": 5,
+    "effect": 0.05,
+    "group": "positions",
+    "middle": 0.0008260725108478661,
+    "more_in_95": -0.0007614543109777787,
+    "signal": "spring",
+    "worlds": 400
+  },
+  {
+    "delay": 5,
+    "effect": 0.1,
+    "group": "positions",
+    "middle": 0.004336057058702456,
+    "more_in_95": 0.0007321935394818258,
+    "signal": "spring",
+    "worlds": 400
+  },
+  {
+    "delay": 5,
+    "effect": 0.15,
+    "group": "positions",
+    "middle": 0.009683398834171932,
+    "more_in_95": 0.004243509559403211,
+    "signal": "spring",
+    "worlds": 400
+  },
+  {
+    "delay": 5,
+    "effect": 0.2,
+    "group": "positions",
+    "middle": 0.016529781839836426,
+    "more_in_95": 0.009205208968558495,
+    "signal": "spring",
+    "worlds": 400
+  }
+]

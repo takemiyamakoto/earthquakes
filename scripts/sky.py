@@ -54,6 +54,13 @@ SOURCES = {
          "license": "U.S. public domain",
          "citation": "IERS Rapid Service/Prediction Center, U.S. Naval Observatory",
          "use": "Test of Earth rotation signals in the forecast, exploratory. Predicted days are dropped."}),
+    "igrf": (
+        [("igrf14coeffs.txt", "https://www.ngdc.noaa.gov/IAGA/vmod/coeffs/igrf14coeffs.txt")],
+        {"title": "International Geomagnetic Reference Field, 14th generation, every five years since 1900",
+         "license": "CC BY 4.0",
+         "citation": "International Association of Geomagnetism and Aeronomy, IGRF-14, doi:10.5281/zenodo.14012302. "
+                     "File from NOAA National Centers for Environmental Information",
+         "use": "Test of the Earth's own magnetic field in the forecast, exploratory"}),
 }
 
 
