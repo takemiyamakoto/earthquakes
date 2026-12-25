@@ -7,7 +7,7 @@ questions on 104,292 earthquakes from 1990 through 2025, then once more on 3,367
 
 [Run it](#look-around) · [Findings](docs/findings.md) · [Methods](docs/methods.md) · [Data](data/README.md)
 
-![A globe of earthquakes with research highlights and layer controls](docs/explorer.png)
+![A globe of earthquakes with live marks, places with raised odds and layer controls](docs/explorer.png)
 
 ## What we found
 
@@ -44,15 +44,22 @@ npm run dev
 ```
 
 - **Explorer.** Spin the globe, filter by time, depth and magnitude, and play the
-  sequence. The **Live** card lists what USGS has just recorded, checked every minute.
-  Green marks show the past week, and those from the past day pulse. Shading shows
+  sequence. Green marks show what USGS recorded in the past week, checked every minute.
+  Beams stand on those of M4.5 and above, and those from the past day pulse. A green ring
+  crosses the globe at the true speed of surface waves, which need about 88 minutes to
+  reach the far side. Red circles mark where the forecast stands well above its quiet
+  level. The **Live** card says how far, and what was recorded there. **Fly to each**
+  visits them, and **Replay the week** plays seven days in 30 seconds. Shading shows
   where it is night now. Turn on **See-through Earth** to see deep earthquakes, or
   choose a **Map fill** to see how well each region is recorded. **High odds this week**
   names places with at least an 80% chance of an M5+ in the next 7 days. These are odds,
   not warnings: [how such odds fared](docs/outlook.md#the-notice-on-the-main-page).
 - **Forecast.** See where earthquakes of M5, M6 or M7 and above are most likely in
-  the next day, week or month, from live USGS data. Compare last week's forecast
-  with what happened.
+  the next day, week or month, from live USGS data. Flickers are random draws from the
+  forecast, so they gather where chances are higher. Compare last week's forecast with
+  what happened. Choose **First-week design** to try an
+  [experimental forecast](docs/soon.md#on-the-website) that also learns from earthquakes
+  down to M4.0.
 - **Regions.** Rotate Tonga, Japan, Indonesia, Kamchatka, Mariana or the Andes.
   Color the sheets by curvature, dip or uncertainty, cut the volume open, and
   compare with USGS Slab2. **Copy link** saves the exact view.
@@ -127,6 +134,7 @@ whether a [new design](docs/next.md) beats the live forecast. A
 | [research/latent](research/latent) | [Test](docs/latent.md) of learned latent features in the forecast |
 | [research/sky](research/sky) | [Test](docs/sky.md) of the Sun, tides and orbits in the forecast |
 | [research/soon](research/soon) | [Experiments](docs/soon.md) toward a better forecast for the first week |
+| [research/first-week](research/first-week) | Writes that design in the form the site reads |
 | [public/data](public/data) | Published results, also used by the site |
 | [src](src) | Website, in TypeScript |
 

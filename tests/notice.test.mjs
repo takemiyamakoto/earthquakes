@@ -2,8 +2,7 @@ import './css.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-const { due, outlines, words } = await import('../src/notice.ts')
-const { raised } = await import('../src/odds.ts')
+const { named, outlines, words } = await import('../src/notice.ts')
 const { arrivals, chance } = await import('../src/outlook.ts')
 const { summary } = await import('../scripts/notice.mjs')
 const { random } = await import('../scripts/score_outlook.mjs')
@@ -15,11 +14,11 @@ const place = { name: 'Somewhere, Tonga', lat: -20, lon: 179.5, chance: 0.92, us
 
 test('only places at the limit or above are named, highest first', () => {
   const spots = [3, 0.6, 9].map((expected, cell) => ({ cell, lat: cell, lon: 0, expected, usual: 0.5 }))
-  const list = raised(spots, 0.7, 2.1, (s) => 'place ' + s.cell)
+  const list = named(spots, 0.7, 2.1, (s) => 'place ' + s.cell)
   assert.deepEqual(list.map((s) => s.name), ['place 2', 'place 0'])
   assert.equal(list[1].chance, chance(arrivals(3, 0.5, 1, 2.1)))
   assert.equal(list[1].usual, chance(0.5))
-  assert.deepEqual(raised(spots, 0.999, 2.1, () => ''), [])
+  assert.deepEqual(named(spots, 0.999, 2.1, () => ''), [])
 })
 
 test('the card always calls them odds and says what it misses', () => {
@@ -42,18 +41,6 @@ test('old or missing odds are never shown as this week\'s', () => {
   const held = { list: [place], record: past, at: now - 170 * minute, failed: true }
   assert.equal(words(held, now).kind, 'some', 'a short gap keeps the last answer')
   assert.equal(words(held, now + 20 * minute).kind, 'failed')
-})
-
-test('odds are worked out again hourly, after a new M5+ and once USGS is back', () => {
-  const news = (online, ...mags) => ({ online, list: mags.map((mag, i) => ({ id: mag + '/' + i, mag })) })
-  const last = { at: 1e12, latest: '5.1/1' }
-  assert.equal(due({ at: 0 }, false, news(true, 4.6), 1e12), true)
-  assert.equal(due({ at: 0 }, false, news(false), 1e12), false)
-  assert.equal(due(last, false, news(true, 4.6, 5.1), 1e12 + minute), false)
-  assert.equal(due(last, false, news(true, 6.2, 5.1), 1e12 + minute), true)
-  assert.equal(due(last, false, news(true, 4.6, 5.1), 1e12 + 60 * minute), true)
-  assert.equal(due(last, true, news(true, 6.2, 5.1), 1e12 + minute), false)
-  assert.equal(due(last, true, news(true, 4.6, 5.1), 1e12 + 10 * minute), true)
 })
 
 test('outlines keep 300 km from the center, across the dateline and at a pole', () => {

@@ -133,6 +133,20 @@ arrival, because the [2027 test](methods.md#the-2027-protocol) scores depths tha
 nobody here should see early. If USGS does not answer, the page
 says so and shows the date of the forecast it falls back on.
 
+The calculation runs in a [worker](../src/ahead.worker.ts), so the page keeps moving
+meanwhile. The Explorer uses the same one. It marks up to five of the page's 24-hour
+circles where at least 1.5 times as many M5+ events are expected as in the quiet part of
+the forecast, in order of how many extra events that means. We picked 1.5 to keep the
+list short, and have not tested it as an alarm. A raised chance is often still small,
+such as 7%, up from 1.8% when quiet. The Explorer marks nothing when USGS does not
+answer.
+
+Flickers on the Forecast globe are random draws from the forecast. They show how
+chances are spread and are not predictions of single earthquakes.
+
+A switch on the page offers the newer [first-week design](soon.md#on-the-website) as an
+experiment. This forecast stays the default.
+
 ### The notice on the main page
 
 The Explorer names a place when its chance of an M5+ within 300 km in the next 7 days
@@ -161,7 +175,7 @@ This is exploratory. We chose the 80% limit after seeing these numbers, and the 
 a bunch was set on 2024–2025. The brackets resample whole quarters. The test used later,
 corrected records, so live odds are somewhat worse right after a large earthquake.
 
-The browser works the odds out again every hour, and within a minute or so of USGS
+The browser works the odds out again every five minutes, and within a minute or so of USGS
 listing a new M5+. It never shows odds more than three hours old. `node scripts/notice.mjs`
 repeats the measurement.
 

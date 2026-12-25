@@ -13,7 +13,12 @@
   </head>
   <body>
     <header>
-      <div class="brand"><img width="42" height="36" src="./mark.svg" alt="" />Seismic Atlas</div>
+      <div class="brand">
+        <svg width="42" height="36" viewBox="0 0 44 38" fill="none" stroke="#ff8247" stroke-width="3.1" stroke-linecap="round" aria-hidden="true">
+          <path d="M2 18v3" /><path d="M7 12v14" /><path d="M12 16v6" /><path d="M17 7v24" /><path d="M22 3v32" /><path d="M27 12v14" /><path d="M32 9v20" /><path d="M37 15v8" /><path d="M42 18v2" />
+        </svg>
+        Seismic Atlas
+      </div>
       <nav aria-label="Atlas">
         <button id="home" aria-current="page"><i data-lucide="earth"></i>Explorer</button>
         <button id="open-live"><i data-lucide="activity"></i>Forecast</button>
@@ -97,6 +102,13 @@
                   <circle cx="10" cy="10" r="8.4" opacity=".3" />
                 </svg>
                 Live, past 7 days<input type="checkbox" id="live-quakes" role="switch" checked />
+              </label>
+              <label class="toggle">
+                <svg viewBox="0 0 20 20" fill="none" stroke="#ff5d57" stroke-width="1.6">
+                  <circle cx="10" cy="10" r="4" fill="#ff5d5740" />
+                  <path d="M10 1.6a8.4 8.4 0 0 1 7.3 4.2M17.3 14.2a8.4 8.4 0 0 1-14.6 0M2.7 5.8A8.4 8.4 0 0 1 6 2.6" />
+                </svg>
+                Raised odds, 24 hours<input type="checkbox" id="raised" role="switch" checked />
               </label>
               <label class="toggle">
                 <svg
@@ -250,16 +262,30 @@
             <i class="beacon"></i><span>Live</span><i data-lucide="chevron-down"></i>
           </button>
           <div id="now-body">
-            <h2><i class="beacon"></i>Live</h2>
+            <div class="now-head">
+              <h2><i class="beacon"></i>Live</h2>
+              <button id="replay" aria-pressed="false"><i data-lucide="history"></i><span>Replay the week</span></button>
+            </div>
             <p id="now-status" role="status">Asking USGS…</p>
-            <p id="now-note">Outside the US, few below M4.5 are listed.</p>
             <div class="now-day">
               <strong id="now-count">–</strong>
-              <p>earthquakes of M2.5+ in 24 hours. <span id="now-top"></span></p>
+              <p>of M2.5+ in 24 hours. <span id="now-top"></span></p>
             </div>
-            <svg id="now-drum" viewBox="0 0 254 54" preserveAspectRatio="none" role="img" aria-label="Earthquakes in the past 24 hours by time and magnitude. The list below names the latest."></svg>
+            <svg id="now-drum" viewBox="0 0 254 54" preserveAspectRatio="none" role="img" aria-label="Earthquakes in the past 7 days by time and magnitude. The list below names the latest."></svg>
             <div id="now-axis"></div>
-            <ol id="now-list"></ol>
+            <div class="segmented" id="now-tabs" role="group" aria-label="Show">
+              <button data-tab="odds" aria-pressed="true">Raised odds</button>
+              <button data-tab="latest" aria-pressed="false">Latest</button>
+            </div>
+            <div id="now-odds">
+              <p id="odds-note" role="status">Working out the odds…</p>
+              <ol id="odds-list"></ol>
+              <div id="odds-care" hidden>
+                <p><b>Odds, not warnings.</b> <a href="#live">Full forecast</a></p>
+                <button id="tour" aria-pressed="false"><i data-lucide="plane"></i><span>Fly to each</span></button>
+              </div>
+            </div>
+            <ol id="now-list" hidden></ol>
             <p id="now-news" class="unseen" aria-live="polite"></p>
           </div>
         </section>
@@ -270,6 +296,9 @@
           <a href="#findings/antarctica"><b>An Antarctic ice stream shakes with the tides</b></a>
           <a href="#lab/tonga"><b>Turn seven regions around in 3D</b></a>
         </section>
+      </div>
+      <div id="flash" class="glass" hidden>
+        <i class="beacon"></i><span></span><button>Show me</button><button aria-label="Dismiss"><i data-lucide="x"></i></button>
       </div>
       <div class="readout" id="coords"></div>
       <aside id="inspect" class="glass" hidden aria-label="Selection">

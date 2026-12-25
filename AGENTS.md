@@ -79,6 +79,11 @@ a unique fault surface, hazard or future event times.
 - `src/realtime.ts` asks the USGS summary feed for the past week once a minute.
   `now.ts` shows it in the Live card and `pulses.ts` on the globe. The Explorer must
   work without an answer, and the card must say when USGS does not give one.
+- `src/signals.ts` draws the globe's other moving marks: places with raised odds, surface
+  waves at 3.8 km/s, random draws from the forecast and the 24-hour dial. Each stands for
+  something measured or computed, so don't add motion there for decoration. Green means
+  recorded, red and orange mean odds. Labels never cover each other. `motion.ts` holds the
+  interface's small animations and `calm`, which says whether the reader prefers less.
 - `research/next/` is a fourth Rust workspace, for experiments that try to beat the
   live forecast. It reads atlas and outlook modules by path and must never edit them.
   `next dev <days>` scores ideas on 2000-2013. `next final <days>` scores the chosen
@@ -100,7 +105,9 @@ a unique fault surface, hazard or future event times.
   in the ignored `.cache/sources/sky/`. `sky dev <days>` scores 2000-2013 from the rows in
   `.cache/next`. `sky final` opens later years and has been run once, so they are no longer
   held back for these signals. Signals and forests are kept in `.cache/sky/`. No signal
-  passed. See [docs/sky.md](docs/sky.md).
+  passed. `sky lags <days>` scans delays on 2000-2013 only, and none passed either, nor did
+  storms by place or the Earth's main field (`sky lags <days> storms` and `field`). See
+  [docs/sky.md](docs/sky.md).
 - `research/soon/` is a sixth Rust workspace, for the forecast's first week. It reads atlas
   and outlook modules by path and must never edit them. It reads the cells, fits and forests
   that `research/next` left in `.cache/next` and never writes there. `scripts/small.py`
@@ -109,10 +116,11 @@ a unique fault surface, hazard or future event times.
   `soon dev <days>` and `soon mix <days>` score 2000-2013. `soon final <days>` scored one
   design through 2026 and has been run once, so later years are no longer held back for
   it, and it refuses to write over `research/soon/results/`. Slow steps are kept in
-  `.cache/soon/` by name, so a changed variant needs a new name. The website does not use
-  any of it. See [docs/soon.md](docs/soon.md). The seven `research/soon-*` folders beside
-  it are the scratch copies in which single experiments ran, kept as a record with their
-  notes. Nothing builds on them, and CI does not test them.
+  `.cache/soon/` by name, so a changed variant needs a new name. The website offers
+  the frozen design as an experimental choice, through `research/first-week/`. See
+  [docs/soon.md](docs/soon.md). The seven `research/soon-*` folders beside it are the scratch
+  copies in which single experiments ran, kept as a record with their notes. Nothing builds
+  on them, and CI does not test them.
 - `research/protocol-soon-2027.json` tests that design against the earlier design and the
   live forecast in 2027, through `scripts/confirm_soon_2027.py` and
   `scripts/score_soon.mjs`. The project owner approved it and it was frozen in December
@@ -133,13 +141,26 @@ a unique fault surface, hazard or future event times.
 - `src/live.ts` is the `#live` view. `feed.ts` asks USGS for recent earthquakes
   and discards their depth, and `outlook.ts` mirrors the Rust forecast. Keep the
   two in step. This is the only view that needs the network, and it must say so
-  when USGS does not answer. Always show chances with their caveat.
+  when USGS does not answer. Always show chances with their caveat, on short screens too.
+- `src/source.ts` runs that forecast in `ahead.worker.ts` for both the `#live` view and the
+  Explorer's Live card, so that they name the same places. `ahead.ts` holds the plain
+  functions behind it: which places stand above their quiet level, what was recorded there,
+  and how chances read. Say "raised odds", never "threat", "risk" or "warning".
 - `src/notice.ts` names places on the main page whose 7-day chance of an M5+ is at
-  least 80%. `odds-worker.ts` works them out in the background, and `odds.ts` holds
-  what it shares with `live.ts`. `scripts/notice.mjs` measures how such odds fared
-  since 2000 and writes `public/data/notice.json`, which the card quotes. Call them
-  odds, never alerts or predictions, and keep the missed M7+ count on the card. Do not
-  add M6+ chances: those stated above a half came true too seldom.
+  least 80%, from the same `source.ts`. A place that already has a red circle gets no second
+  outline. `scripts/notice.mjs` measures how such odds fared since 2000 and writes
+  `public/data/notice.json`, which the card quotes. Call them odds, never alerts or
+  predictions, and keep the missed M7+ count on the card. Do not add M6+ chances: those
+  stated above a half came true too seldom.
+- `src/first-week.ts` runs the frozen first-week design in the browser, as an experimental
+  choice on the Forecast page. The live forecast stays the default, and the Explorer reads
+  only that. `experiment.ts` loads it on demand and asks USGS for M4.0+ earthquakes, without
+  depth. `first-week.worker.ts` runs it. It mirrors `research/soon`, so keep the two in step.
+  `research/first-week/` is a small Rust crate that reads soon, atlas and outlook modules by
+  path, must never edit them, and writes `public/data/first-week*`. It fits nothing.
+  `scripts/check-first-week.mjs` compares the browser with the frozen code cell by cell, and
+  `scripts/replay-first-week.mjs` replays 2026 through the page's own code. See the end of
+  [docs/soon.md](docs/soon.md).
 - `src/lab.ts` (regions), `src/antarctica.ts` and `src/findings.ts` with
   `story.ts` are the views behind `#lab/<region>`, `#antarctica` and
   `#findings`. `gl.ts` is the small WebGL renderer, `patches.ts` the sheet

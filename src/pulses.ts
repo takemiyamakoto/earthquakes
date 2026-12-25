@@ -1,7 +1,8 @@
 // Animated marks above the globe: recent earthquakes, and a ripple wherever
 // attention should go. Ripples are decoration, not a picture of seismic waves.
+// The marks that do carry information of their own are in signals.ts.
 import { dot, type XYZ } from './catalog.ts'
-import type { Scene } from './earth.ts'
+import { alertColor, crossing, drawDial, drawRaised, drawWaves, liveColor, nameWaves, travelling, type Frame, type Raised, type Sparks, type Wave } from './signals.ts'
 
 /** A recent earthquake. It has no depth, by design. See feed.ts. */
 export interface Live {
@@ -19,36 +20,74 @@ interface Ripple {
   reach: number
   text?: string
 }
-export const liveColor = '#d6ff3d'
+export { liveColor }
 const hour = 3_600_000
 const tau = 2 * Math.PI
 const length = 2600
 
 /** Dot radius in pixels. It grows less with zoom than the catalog's dots. */
 export const core = (mag: number, scale: number) => (2 + 1.15 * Math.max(0, mag - 2.5)) * Math.min(1.7, scale)
+/** Beam height as a share of Earth's radius. Only sizes recorded worldwide get one. */
+export const beam = (mag: number) => (mag < 4.5 ? 0 : 0.045 + 0.075 * (mag - 4.5))
 /** Spread the pulses out, so they do not beat together. */
 const offset = (id: string) => {
   let n = 0
   for (const c of id) n = (n * 31 + c.charCodeAt(0)) % 997
   return n / 997
 }
+const settle = (t: number) => 1 - (1 - Math.min(1, Math.max(0, t))) ** 4
 
 export class Pulses {
   live: Live[] = []
+  raised: Raised[] = []
+  /** The raised place that a reader picked, by cell. */
+  picked = -1
+  raisedColor = alertColor
+  sparks?: Sparks
+  /** Whether the week is being played back, so marks grow by its clock. */
+  replaying = false
+  /** Free pixels around the globe for the dial, and where panels begin. */
+  room = 0
+  right = Infinity
   private ripples: Ripple[] = []
+  private waves: Wave[] = []
+  private born = new Map<string, number>()
 
   ripple(point: XYZ, color: string, reach: number, text?: string) {
     this.ripples = [...this.ripples.slice(-7), { point, color, reach, text, start: performance.now() }]
   }
+  /** Show surface waves crossing Earth, 88 minutes in seven seconds. */
+  wave(point: XYZ) {
+    this.waves = [...this.waves.slice(-2), { point, start: performance.now(), time: 7000 }]
+  }
   /** Whether anything will look different in the next frame. */
   active(now: number, clock: number, calm: boolean) {
     this.ripples = this.ripples.filter((r) => now - r.start < length)
-    return this.ripples.length > 0 || (!calm && this.live.some((e) => clock - e.time < 24 * hour))
+    this.waves = this.waves.filter((w) => now - w.start < w.time)
+    if (this.ripples.length > 0) return true
+    return !calm && (this.waves.length > 0 || this.raised.length > 0 || this.sparks !== undefined || this.live.some((e) => clock - e.time < 24 * hour))
+  }
+  /** New marks grow one after another, in the order in which they struck. */
+  private growth(now: number, clock: number, calm: boolean) {
+    if (calm) return () => 1
+    if (this.replaying) return (e: Live) => settle((clock - e.time) / (3 * hour))
+    const fresh = this.live.filter((e) => !this.born.has(e.id))
+    // The feed lists the newest first.
+    fresh.forEach((e, i) => this.born.set(e.id, now + (fresh.length > 3 ? (1900 * (fresh.length - i)) / fresh.length : 0)))
+    return (e: Live) => settle((now - this.born.get(e.id)!) / 900)
   }
 
-  draw(ctx: CanvasRenderingContext2D, v: Scene, axes: [XYZ, XYZ, XYZ], scale: number, now: number, clock: number, calm: boolean) {
+  draw(ctx: CanvasRenderingContext2D, v: Frame['v'], axes: [XYZ, XYZ, XYZ], scale: number, now: number, clock: number, calm: boolean) {
     const [east, north, center] = axes
     ctx.clearRect(0, 0, v.width, v.height)
+    const grown = this.growth(now, clock, calm)
+    const frame: Frame = { ctx, v, axes, scale, now, clock, calm, grown, right: Math.min(this.right, v.width) - 8, labels: [], marks: [] }
+    // A replay hides what had not happened yet.
+    const live = this.live.filter((e) => e.time <= clock)
+    if (live.length) drawDial(frame, live, this.room)
+    this.sparks?.show(frame)
+    const moving = this.replaying ? [] : travelling(live, clock)
+    drawWaves(frame, moving, calm ? [] : this.waves)
     const place = (p: XYZ) => {
       const z = dot(p, center)
       return z > 0.02 ? { x: v.x + dot(p, east) * v.r, y: v.y - dot(p, north) * v.r, z } : undefined
@@ -59,12 +98,42 @@ export class Pulses {
       ctx.ellipse(at.x, at.y, radius * at.z, radius, Math.atan2(at.y - v.y, at.x - v.x), 0, tau)
     }
     ctx.save()
+    // Beams stand up from Earth. Past the edge, tall ones still show their tips.
+    ctx.lineCap = 'round'
+    for (const e of live) {
+      const tall = beam(e.mag) * grown(e)
+      if (tall <= 0) continue
+      const [u, w] = [dot(e.point, east), dot(e.point, north)]
+      const out = Math.hypot(u, w)
+      const from = dot(e.point, center) > 0 ? 0 : 1 / Math.max(1e-6, out) - 1
+      if (from >= tall) continue
+      const X = (h: number) => v.x + u * v.r * (1 + h),
+        Y = (h: number) => v.y - w * v.r * (1 + h)
+      const age = (clock - e.time) / hour
+      const strength = age < 24 ? 1 : 0.62 - 0.4 * Math.min(1, age / 168)
+      const fade = ctx.createLinearGradient(X(from), Y(from), X(tall), Y(tall))
+      fade.addColorStop(0, liveColor + '20')
+      fade.addColorStop(1, liveColor)
+      ctx.globalAlpha = strength
+      ctx.strokeStyle = fade
+      ctx.lineWidth = (e.mag >= 6 ? 2.6 : 1.7) * Math.min(1.6, scale)
+      ctx.beginPath()
+      ctx.moveTo(X(from), Y(from))
+      ctx.lineTo(X(tall), Y(tall))
+      ctx.stroke()
+      ctx.fillStyle = age < 24 ? '#f6ffd0' : liveColor
+      ctx.beginPath()
+      ctx.arc(X(tall), Y(tall), (e.mag >= 6 ? 2.8 : 1.8) * Math.min(1.6, scale), 0, tau)
+      ctx.fill()
+    }
     ctx.strokeStyle = ctx.fillStyle = liveColor
-    for (const e of this.live) {
+    for (const e of live) {
       const at = place(e.point)
       if (!at) continue
       const age = (clock - e.time) / hour
-      const r = core(e.mag, scale)
+      const k = grown(e)
+      if (k <= 0) continue
+      const r = core(e.mag, scale) * k
       if (age >= 24) {
         ctx.globalAlpha = 0.7 - 0.4 * Math.min(1, age / 168)
         ctx.lineWidth = 1.1
@@ -92,6 +161,10 @@ export class Pulses {
       ctx.stroke()
       ctx.restore()
     }
+    ctx.restore()
+    drawRaised(frame, this.replaying ? [] : this.raised, this.picked, this.raisedColor)
+    nameWaves(frame, moving)
+    ctx.save()
     for (const { point, color, reach, text, start } of this.ripples) {
       const at = place(point)
       const t = (now - start) / length
@@ -125,3 +198,4 @@ export class Pulses {
     ctx.restore()
   }
 }
+export { crossing }

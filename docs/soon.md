@@ -346,11 +346,61 @@ On the day of the run, the frozen script will not catch everything:
 - **A few earthquakes are in neither table**: 216 of M4+ from 1990–2013. Of them 193 have
   a reported depth outside 0–700 km, and 22 a magnitude of 4.75 to 4.79. Four are M5+
   since 2000, which no design here is scored on.
-- **The website cannot run it.** It would need M4.0+ reports, running counts for each
-  sequence, two fits and 32 forests.
+- **The website offers it only as an experiment**, next to the live forecast, for the
+  reasons [below](#on-the-website).
 - **One slip.** A check in a scratch copy linked the fits of the frozen 2027 forecast of
   [next.md](next.md) into its cache folder. No score read them, a few parameter values were
   printed while tracing the fault and used for nothing, and the links were removed.
+
+## On the website
+
+The Forecast page has a switch from **Live forecast** to **First-week design**. The live
+forecast stays the default, and the Explorer reads only that, because the gain here rests on
+corrected records and the 2027 test has not run. The page says so beside the switch.
+
+- **It is the frozen forecast.** [research/first-week](../research/first-week) fits
+  nothing. It reads `research/soon/2027` and writes the maps, forests, fits and the state
+  of past sequences for the browser, about 6 MB that load only when someone chooses it.
+- **It learns from what USGS reports.** The page asks for M4.0+ earthquakes since the
+  record ends, and asks again for the last 31 days at each update, since USGS revises them.
+  It drops their depth on arrival. If USGS does not answer, it says so.
+- **It matches the frozen code.** `scripts/check-first-week.mjs` compares every cell with
+  forecasts issued by the frozen Rust code: seven from December 2025 and January 2026, and
+  three from the end of the record. Expected counts agree within 0.03%. At most 0.07% of a
+  forecast lies in different cells. A small sample of these counts is in the tests.
+- **It differs in two ways, on purpose.** The level correction stays as it was when the
+  record ended, because the page keeps no ledger of its own forecasts. And offspring count
+  for every earthquake. The frozen code cuts the past into whole time windows, so the few
+  days between the last of them and the first new forecast give their parents no credit.
+- **It keeps its gain on the page.** `scripts/replay-first-week.mjs` runs 2026 through the
+  page's own code, with both forecasts as they stood before that year. 2026 was already
+  known, and its records are today's corrected ones, so this checks the code and is not
+  new evidence.
+
+| 2026 through the page's code | 24 hours | 7 days | 30 days |
+| --- | ---: | ---: | ---: |
+| Forecasts, and earthquakes of M5+ | 71, 376 | 50, 1,949 | 11, 1,839 |
+| Gain over the live forecast, nats per event | +0.088 | +0.083 | +0.014 |
+| The same in [the rehearsal](#the-2027-test), on every day | +0.094 | +0.081 | +0.016 |
+| Earthquakes expected by the first-week design | 366 | 2,000 | 1,978 |
+| Listed places: average chance, and how often M5+ came | 15%, 14% | 58%, 58% | 94%, 93% |
+| The same for the live forecast | 15%, 15% | 52%, 56% | 92%, 94% |
+
+Chances for listed places use the bunch size that was set for the live forecast. The 24-hour
+column takes every fifth day. At 30 days the design expected 8% too many on the page, and 6%
+in the rehearsal, where the level correction kept moving.
+
+```sh
+cargo build --release --locked --manifest-path research/first-week/Cargo.toml
+F=research/first-week/target/release/first-week
+$F research/soon/2027 2026-11-15 public/data                    # what the website reads
+$F .cache/soon/2026 2025-11-15 /tmp/first 2026-01-06 /tmp/check # 2026, with frozen forecasts
+node scripts/check-first-week.mjs /tmp/first /tmp/check         # compare cell by cell
+node scripts/replay-first-week.mjs /tmp/first 1 5               # every fifth day of 2026
+```
+
+The first command for each forecast takes several minutes, and later ones reuse the maps
+kept in `.cache/first-week`.
 
 ## Reproduce it
 

@@ -55,17 +55,22 @@ body.live .timeline * {
   text-transform: none;
   font-weight: 400;
 }
+.live-design {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--dim);
+}
+.live-design b {
+  color: #ff844b;
+}
 .live-status {
   font-size: 12.5px;
   margin: 8px 0 14px;
 }
-.live-status i {
+.live-status .beacon {
   display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--live);
-  margin-right: 7px;
+  margin-right: 8px;
 }
 .live-status.off {
   color: #ffc48a;
@@ -76,97 +81,64 @@ body.live .timeline * {
 }
 .live-world {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: 92px 1fr;
   gap: 14px;
   align-items: center;
   margin-top: 16px;
 }
-.live-world strong {
-  font-size: 30px;
+.gauge {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.gauge svg {
+  display: block;
+  width: 92px;
+  rotate: -90deg;
+}
+.gauge circle {
+  fill: none;
+  stroke: #ffffff14;
+  stroke-width: 6;
+}
+.gauge .arc {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--p, 0));
+  filter: drop-shadow(0 0 5px #ff844b8c);
+  transition: stroke-dashoffset 0.9s var(--ease);
+}
+.gauge strong {
+  position: absolute;
+  font-size: 23px;
   font-weight: 560;
   letter-spacing: -0.04em;
-  max-width: 96px;
-  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
 }
-.live-world span {
+.live-world > span {
   font-size: 12.5px;
   line-height: 1.45;
   color: #bdc6d3;
 }
-.live-spots,
-.live-recent {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.live-spots button {
-  display: grid;
-  grid-template-columns: 22px 1fr auto;
-  gap: 4px 8px;
-  width: calc(100% + 16px);
+/* now.css draws the rows. */
+.live-spots {
+  --spot: var(--accent);
   margin-inline: -8px;
-  padding: 8px;
-  border-radius: 8px;
-  text-align: left;
-  align-items: center;
-  justify-content: stretch;
 }
-.live-spots button:hover,
-.live-spots button[aria-pressed='true'] {
-  background: #ffffff0f;
-  color: inherit;
-}
-.live-spots i {
-  font: 600 11px Geist;
-  width: 20px;
-  height: 20px;
-  display: grid;
-  place-items: center;
-  border: 1.5px solid var(--accent);
-  border-radius: 50%;
-}
-.live-spots b {
-  font-weight: 500;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.live-spots strong {
-  font: 14px var(--mono);
-}
-.live-spots .bar {
-  grid-column: 2 / -1;
-  height: 4px;
-  border-radius: 2px;
-  background: #ffffff14;
-}
-.live-spots .bar span {
-  display: block;
-  height: 100%;
-  min-width: 2px;
-  border-radius: 2px;
-  background: var(--accent);
-}
-/* Bars grow when the odds change, not when a place is picked. */
-.live-spots.grow .bar span {
-  animation: grow 0.7s var(--ease) backwards;
-  transform-origin: left;
+.live-spots.grow .bar:before {
+  animation: grow 0.8s var(--ease) backwards;
 }
 .live-spots.grow li {
   animation: enter 0.5s var(--ease) backwards;
 }
-.live-spots.grow li:nth-child(n + 3),
-.live-spots.grow li:nth-child(n + 3) .bar span {
-  animation-delay: 0.06s;
+/* A new time window takes a moment to work out. */
+#live .live-world,
+#live .live-spots {
+  transition: opacity 0.25s;
 }
-.live-spots.grow li:nth-child(n + 5),
-.live-spots.grow li:nth-child(n + 5) .bar span {
-  animation-delay: 0.12s;
-}
-@keyframes grow {
-  from {
-    transform: scaleX(0);
-  }
+#live.working :is(.live-world, .live-spots) {
+  opacity: 0.4;
 }
 .live-main,
 .live-side,
@@ -178,11 +150,6 @@ body.live .timeline * {
 .live-key {
   --from: 28px 0;
 }
-.live-spots small {
-  grid-column: 2 / -1;
-  font-size: 12px;
-  color: var(--sub);
-}
 .live-care {
   font-size: 12.5px;
   border-top: 1px solid var(--line);
@@ -193,24 +160,39 @@ body.live .timeline * {
   color: #fff;
   font-weight: 550;
 }
-.live-recent li {
+.live-recent {
+  margin-inline: -8px;
+}
+.live-recent li:has(button) + li {
+  border-top: 1px solid var(--line);
+}
+.live-recent button {
   display: grid;
-  grid-template-columns: 44px 1fr;
+  grid-template-columns: 42px 1fr;
   gap: 2px 8px;
-  padding: 7px 0;
+  width: 100%;
+  padding: 7px 8px;
+  border-radius: 8px;
+  text-align: left;
+  justify-content: stretch;
   font-size: 13px;
 }
-.live-recent li + li {
-  border-top: 1px solid var(--line);
+.live-recent button:hover {
+  background: #ffffff0f;
+  color: #fff;
 }
 .live-recent b {
   font: 13px var(--mono);
-  color: var(--accent);
+  color: var(--live);
 }
 .live-recent small {
   grid-column: 2;
   font-size: 12px;
   color: var(--sub);
+}
+.live-review b {
+  color: #fff;
+  font-weight: 560;
 }
 .live-side p {
   font-size: 13px;

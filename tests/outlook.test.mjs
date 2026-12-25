@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 const { arrivals, Cells, chance, cutoff, etas, hotspots, lift, Forecaster } = await import('../src/outlook.ts')
 const { address, fields, near: town, reports } = await import('../src/feed.ts')
-const { busiest, join, label, overlap, percent, review, wait } = await import('../src/live.ts')
+const { around, busiest, change, distance, join, label, odds, overlap, percent, raised, review, wait } = await import('../src/ahead.ts')
 const { xyz } = await import('../src/catalog.ts')
 const close = (a, b, e = 1e-6) => assert(Math.abs(a - b) < e, `${a} is not ${b}`)
 
@@ -135,4 +135,65 @@ test('chances and waits read plainly', () => {
   close(chance(0.5), 1 - Math.exp(-0.5))
   assert.deepEqual([0.9999, 0.42, 0.0523, 0.0004].map(percent), ['over 99%', '42%', '5.2%', 'under 0.1%'])
   assert.deepEqual([0.01, 1 / 24, 0.5, 9, 100, 4000].map(wait), ['14 minutes', '1 hour', '12 hours', '9 days', '3 months', '11 years'])
+  assert.deepEqual([change(0.079, 2.3), change(0.92, 1.1)], ['Up from 7.9% when quiet', 'Near its quiet level of 92%'])
+})
+
+test('raised places stand above their quiet level, stay apart and keep listed circles', () => {
+  const forecaster = toy()
+  const { cells } = forecaster
+  const quiet = forecaster.at(100, [], 7)
+  assert.deepEqual(raised(cells, quiet, 300, 5), [], 'a quiet Earth has none')
+  const shocks = [{ time: 98, lat: 38, lon: 142, mag: 7.5 }, { time: 99, lat: -20, lon: -70, mag: 7 }, { time: 99, lat: 39, lon: 143, mag: 6.5 }]
+  const f = forecaster.at(100, shocks, 7)
+  const list = raised(cells, f, 300, 5)
+  assert(list.length >= 2)
+  for (const [i, a] of list.entries()) {
+    let sum = 0
+    cells.near(a.lat, a.lon, 300, (c) => (sum += f.rate[c]))
+    close(a.expected, sum, 1e-9)
+    assert(a.expected >= 1.5 * a.usual)
+    for (const b of list.slice(0, i)) assert(distance(a, b) >= 600 && b.expected - b.usual >= a.expected - a.usual)
+  }
+  const known = hotspots(cells, f, 300, 8)
+  const shared = raised(cells, f, 300, 5, known)
+  assert(shared.some((s) => s.cell === known[0].cell), 'the same place keeps its circle')
+})
+
+test('a place is described by what was recorded there, and nothing later', () => {
+  const at = (time, mag, lat = 10) => ({ time, mag, lat, lon: 20, id: '', place: '' })
+  const spot = { lat: 10, lon: 20 }
+  assert.equal(around(spot, [], 100), 'None of M5+ recorded there in a year.')
+  assert.equal(around(spot, [at(98, 6.1), at(101, 8), at(99, 4.9), at(99, 7, 20)], 100), 'M6.1 recorded there 2 days ago.')
+  assert.equal(around(spot, [at(98, 5.1), at(80, 6)], 100), '2 of M5+ recorded there in 30 days, up to M6.0.')
+  assert.equal(around(spot, [at(-20, 6.9)], 100), 'None of M5+ there in 30 days. M6.9 struck 4 months ago.')
+})
+
+test('odds count bunches and never fall below the quiet level', () => {
+  const p = odds({ expected: 2, usual: 0.5 }, 1, 4)
+  close(p.quiet, 1 - Math.exp(-0.5))
+  close(p.now, 1 - Math.exp(-0.5 - 1.5 / 4))
+})
+
+test('the worker answers exactly as the forecaster does, before and after news', async (t) => {
+  const forecaster = toy()
+  const { model } = forecaster
+  let reply
+  globalThis.self = { postMessage: (m) => (reply = m) }
+  t.after(() => delete globalThis.self)
+  await import('../src/ahead.worker.ts')
+  const ask = (data) => (globalThis.self.onmessage({ data: { id: 1, ...data } }), assert.equal(reply.error, undefined), reply.result)
+  const old = [{ time: 60, lat: 38, lon: 142, mag: 7 }, { time: 97, lat: 1, lon: 2, mag: 5 }]
+  const news = [{ time: 97, lat: 1.5, lon: 2, mag: 5.2 }, { time: 99, lat: -20, lon: -70, mag: 6.6 }]
+  ask({ kind: 'start', model, bytes: new Uint8Array(new Cells(60).n), shocks: old })
+  assert.deepEqual(ask({ kind: 'at', now: 100, days: 7, bunch: 2 }).outlook, forecaster.at(100, old, 7))
+  // Asked twice, because the second time reuses what it knows of each shock.
+  for (let i = 0; i < 2; i++) {
+    ask({ kind: 'known', fresh: structuredClone(news), since: 90 })
+    const { outlook, spots } = ask({ kind: 'at', now: 100, days: 7, bunch: 2 })
+    assert.deepEqual(outlook, forecaster.at(100, [old[0], ...news], 7))
+    assert.deepEqual(spots, hotspots(forecaster.cells, outlook, 300, 8))
+  }
+  assert.deepEqual(ask({ kind: 'review', now: 100, days: 7 }), review(forecaster, [old[0], ...news], 100, 7))
+  globalThis.self.onmessage({ data: { id: 2, kind: 'at', now: 100, days: 9, bunch: 1 } })
+  assert.match(reply.error, /9 days/)
 })

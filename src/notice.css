@@ -72,15 +72,20 @@
   font-size: 12px;
   color: var(--sub);
 }
+/* Like the odds below it, the notice waits while the week is played back. */
+.replaying #notice {
+  opacity: 0.35;
+  pointer-events: none;
+}
 /* The column holds three cards only on a tall screen. */
-@media (max-height: 1110px) {
+@media (max-height: 1400px) {
   #notice[data-kind='some']:not([hidden]) ~ #highlights {
     display: none;
   }
 }
 /* Small screens keep one line, which opens the rest. With nothing to list,
    the line would only take room from the globe. */
-@media (max-width: 1080px), (max-height: 959px) {
+@media (max-width: 1080px), (max-height: 1199px) {
   #notice {
     padding: 0;
     overflow: hidden;
@@ -136,5 +141,44 @@
   #notice.open {
     width: min(300px, calc(100vw - 2 * var(--edge)));
     background: #101621f7;
+  }
+}
+/* The line above costs the Live card about 50 pixels, so its week strip and
+   then its other notes give way sooner. A listed place and the caveat below it
+   must always fit. */
+@media (max-height: 870px) {
+  #notice[data-kind='some']:not([hidden]) ~ #now {
+    & #now-drum {
+      height: 34px;
+    }
+    & #now-axis {
+      display: none;
+    }
+    & .now-day {
+      margin: 8px 0;
+    }
+    & #odds-list {
+      min-height: 66px;
+    }
+  }
+}
+@media (max-height: 780px) {
+  #notice[data-kind='some']:not([hidden]) ~ #now #now-drum {
+    display: none;
+  }
+}
+@media (max-height: 710px) {
+  #notice[data-kind='some']:not([hidden]) ~ #now .now-day {
+    display: none;
+  }
+}
+@media (max-height: 650px) {
+  #notice[data-kind='some']:not([hidden]) ~ #now:has(#now-odds:not([hidden])) #now-status {
+    display: none;
+  }
+}
+@media (max-height: 610px) {
+  #notice[data-kind='some']:not([hidden]) ~ #now #odds-list {
+    min-height: 44px;
   }
 }

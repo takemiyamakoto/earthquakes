@@ -2,9 +2,11 @@ import './css.mjs'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 const { ago, arrivals, minute, recent, watch } = await import('../src/realtime.ts')
-const { across, drum, tall } = await import('../src/now.ts')
+const { across, drum, stamp, tall, week } = await import('../src/now.ts')
 const { overhead, sunlight } = await import('../src/sun.ts')
-const { Pulses } = await import('../src/pulses.ts')
+const { beam, Pulses } = await import('../src/pulses.ts')
+const { around, covered, crossing, free, hand, Sparks, travelling } = await import('../src/signals.ts')
+const { Cells } = await import('../src/outlook.ts')
 
 const near = (a, b, e) => assert(Math.abs(a - b) < e, `${a} is not within ${e} of ${b}`)
 // The summary feed has more columns than the catalog, in another order.
@@ -63,11 +65,11 @@ test('a silent USGS keeps the last list and says so', async (t) => {
   assert.equal(heard[1].at, heard[0].at, 'a failure does not refresh the time')
 })
 
-test('the 24-hour strip keeps marks inside and leaves feed text out of its markup', () => {
-  assert(across(0) > across(24 * 60 * minute) && across(24 * 60 * minute) >= 0 && across(0) <= 254)
+test('the week strip keeps marks inside and leaves feed text out of its markup', () => {
+  assert(across(0) > across(week) && across(week) >= 0 && across(0) <= 254)
   assert(tall(2.5) >= 3 && tall(5) > tall(4) && tall(9.5) <= 54)
   const now = Date.parse('2026-12-23T03:00:00.000Z')
-  const svg = drum([{ ...recent(feed(older))[0], place: '<img>' }], now)
+  const svg = drum([{ ...recent(feed(older))[0], place: '<img>', mag: 5.8 }], now)
   assert(!svg.includes('<img>') && !/NaN|undefined/.test(svg))
   assert.equal(svg.match(/<circle/g).length, 1)
 })
@@ -90,4 +92,57 @@ test('pulses rest when nothing is recent or motion is unwelcome', () => {
   assert(pulses.active(0, now, false))
   assert(!pulses.active(0, now, true))
   assert(!pulses.active(0, now + 24 * 60 * minute, false))
+})
+
+test('surface waves reach the far side in about an hour and a half, then stop', () => {
+  near(crossing / minute, 88, 1)
+  near(covered(crossing / 2), Math.PI / 2, 1e-9)
+  assert.equal(covered(0), undefined)
+  assert.equal(covered(crossing + 1), undefined)
+  const now = Date.parse('2026-12-23T02:40:00.000Z')
+  const list = recent(feed(older, newer, row('d', '2026-12-23T02:30:00.000Z', 3.1)))
+  assert.deepEqual(travelling(list, now).map((e) => e.id), ['b'], 'small and old ones send none')
+})
+
+test('a wave front stays at one distance, also around a pole', () => {
+  for (const p of [[0, 0, 1], [1, 0, 0], [0.6, 0, -0.8]])
+    for (const q of around(p, 1.1, 20)) {
+      near(Math.hypot(...q), 1, 1e-12)
+      near(p[0] * q[0] + p[1] * q[1] + p[2] * q[2], Math.cos(1.1), 1e-12)
+    }
+})
+
+test('labels never cover each other, and cover marks only when they must', () => {
+  const right = [100, 0, 50, 20],
+    left = [20, 0, 50, 20],
+    mark = [110, 5, 10, 10]
+  assert.equal(free([right, left], [], []), right)
+  assert.equal(free([right, left], [[140, 10, 50, 20]], []), left)
+  assert.equal(free([right, left], [], [mark]), left)
+  assert.equal(free([right, left], [left], [mark]), right, 'a mark gives way before a label')
+  assert.equal(free([right, left], [right, left], []), undefined)
+  assert.equal(free([right], [[150, 0, 50, 20]], []), right, 'touching is not covering')
+})
+
+test('the dial has midnight at the top and noon at the bottom', () => {
+  near(hand(Date.UTC(2026, 11, 24)), -Math.PI / 2, 1e-12)
+  near(hand(Date.UTC(2026, 11, 24, 6)), 0, 1e-12)
+  near(hand(Date.UTC(2026, 11, 24, 12)), Math.PI / 2, 1e-12)
+  assert.equal(stamp(Date.UTC(2026, 11, 24, 12)), 'Thu 24 Dec, 12:00 UTC')
+})
+
+test('flickers fall where the forecast expects events, and nowhere else', () => {
+  const cells = new Cells(20)
+  const rate = new Float64Array(cells.n)
+  rate[7] = 3
+  rate[90] = 1
+  const sparks = new Sparks(rate, cells)
+  const n = new Map()
+  for (let i = 0; i < 1000; i++) n.set(sparks.draw(i / 1000), (n.get(sparks.draw(i / 1000)) ?? 0) + 1)
+  assert.deepEqual([...n], [[7, 750], [90, 250]])
+})
+
+test('only sizes that are recorded worldwide stand up from the globe', () => {
+  assert.equal(beam(4.4), 0)
+  assert(beam(4.5) > 0 && beam(7) > beam(6))
 })

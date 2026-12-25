@@ -1283,6 +1283,20 @@
    }
   }
  },
+ "igrf": {
+  "title": "International Geomagnetic Reference Field, 14th generation, every five years since 1900",
+  "license": "CC BY 4.0",
+  "citation": "International Association of Geomagnetism and Aeronomy, IGRF-14, doi:10.5281/zenodo.14012302. File from NOAA National Centers for Environmental Information",
+  "use": "Test of the Earth's own magnetic field in the forecast, exploratory",
+  "files": {
+   "igrf14coeffs.txt": {
+    "url": "https://www.ngdc.noaa.gov/IAGA/vmod/coeffs/igrf14coeffs.txt",
+    "bytes": 42411,
+    "sha256": "8f8d88403028fc4ee92c4f38d97b46e0a87e2cfc496045b43c9e26c1d6b0903c",
+    "retrieved_utc": "2026-12-24"
+   }
+  }
+ },
  "omni2": {
   "title": "OMNI2 near-Earth solar wind, magnetic field and indices, daily averages since 1963",
   "license": "CC0, except Dst, whose provider does not allow commercial use and which is not redistributed",

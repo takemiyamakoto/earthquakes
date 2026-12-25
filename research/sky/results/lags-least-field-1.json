@@ -1,0 +1,38 @@
+[
+  {
+    "delay": 0,
+    "effect": 0.05,
+    "group": "field",
+    "middle": 0.00016169819319746746,
+    "more_in_95": -0.0012331406117518102,
+    "signal": "change",
+    "worlds": 400
+  },
+  {
+    "delay": 0,
+    "effect": 0.1,
+    "group": "field",
+    "middle": 0.0027766925459339377,
+    "more_in_95": 0.0005230206238069665,
+    "signal": "change",
+    "worlds": 400
+  },
+  {
+    "delay": 0,
+    "effect": 0.15,
+    "group": "field",
+    "middle": 0.007108236839231009,
+    "more_in_95": 0.003823739931046082,
+    "signal": "change",
+    "worlds": 400
+  },
+  {
+    "delay": 0,
+    "effect": 0.2,
+    "group": "field",
+    "middle": 0.012978034757482463,
+    "more_in_95": 0.008526169951213587,
+    "signal": "change",
+    "worlds": 400
+  }
+]

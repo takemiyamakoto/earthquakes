@@ -1,38 +1,56 @@
 // The notice on the main page: places with high odds of an M5+ earthquake in
 // the next 7 days. It repeats the Forecast page and adds how such odds fared.
 // Call them odds. Nothing here can warn of an earthquake.
+import { circle, percent } from './ahead.ts'
 import { count, rad, R, xyz } from './catalog.ts'
 import { $ } from './globe.ts'
-import { circle, percent, type Raised, type Past } from './odds.ts'
-import type { Answer, Ask } from './odds-worker.ts'
+import { arrivals, chance, type Spot } from './outlook.ts'
 import type { Overlay } from './overlays.ts'
-import type { News } from './realtime.ts'
 
 const minute = 60_000
-/** Work the odds out again this often, or after a new M5+ earthquake. */
-const refresh = 60 * minute
-const retry = 10 * minute
 /** Older odds than this are not this week's. */
 const stale = 3 * 60 * minute
 
+/** A circle whose stated chance is high enough to name on the main page. */
+export interface Named {
+  name: string
+  lat: number
+  lon: number
+  /** Chance of one or more M5+ earthquakes, now and at the quiet level. */
+  chance: number
+  usual: number
+}
+/** The circles at or above `limit`, highest first. Only M5+ has a record good
+ * enough for this: chances of M6+ stated above a half came true too seldom. */
+export function named(spots: Spot[], limit: number, bunch: number, name: (s: Spot) => string): Named[] {
+  const odds = (expected: number, usual: number) => chance(arrivals(expected, usual, 1, bunch))
+  return spots
+    .map((s) => ({ name: name(s), lat: s.lat, lon: s.lon, chance: odds(s.expected, s.usual), usual: odds(s.usual, s.usual) }))
+    .filter((s) => s.chance >= limit)
+    .sort((a, b) => b.chance - a.chance)
+}
+/** What followed such places before, from scripts/notice.mjs. */
+export interface Past {
+  days: number
+  limit: number
+  from: number
+  weeks: number
+  weeks_named: number
+  named: number
+  /** How many had an M5+ within the week. */
+  came: number
+  /** How many had an M6+ in the month before. */
+  followed: number
+  /** Large earthquakes, and those inside a place named that week. */
+  large: { magnitude: number; recorded: number; named: number }[]
+}
+
 export interface State {
-  list: Raised[]
+  list: Named[]
   record?: Past
   /** When the odds were worked out, or 0. */
   at: number
   failed: boolean
-}
-/** The latest M5+ earthquake that USGS lists. A new one changes the odds. */
-const latest = (news: Pick<News, 'list'>) => news.list.find((e) => e.mag >= 5)?.id
-export interface Try {
-  at: number
-  latest?: string
-}
-/** Whether to work the odds out again, given the last try. */
-export function due(last: Try, failed: boolean, news: Pick<News, 'online' | 'list'>, now: number) {
-  if (!news.online) return false
-  if (failed) return now - last.at >= retry
-  return latest(news) !== last.latest || now - last.at >= refresh
 }
 /** Everything the card says. */
 export function words({ list, record, at, failed }: State, now: number) {
@@ -56,7 +74,7 @@ export function words({ list, record, at, failed }: State, now: number) {
 }
 
 /** Outlines of the named places on the globe. */
-export function outlines(list: Raised[]): Overlay {
+export function outlines(list: Named[]): Overlay {
   const turn = circle / R
   const rings = list.map(({ lat, lon }) => {
     const [x, y, z] = xyz(lat, lon)
@@ -95,18 +113,16 @@ const text = (tag: string, content: string) => {
   el.textContent = content
   return el
 }
-export function notice(ask: Ask, pick: (place: Raised) => void, changed: (list: Raised[]) => void) {
+export function notice(pick: (place: Named) => void) {
   let state: State = { list: [], at: 0, failed: false }
-  let last: Try = { at: 0 },
-    waiting = false,
-    worker: Worker | undefined
   const open = (on: boolean) => {
     $('notice').classList.toggle('open', on)
     $('notice-short').setAttribute('aria-expanded', String(on))
   }
   $('notice-short').onclick = () => open(!$('notice').classList.contains('open'))
 
-  function render() {
+  /** Returns the places on the card, which are the ones to mark. */
+  function render(): Named[] {
     const says = words(state, Date.now())
     const list = says?.kind === 'some' ? state.list : []
     $('notice').hidden = !says
@@ -130,38 +146,19 @@ export function notice(ask: Ask, pick: (place: Raised) => void, changed: (list: 
       )
       if (focused) $('notice-list').querySelector<HTMLElement>(`[data-name="${CSS.escape(focused)}"]`)?.focus({ preventScroll: true })
     }
-    changed(list)
-  }
-  function start() {
-    const w = new Worker(new URL('./odds-worker.ts', import.meta.url), { type: 'module' })
-    w.onmessage = ({ data }: MessageEvent<Answer>) => {
-      waiting = false
-      if ('error' in data) {
-        console.warn(data.error)
-        state = { ...state, failed: true }
-      } else state = { ...data, failed: false }
-      render()
-    }
-    w.onerror = (e) => {
-      console.warn(e.message)
-      waiting = false
-      state = { ...state, failed: true }
-      render()
-    }
-    return w
+    return list
   }
   return {
     close: () => open(false),
-    /** Called about once a minute, whenever USGS has answered or failed to. */
-    check(news: Pick<News, 'online' | 'list'>) {
-      const now = Date.now()
-      if (!waiting && due(last, state.failed, news, now)) {
-        waiting = true
-        last = { at: now, latest: latest(news) }
-        worker ??= start()
-        worker.postMessage(ask)
-      } else if (!news.online) state = { ...state, failed: true }
-      if (!waiting) render()
+    render,
+    show(list: Named[], record: Past, at: number) {
+      state = { list, record, at, failed: false }
+      return render()
+    },
+    /** Keep the last answer while it is fresh enough. */
+    failed() {
+      state = { ...state, failed: true }
+      return render()
     },
   }
 }

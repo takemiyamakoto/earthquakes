@@ -1,0 +1,54 @@
+[
+  {
+    "best_gain": 0.0013038616160730026,
+    "chosen_beats_95": 0,
+    "chosen_gain": -0.002623748438512704,
+    "delay": 10,
+    "effect": 0.05,
+    "group": "days",
+    "known_exactly": 0.000865759489570746,
+    "right_delay": 5,
+    "signal": "ap",
+    "stands_out": 1,
+    "worlds": 20
+  },
+  {
+    "best_gain": 0.004015463269834105,
+    "chosen_beats_95": 11,
+    "chosen_gain": 0.0007811587909113293,
+    "delay": 10,
+    "effect": 0.1,
+    "group": "days",
+    "known_exactly": 0.004432672830827034,
+    "right_delay": 15,
+    "signal": "ap",
+    "stands_out": 5,
+    "worlds": 20
+  },
+  {
+    "best_gain": 0.001374705487784607,
+    "chosen_beats_95": 2,
+    "chosen_gain": -0.0026080887761578122,
+    "delay": 3,
+    "effect": 0.05,
+    "group": "days",
+    "known_exactly": 0.0011585716047497843,
+    "right_delay": 4,
+    "signal": "proton_density",
+    "stands_out": 0,
+    "worlds": 20
+  },
+  {
+    "best_gain": 0.004496137900253984,
+    "chosen_beats_95": 18,
+    "chosen_gain": 0.001572439917458161,
+    "delay": 3,
+    "effect": 0.1,
+    "group": "days",
+    "known_exactly": 0.004783812426885232,
+    "right_delay": 18,
+    "signal": "proton_density",
+    "stands_out": 7,
+    "worlds": 20
+  }
+]

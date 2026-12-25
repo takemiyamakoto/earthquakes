@@ -313,6 +313,58 @@
   color: var(--sub);
   font-size: 12px;
 }
+/* Results come in as they are reached. motion.ts sets the classes, and leaves
+   them out for readers who prefer less motion. */
+.unseen-yet {
+  opacity: 0;
+  translate: 0 22px;
+}
+.seen {
+  transition:
+    opacity 0.7s var(--ease),
+    translate 0.7s var(--ease);
+}
+.unseen-yet :is(.reach, .dot, svg path) {
+  animation-play-state: paused !important;
+}
+:is(.unseen-yet, .seen) .reach {
+  animation: open 0.9s var(--ease) 0.15s backwards;
+}
+:is(.unseen-yet, .seen) .rail .dot {
+  animation: pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+:is(.unseen-yet, .seen) .ink {
+  stroke-dasharray: 1.001;
+  animation: ink 1.5s cubic-bezier(0.5, 0, 0.2, 1) 0.1s backwards;
+}
+:is(.unseen-yet, .seen) :is(.up, .down) {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: rise 0.7s var(--ease) calc(0.02s * var(--i)) backwards;
+}
+:is(.unseen-yet, .seen) .down {
+  transform-origin: top;
+}
+@keyframes open {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes ink {
+  from {
+    stroke-dashoffset: 1.001;
+  }
+}
+@keyframes rise {
+  from {
+    transform: scaleY(0);
+  }
+}
 @media (max-width: 1000px) {
   .story {
     display: block;
