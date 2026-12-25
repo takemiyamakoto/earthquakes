@@ -172,8 +172,8 @@
     display: none;
   }
 }
-@media (max-height: 650px) {
-  #notice[data-kind='some']:not([hidden]) ~ #now:not(.off):has(#now-odds:not([hidden])) #now-status,
+@media (max-height: 650px) and (max-width: 560px), (max-height: 650px) and (min-width: 1081px) {
+  #notice[data-kind='some']:not([hidden]) ~ #now:not(.off, .empty):has(#now-odds:not([hidden])) #now-status,
   #notice[data-kind='some']:not([hidden]) ~ #now.off:has(#now-odds:not([hidden])) .now-head {
     display: none;
   }
@@ -181,8 +181,143 @@
     margin-top: -8px;
   }
 }
-@media (max-height: 610px) {
+@media (max-height: 610px) and (max-width: 560px), (max-height: 610px) and (min-width: 1081px) {
   #notice[data-kind='some']:not([hidden]) ~ #now #odds-list {
     min-height: 44px;
+  }
+}
+/* A phone held sideways has no height for a column, but room beside it. The two
+   lines sit next to each other, and each opens a panel below. The list there has
+   a column of its own, so it scrolls while the caveat stays. */
+@media (max-height: 650px) and (min-width: 561px) and (max-width: 1080px) {
+  .side {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 8px;
+    /* Clear of a notch, which a sideways phone may have on this side. */
+    right: max(var(--edge), env(safe-area-inset-right));
+    /* Down to the map buttons, or to the timeline where there are none. On the
+       lowest screens the panel may cover the edge of the timeline instead. */
+    --room: max(134px, calc(100dvh - var(--header) - var(--edge) - var(--bar) - var(--foot) - 49px - var(--clear, 122px)));
+  }
+  #notice.open,
+  #now.open {
+    width: auto;
+    overflow: visible;
+  }
+  /* Its panel opens where the other does, so it must not start from here. */
+  #notice.open {
+    backdrop-filter: none;
+    background: #101621f7;
+  }
+  .side:has(#notice.open) #now {
+    display: flex;
+  }
+  #now-latest,
+  #notice-short {
+    height: 41px;
+  }
+  #notice.open #notice-body,
+  #now.open #now-body {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 300px;
+    max-height: var(--room);
+    padding: 10px 14px;
+    overflow: auto;
+    border: 1px solid #ffffff17;
+    border-radius: 14px;
+    background: #101621f7;
+    box-shadow: 0 12px 36px #0000004d;
+  }
+  #notice.open #notice-body,
+  #now.open:not(.empty) #now-body {
+    width: 480px;
+    display: grid;
+    grid-template-columns: 228px minmax(0, 1fr);
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    column-gap: 14px;
+  }
+  #now-body > :is(.now-head, #now-status, #now-tabs) {
+    grid-column: 1;
+  }
+  #now-body > :is(#now-odds, #now-list),
+  #notice-list {
+    grid-area: 1 / 2 / -1 / 3;
+  }
+  #notice-list {
+    margin-top: 0;
+    overflow: auto;
+  }
+  #notice-lead {
+    margin-top: 0;
+  }
+  #now #now-status {
+    margin: 6px 0 0;
+  }
+  #now-tabs {
+    margin: 6px 0 40px;
+  }
+  /* In the space below the tabs. */
+  #odds-care {
+    position: absolute;
+    left: 14px;
+    bottom: 10px;
+    width: 228px;
+    padding: 0;
+    border: 0;
+    white-space: nowrap;
+  }
+  #now.empty #now-status,
+  #now #odds-note,
+  #now-list {
+    margin-top: 0;
+  }
+}
+@media (max-height: 650px) and (min-width: 561px) and (max-width: 760px) {
+  /* Between the region and the map controls. */
+  .side {
+    top: 14px;
+    left: auto;
+    right: calc(var(--edge) + 53px);
+    max-width: calc(100% - 2 * var(--edge) - 53px - 208px);
+  }
+  #notice {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  #now {
+    flex: none;
+  }
+  #now-latest,
+  #notice-short {
+    height: 39px;
+  }
+  #notice-short span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #notice-short .lucide {
+    flex: none;
+  }
+}
+@media (max-height: 540px) {
+  .side {
+    --clear: 12px;
+  }
+}
+@media (max-height: 590px) and (min-width: 561px) and (max-width: 1080px) {
+  #now:not(.off, .empty) #now-status {
+    display: none;
+  }
+}
+/* Here the line about USGS needs the place of the replay button. */
+@media (max-height: 374px) and (min-width: 561px) and (max-width: 1080px) {
+  #now.off .now-head {
+    display: none;
+  }
+  #now.off #now-status {
+    margin-top: 0;
   }
 }

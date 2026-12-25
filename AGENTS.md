@@ -246,6 +246,8 @@ phone layouts, keyboard navigation, globe rotation, layer controls, month and
 depth filters, an event link, hierarchy switching and the 3D view. Check the
 `#tonga`, `#results`, `#kamchatka`, `#model`, `#data`, `#lab/tonga`,
 `#antarctica`, `#live` and `#findings/where` entry points, the exact-10 km switch, and
-exiting the study. Exercise empty filters and groups where the baseline wins. Keep scientific caveats close
+exiting the study. After changing the Live card or the notice, run
+`npm run check:card` on a fresh build. It opens the site in Chrome with made-up
+earthquakes, turns the screen and fails USGS. Exercise empty filters and groups where the baseline wins. Keep scientific caveats close
 to the results. Prefer reproducible examples with coordinates, time ranges and
 sample counts when discussing a discovery.

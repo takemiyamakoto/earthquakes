@@ -409,6 +409,9 @@ async function main() {
     globe.spin(false)
     globe.go({ lat, lon, zoom: Math.max(2.4, globe.view.zoom) })
   })
+  // One card is open at a time, also for readers who open them with a keyboard.
+  $('now-latest').addEventListener('click', weekly.close)
+  $('notice-short').addEventListener('click', today.close)
   const announce = flash()
   const ask = watch((news) => {
     recent = news.list
