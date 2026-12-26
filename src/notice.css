@@ -143,62 +143,53 @@
     background: #101621f7;
   }
 }
-/* The line above costs the Live card about 50 pixels, so its week strip and
-   then its other notes give way sooner. A listed place and the caveat below it
-   must always fit. */
-@media (max-height: 870px) {
-  #notice[data-kind='some']:not([hidden]) ~ #now {
-    & #now-drum {
-      height: 34px;
-    }
-    & #now-axis {
-      display: none;
-    }
-    & .now-day {
-      margin: 8px 0;
-    }
-    & #odds-list {
-      min-height: 66px;
-    }
+/* Stack the map buttons beside the open card. Keep them there when it closes
+   so a finger pressing a button still releases over the same button. */
+@media (max-width: 510px) and (min-height: 541px) {
+  body:not(.live) .map-buttons,
+  body:not(.live) .zoom {
+    flex-direction: column;
+  }
+  body:not(.live) .zoom button + button {
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0 0 10px 10px;
+  }
+  #now.open,
+  #notice.open {
+    width: min(300px, calc(100vw - 2 * var(--edge) - 46px));
+  }
+  #now-body,
+  #notice-body {
+    padding-inline: 10px;
   }
 }
-@media (max-height: 780px) {
-  #notice[data-kind='some']:not([hidden]) ~ #now #now-drum {
+@media (max-width: 560px) and (max-height: 610px) {
+  /* As when opening the notice, give the whole column to the open card. */
+  .side:has(#now.open) #notice {
     display: none;
   }
 }
-@media (max-height: 710px) {
-  #notice[data-kind='some']:not([hidden]) ~ #now .now-day {
-    display: none;
-  }
-}
-@media (max-height: 650px) and (max-width: 560px), (max-height: 650px) and (min-width: 1081px) {
-  #notice[data-kind='some']:not([hidden]) ~ #now:not(.off, .empty):has(#now-odds:not([hidden])) #now-status,
-  #notice[data-kind='some']:not([hidden]) ~ #now.off:has(#now-odds:not([hidden])) .now-head {
-    display: none;
-  }
-  #notice[data-kind='some']:not([hidden]) ~ #now.off:has(#now-odds:not([hidden])) #now-status {
-    margin-top: -8px;
-  }
-}
-@media (max-height: 610px) and (max-width: 560px), (max-height: 610px) and (min-width: 1081px) {
-  #notice[data-kind='some']:not([hidden]) ~ #now #odds-list {
-    min-height: 44px;
-  }
-}
-/* A phone held sideways has no height for a column, but room beside it. The two
+/* Wide, low screens have no height for a column, but room beside it. The two
    lines sit next to each other, and each opens a panel below. The list there has
    a column of its own, so it scrolls while the caveat stays. */
-@media (max-height: 650px) and (min-width: 561px) and (max-width: 1080px) {
+@media (max-height: 650px) and (min-width: 561px) {
   .side {
     flex-direction: row;
     align-items: flex-start;
     gap: 8px;
     /* Clear of a notch, which a sideways phone may have on this side. */
     right: max(var(--edge), env(safe-area-inset-right));
-    /* Down to the map buttons, or to the timeline where there are none. On the
-       lowest screens the panel may cover the edge of the timeline instead. */
+    /* Down to the map buttons, or to the timeline where there are none. */
     --room: max(134px, calc(100dvh - var(--header) - var(--edge) - var(--bar) - var(--foot) - 49px - var(--clear, 122px)));
+  }
+  .now-day,
+  #now-drum,
+  #now-axis {
+    display: none;
+  }
+  #odds-list {
+    min-height: 66px;
   }
   #notice.open,
   #now.open {
@@ -307,13 +298,13 @@
     --clear: 12px;
   }
 }
-@media (max-height: 590px) and (min-width: 561px) and (max-width: 1080px) {
+@media (max-height: 590px) and (min-width: 561px) {
   #now:not(.off, .empty) #now-status {
     display: none;
   }
 }
 /* Here the line about USGS needs the place of the replay button. */
-@media (max-height: 374px) and (min-width: 561px) and (max-width: 1080px) {
+@media (max-height: 374px) and (min-width: 561px) {
   #now.off .now-head {
     display: none;
   }

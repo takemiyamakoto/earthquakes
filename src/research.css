@@ -472,7 +472,8 @@ select {
     display: none;
   }
 }
-@media (min-width: 761px) {
+/* Reserve room for the Tonga button only while it can appear. */
+@media (min-width: 761px) and (min-height: 701px) {
   #controls {
     max-height: calc(100dvh - var(--header) - var(--bar) - var(--foot) - var(--edge) - 216px);
   }

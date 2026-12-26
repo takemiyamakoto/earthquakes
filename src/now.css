@@ -566,9 +566,26 @@
     display: none;
   }
 }
-/* On short screens the week strip shrinks, so that a listed place and the
- * caveat below it always fit. */
-@media (max-height: 780px) {
+/* The notice, map controls and Live button all take different amounts of
+   space. Fit the week strip to what is left inside the card. In the two-column
+   layout the list already has its own space (see notice.css). */
+@media (max-width: 560px), (min-height: 651px) {
+  #now:not(.empty) #now-body:has(#odds-list li, #now-list:not([hidden])) {
+    container: live-card / size;
+    /* A week strip and five places at full height. The column can shrink it. */
+    height: 650px;
+  }
+}
+/* A status message alone needs no scrolling list or space reserved for it. */
+#odds-list:empty {
+  display: none;
+}
+@media (max-height: 850px) {
+  #now-body:has(#now-odds:not([hidden]) #odds-list:empty) :is(.now-day, #now-axis, #now-drum) {
+    display: none;
+  }
+}
+@container live-card (max-height: 500px) {
   #now-drum {
     height: 34px;
   }
@@ -582,27 +599,36 @@
     min-height: 66px;
   }
 }
-@media (max-height: 690px) {
+@container live-card (max-height: 425px) {
   #now-drum {
     display: none;
   }
 }
-@media (max-height: 650px) {
+@container live-card (max-height: 390px) {
   .now-day {
     display: none;
   }
 }
-/* The shortest screens have room for the heading or for the line about USGS.
- * The line wins when USGS does not answer, because the card must say so. Pulled
- * up a little, it takes the heading's height, so the caveat still fits. Low
- * screens between these widths have the layout at the end of notice.css. */
-@media (max-height: 590px) and (max-width: 560px), (max-height: 590px) and (min-width: 1081px) {
-  #now:not(.off, .empty):has(#now-odds:not([hidden])) #now-status,
-  #now.off:has(#now-odds:not([hidden])) .now-head {
+/* The outage and retry take the place of the heading if only one fits. */
+@container live-card (max-height: 300px) {
+  #now:not(.off) #now-status,
+  #now.off .now-head {
     display: none;
   }
-  #now.off:has(#now-odds:not([hidden])) #now-status {
-    margin-top: -8px;
+  #now.off #now-status {
+    margin-top: 0;
+  }
+}
+@container live-card (max-height: 255px) {
+  #now-tabs,
+  #now #odds-note {
+    margin-top: 4px;
+  }
+  #odds-list {
+    margin-top: 0;
+  }
+  #odds-care {
+    padding-block: 3px;
   }
 }
 #highlights a {
@@ -610,8 +636,8 @@
   min-height: 46px;
   animation: enter 0.5s var(--ease);
 }
-/* Narrow screens keep one line, which opens the rest. */
-@media (max-width: 1080px) {
+/* Narrow and low screens keep one line, which opens the rest. */
+@media (max-width: 1080px), (max-height: 650px) {
   .side {
     width: auto;
     align-items: flex-end;
@@ -666,7 +692,7 @@
     left: var(--edge);
     right: auto;
     align-items: flex-start;
-    max-height: calc(100% - 63px - var(--foot) - var(--bar) - 16px);
+    max-height: calc(100% - 63px - var(--foot) - var(--bar) - var(--legend, 42px));
   }
   #now-latest {
     height: 34px;
@@ -683,5 +709,10 @@
   #flash {
     top: 10px;
     width: calc(100vw - 2 * var(--edge));
+  }
+}
+@media (max-height: 540px) {
+  .side {
+    --legend: 16px;
   }
 }

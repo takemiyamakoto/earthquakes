@@ -20,8 +20,8 @@ const [minute, hour] = [60_000, 3_600_000]
 /** Width and height, by how the device is held. The last two in `sideways` are
  * what is left of a phone's screen below the bars of its browser. */
 const sideways = [[667, 375], [844, 390], [568, 320], [740, 360], [932, 430], [667, 331], [844, 340]]
-const upright = [[390, 844], [375, 667], [320, 568], [430, 932], [768, 1024]]
-const wide = [[1440, 900], [1280, 720], [1024, 768], [1024, 600], [900, 560], [1920, 1080]]
+const upright = [[390, 844], [375, 667], [320, 568], [430, 932], [768, 1024], [320, 480], [320, 541]]
+const wide = [[1440, 900], [1280, 720], [1024, 768], [1024, 600], [900, 560], [1920, 1080], [1280, 500], [1280, 600], [1280, 651], [844, 651], [1024, 711]]
 const sizes = [...sideways, ...upright, ...wide]
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms))
 
@@ -99,7 +99,14 @@ socket.onmessage = ({ data }) => {
 
 /** Runs in the page before its own code. The clock starts at the same moment
  * on each visit, and `skip` moves it on without waiting. */
-const setup = (start) => {
+const setup = (start, holdFeed) => {
+  // In the slow-answer visit, release the feed with answer() even if turning
+  // every screen takes longer than the real network timeout.
+  if (holdFeed) {
+    const fetch = globalThis.fetch
+    globalThis.fetch = (url, options) =>
+      new URL(url, location.href).hostname === 'earthquake.usgs.gov' ? fetch(url, { ...options, signal: null }) : fetch(url, options)
+  }
   const Real = Date
   const began = performance.now()
   let ahead = 0
@@ -244,15 +251,13 @@ async function visit({ size, feed = 'busy', week = true, month = true, calm = fa
   await call('Emulation.setTimezoneOverride', { timezoneId: 'UTC' })
   await call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: calm ? 'reduce' : 'no-preference' }] })
   if (insets) await call('Emulation.setSafeAreaInsetsOverride', { insets })
-  await call('Page.addScriptToEvaluateOnNewDocument', { source: `(${setup})(${clock})` })
+  await call('Page.addScriptToEvaluateOnNewDocument', { source: `(${setup})(${clock}, ${week === 'slow' && month === 'slow'})` })
   await page.size(size)
   await call('Page.navigate', { url: home + hash })
   await page.until(`document.body?.classList.contains('ready')`, 'the globe')
   return page
 }
 
-// An open card has always covered the zoom buttons of a phone held upright, so
-// those only count on wide screens.
 const look = `(() => {
   const all = (q) => [...document.querySelectorAll(q)]
   const share = (q) => Math.min(...all(q).map(seen), all(q).length ? 1 : 0)
@@ -262,11 +267,13 @@ const look = `(() => {
   for (let x = 1; x < 20; x++) for (let y = 1; y < 20; y++) free += document.elementFromPoint((x * innerWidth) / 20, (y * innerHeight) / 20)?.id === 'globe'
   return {
     first: Math.min(share(first + 'b'), share(first + 'strong'), share(first + 'small:not(.about)')),
-    care: share('#odds-care b'), note: share('#odds-note'), tabs: share('#now-tabs button'), tour: share('#tour'),
+    care: share('#odds-care b'), link: share('#odds-care a'), note: share('#odds-note'), tabs: share('#now-tabs button'), tour: share('#tour'),
+    tall: innerHeight >= 900, week: shown('#now-drum') && shown('.now-day'),
     status: share('#now-status'), says: document.querySelector('#now-status').textContent, retry: share('#now-status button'),
     replay: share('#replay'), replayShown: shown('#replay'),
-    covered: ['#region', '#mobile', '#play', '#speed', '.histogram', '#notice-short', '#now-latest'].concat(innerWidth > innerHeight ? '.map-buttons button' : [])
+    covered: ['#region', '#mobile', '#play', '#speed', '.histogram', '#notice-short', '#now-latest', '.map-buttons button', '#quakes', '#live-quakes']
       .flatMap((q) => all(q).filter((e) => e.checkVisibility() && seen(e) < 1).map((e) => q + ' (' + seen(e).toFixed(2) + ')')),
+    aboveTimeline: document.querySelector('#now-body').getBoundingClientRect().bottom <= document.querySelector('.timeline').getBoundingClientRect().top,
     free: free / 361, off: document.querySelector('#now').classList.contains('off'),
   }
 })()`
@@ -279,7 +286,8 @@ async function readable(page, { list = true, off = false } = {}) {
   if (list) {
     page.expect(full(at.first), `the first place is ${Math.round(100 * at.first)}% visible`)
     page.expect(full(at.care), `"Odds, not warnings" is ${Math.round(100 * at.care)}% visible`)
-    for (const part of ['note', 'tabs', 'tour']) page.expect(full(at[part]), `${part} is ${Math.round(100 * at[part])}% visible`)
+    for (const part of ['note', 'tabs', 'tour', 'link']) page.expect(full(at[part]), `${part} is ${Math.round(100 * at[part])}% visible`)
+    if (at.tall) page.expect(at.week && full(at.status), 'the week strip, daily count or USGS note is missing')
     page.expect(off || at.replayShown, 'the replay button is missing')
     page.expect(!at.replayShown || full(at.replay), 'the replay button is cut off')
   }
@@ -289,6 +297,7 @@ async function readable(page, { list = true, off = false } = {}) {
     page.expect(full(at.retry), `"Try again" is ${Math.round(100 * at.retry)}% visible`)
   }
   page.expect(!at.covered.length, `covered: ${at.covered.join(', ')}`)
+  page.expect(at.aboveTimeline, 'the Live card overlaps the timeline')
   page.expect(at.free > 0.1, `only ${Math.round(100 * at.free)}% of the screen is left for the globe`)
 }
 const isOpen = (page) => page.js(`document.querySelector('#now').classList.contains('open')`)
@@ -434,6 +443,15 @@ const visits = {
       page.expect(full(await page.js(`seen(document.querySelector('#odds-note'))`)), 'nothing says why the odds are gone')
       await page.shot(`${name(size)}-down-an-hour`)
     }
+    // The weekly notice lasts three hours. Its open panel must not hide
+    // the Live button after the places in the notice have gone.
+    await page.press('#notice-short')
+    page.expect(await page.js(`document.querySelector('#notice').classList.contains('open')`), 'the notice did not open during the outage')
+    await page.js(`skip(${2.1 * hour})`)
+    await page.until(`document.querySelector('#notice').dataset.kind === 'failed'`, 'the notice to expire')
+    page.expect(full(await page.js(`seen(document.querySelector('#now-latest'))`)), 'the expired notice hides Live')
+    await open(page)
+    await readable(page, { list: false, off: true })
     await page.answer()
     await page.press('#now-status button')
     await listed(page)

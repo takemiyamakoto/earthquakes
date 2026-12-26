@@ -1347,7 +1347,8 @@ td:nth-child(3) {
   :root {
     --header: 48px;
     --foot: 8px;
-    --bar: 78px;
+    /* Leave room for the open Live card down to 320px high. */
+    --bar: clamp(62px, 100dvh - 258px, 78px);
     --edge: 12px;
   }
   footer,

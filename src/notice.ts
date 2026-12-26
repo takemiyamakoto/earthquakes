@@ -125,6 +125,8 @@ export function notice(pick: (place: Named) => void) {
   function render(): Named[] {
     const says = words(state, Date.now())
     const list = says?.kind === 'some' ? state.list : []
+    // An open notice hides Live on phones. Let it back when the list expires.
+    if (!list.length) open(false)
     $('notice').hidden = !says
     if (says) {
       $('notice').dataset.kind = says.kind
