@@ -30,6 +30,7 @@ import csvUrl from '../data/catalog.csv?url'
 import recentUrl from '../data/confirm-2026.csv?url'
 import {
   dot,
+  count,
   parseCatalog,
   prepare,
   R,
@@ -47,6 +48,17 @@ import './research.css'
 import './now.css'
 import './notice.css'
 import './atlas.css'
+import './footprint.css'
+import {
+  loadTrial,
+  report,
+  searchReport,
+  comparison,
+  names,
+  explainOutcome,
+  type Question,
+  type Trial,
+} from './footprint.ts'
 import { live, type LocalChance } from './live.ts'
 import { inside, radius, type Fit, type Surface } from './subsurface.ts'
 import { slabMesh, type SlabData, type SlabMesh } from './slabs.ts'
@@ -125,6 +137,34 @@ async function main() {
   $('loading').hidden = true
   document.body.classList.add('ready')
   $('daylight-row').hidden = !globe.gpu
+  let trial: Trial | undefined
+  let otherMap = false
+  let question: Question = 'history'
+  function activeMap(t: Trial) {
+    const pair = t.pairs[question]
+    return otherMap ? pair.right : pair.left
+  }
+  function trialHash(item?: Feature | Quake) {
+    const suffix = item && 'mag' in item ? '/' + encodeURIComponent(item.id) : ''
+    const params = new URLSearchParams()
+    if (question !== 'history') params.set('compare', question)
+    if (otherMap) params.set('map', 'other')
+    if (!item && layers.cut?.lat === regions[1][1] && layers.cut.lon === regions[1][2])
+      params.set('cut', 'tonga')
+    return '#backtest' + suffix + (params.size ? '?' + params : '')
+  }
+  let pending = 0
+  function inScope() {
+    let list = trial?.events ?? events
+    if (trial && checked('test-changes')) {
+      const { geometry, history } = comparison(trial, question)
+      list = list.filter((e) => geometry.layer.outcomes.get(e) !== history.layer.outcomes.get(e))
+    }
+    const c = layers.cut
+    if (!c) return list
+    const center = xyz(c.lat, c.lon)
+    return list.filter((e) => inside(e.point, center))
+  }
   let filtered = events
   let filling = 0
   let recent: Live[] = []
@@ -138,42 +178,72 @@ async function main() {
   let previousRegion = regions[0][0]
   let generation = 0
   let builder: Worker | undefined
-  const geometry = get<Fit>('structures.json')
+  let atlas: Fit | undefined
+  let loadingAtlas = true
+  get<Fit>('structures.json')
     .then((learned) => {
-      fit = learned
-      builder = new Worker(new URL('./geometry.worker.ts', import.meta.url), { type: 'module' })
-      builder.onmessage = ({ data }: MessageEvent<{ id: number; surface: Surface; cloud?: Float32Array }>) => {
-        if (data.cloud) layers.cloud = data.cloud
-        else if (data.id === generation && layers.cut) {
-          layers.surface = data.surface
-          $('cut-status').textContent = data.surface.triangles.length
-            ? ''
-            : 'No volume at this level. Try a lower density.'
-        } else return
-        globe.draw()
-      }
-      builder.onerror = () => {
+      atlas = learned
+    })
+    .catch((error) => console.warn(error))
+    .finally(() => {
+      loadingAtlas = false
+      // A direct link can load the trial before the atlas has arrived.
+      if (!fit) activateFit()
+    })
+  function activateFit(next = atlas) {
+    if (next === fit && builder) return
+    // Each worker caches a density grid by location. Changing the fit also
+    // invalidates a cut at exactly the same coordinates and density level.
+    builder?.terminate()
+    builder = undefined
+    layers.cloud = undefined
+    fit = next
+    if (fit) {
+      $('learning').textContent = 'makoto-learn · ' + fit.fit.years.join('–')
+      try {
+        const worker = new Worker(new URL('./geometry.worker.ts', import.meta.url), { type: 'module' })
+        builder = worker
+        worker.onmessage = ({
+          data,
+        }: MessageEvent<{ cloud: Float32Array } | { id: number; surface: Surface }>) => {
+          if (worker !== builder) return
+          if ('cloud' in data) layers.cloud = data.cloud
+          else if (data.id === generation && layers.cut) {
+            layers.surface = data.surface
+            $('cut-status').textContent = data.surface.triangles.length
+              ? ''
+              : 'No volume at this level. Try a lower density.'
+          } else return
+          globe.draw()
+        }
+        worker.onerror = () => {
+          if (worker !== builder) return
+          worker.terminate()
+          builder = undefined
+          $('learning').textContent = $('cut-status').textContent = 'Could not draw the learned volume.'
+        }
+        worker.postMessage({ fit })
+      } catch (error) {
+        console.warn(error)
+        builder?.terminate()
         builder = undefined
-        $('learning').textContent = $('cut-status').textContent = 'Could not draw the learned volume.'
+        $('learning').textContent = 'Could not draw the learned volume.'
       }
-      builder.postMessage({ fit })
-      $('learning').textContent = 'makoto-learn · ' + learned.fit.years.join('–')
-      if (layers.selected) detail()
-    })
-    .catch((error) => {
-      console.warn(error)
-      $('learning').textContent = 'Learned geometry unavailable.'
-    })
-  async function rebuild() {
+    } else {
+      $('learning').textContent = loadingAtlas ? 'Loading learned geometry…' : 'Learned geometry unavailable.'
+    }
+    rebuild()
+    if (layers.selected) detail()
+    globe.draw()
+  }
+  function rebuild() {
     const id = ++generation
     layers.surface = undefined
     const cut = layers.cut
     if (!cut) return
     $('cut-status').textContent = 'Tracing the learned volume…'
-    await geometry
-    if (id !== generation) return
     if (!builder) {
-      $('cut-status').textContent = 'Learned geometry unavailable.'
+      $('cut-status').textContent = $('learning').textContent
       return
     }
     builder.postMessage({ id, lat: cut.lat, lon: cut.lon, level: +$<HTMLSelectElement>('density').value })
@@ -208,10 +278,11 @@ async function main() {
     $('example').hidden = true
     document.body.classList.add('cut')
     $<HTMLInputElement>('learned').checked = true
-    $('geom-note').textContent = 'Drag to tilt the fitted volume. Density alone can’t establish a cause.'
+    geometryNote()
+    if (trial && location.hash.startsWith('#backtest'))
+      history.replaceState(null, '', trialHash(layers.selected))
     rebuild()
-    const center = xyz(lat, lon)
-    scope(events.filter((e) => inside(e.point, center)))
+    scope(inScope())
   }
   function leaveCut() {
     if (!layers.cut) return
@@ -223,10 +294,10 @@ async function main() {
     $('cut-info').hidden = $('density-controls').hidden = true
     $('example').hidden = false
     document.body.classList.remove('cut')
-    $('geom-note').textContent = 'Blue traces fitted concentrations at depth. The cause remains uncertain.'
+    geometryNote()
     setRegion(previousRegion)
     select()
-    scope(events)
+    scope(inScope())
   }
   $('cutaway').onclick = () => {
     if (layers.cut) return leaveCut()
@@ -261,26 +332,37 @@ async function main() {
   }
   function sync() {
     const replay = document.body.classList.contains('replaying')
-    layers.forecast = checked('raised') && !replay ? forecast : undefined
+    layers.forecast = !trial && checked('raised') && !replay ? forecast : undefined
     const cut = layers.cut
     $('cut-odds').textContent = cut && layers.forecast && localChance ? localChance(cut.lat, cut.lon) : ''
     layers.comparison = checked('slab-lines') ? slabs : undefined
     layers.learned = checked('learned')
     $('structure').classList.toggle('muted', !layers.learned)
     layers.plates = checked('plates')
-    layers.events = checked('quakes') ? filtered : []
+    if (trial) {
+      const active = trial.maps[activeMap(trial)].layer
+      layers.backtest = checked('test-area') ? active : { ...active, overlay: () => {} }
+      const hits = checked('test-hits'),
+        misses = checked('test-misses')
+      layers.events = filtered.filter((e) => (active.outcomes.get(e) ? hits : misses))
+    } else {
+      layers.backtest = undefined
+      layers.events = checked('quakes') ? filtered : []
+    }
     document.body.classList.toggle('mapped', !!layers.forecast)
     layers.live = checked('live-quakes') ? recent : []
     layers.raised = checked('raised') ? places : []
     layers.picked = picked
     layers.raisedColor = layers.sparks = undefined
     layers.daylight = checked('daylight')
-    layers.bend = checked('features')
-    layers.intersections = checked('intersections')
+    layers.bend = !trial && checked('features')
+    layers.intersections = !trial && checked('intersections')
     layers.features = layers.bend || layers.intersections ? levels[level] : []
     $('heat-key').hidden = !layers.bend
     $('level-controls').hidden = !layers.features.length
-    document.querySelectorAll('#levels button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === level)))
+    document
+      .querySelectorAll('#levels button')
+      .forEach((b, i) => b.setAttribute('aria-pressed', String(i === level)))
     layers.glass = checked('glass-earth')
     remark()
     shade()
@@ -288,7 +370,7 @@ async function main() {
   }
   // Colored cells load on demand. A later choice wins if loads overlap.
   async function shade() {
-    const kind = $<HTMLSelectElement>('fill').value as Fill | ''
+    const kind = trial ? '' : ($<HTMLSelectElement>('fill').value as Fill | '')
     const turn = ++filling
     $('fill-key').hidden = !kind
     if (!kind) {
@@ -309,12 +391,13 @@ async function main() {
     globe.draw()
   }
   /** The raised place whose circle holds the center of this one, if any. */
-  const same = (a: Named, list: Raised[]) => list.find((b) => dot(xyz(a.lat, a.lon), b.point) > Math.cos(circle / R))
+  const same = (a: Named, list: Raised[]) =>
+    list.find((b) => dot(xyz(a.lat, a.lon), b.point) > Math.cos(circle / R))
   function remark() {
     layers.marks = ['stations'].flatMap((key) => (checked(key) && marks[key] ? [marks[key]!] : []))
     // This week's odds say nothing about a replayed day, and a red circle
     // already marks its place.
-    if (document.body.classList.contains('replaying') || !checked('raised')) return
+    if (trial || document.body.classList.contains('replaying') || !checked('raised')) return
     const bare = likely.filter((a) => !same(a, layers.raised ?? []))
     if (bare.length) layers.marks.push(outlines(bare))
   }
@@ -342,6 +425,7 @@ async function main() {
   function detail() {
     const target = layers.selected
     panel.hidden = !target
+    $('test-panel').hidden = !trial || !!target
     document.querySelector<HTMLElement>('.side')!.hidden = Boolean(target)
     if (!target) return
     if ('plane' in target) {
@@ -357,7 +441,9 @@ async function main() {
         .querySelectorAll<HTMLButtonElement>('#scales button')
         .forEach((b, i) => (b.onclick = () => changeLevel(i)))
     } else {
-      showEvent(target, level, fit, checked('slab-lines') ? slabs : undefined)
+      const profile = trial && ['history', 'depth'].includes(activeMap(trial)) ? undefined : fit
+      showEvent(target, level, profile, checked('slab-lines') ? slabs : undefined)
+      if (trial) explainOutcome(trial, question, otherMap, target)
       $('event-cut').onclick = () => cutaway(target.lat, target.lon, 'Selected event')
       $('event-section').onclick = () => select(target.branch[level], target.point)
     }
@@ -366,6 +452,9 @@ async function main() {
     interrupt()
     focus = point ?? item?.point
     layers.selected = item
+    if (trial && location.hash.startsWith('#backtest')) {
+      history.replaceState(null, '', trialHash(item))
+    }
     if (picked >= 0) {
       picked = -1
       today.mark(-1)
@@ -375,7 +464,7 @@ async function main() {
       today.close()
       mobile(false)
       locations(false)
-      if ('plane' in item && !checked('features') && !checked('intersections')) {
+      if (!trial && 'plane' in item && !checked('features') && !checked('intersections')) {
         $<HTMLInputElement>('features').checked = true
         $<HTMLInputElement>('intersections').checked = true
       }
@@ -407,6 +496,7 @@ async function main() {
     $('reset').click()
   }
   function showMap(omit: boolean, kamchatka = false) {
+    stopTest()
     leaveCut()
     dataset(omit ? 2 : 1)
     const from = $<HTMLInputElement>('from')
@@ -439,12 +529,179 @@ async function main() {
     pause()
     results(study, model, showMap, tonga)
   }
-  const { pause, scope } = filters(events, (list) => {
+  const { pause, scope, testing, outcomes } = filters(events, (list) => {
     filtered = list
-    if (layers.selected && !('plane' in layers.selected) && !list.includes(layers.selected)) layers.selected = undefined
+    if (trial) examples()
+    if (layers.selected && !('plane' in layers.selected) && !list.includes(layers.selected))
+      layers.selected = undefined
     detail()
     sync()
   })
+  function collapseTest(open = false) {
+    $('test-panel').classList.toggle('open', open)
+    $('test-short').setAttribute('aria-expanded', String(open))
+  }
+  function examples() {
+    if (!trial) return
+    const { geometry, history } = comparison(trial, question)
+    const active = otherMap ? history : geometry
+    const hits = filtered.filter((e) => active.layer.outcomes.get(e)).length
+    $('hit-total').textContent = count(hits)
+    $('miss-total').textContent = count(filtered.length - hits)
+    const pick = $<HTMLSelectElement>('test-pick').value
+    const list = filtered
+      .filter((e) => {
+        if (pick === 'gained') return geometry.layer.outcomes.get(e) && !history.layer.outcomes.get(e)
+        if (pick === 'lost') return !geometry.layer.outcomes.get(e) && history.layer.outcomes.get(e)
+        return active.layer.outcomes.get(e) === (pick === 'inside')
+      })
+      .sort((a, b) => b.mag - a.mag)
+      .slice(0, 5)
+    const host = $('test-list')
+    host.replaceChildren()
+    if (!list.length) host.textContent = 'No matching events in this selection.'
+    for (const e of list) {
+      const hit = active.layer.outcomes.get(e)
+      const button = document.createElement('button')
+      button.className = hit ? 'hit' : 'miss'
+      const mag = document.createElement('b'),
+        name = document.createElement('span'),
+        date = document.createElement('small')
+      mag.textContent = 'M' + e.mag.toFixed(1)
+      name.textContent = e.place
+      date.textContent = e.time.slice(0, 10)
+      button.title = e.place + ' · ' + (hit ? 'Hit' : 'Miss')
+      button.append(mag, name, date)
+      button.onclick = () => {
+        collapseTest()
+        $<HTMLInputElement>(hit ? 'test-hits' : 'test-misses').checked = true
+        if (!layers.cut) {
+          globe.spin(false)
+          setRegion('Selected event')
+          globe.go({ lat: e.lat, lon: e.lon, zoom: 2.6 })
+        }
+        select(e)
+      }
+      host.append(button)
+    }
+  }
+  function geometryNote() {
+    const current = trial && activeMap(trial)
+    $('geom-note').textContent =
+      current === 'history' || current === 'depth'
+        ? 'The blue volume is shown for comparison only. This map uses no depth variation.'
+        : layers.cut
+          ? 'Drag to tilt the fitted volume. Density alone can’t establish a cause.'
+          : current === 'trained' && trial
+            ? count(trial.volume.patches.length) +
+              ' components learned from ' +
+              count(trial.volume.fit.events) +
+              ' M4+ earthquake depths.'
+            : 'Blue traces fitted concentrations at depth. The cause remains uncertain.'
+  }
+  function compare(other: boolean, updateURL = true) {
+    if (!trial) return
+    otherMap = other
+    const active = activeMap(trial)
+    activateFit(active === 'original' || question === 'first' ? undefined : trial.volume)
+    geometryNote()
+    const labels = names(trial, question)
+    document.querySelectorAll('#test-model button').forEach((b, i) => {
+      b.textContent = labels[i]
+      b.setAttribute('aria-pressed', String(other === (i === 1)))
+    })
+    $<HTMLSelectElement>('test-pair').value = question
+    report(trial, question, other)
+    if (checked('test-changes')) scope(inScope())
+    outcomes(trial.maps[active].layer.outcomes)
+    if (updateURL && location.hash.startsWith('#backtest'))
+      history.replaceState(null, '', trialHash(layers.selected))
+  }
+  for (const name of ['test-search', 'test-method']) {
+    const section = $<HTMLDetailsElement>(name)
+    section.ontoggle = () => {
+      if (section.open) section.scrollIntoView({ block: 'start' })
+    }
+  }
+  $('test-pair').onchange = () => {
+    question = $<HTMLSelectElement>('test-pair').value as Question
+    compare(false)
+  }
+  function stopTest() {
+    pending++
+    $('test-status').hidden = true
+    if (!trial) return
+    pause()
+    trial = undefined
+    layers.selected = undefined
+    activateFit()
+    geometryNote()
+    collapseTest()
+    document.body.classList.remove('testing')
+    $('backtest').setAttribute('aria-pressed', 'false')
+    $('backtest').querySelector('span')!.textContent = '2024–25 test'
+    $('test-key').hidden = $('test-layers').hidden = true
+    $<HTMLSelectElement>('test-pick').value = 'outside'
+    testing(false, inScope())
+    globe.resize()
+    if (location.hash.startsWith('#backtest'))
+      history.replaceState(null, '', location.pathname + location.search)
+  }
+  let loaded: Promise<Trial> | undefined
+  async function startTest() {
+    const id = ++pending
+    const status = $('test-status')
+    status.hidden = false
+    status.textContent = 'Loading the 2024–25 forecast…'
+    try {
+      const result = await (loaded ??= loadTrial(events))
+      if (id !== pending || trial) return
+      select()
+      pause()
+      if (!$('study').hidden) dataset(0)
+      mobile(false)
+      locations(false)
+      today.close()
+      weekly.close()
+      globe.spin(false)
+      trial = result
+      question = 'history'
+      otherMap = false
+      searchReport(trial)
+      document.body.classList.add('testing')
+      $('backtest').setAttribute('aria-pressed', 'true')
+      $('backtest').querySelector('span')!.textContent = 'Exit test'
+      status.hidden = $('flash').hidden = true
+      $('test-key').hidden = $('test-layers').hidden = false
+      for (const key of ['test-hits', 'test-misses', 'test-area']) $<HTMLInputElement>(key).checked = true
+      $<HTMLInputElement>('test-changes').checked = false
+      $('controls').scrollTop = 0
+      $('test-panel').scrollTop = 0
+      $<HTMLDetailsElement>('test-method').open = $<HTMLDetailsElement>('test-search').open = false
+      testing(true, inScope())
+      compare(false, false)
+      globe.resize()
+    } catch (error) {
+      console.warn(error)
+      loaded = undefined
+      if (id === pending) status.textContent = 'Test data unavailable. Press 2024–25 test to retry.'
+    }
+  }
+  $('backtest').onclick = () => {
+    if (trial) stopTest()
+    else if (location.hash === '#backtest') startTest()
+    else location.hash = 'backtest'
+  }
+  $('test-short').onclick = () => collapseTest(!$('test-panel').classList.contains('open'))
+  $('test-pick').onchange = examples
+  $('test-changes').onchange = () => {
+    pause()
+    scope(inScope())
+  }
+  document
+    .querySelectorAll<HTMLButtonElement>('#test-model button')
+    .forEach((b, i) => (b.onclick = () => compare(i === 1)))
+  for (const key of ['test-hits', 'test-misses', 'test-area']) $(key).onchange = () => select()
   /** Fly to a recent earthquake and send its waves around Earth. */
   function see(e: Live) {
     interrupt()
@@ -453,7 +710,8 @@ async function main() {
     const [x, y, z] = e.point
     globe.spin(false)
     if (layers.cut) cutaway(Math.asin(z) / rad, Math.atan2(y, x) / rad, 'Recent event')
-    else globe.go({ lat: Math.asin(z) / rad, lon: Math.atan2(y, x) / rad, zoom: Math.max(2.4, globe.view.zoom) })
+    else
+      globe.go({ lat: Math.asin(z) / rad, lon: Math.atan2(y, x) / rad, zoom: Math.max(2.4, globe.view.zoom) })
     globe.ping(e)
   }
   /** Fly to a raised place, or let go of it. */
@@ -509,14 +767,14 @@ async function main() {
     today.update(news)
     likely = weekly.render()
     sync()
-    if (news.added.length) {
+    if (!trial && news.added.length) {
       document.body.classList.remove('shaken')
       void document.body.offsetWidth
       document.body.classList.add('shaken')
       if (checked('live-quakes')) news.added.forEach(globe.ping)
     }
     const big = news.added.reduce<Live | undefined>((a, b) => (a && a.mag >= b.mag ? a : b), undefined)
-    if (big && big.mag >= 4.5) announce(big, see)
+    if (!trial && big && big.mag >= 4.5) announce(big, see)
     // The forecast reads M5+, so a new one changes the odds at once.
     if (big && big.mag >= 5) ahead.update()
   })
@@ -623,7 +881,10 @@ async function main() {
     today.close()
     rewind()
   }
-  $('globe').addEventListener('pointerdown', () => $('tour').getAttribute('aria-pressed') === 'true' && interrupt())
+  $('globe').addEventListener(
+    'pointerdown',
+    () => $('tour').getAttribute('aria-pressed') === 'true' && interrupt(),
+  )
   $('mobile').onclick = () => {
     locations(false)
     mobile(!$('controls').classList.contains('open'))
@@ -654,6 +915,7 @@ async function main() {
   })
   document.addEventListener('pointerdown', (e) => {
     const target = e.target as Element
+    if (!target.closest('#test-panel')) collapseTest()
     if (!target.closest('.location')) locations(false)
     if (!target.closest('.toolbox')) mobile(false)
     if (!target.closest('#now')) today.close()
@@ -671,7 +933,9 @@ async function main() {
     else if ($('controls').classList.contains('open')) mobile(false)
     else if ($('now').classList.contains('open')) today.close()
     else if ($('notice').classList.contains('open')) weekly.close()
+    else if ($('test-panel').classList.contains('open')) collapseTest()
     else if (layers.cut && !layers.selected) leaveCut()
+    else if (trial && !layers.selected) stopTest()
     else select()
   }
   $('close').onclick = () => select()
@@ -699,7 +963,9 @@ async function main() {
         select()
       else sync()
     }
-  document.querySelectorAll<HTMLButtonElement>('#levels button').forEach((b, i) => (b.onclick = () => changeLevel(i)))
+  document
+    .querySelectorAll<HTMLButtonElement>('#levels button')
+    .forEach((b, i) => (b.onclick = () => changeLevel(i)))
   $('section').onclick = () => {
     const p = xyz(globe.view.lat, globe.view.lon)
     select(route(p, levels[0])[level], p)
@@ -708,9 +974,11 @@ async function main() {
   let article: Promise<unknown> | undefined
   $('close-findings').onclick = () => notes.close()
   notes.onclose = () => {
-    if (location.hash.startsWith('#findings')) history.replaceState(null, '', location.pathname + location.search)
+    if (location.hash.startsWith('#findings'))
+      history.replaceState(null, '', location.pathname + location.search)
   }
   function options() {
+    stopTest()
     select()
     weekly.close()
     today.close()
@@ -733,6 +1001,34 @@ async function main() {
     const [hash, query] = location.hash.split('?')
     const [page, id] = hash.split('/')
     if (page !== '#findings' && notes.open) notes.close()
+    if (page === '#backtest') {
+      if (!trial) await startTest()
+      if (!trial || location.hash !== hash + (query === undefined ? '' : '?' + query)) return
+      const params = new URLSearchParams(query)
+      const pairing = params.get('compare')
+      question = pairing === 'depth' || pairing === 'original' || pairing === 'first' ? pairing : 'history'
+      compare(params.get('map') === 'other', false)
+      if (id) {
+        const e = trial.events.find((q) => q.id === id)
+        if (e) {
+          leaveCut()
+          $<HTMLInputElement>('test-changes').checked = false
+          $<HTMLInputElement>('test-hits').checked = $<HTMLInputElement>('test-misses').checked = true
+          scope(trial.events)
+          $('reset').click()
+          setRegion('Selected event')
+          globe.go({ lat: e.lat, lon: e.lon, zoom: 2.6 })
+          select(e)
+        }
+      } else if (params.get('cut') === 'tonga') {
+        tonga()
+      } else if (layers.selected || layers.cut) {
+        leaveCut()
+        select()
+      }
+      return
+    }
+    if (!page || page === '#antarctica') stopTest()
     if (page === '#tonga') tonga()
     if (!page && location.href.endsWith('#')) {
       $<HTMLDetailsElement>('advanced').open = true

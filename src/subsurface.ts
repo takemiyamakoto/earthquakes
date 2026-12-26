@@ -1,7 +1,7 @@
 // Common camera for terrain, live epicenters, forecasts, historical depths
 // and the learned volume. A cutaway retains the spherical surface and scale.
 import { R, dot, rad, xyz, type XYZ } from './catalog.ts'
-import { ecef, geodetic, height, type Sheet } from './patches.ts'
+import { ecef, geodetic, height, type Patch } from './patches.ts'
 
 export interface Cut {
   lat: number
@@ -24,7 +24,10 @@ export function camera({ lat, lon, tilt, turn }: Cut): Axes {
   return [right, rotate(away, up, tilt), rotate(up, away, -tilt)]
 }
 
-export type Fit = { fit: { events: number; years: number[] }; patches: Sheet[] }
+// Both the atlas and the location trial export a weighted mixture. Only
+// the atlas has separate diagnostics for agreement with outside evidence.
+export type Component = Patch & { weight: number }
+export type Fit = { fit: { events: number; years: number[] }; patches: Component[] }
 export interface Surface {
   points: Float32Array
   normal: Float32Array
@@ -33,7 +36,7 @@ export interface Surface {
 
 /** Deterministic quadrature of the curved Gaussian mixture for the distant
  * globe. Samples contribute to a continuous glow, never to catalog counts. */
-export function cloud(patches: Sheet[]) {
+export function cloud(patches: Component[]) {
   const cloud: number[] = []
   function reverse(i: number, base: number) {
     let t = 0

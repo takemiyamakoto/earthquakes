@@ -13,6 +13,8 @@
     "check:card": "node scripts/check-live-card.mjs",
     "fit": "python3 scripts/catalog.py && sh scripts/setup-makoto.sh && cargo run --locked --release --manifest-path model/Cargo.toml && node scripts/occurrence.mjs",
     "data": "python3 scripts/sources.py && python3 scripts/derive.py && python3 scripts/observability.py && python3 scripts/web.py",
+    "footprint": "python3 scripts/footprint_history.py && python3 scripts/footprint_ancient.py --verify && python3 scripts/footprint_split.py && cargo run --release --locked --manifest-path research/footprint/Cargo.toml && node scripts/score-footprint.mjs && node scripts/footprint-diagnosis.mjs && cargo run --release --locked --manifest-path research/footprint/Cargo.toml -- audit && node scripts/attribute-footprint.mjs",
+    "discover": "npm run footprint && cargo run --release --locked --manifest-path research/footprint/Cargo.toml -- discover && cargo run --release --locked --manifest-path research/footprint/Cargo.toml -- explain && node scripts/score-discovery.mjs",
     "experiments": "sh scripts/setup-makoto.sh && sh scripts/experiments.sh",
     "outlook": "sh scripts/setup-makoto.sh && cargo run --release --locked --manifest-path research/outlook/Cargo.toml -- study && node scripts/replay.mjs",
     "confirm:check": "python3 scripts/confirm.py check && python3 scripts/confirm_2027.py check && python3 scripts/confirm_outlook_2027.py check && python3 scripts/confirm_next_2027.py check && python3 scripts/confirm_soon_2027.py check"

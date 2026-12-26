@@ -63,8 +63,14 @@ different questions.
   center. Events can occur elsewhere. The [weekly notice](docs/outlook.md#the-notice-on-the-main-page)
   and [experimental first-week design](docs/soon.md#on-the-website) have
   separate checks.
+- **2024–25 test.** Inspect the [forecast-trained geometry](docs/discovery.md)
+  and every hit and miss on the same globe. The highest-ranked 5% of Earth
+  captured 5,570 of 6,382 M4.8+ epicenters, compared with 5,533 for the
+  [first fit](docs/footprint.md) and 5,585 for history alone. Select an event
+  to see how the five inputs changed its cell's probability. Compare the
+  3D volumes in place with `#backtest?compare=original&cut=tonga`.
 
-**Findings** and **Data** open over the globe. Links such as `#live`,
+**Findings** and **Data** open over the globe. Links such as `#backtest`, `#live`,
 `#lab/japan`, `#findings/kamchatka`, `#antarctica`, `#tonga` and `#results`
 open the relevant controls, location or study directly.
 

@@ -1,0 +1,112 @@
+{
+  "about": "Post hoc. Hold the original joint model fixed. Replace absent geometry features by training means. Recompute global ranks and average each change across all 24 feature orders. Imputed combinations may be unrealistic. No physical interpretation or independent test.",
+  "catalogSha256": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+  "mapSha256": "336d5caf1035b4ec94e3fba78abc64025e1785269d499b72e4ac7ad7fdd9397d",
+  "historyHits": 5585,
+  "meanGeometryHits": 5569,
+  "originalHits": 5533,
+  "effects": [
+    {
+      "name": "projected 3D density",
+      "hits": 2.2499999999999996,
+      "gain": 0.018769069677062166
+    },
+    {
+      "name": "share deeper than 70 km",
+      "hits": -33.916666666666664,
+      "gain": 0.004381299392485127
+    },
+    {
+      "name": "dip",
+      "hits": 3.7499999999999996,
+      "gain": 0.005817870378190976
+    },
+    {
+      "name": "curvature",
+      "hits": -8.083333333333332,
+      "gain": -0.007923412659312401
+    }
+  ],
+  "table": [
+    {
+      "mask": 0,
+      "hits": 5569,
+      "gain": -0.009886159926631678
+    },
+    {
+      "mask": 1,
+      "hits": 5568,
+      "gain": 0.012726269700581754
+    },
+    {
+      "mask": 2,
+      "hits": 5532,
+      "gain": -0.00790857795016284
+    },
+    {
+      "mask": 3,
+      "hits": 5545,
+      "gain": 0.015226050259481715
+    },
+    {
+      "mask": 4,
+      "hits": 5572,
+      "gain": -0.000418991136510662
+    },
+    {
+      "mask": 5,
+      "hits": 5567,
+      "gain": 0.011618769646090026
+    },
+    {
+      "mask": 6,
+      "hits": 5530,
+      "gain": 0.004060307855736112
+    },
+    {
+      "mask": 7,
+      "hits": 5547,
+      "gain": 0.01633391277779015
+    },
+    {
+      "mask": 8,
+      "hits": 5556,
+      "gain": -0.020539134656371187
+    },
+    {
+      "mask": 9,
+      "hits": 5564,
+      "gain": 0.004626067096629644
+    },
+    {
+      "mask": 10,
+      "hits": 5526,
+      "gain": -0.016513159349720474
+    },
+    {
+      "mask": 11,
+      "hits": 5531,
+      "gain": 0.009013292062599026
+    },
+    {
+      "mask": 12,
+      "hits": 5568,
+      "gain": -0.010256555741214096
+    },
+    {
+      "mask": 13,
+      "hits": 5572,
+      "gain": 0.004508756708507054
+    },
+    {
+      "mask": 14,
+      "hits": 5537,
+      "gain": -0.0036708623761274543
+    },
+    {
+      "mask": 15,
+      "hits": 5533,
+      "gain": 0.011158666861794193
+    }
+  ]
+}

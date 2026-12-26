@@ -1,0 +1,20 @@
+# Keep the earlier, protocol-locked workspaces untouched.
+[workspace]
+
+[package]
+name = "footprint"
+description = "Forecast epicenter locations from a time-frozen 3D density"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+curved-patches = { path = "../patches" }
+makoto-learn = { path = "../../.deps/makoto/crates/makoto-learn" }
+csv = "1.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[lints.clippy]
+needless_range_loop = "allow"

@@ -4,6 +4,7 @@ import type { SlabMesh } from './slabs.ts'
 import { crossings, seamColor, sheetColors, supportXY } from './manifolds.ts'
 import { Earth, loadTerrain, type View, type Scene } from './earth.ts'
 import type { Overlay } from './overlays.ts'
+import { drawOutcomes, type BacktestLayer, type OutcomeMark } from './backtest-layer.ts'
 import { beam, core, liveColor, Pulses, type Live } from './pulses.ts'
 import { alertColor, zoneRadius, type Raised, type Sparks } from './signals.ts'
 import { ago } from './realtime.ts'
@@ -34,6 +35,7 @@ export interface Layers {
   surface?: Surface
   comparison?: SlabMesh
   forecast?: Overlay
+  backtest?: BacktestLayer
   plates: boolean
   features: Feature[]
   bend: boolean
@@ -95,6 +97,7 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
   let terrain = $<HTMLCanvasElement>('terrain')
   const stars = $<HTMLCanvasElement>('stars')
   const under = $<HTMLCanvasElement>('lines')
+  const catalog = $<HTMLCanvasElement>('dots')
   const over = $<HTMLCanvasElement>('pulses')
   const ctx = canvas.getContext('2d')!
   const low = under.getContext('2d')!
@@ -106,7 +109,7 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
   let gpu: { sky: ReturnType<typeof sky>; dots: ReturnType<typeof dots> } | undefined
   const earth = new Earth()
   try {
-    gpu = { sky: sky(terrain, relief, () => draw()), dots: dots($<HTMLCanvasElement>('dots'), events, () => draw()) }
+    gpu = { sky: sky(terrain, relief, () => draw()), dots: dots(catalog, events, () => draw()) }
   } catch (error) {
     // The software renderer needs a canvas that never held a WebGL context.
     console.info('Drawing the globe without WebGL 2.', error)
@@ -120,8 +123,10 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
   const pulses = new Pulses()
   const rock = rocks()
   let middle = 0
-  const both = () => Boolean(layers.glass && !layers.cut)
-  const depths = () => Boolean(layers.cut || layers.learned || layers.glass)
+  const both = () => Boolean(layers.glass && !layers.cut && !layers.backtest)
+  // Compare epicenters against surface cells. The cutaway still shows
+  // their reported depths, including the selected event's white ring.
+  const depths = () => Boolean(layers.cut || (!layers.backtest && (layers.learned || layers.glass)))
   const lines: XYZ[][] = plates.features.map((f: { geometry: { coordinates: [number, number][] } }) =>
     f.geometry.coordinates.map(([lon, lat]) => xyz(lat, lon)),
   )
@@ -153,6 +158,7 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
   let clock = Date.now()
   function paint(moving = false) {
     const cut = layers.cut
+    const backtest = layers.backtest
     view.cut = cut
     const { x, width, height, lat, lon } = view
     const center = xyz(lat, lon)
@@ -196,7 +202,8 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     const pen = { ctx: low, X, Y, front, path: line, r }
     if (cut) scale(pen, view, cut)
     if (!cut && layers.learned && layers.cloud) rock.distant(low,view,axes,layers.cloud,moving)
-    layers.forecast?.(pen)
+    if (backtest) backtest.overlay(pen)
+    else layers.forecast?.(pen)
     layers.fill?.(pen)
     low.beginPath()
     grid.forEach(line)
@@ -239,9 +246,15 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     }
     hits = []
     const size = dotScale()
-    gpu?.dots.draw(view, dpr, size, both(), depths())
+    const outcomes: OutcomeMark[] = []
+    if (catalog.hidden !== Boolean(backtest)) {
+      catalog.hidden = Boolean(backtest)
+      tooltip.hidden = true
+      over.getContext('2d')!.clearRect(0, 0, width, height)
+    }
+    if (!backtest) gpu?.dots.draw(view, dpr, size, both(), depths())
     // The GPU draws the dots. Here they only need to be found by the pointer.
-    for (const event of gpu && moving ? [] : layers.events) {
+    for (const event of gpu && moving && !backtest ? [] : layers.events) {
       const p = event.point
       const near = front(p)
       if (!near && !both()) continue
@@ -249,14 +262,19 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
       const u = x + (X(p) - x) * deep,
         v = y + (Y(p) - y) * deep
       if (u < -30 || u > width + 30 || v < -30 || v > height + 30) continue
-      const s = (4.1 + (event.mag - 4.8) ** 1.6 * 1.4) * size
-      if (!gpu) {
+      if (backtest) {
+        const hit = backtest.outcomes.get(event)
+        if (hit === undefined) continue
+        outcomes.push({ x: u, y: v, mag: event.mag, hit })
+      } else if (!gpu) {
+        const s = (4.1 + (event.mag - 4.8) ** 1.6 * 1.4) * size
         ctx.globalAlpha = near ? 1 : 0.22
         ctx.drawImage(sprites[band(event.depth)], u - s, v - s, 2 * s, 2 * s)
       }
       if (!moving && near) hits.push({ x: u, y: v, item: event })
     }
     ctx.globalAlpha = 1
+    if (backtest) drawOutcomes(ctx, outcomes, size)
     if (layers.intersections) {
       ctx.save()
       ctx.lineCap = 'round'
@@ -341,18 +359,19 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     const left = mobile ? 0 : edge($('controls'), 'offsetLeft') + $('controls').offsetWidth
     // Center between the columns where both are open.
     const gap = mobile ? 0 : width > 1080 ? 290 + $('controls').parentElement!.parentElement!.offsetLeft : Math.min((width - left) * 0.19, 145)
-    const top = mobile ? 62 : 0
+    const narrowTest = layers.backtest && mobile && width < 520
+    const top = mobile ? (narrowTest ? 100 : 62) : 0
     baseRadius = Math.max(
       60,
-      Math.min((free - top) * (mobile ? 0.465 : 0.43), (width - left - gap) * (mobile ? 0.474 : 0.445)),
+      Math.min((free - top - (narrowTest ? 36 : 0)) * (mobile ? 0.465 : 0.43), (width - left - gap) * (mobile ? 0.474 : 0.445)),
     )
-    middle = (free + top) / 2
+    middle = (free + top - (narrowTest ? 36 : 0)) / 2
     Object.assign(view, { width, height, x: (width + left - gap) / 2 })
     // The dial needs space around the globe, which phones don't have.
     pulses.right = width > 1080 ? width - 290 - $('controls').parentElement!.parentElement!.offsetLeft : width
     pulses.room = mobile ? 0 : Math.min((free - top) / 2 - baseRadius - 6, 46)
     dpr = Math.min(window.devicePixelRatio, 2)
-    for (const layer of [canvas, terrain, stars, under, over, $<HTMLCanvasElement>('dots')]) {
+    for (const layer of [canvas, terrain, stars, under, over, catalog]) {
       layer.width = width * dpr
       layer.height = height * dpr
     }
@@ -447,7 +466,7 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
       settled = false
       tooltip.hidden = true
     }
-    const flaring = Boolean(gpu?.dots.busy())
+    const flaring = !layers.backtest && Boolean(gpu?.dots.busy())
     if (moved || dirty) {
       const busy = moved || Boolean(replay)
       paint(busy)
@@ -466,9 +485,9 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     pulses.raisedColor = layers.raisedColor ?? alertColor
     pulses.sparks = layers.sparks
     pulses.replaying = Boolean(replay)
-    const beating = pulses.active(now, clock, calm.matches)
+    const beating = !layers.backtest && pulses.active(now, clock, calm.matches)
     // Pulses are slow, so half the frames are enough while the globe rests.
-    if (moved || !beating || now - beat > 30) {
+    if (!layers.backtest && (moved || !beating || now - beat > 30)) {
       beat = now
       pulses.draw(over.getContext('2d')!, view, axes, dotScale(), now, clock, calm.matches)
     }
@@ -485,7 +504,7 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     if (!loop) loop = requestAnimationFrame(tick)
   }
   function draw() {
-    if (gpu) {
+    if (gpu && !layers.backtest) {
       const added = gpu.dots.show(layers.events, calm.matches, spread())
       // Name the largest as playback or a filter reaches them.
       if (added.length < 1500 && !calm.matches)
@@ -595,6 +614,7 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
   }
   /** The recent earthquake under the pointer. Bigger ones win. */
   function recent(x: number, y: number) {
+    if (layers.backtest) return
     let best: Live | undefined
     for (const e of pulses.live) {
       if (dot(e.point, axes[2]) < 0.02 || e.time > clock || (best && best.mag > e.mag)) continue
@@ -607,7 +627,7 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
   }
   /** The raised place under the pointer, unless an earthquake is closer. */
   function place(x: number, y: number) {
-    if (replay) return
+    if (replay || layers.backtest) return
     const size = zoneRadius(view.r) + 4
     return pulses.raised.find((e) => dot(e.point, axes[2]) > 0.06 && Math.hypot(view.x + dot(e.point, axes[0]) * view.r - x, view.y - dot(e.point, axes[1]) * view.r - y) < size)
   }
@@ -617,7 +637,7 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     for (const p of hits) {
       const d = (p.x - x) ** 2 + (p.y - y) ** 2
       if ('plane' in p.item && d < 60) return p.item
-      if (d < min) {
+      if (d < min || (d === min && best && 'depth' in p.item && layers.backtest?.outcomes.get(p.item) === false)) {
         min = d
         best = p.item
       }
@@ -662,7 +682,8 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
       tooltip.classList.toggle('fresh', Boolean(fresh))
       tooltip.classList.toggle('spot', Boolean(spot))
       const head = document.createElement('b')
-      head.textContent = title
+      const outcome = 'depth' in target ? layers.backtest?.outcomes.get(target) : undefined
+      head.textContent = outcome === undefined ? title : (outcome ? 'Hit · ' : 'Miss · ') + title
       tooltip.replaceChildren(head, about)
       tooltip.style.left = Math.min(view.width - tooltip.offsetWidth - 12, e.offsetX + 14) + 'px'
       tooltip.style.top = Math.max(6, e.offsetY - tooltip.offsetHeight - 12) + 'px'

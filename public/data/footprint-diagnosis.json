@@ -1,0 +1,393 @@
+{
+  "about": "Descriptive checks of the original fixed 2024–25 M4.8+ maps. Examples, caps and alternate areas were selected after scoring. The primary area remains 5%.",
+  "catalogSha256": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+  "mapSha256": "336d5caf1035b4ec94e3fba78abc64025e1785269d499b72e4ac7ad7fdd9397d",
+  "events": 6382,
+  "area": 0.05,
+  "selected": 3667,
+  "cells": 73336,
+  "nats": 71.21461191197066,
+  "gain": 0.011158666861794193,
+  "interval": [
+    -0.004922428613287883,
+    0.029954210833686098
+  ],
+  "units": "Nats sum log(geometry probability / history probability). Gain is the mean per counted event. Each group contribution divides its nats by all events.",
+  "sensitivity": "Area comparisons use every event. Caps limit each forecast cell across the entire two years at the original area. Differences count geometry hits minus history hits.",
+  "groups": {
+    "both": {
+      "cells": 3470,
+      "occupied": 1605,
+      "events": 5490,
+      "nats": 42.581025602160565,
+      "contribution": 0.006672050392065272,
+      "cellMonths": 3523,
+      "firstPerMonthNats": -17.94486473131144,
+      "geometryMass": 0.8492673392793222,
+      "historyMass": 0.8505701846079319
+    },
+    "geometryOnly": {
+      "cells": 197,
+      "occupied": 27,
+      "events": 43,
+      "nats": 15.413804325720493,
+      "contribution": 0.0024151996749797074,
+      "cellMonths": 32,
+      "firstPerMonthNats": 10.310653248015464,
+      "geometryMass": 0.011852638835989637,
+      "historyMass": 0.008751307113925577
+    },
+    "historyOnly": {
+      "cells": 197,
+      "occupied": 51,
+      "events": 95,
+      "nats": -16.787692808179717,
+      "contribution": -0.0026304752128141207,
+      "cellMonths": 62,
+      "firstPerMonthNats": -12.392378805211537,
+      "geometryMass": 0.009229415754816728,
+      "historyMass": 0.011082538465416292
+    },
+    "neither": {
+      "cells": 69472,
+      "occupied": 475,
+      "events": 754,
+      "nats": 30.00747479226932,
+      "contribution": 0.004701892007563354,
+      "cellMonths": 558,
+      "firstPerMonthNats": 13.617280322691311,
+      "geometryMass": 0.12965060597333888,
+      "historyMass": 0.1295959709348793
+    }
+  },
+  "areas": [
+    {
+      "area": 0.01,
+      "selected": 734,
+      "geometryHits": 3400,
+      "historyHits": 3495,
+      "difference": -95
+    },
+    {
+      "area": 0.02,
+      "selected": 1467,
+      "geometryHits": 4404,
+      "historyHits": 4359,
+      "difference": 45
+    },
+    {
+      "area": 0.03,
+      "selected": 2201,
+      "geometryHits": 4935,
+      "historyHits": 4933,
+      "difference": 2
+    },
+    {
+      "area": 0.04,
+      "selected": 2934,
+      "geometryHits": 5314,
+      "historyHits": 5338,
+      "difference": -24
+    },
+    {
+      "area": 0.05,
+      "selected": 3667,
+      "geometryHits": 5533,
+      "historyHits": 5585,
+      "difference": -52
+    },
+    {
+      "area": 0.06,
+      "selected": 4401,
+      "geometryHits": 5769,
+      "historyHits": 5754,
+      "difference": 15
+    },
+    {
+      "area": 0.07,
+      "selected": 5134,
+      "geometryHits": 5904,
+      "historyHits": 5884,
+      "difference": 20
+    },
+    {
+      "area": 0.08,
+      "selected": 5867,
+      "geometryHits": 6004,
+      "historyHits": 5995,
+      "difference": 9
+    },
+    {
+      "area": 0.09,
+      "selected": 6601,
+      "geometryHits": 6066,
+      "historyHits": 6063,
+      "difference": 3
+    },
+    {
+      "area": 0.1,
+      "selected": 7334,
+      "geometryHits": 6106,
+      "historyHits": 6100,
+      "difference": 6
+    }
+  ],
+  "caps": [
+    {
+      "cap": 1,
+      "events": 2158,
+      "geometryHits": 1632,
+      "historyHits": 1656,
+      "difference": -24,
+      "gain": -0.003358003586768749
+    },
+    {
+      "cap": 2,
+      "events": 3160,
+      "geometryHits": 2523,
+      "historyHits": 2559,
+      "difference": -36,
+      "gain": -0.0037774470005538445
+    },
+    {
+      "cap": 5,
+      "events": 4401,
+      "geometryHits": 3671,
+      "historyHits": 3718,
+      "difference": -47,
+      "gain": -0.0016413576629062134
+    },
+    {
+      "cap": 10,
+      "events": 5140,
+      "geometryHits": 4342,
+      "historyHits": 4399,
+      "difference": -57,
+      "gain": 0.001520933233148045
+    },
+    {
+      "cap": 20,
+      "events": 5625,
+      "geometryHits": 4790,
+      "historyHits": 4842,
+      "difference": -52,
+      "gain": 0.007977801442916068
+    }
+  ],
+  "proximity": {
+    "description": "Distances run from missed epicenters to the nearest point of the area selected by the model that missed them. Rank gaps use that same model’s cutoff.",
+    "cellWidthKm": 83.39767203955428,
+    "geometryMisses": {
+      "all": {
+        "events": 849,
+        "medianKm": 65.00361939102805,
+        "within10km": 120,
+        "withinOneCellWidth": 466,
+        "within100Ranks": 33
+      },
+      "caughtByOther": {
+        "events": 95,
+        "medianKm": 19.581761662410933,
+        "within10km": 32,
+        "withinOneCellWidth": 83,
+        "within100Ranks": 21
+      }
+    },
+    "historyMisses": {
+      "all": {
+        "events": 797,
+        "medianKm": 71.05200010121996,
+        "within10km": 109,
+        "withinOneCellWidth": 426,
+        "within100Ranks": 15
+      },
+      "caughtByOther": {
+        "events": 43,
+        "medianKm": 15.885661256488596,
+        "within10km": 16,
+        "withinOneCellWidth": 41,
+        "within100Ranks": 5
+      }
+    }
+  },
+  "concentration": {
+    "description": "The two largest positive contributions were identified after scoring. Each block covers 5° by 5° for one UTC quarter.",
+    "occupiedBlocks": 1637,
+    "top": [
+      {
+        "year": 2025,
+        "quarter": 3,
+        "south": 50,
+        "west": 155,
+        "events": 342,
+        "nats": 52.33418291225167
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "south": 45,
+        "west": 155,
+        "events": 73,
+        "nats": 15.855321847261123
+      }
+    ],
+    "bottom": [
+      {
+        "year": 2024,
+        "quarter": 2,
+        "south": -40,
+        "west": 75,
+        "events": 14,
+        "nats": -4.210338498797739
+      },
+      {
+        "year": 2024,
+        "quarter": 3,
+        "south": -20,
+        "west": 165,
+        "events": 25,
+        "nats": -3.4602856540189855
+      }
+    ],
+    "remainingEvents": 5967,
+    "remainingGain": 0.000506972876228776
+  },
+  "mostEventsInChangedCells": {
+    "geometryOnly": [
+      {
+        "cell": 64841,
+        "center": [
+          49.87420074433973,
+          158.4466019417476
+        ],
+        "geometryRank": 3075,
+        "historyRank": 4077,
+        "events": 15,
+        "occupiedMonths": 4,
+        "nats": 6.958842378688675,
+        "first": "2025-07-29T23:59:33.842Z",
+        "last": "2025-12-27T02:25:16.091Z",
+        "largest": {
+          "id": "us6000rpql",
+          "time": "2025-11-21T22:38:09.841Z",
+          "mag": 5.6,
+          "lat": 49.6656,
+          "lon": 158.5579,
+          "place": "206 km SE of Severo-Kuril’sk, Russia"
+        }
+      },
+      {
+        "cell": 22777,
+        "center": [
+          -22.123795826294437,
+          -65.52808988764045
+        ],
+        "geometryRank": 3585,
+        "historyRank": 3825,
+        "events": 2,
+        "occupiedMonths": 2,
+        "nats": 0.2848764898473858,
+        "first": "2024-08-21T06:55:18.368Z",
+        "last": "2025-08-28T17:02:59.786Z",
+        "largest": {
+          "id": "us7000n8ey",
+          "time": "2024-08-21T06:55:18.368Z",
+          "mag": 5.5,
+          "lat": -22.1451,
+          "lon": -65.8771,
+          "place": "29 km W of La Quiaca, Argentina"
+        }
+      },
+      {
+        "cell": 65148,
+        "center": [
+          50.62439087700654,
+          160.52459016393442
+        ],
+        "geometryRank": 3229,
+        "historyRank": 3830,
+        "events": 2,
+        "occupiedMonths": 2,
+        "nats": 0.600450738892807,
+        "first": "2025-08-12T08:22:27.258Z",
+        "last": "2025-12-09T19:43:38.901Z",
+        "largest": {
+          "id": "us6000rtqa",
+          "time": "2025-12-09T19:43:38.901Z",
+          "mag": 4.9,
+          "lat": 50.472,
+          "lon": 159.9345,
+          "place": "266 km ESE of Ozernovskiy, Russia"
+        }
+      }
+    ],
+    "historyOnly": [
+      {
+        "cell": 54055,
+        "center": [
+          28.12380309947791,
+          87.65957446808511
+        ],
+        "geometryRank": 3776,
+        "historyRank": 3655,
+        "events": 10,
+        "occupiedMonths": 2,
+        "nats": -0.1187523518475758,
+        "first": "2025-01-07T01:13:27.197Z",
+        "last": "2025-02-21T10:11:47.229Z",
+        "largest": {
+          "id": "us6000pia7",
+          "time": "2025-01-07T01:13:27.197Z",
+          "mag": 5.2,
+          "lat": 28.4421,
+          "lon": 87.4659,
+          "place": "Southern Tibetan Plateau"
+        }
+      },
+      {
+        "cell": 57710,
+        "center": [
+          34.8724841733441,
+          70.81218274111674
+        ],
+        "geometryRank": 4022,
+        "historyRank": 3136,
+        "events": 10,
+        "occupiedMonths": 2,
+        "nats": -3.4879493984102403,
+        "first": "2025-08-31T19:17:34.124Z",
+        "last": "2025-09-23T10:50:33.281Z",
+        "largest": {
+          "id": "us7000qsvj",
+          "time": "2025-08-31T19:17:34.124Z",
+          "mag": 6,
+          "lat": 34.7106,
+          "lon": 70.8087,
+          "place": "35 km WSW of Asadābād, Afghanistan"
+        }
+      },
+      {
+        "cell": 5639,
+        "center": [
+          -58.12782420922622,
+          157.94466403162056
+        ],
+        "geometryRank": 3679,
+        "historyRank": 3667,
+        "events": 8,
+        "occupiedMonths": 1,
+        "nats": 0.24636105780571382,
+        "first": "2025-07-26T16:15:04.546Z",
+        "last": "2025-07-29T23:56:30.332Z",
+        "largest": {
+          "id": "us6000qvbw",
+          "time": "2025-07-26T16:15:04.546Z",
+          "mag": 6.2,
+          "lat": -57.7718,
+          "lon": 157.7252,
+          "place": "Macquarie Island region"
+        }
+      }
+    ]
+  }
+}

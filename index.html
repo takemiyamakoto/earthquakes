@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#080c12" />
-    <title>Seismic Atlas · Earthquakes in 3D</title>
+    <title>Seismic Atlas · makoto-learn in 3D</title>
     <meta
       name="description"
       content="Compare historical earthquakes, forecast odds and the three-dimensional distribution of earthquake depths learned by makoto-learn on one globe."
@@ -17,9 +17,12 @@
         <svg width="42" height="36" viewBox="0 0 44 38" fill="none" stroke="#ff8247" stroke-width="3.1" stroke-linecap="round" aria-hidden="true">
           <path d="M2 18v3" /><path d="M7 12v14" /><path d="M12 16v6" /><path d="M17 7v24" /><path d="M22 3v32" /><path d="M27 12v14" /><path d="M32 9v20" /><path d="M37 15v8" /><path d="M42 18v2" />
         </svg>
-        Seismic Atlas
+        <span>Seismic Atlas<small>makoto-learn</small></span>
       </div>
       <div class="cut-switch">
+        <button id="backtest" aria-pressed="false" title="Explore how makoto-learn forecasts earthquake locations">
+          <i data-lucide="chart-no-axes-combined"></i><span>2024–25 test</span>
+        </button>
         <button id="cutaway" aria-pressed="false" title="Tilt the map to see the learned geometry below">
           <i data-lucide="box"></i><span>3D cutaway</span>
         </button>
@@ -64,6 +67,7 @@
           <span>Loading seismic atlas…</span>
         </div>
       </div>
+      <div id="test-status" role="status" hidden></div>
       <div id="cut-info" hidden>
         <span id="cut-caption"></span>
         <span id="cut-odds"></span>
@@ -92,6 +96,11 @@
                 <h2>Layers</h2>
                 <button id="jump-filters"><i data-lucide="sliders-horizontal"></i>Filters</button>
                 <button id="close-controls" aria-label="Close controls"><i data-lucide="x"></i></button>
+              </div>
+              <div id="test-layers" hidden>
+                <label class="toggle"><i class="key-hit"></i>Hits<input type="checkbox" id="test-hits" role="switch" checked /></label>
+                <label class="toggle"><i class="key-miss"></i>Misses<input type="checkbox" id="test-misses" role="switch" checked /></label>
+                <label class="toggle"><i class="key-area"></i>Top 5% of Earth<input type="checkbox" id="test-area" role="switch" checked /></label>
               </div>
               <label class="toggle">
                 <svg viewBox="0 0 20 20" fill="#ff9555">
@@ -283,6 +292,40 @@
           <i data-lucide="maximize"></i>
         </button>
       </div>
+      <div id="test-key" hidden>
+        <span><i class="key-hit"></i><b id="hit-total"></b> hits</span>
+        <span><i class="key-miss"></i><b id="miss-total"></b> misses</span>
+        <span><i class="key-area"></i>Top 5%</span>
+      </div>
+      <section id="test-panel" class="glass" hidden aria-label="Forecast test results">
+        <button id="test-short" aria-expanded="false" aria-controls="test-body"><span id="test-caption"></span><i data-lucide="chevron-down"></i></button>
+        <div id="test-body">
+          <div class="section-head"><h2>Forecast test</h2><span>2024–25</span></div>
+          <select id="test-pair" aria-label="Question to explore">
+            <option value="history">Does 3D improve on history?</option>
+            <option value="original">Did retraining help?</option>
+            <option value="depth">Do measured depths help?</option>
+            <option value="first">Why did the first fit lose?</option>
+          </select>
+          <div class="segmented" id="test-model" role="group" aria-label="Forecast on globe">
+            <button aria-pressed="true">Trained 3D</button><button aria-pressed="false">History only</button>
+          </div>
+          <div id="test-rate"><strong id="test-percent"></strong><div><b id="test-global"></b><span id="test-outside"></span></div></div>
+          <div id="test-meter"></div>
+          <p>Global M4.8+ hits in the top 5% of Earth. Exploratory replay, fit through 2023.</p>
+          <p id="test-comparison"></p>
+          <div id="test-context"></div>
+          <label class="toggle" id="test-diff">Show only disagreements<input type="checkbox" id="test-changes" role="switch" /></label>
+          <details id="test-search"><summary>How Makoto chose the geometry</summary><div id="test-training"></div></details>
+          <details id="test-method"><summary>Scores &amp; uncertainty</summary><p id="test-empty"></p><div id="test-analysis"></div></details>
+          <div id="test-examples">
+            <div class="section-head"><h2>Largest in selection</h2>
+              <select id="test-pick" aria-label="Events to inspect"><option value="outside">Misses</option><option value="inside">Hits</option><option value="gained">Gained</option><option value="lost">Lost</option></select>
+            </div>
+            <div id="test-list"></div>
+          </div>
+        </div>
+      </section>
       <div class="side">
         <section class="glass" id="notice" aria-label="High odds this week" hidden>
           <button id="notice-short" aria-expanded="false" aria-controls="notice-body">

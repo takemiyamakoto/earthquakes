@@ -1,0 +1,73 @@
+{
+  "source": "National Geophysical Data Center / World Data Service (NGDC/WDS), NCEI/WDS Global Significant Earthquake Database, NOAA National Centers for Environmental Information",
+  "doi": "https://doi.org/10.7289/V5TD9V7K",
+  "retrieved_utc": "2026-12-26",
+  "access": "Unrestricted access. Cite the database, DOI and access date. NOAA provides no warranty.",
+  "selection": "All significant earthquakes with coordinates in HazEL from 2150 BCE through 1899 CE. Negative years are BCE. Keep distinct HazEL IDs even at coincident locations.",
+  "limits": "Selected by reported impacts, size, intensity or tsunami generation. Reporting is incomplete and depends on time, population and place. Historical epicenters are estimates.",
+  "sha256": "3be431730197a232422f12f98f4c00265cacf15115e64d45e096bbc4c3db9fcb",
+  "records": 2603,
+  "missing_coordinates": 57,
+  "events": 2546,
+  "first_year": -2150,
+  "last_year": 1899,
+  "bce": 47,
+  "pages": [
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/earthquakes?minYear=-2150&maxYear=1899&itemsPerPage=200&page=1",
+      "sha256": "36940fda36607eef5af7667277b7d2008e3f79b2ee7eca1631e8b8c430ff4ca2"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/earthquakes?minYear=-2150&maxYear=1899&itemsPerPage=200&page=2",
+      "sha256": "deb68cda82b356426c62f796ef88642a96a16cd8c43e25abb7466bbfa290b23c"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/earthquakes?minYear=-2150&maxYear=1899&itemsPerPage=200&page=3",
+      "sha256": "0f672105f340b5834f1e43a94a612e90f864b0707853c83869ef1cf45777dcf5"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/earthquakes?minYear=-2150&maxYear=1899&itemsPerPage=200&page=4",
+      "sha256": "8573449f4ee8f8ddc04230160609e325d8c688dd5e13ccb1803f6f2f33719c79"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/earthquakes?minYear=-2150&maxYear=1899&itemsPerPage=200&page=5",
+      "sha256": "42a31d553adfdb82b5214695857f656cfafd8621988934e0d3b99e69435f7283"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/earthquakes?minYear=-2150&maxYear=1899&itemsPerPage=200&page=6",
+      "sha256": "1afac4ae448005cd7b1f13b3584e29d661a2a4907b15254d163eed9aa0638280"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/earthquakes?minYear=-2150&maxYear=1899&itemsPerPage=200&page=7",
+      "sha256": "ca318834f05e6ebfd726759d9b0fd740994e1ff839613764eec74ce329cfa29b"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/earthquakes?minYear=-2150&maxYear=1899&itemsPerPage=200&page=8",
+      "sha256": "dd906c459db56e45d0d05c8ca8dade69a58b0e2fa0a6d3dae0626c2dbac91e9d"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/earthquakes?minYear=-2150&maxYear=1899&itemsPerPage=200&page=9",
+      "sha256": "2e09fc6479e9e26b3348094b7e9344947d7f9e514e2436f1ebb784e7338aaa03"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/earthquakes?minYear=-2150&maxYear=1899&itemsPerPage=200&page=10",
+      "sha256": "c2b4e6480a65fbd2e70d89073013971f15b92e2044a603e1ceb40fc7ac0e0a75"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/earthquakes?minYear=-2150&maxYear=1899&itemsPerPage=200&page=11",
+      "sha256": "a508dd1ca8a3e2ffc61beacf3921118fb7dd2da3c1179b842cc30b660b0e4be9"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/earthquakes?minYear=-2150&maxYear=1899&itemsPerPage=200&page=12",
+      "sha256": "a52b69fe774adfee28b49cd5e2bc53dc338e64e699cb2954b07a335fb0759067"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/earthquakes?minYear=-2150&maxYear=1899&itemsPerPage=200&page=13",
+      "sha256": "2a73e116e454d5d892f685fae6219e85db9ac58923068b48db6d41d337452f07"
+    },
+    {
+      "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/earthquakes?minYear=-2150&maxYear=1899&itemsPerPage=200&page=14",
+      "sha256": "dda1ac308a57d7ff5251ba0ec2f9617572e25d2e9db81eb42a4398749ef3d1d7"
+    }
+  ]
+}

@@ -1,13 +1,13 @@
-// The curved components of the 1990–2023 mixture in structures.json.
-// Keep every exported weight as fitted. Broad background components were
-// not exported, and the "sheet" and "replicated" flags are diagnostics only.
+// Keep each fit's exported weights, even when broad background components
+// are omitted. Density is scaled by the training count of that fit.
 import { dot, rad, R, xyz, type XYZ } from './catalog.ts'
-import { ecef, type Sheet } from './patches.ts'
+import { ecef } from './patches.ts'
+import type { Component } from './subsurface.ts'
 
 const bottom = 700
 const tail = 8
 
-function components(patches: Sheet[], events: number) {
+function components(patches: Component[], events: number) {
   return patches.map(({ origin, weight, axes, coef, spread: [a, b], sigma }) => ({
     origin: ecef(origin),
     U: axes[0],
@@ -90,7 +90,7 @@ function column(
 }
 
 /** One sample per km, including both the surface and 700 km. */
-export function profile(patches: Sheet[], events: number, lat: number, lon: number): number[] {
+export function profile(patches: Component[], events: number, lat: number, lon: number): number[] {
   const values = new Array<number>(bottom + 1).fill(0)
   column(components(patches, events), lat, lon, values, 0, 1, values.length, Infinity)
   return values
@@ -98,7 +98,7 @@ export function profile(patches: Sheet[], events: number, lat: number, lon: numb
 
 /** Sample a square spanning ±radius km east and north. The maximum spacing
  * is step km. Samples include the center, edges and the two depth limits. */
-export function densityGrid(patches: Sheet[], events: number, lat: number, lon: number, radius: number, step: number) {
+export function densityGrid(patches: Component[], events: number, lat: number, lon: number, radius: number, step: number) {
   if (!(radius > 0 && step > 0 && Number.isFinite(radius) && Number.isFinite(step)))
     throw new RangeError('Expected a positive grid radius and spacing')
   const half = Math.ceil(radius / step)

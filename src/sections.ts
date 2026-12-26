@@ -40,6 +40,9 @@ export function showInfo(model: Model, local: Feature[], data: boolean, csv: str
     <p>Historical dots use reported depths when the learned geometry or see-through Earth is on. Recent events stay at the surface. Larger dots mean higher magnitude. Color shows reported depth. About 45% have a depth of exactly 10 km, a value sometimes assigned when depth is uncertain. See ${terms}.</p>
     <div class="downloads"><a download="catalog.csv" href="${csv}">Catalog CSV ↓</a><a download href="./data/structures.json">Learned geometry ↓</a><a download href="./data/model.json">First depth model ↓</a><a download href="./data/early.json">Early surfaces ↓</a><a download href="./data/occurrence.json">First study ↓</a></div>
     <p>All other results are listed under <a href="#findings/data">Findings → Downloads</a>.</p>
+    <h3>2024–25 location test</h3>
+    <p>Both forecasts use 505,197 M4+ ComCat epicenters from 1900–2023. A separate layer adds 2,546 earlier locations from the ${link('https://doi.org/10.7289/V5TD9V7K', 'NCEI/WDS Global Significant Earthquake Database')} (NGDC/WDS, NOAA NCEI, accessed December 26, 2026). These records favor large or damaging events and coverage varies. The forecast fit uses 269,389 M4+ nondefault depths from 1973–2023. The original fit uses the smaller atlas sample.</p>
+    <p><a href="#backtest">Test the geometry on this globe</a> · <a download href="./data/discovery-score.json">Scores ↓</a> · <a download href="./data/discovery-volume.json">3D fit ↓</a> · <a download href="./data/footprint-diagnosis.json">First fit analysis ↓</a></p>
     <h3>Independent evidence</h3>
     <p>None of these shaped the fits. They are drawn as reference layers or used to check the results.</p>
     <ul>
@@ -58,10 +61,14 @@ export function showInfo(model: Model, local: Feature[], data: boolean, csv: str
   `
     : `
     <h2>makoto-learn</h2><h1 id="title">How the 3D geometry is learned</h1>
+    <h3>Forecast test · trained 3D</h3>
+    <p>In the <a href="#backtest">2024–25 test</a>, makoto-learn fits the bends of 3D groups of M4+ earthquakes. We compared six grouping and length settings at four strengths on 2016–2023. Groups of up to 96 events at their fitted length won. The refit uses 269,389 nondefault depths from 1973–2023 and has 4,048 components. Neither fit uses Slab2 or plate boundaries.</p>
+    <p>Makoto uses the projected density, contrast with nearby epicenters, deep fraction, dip and curvature to adjust the history map. Select a test event to see how these inputs changed the probability of its cell. Showing all depths as 30 km in a control fit tests how much the reported depths matter. That control and history alone use the blue volume only for visual comparison.</p>
+    <h3>Explorer and original 3D fit</h3>
     <p>We fitted the 3D distribution of 53,096 earthquake locations and depths from 1990–2023. We excluded 44,814 events at depths often assigned by convention. Neither plate boundaries nor Slab2 enters the fit.</p>
     <p>Nearby earthquakes can belong to several groups. The model alternates between estimating memberships and learning each group’s shape. Within each group, makoto-learn fits how height varies in two directions along that group’s own axes. The group also has a fitted thickness, width and weight.</p>
     <p>The blue glow samples the combined density of all 355 fitted components. In the cutaway, we add them in 3D and trace a surface at the chosen density. Broader levels can join separate concentrations. Higher levels can split them. The broad background is omitted. The 10 km sampling grid can miss thin features.</p>
-    <p>Each level is in fitted events per million cubic kilometres over the training period. The geometry stays fixed as you filter the 2015–2025 catalog. <strong>These concentrations do not identify a unique fault or establish what caused an event.</strong> Forecast odds use a separate model of location and recent activity.</p>
+    <p>Each level is in fitted events per million cubic kilometres over the training period. The geometry stays fixed as you filter the 2015–2025 catalog. <strong>These concentrations do not identify a unique fault or establish what caused an event.</strong> Live odds use a separate model of location and recent activity. Choose “Why did the first fit lose?” to replay that original location test.</p>
     <button class="action" id="tonga">Explore the Tonga cutaway →</button>
     <h3>First study · comparison layers</h3>
     <p>Could earthquakes trace the shape of structures underground? We used only epicenters and reported depths to fit curved sheets. A sheet describes a pattern in those observations. Many different structures could produce the same pattern.</p>

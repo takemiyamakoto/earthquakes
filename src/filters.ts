@@ -1,5 +1,6 @@
 import { clamp, count, firstYear, months, type Quake } from './catalog.ts'
 import { $ } from './globe.ts'
+import { backtestColors } from './backtest-layer.ts'
 
 const month = (n: number) =>
   new Date(Date.UTC(firstYear, n)).toLocaleString('en-US', {
@@ -18,15 +19,25 @@ export function filters(events: Quake[], update: (list: Quake[]) => void) {
   const histogram = document.querySelector<HTMLElement>('.histogram')!
   const label = $('month-label'),
     canvas = $<HTMLCanvasElement>('bars')
+  let classification: Map<Quake, boolean> | undefined
+  const inside = new Uint32Array(months)
+  let offset = 0
+  let length = months
+  let restore: string[] = []
+  const inputs = [mag, low, high, start, end]
   const bins = new Array<number>(months)
   let speed = 1,
     timer = 0,
     cursor = 0
-  for (let i = 0; i < months / 12; i++) {
-    const span = document.createElement('span')
-    span.textContent = String(firstYear + i)
-    $('years').append(span)
+  function labels() {
+    $('years').replaceChildren()
+    for (let i = 0; i < length / 12; i++) {
+      const span = document.createElement('span')
+      span.textContent = String(firstYear + offset / 12 + i)
+      $('years').append(span)
+    }
   }
+  labels()
   // Bars ease toward their counts, and the scale toward the tallest bar.
   const shown = new Array<number>(months).fill(0)
   let peak = 1,
@@ -65,9 +76,9 @@ export function filters(events: Quake[], update: (list: Quake[]) => void) {
     canvas.height = h * dpr
     const ctx = canvas.getContext('2d')!
     ctx.scale(dpr, dpr)
-    const dx = w / months
-    const a = +start.value * dx,
-      b = +end.value * dx
+    const dx = w / length
+    const a = (+start.value - offset) * dx,
+      b = (+end.value - offset) * dx
     const wash = ctx.createLinearGradient(0, 0, 0, h)
     wash.addColorStop(0, '#ff824600')
     wash.addColorStop(1, '#ff824624')
@@ -77,12 +88,24 @@ export function filters(events: Quake[], update: (list: Quake[]) => void) {
     lit.addColorStop(0, '#ffc29a')
     lit.addColorStop(0.5, '#ff8a52')
     lit.addColorStop(1, '#b9512a')
-    for (let i = 0; i < months; i++) {
+    for (let i = offset; i < months; i++) {
       const height = (shown[i] * (h - 4)) / peak
       if (height < 0.3) continue
       ctx.fillStyle = i === over ? '#fff' : i >= +start.value && i < +end.value ? lit : '#333d4b'
       ctx.beginPath()
-      ctx.roundRect((i + 0.14) * dx, h - height, dx * 0.72, height, [Math.min(2, dx * 0.3), Math.min(2, dx * 0.3), 0, 0])
+      ctx.roundRect((i - offset + 0.14) * dx, h - height, dx * 0.72, height, [
+        Math.min(2, dx * 0.3),
+        Math.min(2, dx * 0.3),
+        0,
+        0,
+      ])
+      if (classification && i !== over && i >= +start.value && i < +end.value && bins[i]) {
+        const share = inside[i] / bins[i]
+        const tone = ctx.createLinearGradient(0, h, 0, h - height)
+        tone.addColorStop(share, backtestColors.hit)
+        tone.addColorStop(share, backtestColors.miss)
+        ctx.fillStyle = tone
+      }
       ctx.fill()
     }
     ctx.strokeStyle = '#ffffff2e'
@@ -129,14 +152,15 @@ export function filters(events: Quake[], update: (list: Quake[]) => void) {
     $('depth-track').style.setProperty('--left', percent(+low.value / 700))
     $('depth-track').style.setProperty('--right', percent(+high.value / 700))
     bins.fill(0)
+    inside.fill(0)
     const visible = events.filter((e) => {
       if (e.mag < +mag.value / 10 || e.depth < +low.value || e.depth > +high.value) return false
       bins[e.month]++
+      if (classification?.get(e)) inside[e.month]++
       return e.month >= a && e.month < b
     })
     $('total').textContent = count(visible.length)
-    $('total').parentElement!.lastChild!.textContent =
-      visible.length === 1 ? ' earthquake' : ' earthquakes'
+    $('total').parentElement!.lastChild!.textContent = visible.length === 1 ? ' earthquake' : ' earthquakes'
     move()
     update(visible)
   }
@@ -195,8 +219,13 @@ export function filters(events: Quake[], update: (list: Quake[]) => void) {
   histogram.onpointermove = (e) => {
     const rect = histogram.getBoundingClientRect()
     const x = e.clientX - rect.left
-    const i = clamp(Math.floor((x / rect.width) * months), 0, months - 1)
-    label.textContent = month(i) + ' · ' + count(bins[i]) + ' events'
+    const i = clamp(offset + Math.floor((x / rect.width) * length), offset, months - 1)
+    label.textContent =
+      month(i) +
+      ' · ' +
+      (classification
+        ? count(inside[i]) + ' hits · ' + count(bins[i] - inside[i]) + ' misses'
+        : count(bins[i]) + ' events')
     label.hidden = false
     if (over !== i) {
       over = i
@@ -211,13 +240,33 @@ export function filters(events: Quake[], update: (list: Quake[]) => void) {
   }
   $('reset').onclick = () => {
     pause()
-    for (const el of [mag, low, high, start, end]) el.value = el.defaultValue
+    for (const el of inputs) el.value = el === start ? String(offset) : el.defaultValue
     apply()
   }
   new ResizeObserver(draw).observe(canvas)
   apply()
   return {
     pause,
+    outcomes(map: Map<Quake, boolean>) {
+      classification = map
+      apply()
+    },
+    // The forecast was issued once for two full calendar years. Zoom
+    // the timeline to that window and restore the previous filters on exit.
+    testing(on: boolean, list: Quake[]) {
+      pause()
+      classification = undefined
+      if (on) restore = inputs.map((el) => el.value)
+      offset = on ? (2024 - firstYear) * 12 : 0
+      length = months - offset
+      start.min = end.min = String(offset)
+      inputs.forEach((el, i) => (el.value = on ? (el === start ? String(offset) : el.defaultValue) : restore[i]))
+      events = list
+      shown.fill(0)
+      over = -1
+      labels()
+      apply()
+    },
     scope(list: Quake[]) {
       events = list
       apply()
