@@ -36,7 +36,7 @@ export function live(events: Quake[], url: string, show: Show, weekly: (feed: So
     issue.textContent = 'Forecast unavailable.'
     offerRetry()
   }
-  async function paint() {
+  async function paint(refresh = false) {
     if (!feed) return
     const id = ++turn
     const archive = !feed.online
@@ -53,7 +53,8 @@ export function live(events: Quake[], url: string, show: Show, weekly: (feed: So
       : 'Issued ' + new Date(feed.now * day).toISOString().slice(11, 16) + ' UTC'
     const prefix = first ? 'Experimental · ' : ''
     issue.textContent = prefix + 'Computing odds…'
-    show([], 'Computing odds…')
+    // Keep the current rows until an automatic refresh can restore focus by cell.
+    if (!refresh) show([], 'Computing odds…')
     try {
       const model = first ? await experiment(feed) : feed
       const { spots, raised, outlook } = await model.at(days)
@@ -72,7 +73,7 @@ export function live(events: Quake[], url: string, show: Show, weekly: (feed: So
             rank: 0,
             name: label(s, feed!.known),
             chance: percent(p),
-            size: 'M' + magnitude + '+ in ' + span,
+            size: 'M' + magnitude + '+ in ' + span + (archive ? ' · ' + when : ''),
             ratio: s.expected / s.usual,
             about: around(s, feed!.known, feed!.now),
           }
@@ -125,8 +126,9 @@ export function live(events: Quake[], url: string, show: Show, weekly: (feed: So
   }
   function renew() {
     if (!feed) return
+    const refresh = previouslyOnline && !!feed.online
     previouslyOnline ||= !!feed.online
-    paint()
+    paint(refresh)
     weekly(feed).catch(console.warn)
   }
   async function update() {
@@ -157,7 +159,7 @@ export function live(events: Quake[], url: string, show: Show, weekly: (feed: So
     $('trial-failed').hidden = true
     paint()
   }
-  size.onchange = ranking.onchange = paint
+  size.onchange = ranking.onchange = () => paint()
   update()
   return { update }
 }

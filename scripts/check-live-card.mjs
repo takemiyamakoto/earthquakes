@@ -387,6 +387,18 @@ const visits = {
     await page.press('#odds-list li:first-child button')
     page.expect(!(await isOpen(page)), 'the card stays open over the place')
     page.expect(await page.js(`document.querySelector('#odds-list button').getAttribute('aria-pressed') === 'true'`), 'the place is not marked')
+    // An automatic refresh should preserve a selection and a separate keyboard focus.
+    await open(page)
+    const cells = await page.js(`(() => {
+      const [first, second] = document.querySelectorAll('#odds-list button')
+      second.focus()
+      skip(6 * 60_000)
+      return [first.dataset.cell, second.dataset.cell]
+    })()`)
+    await page.until(`document.querySelector('#issue').textContent.includes('12:06 UTC')`, 'the next forecast')
+    await page.settle()
+    page.expect(await page.js(`document.querySelector('#odds-list button[aria-pressed=true]')?.dataset.cell`) === cells[0], 'refresh lost the selected place')
+    page.expect(await page.js(`document.activeElement.dataset.cell`) === cells[1], 'refresh lost keyboard focus')
     return page
   },
   async 'the replay, and a notch'() {
@@ -409,6 +421,16 @@ const visits = {
   async 'failure at startup, then a retry'() {
     const page = await visit({ size: sideways[0], week: false, month: false })
     await page.until(`document.querySelector('#now').classList.contains('off')`, 'the outage')
+    await page.until(`document.querySelector('#now').classList.contains('archived')`, 'the archive')
+    for (const size of [sideways[1], [1280, 500], upright[0]]) {
+      await page.size(size)
+      page.expect(await page.js(`(() => {
+        const stamp = document.querySelector('#odds-stamp')
+        const box = stamp.getBoundingClientRect()
+        return stamp.checkVisibility() && stamp.textContent.includes('Archive') && stamp.textContent.includes('Odds only')
+          && box.top >= 0 && box.bottom <= document.querySelector('.timeline').getBoundingClientRect().top
+      })()`), 'the map hides the archive date or caveat')
+    }
     await open(page)
     await turn(page, 'down-at-start', { list: false, off: true })
     await page.size(sideways[1])

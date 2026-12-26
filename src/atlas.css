@@ -394,8 +394,44 @@ body.cut .toggle:has(#glass-earth) {
 #region svg {
   flex: none;
 }
+/* Keep odds dated even when the forecast card is folded or out of view. */
 #odds-stamp {
   display: none;
+  position: absolute;
+  top: 64px;
+  right: var(--edge);
+  text-align: right;
+  max-width: 47%;
+  font: 11px/1.5 Geist;
+  color: #ffb598;
+  background: #080e17dc;
+  border-radius: 5px;
+  padding: 2px 5px;
+  text-shadow: 0 1px 4px #000;
+  pointer-events: none;
+}
+@media (max-width: 1080px), (max-height: 650px) {
+  body.mapped #odds-stamp {
+    display: block;
+  }
+}
+@media (min-width: 761px) {
+  body.mapped:has(#now.archived) #odds-stamp {
+    display: block;
+  }
+  #odds-stamp {
+    top: auto;
+    bottom: calc(var(--bar) + var(--foot) + 14px);
+    left: max(50%, 410px);
+    right: auto;
+    transform: translateX(-50%);
+    text-align: center;
+  }
+}
+@media (max-height: 540px) {
+  body.mapped #cut-info {
+    bottom: calc(var(--foot) + var(--bar) + 32px);
+  }
 }
 #controls {
   scroll-padding: 10px;
@@ -413,21 +449,6 @@ body.cut .toggle:has(#glass-earth) {
   #jump-filters {
     margin-left: auto;
     margin-right: 16px;
-  }
-  body.mapped #odds-stamp {
-    display: block;
-    position: absolute;
-    top: 64px;
-    right: var(--edge);
-    text-align: right;
-    max-width: 47%;
-    font: 11px/1.5 Geist;
-    color: #ffb598;
-    background: #080e17dc;
-    border-radius: 5px;
-    padding: 2px 5px;
-    text-shadow: 0 1px 4px #000;
-    pointer-events: none;
   }
   body:has(.side .open, #controls.open, #study:not([hidden])) #odds-stamp {
     display: none;
