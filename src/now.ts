@@ -3,7 +3,7 @@
 import { change } from './ahead.ts'
 import { count } from './catalog.ts'
 import { $ } from './globe.ts'
-import { roll } from './motion.ts'
+import { calm, roll } from './motion.ts'
 import type { Live } from './pulses.ts'
 import { ago, minute, type News } from './realtime.ts'
 import type { Raised } from './signals.ts'
@@ -108,8 +108,6 @@ export function card({ pick, retry, place }: Hooks) {
     const marks = drum(shown, clock)
     if (marks !== drawn) chart.innerHTML = drawn = marks
     for (const { e, age } of rows) age.textContent = ago(clock - e.time).replace(' ago', '')
-    const latest = news.list[0]
-    if (latest) $('now-latest').querySelector('span')!.textContent = `M${latest.mag.toFixed(1)} · ${ago(clock - latest.time)}`
   }
   setInterval(tick, 10_000)
 
@@ -121,7 +119,7 @@ export function card({ pick, retry, place }: Hooks) {
       const on = Number(b.dataset.cell) === cell
       b.setAttribute('aria-pressed', String(on))
       // Scroll the list alone. scrollIntoView would move the page on phones.
-      if (on) $('odds-list').scrollTo({ top: b.parentElement!.offsetTop - $('odds-list').offsetTop - 8, behavior: 'smooth' })
+      if (on) $('odds-list').scrollTo({ top: b.parentElement!.offsetTop - $('odds-list').offsetTop - 8, behavior: calm.matches ? 'instant' : 'smooth' })
     }
   }
 
@@ -133,7 +131,7 @@ export function card({ pick, retry, place }: Hooks) {
       const starting = past === undefined && !live
       past = clock
       $('replay').setAttribute('aria-pressed', String(!live))
-      $('replay').querySelector('span')!.textContent = live ? 'Replay the week' : 'Stop'
+      $('replay').querySelector('span')!.textContent = live ? 'Replay week' : 'Stop'
       chart.classList.toggle('replaying', !live)
       if (live) {
         cursor.remove()
@@ -170,6 +168,16 @@ export function card({ pick, retry, place }: Hooks) {
           about.className = 'about'
           button.append(text('i', String(e.rank)), text('b', e.name), text('strong', e.chance), bar, text('small', change(e.quiet, e.ratio)), about)
           button.onclick = () => place(e)
+          // A sideways phone may have room for only one row. Keep its
+          // heading and chance visible even if expanded text needs scrolling.
+          button.onfocus = () => requestAnimationFrame(() => {
+            if (document.activeElement !== button || !button.matches(':focus-visible')) return
+            const list = $('odds-list')
+            const bounds = list.getBoundingClientRect()
+            const item = button.getBoundingClientRect()
+            if (item.top < bounds.top || item.bottom > bounds.bottom)
+              list.scrollBy({ top: item.top - bounds.top, behavior: 'instant' })
+          })
           row.append(button)
           return row
         }),
@@ -186,13 +194,15 @@ export function card({ pick, retry, place }: Hooks) {
       const status = $('now-status')
       $('now').classList.toggle('off', !next.online)
       $('now').classList.toggle('empty', !next.at)
-      if (next.online) status.textContent = 'First reports from USGS, every minute. Outside the US, few below M4.5 are listed.'
-      else {
+      if (next.online) {
+        status.textContent = 'Updated every minute. Outside the US, few events below M4.5 are listed.'
+        $('now-latest').querySelector('span')!.textContent = 'Live & forecast'
+      } else {
         const again = text('button', 'Try again') as HTMLButtonElement
         again.onclick = retry
         const since = next.at ? ` This is from ${new Date(next.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.` : ' The 2015–2025 catalog still works.'
         status.replaceChildren(`USGS did not answer.${since} `, again)
-        if (!next.at) $('now-latest').querySelector('span')!.textContent = 'Offline'
+        if (!next.at) $('now-latest').querySelector('span')!.textContent = 'Forecast · Offline'
       }
       if (!next.at) return
       const isNew = new Set(next.added.map((e) => e.id))

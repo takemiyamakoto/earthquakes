@@ -26,7 +26,7 @@ function build(gl: GL, vertex: string, fragment: string) {
   return { id, at }
 }
 /** Columns point screen right, screen up and toward the viewer. */
-const basis = (v: Scene) => new Float32Array([...xyz(0, v.lon + 90), ...xyz(v.lat + 90, v.lon), ...xyz(v.lat, v.lon)])
+const basis = (v: Scene) => new Float32Array(v.axes?.flat() ?? [...xyz(0, v.lon + 90), ...xyz(v.lat + 90, v.lon), ...xyz(v.lat, v.lon)])
 function attribute(gl: GL, slot: number, size: number, data: Float32Array, usage: number) {
   const buffer = gl.createBuffer()!
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
@@ -137,14 +137,14 @@ void main() {
 const dotVertex = `
 layout(location=0) in vec3 at; layout(location=1) in vec3 look; layout(location=2) in float born;
 uniform mat3 basis; uniform vec2 size, middle; uniform float r, scale, ratio, now, glass;
-uniform vec3 inks[4];
+uniform vec3 inks[4]; uniform float depthScale;
 out vec3 tint; out float strength, heat;
 void main() {
   vec3 v = at * basis;
   float age = now - born;
   gl_Position = vec4(2., 2., 2., 1.); gl_PointSize = 0.;
   if (age < 0. || (v.z < 0. && glass < .5)) return;
-  float deep = glass > .5 ? 1. - look.y / 6371. : 1.;
+  float deep = 1. - depthScale * look.y / 6371.;
   vec2 p = middle + v.xy * r * deep;
   // Larger earthquakes flare longer when they appear.
   heat = exp(-age * mix(4.6, 1.5, clamp((look.x - 5.) / 3., 0., 1.)));
@@ -302,7 +302,7 @@ export function dots(canvas: HTMLCanvasElement, events: Quake[], redraw: () => v
       fresh = true
       return added
     },
-    draw(v: Scene, ratio: number, scale: number, glass: boolean) {
+    draw(v: Scene, ratio: number, scale: number, glass: boolean, depths: boolean) {
       const { gl, parts } = held
       if (gl.isContextLost()) return
       gl.viewport(0, 0, canvas.width, canvas.height)
@@ -328,6 +328,7 @@ export function dots(canvas: HTMLCanvasElement, events: Quake[], redraw: () => v
       gl.uniform1f(at('ratio'), ratio)
       gl.uniform1f(at('now'), clock())
       gl.uniform1f(at('glass'), glass ? 1 : 0)
+      gl.uniform1f(at('depthScale'), depths ? 1 : 0)
       gl.uniform3fv(at('inks'), inks)
       gl.drawElements(gl.POINTS, index.length, gl.UNSIGNED_INT, 0)
     },

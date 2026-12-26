@@ -1,5 +1,6 @@
 import { heatGrid, ramp } from './curvature-map.ts'
 import type { Feature } from './catalog.ts'
+import type { Axes, Cut } from './subsurface.ts'
 import { clamp, rad } from './catalog.ts'
 
 // Build a north-west hillshade directly from NOAA's elevation samples. An
@@ -40,7 +41,7 @@ export async function loadTerrain() {
 }
 
 export type View = { lat: number; lon: number; zoom: number }
-export type Scene = View & { x: number; y: number; r: number; width: number; height: number }
+export type Scene = View & { axes?: Axes; cut?: Cut; x: number; y: number; r: number; width: number; height: number }
 export class Earth {
   terrain?: Awaited<ReturnType<typeof loadTerrain>>
   buffer = document.createElement('canvas')
@@ -57,7 +58,7 @@ export class Earth {
   draw(ctx: CanvasRenderingContext2D, v: Scene, moving: boolean, dpr: number) {
     const { x, y, r, width, height, lat, lon } = v
     const res = moving ? Math.min(0.82, 500 / Math.min(2 * r, height)) : Math.min(2, Math.max(1.25, dpr))
-    const key = [x, y, r, width, height, lat, lon, res, !!this.terrain].join(',')
+    const key = [x, y, r, width, height, lat, lon, v.cut?.turn, v.cut?.tilt, res, !!this.terrain].join(',')
     if (this.key === key) return
     this.key = key
     ctx.clearRect(0, 0, width, height)
@@ -92,9 +93,12 @@ export class Earth {
         const z2 = 1 - a * a - b * b
         if (z2 < 0) continue
         const z = Math.sqrt(z2)
-        const longitude = ((lon + 540) / 360 + Math.atan2(a, z * c - b * s) / (2 * Math.PI)) % 1
-        const latitude = 0.5 - Math.asin(clamp(b * c + z * s, -1, 1)) / Math.PI
-        const u = Math.floor(tw * longitude)
+        const axis = v.axes
+        const component = (k: number) => axis![0][k]*a + axis![1][k]*b + axis![2][k]*z
+        const longitude = axis ? 0.5 + Math.atan2(component(1), component(0))/(2*Math.PI)
+          : ((lon + 540) / 360 + Math.atan2(a, z * c - b * s) / (2 * Math.PI)) % 1
+        const latitude = 0.5 - Math.asin(clamp(axis ? component(2) : b * c + z * s, -1, 1)) / Math.PI
+        const u = Math.floor(tw * longitude) % tw
         const t = Math.min(th - 1, Math.floor(th * latitude))
         const p = (j * w + i) * 4,
           q = 3 * (t * tw + u)

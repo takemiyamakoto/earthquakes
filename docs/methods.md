@@ -95,7 +95,7 @@ spread. A **crossing** is the line where two sheets meet within two spreads of
 both centers at an angle of 15° or more. We triangulate one sheet, find sign
 changes of the distance to the other and refine them by bisection.
 
-The website colors sheets by the standard error of the fitted height:
+We approximate the standard error of the fitted height as follows.
 
 ```text
 σ_f = s/√n · √(1 + x² + y² + (x²−1)²/2 + x²y² + (y²−1)²/2),   x = u/a, y = v/b
@@ -103,6 +103,40 @@ The website colors sheets by the standard error of the fitted height:
 
 This assumes normal scatter and a known membership. It omits doubt about which
 events belong together, so it is a lower bound.
+
+### Learned volume on the globe
+
+The blue volume shows the joint density of the 355 curved components in
+[structures.json](../public/data/structures.json). The fit used 53,096
+earthquakes from 1990–2023 after excluding 44,814 likely default depths.
+All components contribute, including those that fail the descriptive sheet
+criterion above. For each position `P`, transform into each component’s
+own WGS84 frame and evaluate
+
+```text
+D(P) = 10⁶ · 53,096 · Σᵢ weightᵢ · pᵢ(uᵢ, vᵢ, wᵢ).
+```
+
+Units are fitted events per million cubic kilometres over the training period.
+The exported weights retain their original scale. The broad background terms
+are absent from the export. Neither the Slab2 comparison nor the forecast
+supplies any part of this field.
+
+On the full globe a deterministic sample of the mixture gives a faint glow.
+The cutaway evaluates [the density](../src/density.ts) on a 10 km grid to
+700 km depth. Horizontal coordinates use an azimuthal equidistant projection
+about the selected point. We skip contributions beyond eight standard
+deviations in normalized distance and use [surface nets](../src/isosurface.ts)
+to trace one level of the sum, clipped to a 950 km radius. Vertical scale
+matches horizontal scale. A lower level can connect concentrations and a
+higher level can split them. The grid can miss thin structures. A contour
+cannot by itself identify a fault or establish a physical cause.
+
+For a selected historical event, we evaluate the same sum at 1 km depth
+intervals beneath its epicenter, retaining every peak. The reported depth
+only positions a marker on this profile. The map's 2015–2025 catalog overlaps
+the training years, so visual agreement is descriptive. The tests below use
+separate time windows.
 
 ## Scores
 

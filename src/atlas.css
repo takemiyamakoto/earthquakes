@@ -1,0 +1,473 @@
+/* One globe. Only the methods and study notes open over it. */
+:root {
+  --ice: #6de3ff;
+  --edge: clamp(18px, 2vw, 40px);
+  --tool: 272px;
+}
+header {
+  background: #070c13;
+}
+header .brand {
+  font-size: 21px;
+  gap: 10px;
+}
+header nav {
+  justify-self: end;
+  gap: 24px;
+}
+header nav:after {
+  display: none;
+}
+.github {
+  color: var(--sub);
+}
+#cutaway {
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 560;
+  border: 1px solid #65daff61;
+  background: #102633;
+  color: var(--ice);
+  padding: 9px 18px;
+  border-radius: 9px;
+}
+#cutaway:hover,
+#cutaway[aria-pressed='true'] {
+  color: #071922;
+  background: var(--ice);
+}
+#controls {
+  max-height: calc(100dvh - var(--header) - var(--bar) - var(--foot) - var(--edge) - 141px);
+  overscroll-behavior: contain;
+}
+#controls .group {
+  padding: 15px 0;
+}
+#controls .toggle + .toggle {
+  margin-top: 13px;
+}
+#controls .section-head {
+  margin-bottom: 12px;
+}
+#controls .toggle .cyan {
+  color: var(--ice);
+}
+#controls .toggle:has(#learned) input:checked {
+  background: #1da3c7;
+}
+#controls .toggle:has(#live-quakes) input:checked {
+  background: #80ad27;
+}
+#controls .toggle:has(#raised) input:checked {
+  background: #ed5d4f;
+}
+#controls p {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #a5b5c9;
+}
+#structure #learning {
+  color: var(--ice);
+  font: 12px var(--mono);
+}
+#structure.muted :is(#learning, #geom-note) {
+  opacity: 0.65;
+}
+#structure #example {
+  margin-top: 11px;
+  display: flex;
+  color: var(--ice);
+  width: 100%;
+  background: #52caed10;
+  border: 1px solid #62dcff40;
+  padding: 9px 11px;
+  border-radius: 8px;
+}
+#structure #example:hover {
+  background: #52caed22;
+}
+#explain,
+#issue button {
+  font-size: 12px;
+  color: var(--sub);
+  gap: 3px;
+}
+#explain svg {
+  width: 14px;
+  height: 14px;
+}
+#issue button {
+  color: #ffae86;
+  text-decoration: underline;
+}
+#forecast #size {
+  padding: 3px 6px;
+  font: 12px var(--mono);
+}
+#forecast .section-head {
+  margin-bottom: 7px;
+}
+#forecast .rate {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #c5cfdb;
+  font-size: 11px;
+}
+.rate i {
+  flex: 1;
+  height: 5px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #ee344335, #f44440, #ff962f);
+}
+#controls .care {
+  color: #c7d6e6;
+}
+#controls summary,
+#detail summary {
+  font-weight: 500;
+  font-size: 13px;
+  color: #ccd6e3;
+  cursor: pointer;
+}
+#controls #options summary {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #ffb08d;
+}
+#advanced summary + label,
+.pick {
+  margin-top: 13px;
+}
+#controls .ruler + .row {
+  margin-top: 12px;
+}
+#advanced {
+  border-top: 1px solid var(--line);
+}
+#cut-info {
+  position: absolute;
+  top: 7%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  font: 12px var(--mono);
+  color: #c6e9f5;
+  pointer-events: none;
+  text-shadow: 0 1px 5px #051120;
+}
+#cut-status {
+  color: var(--ice);
+}
+#cut-info span:empty {
+  display: none;
+}
+#cut-odds {
+  color: #ffb899;
+  font:
+    12px/1.4 Geist,
+    sans-serif;
+  text-align: center;
+}
+@media (max-width: 760px) {
+  #cut-odds {
+    font-size: 11px;
+  }
+}
+@media (max-height: 540px) {
+  #cut-odds {
+    display: none;
+  }
+}
+#cut-info:has(~ #study:not([hidden])) {
+  top: 14%;
+}
+body.cut #stage {
+  background: radial-gradient(ellipse at 50% 40%, #0f2134, #060b14 65%);
+}
+body.cut #stage #dots {
+  opacity: 0.74;
+}
+body.cut .toggle:has(#glass-earth) {
+  display: none;
+}
+#detail .profile {
+  width: 100%;
+  margin: 12px 0 0;
+  font: 11px var(--mono);
+  fill: var(--sub);
+}
+#detail h3 {
+  font-size: 15px;
+  margin-top: 15px;
+}
+#detail details {
+  margin-top: 20px;
+}
+#detail #event-cut {
+  background: var(--ice);
+}
+#research-notes {
+  width: min(1120px, 95vw);
+  max-height: 92dvh;
+  padding: 0;
+  background: #090f18;
+}
+#findings {
+  height: 90dvh;
+  overscroll-behavior: contain;
+}
+#close-findings {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  right: 16px;
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  background: #1a2535;
+}
+#now .now-head h2 {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+#now #odds-note {
+  color: #c2cddd;
+}
+#now.empty.archived #now-body > #now-odds:not([hidden]) {
+  display: flex;
+}
+#now.empty.archived #odds-list {
+  min-height: 0;
+}
+#now.empty.archived #odds-note {
+  color: #ffb799;
+}
+#now.empty.archived #now-body {
+  overflow: auto;
+}
+#now.archived #odds-care {
+  position: static;
+  width: 100%;
+}
+#now-latest .beacon {
+  flex: none;
+}
+@media (min-width: 761px) and (max-height: 935px) {
+  #controls .group {
+    padding-block: 12px;
+  }
+  #controls .toggle + .toggle {
+    margin-top: 10px;
+  }
+  #controls .section-head {
+    margin-bottom: 9px;
+  }
+}
+@media (min-width: 761px) and (max-height: 810px) {
+  #controls {
+    max-height: calc(100dvh - var(--header) - var(--bar) - var(--foot) - var(--edge) - 120px);
+  }
+}
+@media (max-width: 1080px) {
+  :root {
+    --tool: 238px;
+  }
+  header nav {
+    gap: 12px;
+  }
+  #controls {
+    padding-inline: 14px;
+  }
+  #cut-info {
+    left: 58%;
+    top: 12%;
+    text-align: center;
+  }
+}
+@media (max-width: 900px) {
+  .github span,
+  .github .lucide {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --edge: 14px;
+  }
+  header .brand {
+    font-size: 16px;
+    gap: 6px;
+  }
+  .brand svg {
+    width: 30px;
+  }
+  header nav {
+    gap: 12px;
+    margin: 0;
+  }
+  header nav button span,
+  header nav .github {
+    display: none;
+  }
+  header nav button .lucide {
+    display: block;
+    width: 17px;
+  }
+  #cutaway {
+    font-size: 12px;
+    padding: 7px 10px;
+    gap: 5px;
+  }
+  #cutaway svg {
+    width: 15px;
+  }
+  #controls {
+    max-height: calc(100dvh - var(--header) - 85px);
+  }
+  .toolbox:has(#controls.open),
+  .toolbox:has(#locations:not([hidden])) {
+    z-index: 4;
+  }
+  #cut-info {
+    top: auto;
+    bottom: calc(var(--foot) + var(--bar) + 56px);
+    left: 45%;
+    font-size: 10px;
+    width: 70%;
+  }
+}
+@media (max-width: 365px) {
+  header .brand {
+    font-size: 14px;
+    gap: 4px;
+  }
+  header .brand svg {
+    width: 22px;
+  }
+  #cutaway {
+    padding: 6px;
+  }
+  header nav {
+    gap: 8px;
+  }
+  :root {
+    --edge: 10px;
+  }
+}
+@media (max-height: 540px) {
+  #cut-info {
+    top: auto;
+    bottom: calc(var(--foot) + var(--bar) + 7px);
+    left: 52%;
+  }
+}
+#jump-filters {
+  color: var(--sub);
+  font-size: 12px;
+  gap: 5px;
+}
+#jump-filters svg {
+  width: 14px;
+  height: 14px;
+}
+#jump-filters:hover,
+#explain:hover {
+  color: white;
+}
+#now .now-head,
+#replay {
+  white-space: nowrap;
+}
+#now .now-head h2 {
+  font-size: 11px;
+}
+#region span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#region svg {
+  flex: none;
+}
+#odds-stamp {
+  display: none;
+}
+#controls {
+  scroll-padding: 10px;
+}
+#controls #structure p {
+  line-height: 1.4;
+}
+#controls #density-controls label {
+  margin-top: 9px;
+}
+#controls #example {
+  margin-top: 10px;
+}
+@media (max-width: 760px) {
+  #jump-filters {
+    margin-left: auto;
+    margin-right: 16px;
+  }
+  body.mapped #odds-stamp {
+    display: block;
+    position: absolute;
+    top: 64px;
+    right: var(--edge);
+    text-align: right;
+    max-width: 47%;
+    font: 11px/1.5 Geist;
+    color: #ffb598;
+    background: #080e17dc;
+    border-radius: 5px;
+    padding: 2px 5px;
+    text-shadow: 0 1px 4px #000;
+    pointer-events: none;
+  }
+  body:has(.side .open, #controls.open, #study:not([hidden])) #odds-stamp {
+    display: none;
+  }
+}
+@media (max-height: 650px) and (min-width: 561px) {
+  body.mapped #odds-stamp {
+    top: auto;
+    bottom: calc(var(--bar) + var(--foot) + 5px);
+  }
+}
+/* Keep the next place and its odds legible when only one row fits. */
+@media (max-height: 374px) and (min-width: 561px) {
+  #odds-list button {
+    padding-block: 4px;
+    row-gap: 3px;
+  }
+  #odds-list {
+    margin-top: 2px;
+  }
+}
+@media (max-height: 540px) and (min-width: 761px) {
+  #controls {
+    max-height: calc(100dvh - var(--header) - var(--bar) - var(--foot) - var(--edge) - 62px);
+  }
+}
+@media (max-height: 800px) and (min-width: 761px) {
+  #controls .group {
+    padding-block: 10px;
+  }
+  #controls .toggle + .toggle {
+    margin-top: 8px;
+  }
+  #controls .section-head {
+    margin-bottom: 7px;
+  }
+  #controls #structure #example {
+    padding-block: 6px;
+  }
+  #controls #structure p {
+    margin-top: 4px;
+  }
+}

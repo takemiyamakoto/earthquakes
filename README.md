@@ -30,46 +30,43 @@ questions. Nobody can name the time, place and size of the next earthquake. The 
 [forecast](docs/outlook.md) gives odds, and is no substitute for official warnings
 or hazard assessments.
 
-![Fitted sheets and the independent Slab2 surface beneath Tonga](docs/tonga.png)
+![The combined density learned beneath Tonga, with earthquakes at their reported depths](docs/tonga.png)
 
 ## Look around
 
-You need Node 24 to run the site yourself. It works from the files in this
-repository. Only the Live card, the high odds notice and the Forecast page use the
-network, to ask USGS for recent earthquakes. Everything else works offline.
+Use Node 24 to run the site locally. History and the learned geometry work
+offline. The Live card, weekly notice and forecast ask USGS for recent events.
+If USGS is unreachable at startup, a dated archive shows the last bundled
+forecast.
 
 ```sh
 npm ci --ignore-scripts
 npm run dev
 ```
 
-- **Explorer.** Spin the globe, filter by time, depth and magnitude, and play the
-  sequence. Green marks show what USGS recorded in the past week, checked every minute.
-  Beams stand on those of M4.5 and above, and those from the past day pulse. A green ring
-  crosses the globe at the true speed of surface waves, which need about 88 minutes to
-  reach the far side. Red circles mark where the forecast stands well above its quiet
-  level. The **Live** card says how far, and what was recorded there. **Fly to each**
-  visits them, and **Replay the week** plays seven days in 30 seconds. Shading shows
-  where it is night now. Turn on **See-through Earth** to see deep earthquakes, or
-  choose a **Map fill** to see how well each region is recorded. **High odds this week**
-  names places with at least an 80% chance of an M5+ in the next 7 days. These are odds,
-  not warnings: [how such odds fared](docs/outlook.md#the-notice-on-the-main-page).
-- **Forecast.** See where earthquakes of M5, M6 or M7 and above are most likely in
-  the next day, week or month, from live USGS data. Flickers are random draws from the
-  forecast, so they gather where chances are higher. Compare last week's forecast with
-  what happened. Choose **First-week design** to try an
-  [experimental forecast](docs/soon.md#on-the-website) that also learns from earthquakes
-  down to M4.0.
-- **Regions.** Rotate Tonga, Japan, Indonesia, Kamchatka, Mariana or the Andes.
-  Color the sheets by curvature, dip or uncertainty, cut the volume open, and
-  compare with USGS Slab2. **Copy link** saves the exact view.
-- **Antarctica.** Compare events with bedrock, mantle temperature and the
-  stations that recorded them.
-- **Findings.** Read the results with charts, tables and plain explanations of
-  the math.
+One globe shows all three layers. The dates differ because the layers answer
+different questions.
 
-Links such as `#live`, `#lab/japan?color=dip`, `#findings/kamchatka`, `#antarctica`,
-`#tonga` and `#results` open a view directly.
+- **History.** Filter 2015–2025 by month, depth and magnitude. Select a dot to
+  compare its reported depth with the full fitted depth profile at its location.
+  Green marks show recent USGS epicenters. **Replay week** shows them in order.
+- **Learned geometry.** Choose **Explore Tonga in 3D**, or center the globe
+  anywhere and open **3D cutaway**. Drag or use the arrow keys to turn and
+  tilt the volume. The cutaway extends 950 km from the center and 700 km down.
+  Change the density level to see where concentrations merge or separate.
+  The [learned volume](docs/methods.md#learned-volume-on-the-globe) stays fixed
+  as you filter the catalog. **Comparison layers** can add independent Slab2
+  contours and the first study's curves.
+- **Forecast odds.** Red and orange shade the cells containing 90% of expected
+  events in the next day, week or month from issue time. Circles summarize
+  odds within 300 km. The live M5+ forecast also gives odds around the cutaway
+  center. Events can occur elsewhere. The [weekly notice](docs/outlook.md#the-notice-on-the-main-page)
+  and [experimental first-week design](docs/soon.md#on-the-website) have
+  separate checks.
+
+**Findings** and **Data** open over the globe. Links such as `#live`,
+`#lab/japan`, `#findings/kamchatka`, `#antarctica`, `#tonga` and `#results`
+open the relevant controls, location or study directly.
 
 ## How it works
 

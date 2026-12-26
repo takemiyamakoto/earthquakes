@@ -1,3 +1,7 @@
+import { profile } from './density.ts'
+import { slabDepths, slabName } from './slab-query.ts'
+import type { SlabMesh } from './slabs.ts'
+import type { Fit } from './subsurface.ts'
 import {
   band,
   colors,
@@ -32,9 +36,9 @@ export function showInfo(model: Model, local: Feature[], data: boolean, csv: str
     <h2>Open data</h2><h1 id="title">Data &amp; credits</h1>
     <h3>Earthquake catalog</h3>
     <p>${link('https://doi.org/10.5066/F7MS3QZH', 'USGS ANSS ComCat')} · ${count(model.train + model.test)} earthquakes of magnitude 4.8 or greater from January 2015 through December 2025 UTC. This snapshot may differ from later revisions.</p>
-    <p>The Live card asks USGS for the past week of earthquakes, M2.5 and larger, once a minute while the page is visible. The Forecast page asks again for M5 and larger every five minutes. Its first-week design also asks for M4 and larger. These are first reports, so sizes and places can change. The map filters don't apply to them. We drop their depth on arrival, because our <a href="#findings/deep">2027 test</a> scores depths that nobody here may see early.</p>
-    <p>Each dot marks an epicenter. Larger dots mean higher magnitude. Color shows reported depth. About 45% have a depth of exactly 10 km, a value sometimes assigned when depth is uncertain. See ${terms}.</p>
-    <div class="downloads"><a download="catalog.csv" href="${csv}">Catalog CSV ↓</a><a download href="./data/model.json">Depth model ↓</a><a download href="./data/early.json">Early surfaces ↓</a><a download href="./data/occurrence.json">First study ↓</a></div>
+    <p>The Live card asks USGS for the past week of earthquakes, M2.5 and larger, once a minute while the page is visible. The forecast asks again for M5 and larger every five minutes. Its first-week design also asks for M4 and larger. These are first reports, so sizes and places can change. The map filters don't apply to them. We drop their depth on arrival, because our <a href="#findings/deep">2027 test</a> scores depths that nobody here may see early.</p>
+    <p>Historical dots use reported depths when the learned geometry or see-through Earth is on. Recent events stay at the surface. Larger dots mean higher magnitude. Color shows reported depth. About 45% have a depth of exactly 10 km, a value sometimes assigned when depth is uncertain. See ${terms}.</p>
+    <div class="downloads"><a download="catalog.csv" href="${csv}">Catalog CSV ↓</a><a download href="./data/structures.json">Learned geometry ↓</a><a download href="./data/model.json">First depth model ↓</a><a download href="./data/early.json">Early surfaces ↓</a><a download href="./data/occurrence.json">First study ↓</a></div>
     <p>All other results are listed under <a href="#findings/data">Findings → Downloads</a>.</p>
     <h3>Independent evidence</h3>
     <p>None of these shaped the fits. They are drawn as reference layers or used to check the results.</p>
@@ -53,10 +57,16 @@ export function showInfo(model: Model, local: Feature[], data: boolean, csv: str
     <h3>Reproduce the analysis</h3><p>Find the acquisition scripts, Rust fitter, tests and methodology in the ${link('https://github.com/takemiyamakoto/earthquakes', 'public repository')}. Code is licensed under Apache 2.0.</p>
   `
     : `
-    <h2>makoto-learn</h2><h1 id="title">Fitting surfaces to earthquake depths</h1>
+    <h2>makoto-learn</h2><h1 id="title">How the 3D geometry is learned</h1>
+    <p>We fitted the 3D distribution of 53,096 earthquake locations and depths from 1990–2023. We excluded 44,814 events at depths often assigned by convention. Neither plate boundaries nor Slab2 enters the fit.</p>
+    <p>Nearby earthquakes can belong to several groups. The model alternates between estimating memberships and learning each group’s shape. Within each group, makoto-learn fits how height varies in two directions along that group’s own axes. The group also has a fitted thickness, width and weight.</p>
+    <p>The blue glow samples the combined density of all 355 fitted components. In the cutaway, we add them in 3D and trace a surface at the chosen density. Broader levels can join separate concentrations. Higher levels can split them. The broad background is omitted. The 10 km sampling grid can miss thin features.</p>
+    <p>Each level is in fitted events per million cubic kilometres over the training period. The geometry stays fixed as you filter the 2015–2025 catalog. <strong>These concentrations do not identify a unique fault or establish what caused an event.</strong> Forecast odds use a separate model of location and recent activity.</p>
+    <button class="action" id="tonga">Explore the Tonga cutaway →</button>
+    <h3>First study · comparison layers</h3>
     <p>Could earthquakes trace the shape of structures underground? We used only epicenters and reported depths to fit curved sheets. A sheet describes a pattern in those observations. Many different structures could produce the same pattern.</p>
     <p><strong>This is our first model.</strong> A <a href="#findings/crossings">later study</a> found that most of its crossings lie near default depths, and that crossings seldom repeat.</p>
-    <button class="action" id="tonga">Explore the Tonga section →</button>
+
     <h3>From broad regions to local groups</h3>
     <p>We grouped ${count(model.train)} epicenters from 2015–23 by proximity on a sphere. Each group can split again at the next scale. In every group, ${link('https://github.com/soramitsu/makoto/tree/master/crates/makoto-learn', 'makoto-learn')} fits a quadratic curve in two directions, east and north. We also try two sheets, alternating between assigning each training event to its closer sheet in depth and refitting both sheets.</p>
     <p>We keep a pair when the error falls by over 45% and over 5 km, with enough observations spread across both sheets. ${local.filter((f) => f.surface.sheets.length === 2).length} of ${local.length} local groups meet these criteria. ${local.filter((f) => crossings(f).length).length} contain a crossing.</p>
@@ -71,15 +81,36 @@ export function showInfo(model: Model, local: Feature[], data: boolean, csv: str
   el.scrollTop = 0
 }
 
-export function showEvent(e: Quake, level: number) {
+/** The profile is conditional on location alone. The catalog depth is
+ * drawn last, so it cannot select a branch or move a peak. */
+function column(e: Quake, fit: Fit) {
+  const values = profile(fit.patches,fit.fit.events,e.lat,e.lon)
+  const peak = Math.max(...values)
+  const line = values.map((d,z) => (z ? 'L' : 'M') + (5+z*.4).toFixed(1)+' '+(67-60*d/(peak || 1)).toFixed(2)).join('')
+  const at = 5 + e.depth*.4
+  return `<h3>Learned density by depth</h3>
+    <svg viewBox="0 0 290 92" class="profile" role="img" aria-label="Relative fitted density from 0 to 700 km. Reported depth ${e.depth} km.">
+      <path d="${line} V67H5Z" fill="#50d7ff29"/><path d="${line}" fill="none" stroke="#57d8fa" stroke-width="1.6"/>
+      <path d="M5 68H285" stroke="#8294a6"/>
+      <path d="M${at} 3V68" stroke="${colors[band(e.depth)]}" stroke-width="2"/>
+      <text x="5" y="85">0</text><text x="145" y="85" text-anchor="middle">350</text><text x="285" y="85" text-anchor="end">700 km</text>
+    </svg>
+    <p>${peak < .1 ? 'Very little fitted density here.' : 'Highest density at ' + values.indexOf(peak) + ' km · ' + plainCount(peak) + ' fitted events per million km³.'} The vertical line marks the reported depth.${e.depth === 10 ? ' The catalog sometimes uses 10 km as a default.' : ''} A match cannot establish a cause.</p>`
+}
+const plainCount = (value: number) => value >= 10 ? count(Math.round(value)) : fixed(value)
+export function showEvent(e: Quake, level: number, fit?: Fit, slabs?: SlabMesh) {
   const f = e.branch[level]
   const xy = frame(f).project(e.point)
   const estimate = clamp(depth(f.surface.pooled, ...xy), 0, 700)
   $('detail').innerHTML = `<h2>Earthquake · ${e.time.slice(0, 10)}</h2>
     <h1>M${fixed(e.mag)} <span>· ${e.depth} km</span></h1>
     <p id="place"></p><p class="mono">${formatCoordinate(e.lat, e.lon)}<br>${e.time.slice(11, 19)} UTC</p>
+    ${fit ? column(e,fit) : ''}
+    ${slabs ? '<p>Slab2 comparison · ' + (slabDepths(slabs,e.lat,e.lon).map(s => slabName(s.slab) + ' ' + fixed(s.depth) + ' km').join(', ') || 'No coverage here') + '</p>' : ''}
+    <button class="action" id="event-cut">3D cutaway here</button>
+    <details><summary>First study · depth estimates</summary>
     <dl><dt>Plane depth</dt><dd>${fixed(predict(f, ...xy))} km</dd><dt>Pooled curve depth</dt><dd>${fixed(estimate)} km</dd><dt>Observed − curve</dt><dd>${fixed(e.depth - estimate)} km</dd></dl>
-    <button class="action" id="event-section">${levelNames[level]} depth section →</button>
+    <button class="action" id="event-section">${levelNames[level]} depth section →</button></details>
     <p>${link('https://earthquake.usgs.gov/earthquakes/eventpage/' + encodeURIComponent(e.id), 'View USGS event')}</p>`
   $('place').textContent = e.place
 }
@@ -163,7 +194,7 @@ export function showSection(f: Feature, level: number, filtered: Quake[], contri
       ? 'The model selected a single sheet.'
       : 'No crossing met the overlap, depth and angle criteria.'
   $('detail').innerHTML = `<h2>${levelNames[level]} feature ${String(f.id).padStart(2, '0')}</h2>
-    <h1>Depth section<button id="show3d">3D view ↗</button></h1><p class="mono">Group center · ${coordinates(f)}</p>
+    <h1>Depth section<button id="show3d">3D cutaway</button></h1><p class="mono">Group center · ${coordinates(f)}</p>
     <div id="scales" class="segmented">${levelNames.map((label, i) => '<button aria-pressed="' + (i === level) + '">' + label + '</button>').join('')}</div>
     <div class="key">Depth (km)<span>Sheet 1</span>${sheets[1] ? '<span>Sheet 2</span>' : ''}${nearest ? '<span class="cut">Crossing</span>' : ''}</div>
     <svg id="plot" role="img" aria-label="Slice through the fitted sheets with ${rows.length} projected observations" viewBox="0 0 330 179">

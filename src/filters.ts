@@ -216,5 +216,11 @@ export function filters(events: Quake[], update: (list: Quake[]) => void) {
   }
   new ResizeObserver(draw).observe(canvas)
   apply()
-  return pause
+  return {
+    pause,
+    scope(list: Quake[]) {
+      events = list
+      apply()
+    },
+  }
 }

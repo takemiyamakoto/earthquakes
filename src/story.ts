@@ -200,7 +200,7 @@ export function story(all: Everything) {
         <li>From 2015 through 2020, that cell had only ${kam.top_cells[0].before} events, so the baseline called it quiet. Since 1990 it has had ${kam.top_cells[0].since_1990}. The geometry was making up for a short memory.</li>
         <li>Moving a sequence of the same size to each of ${kam.same_sequence_elsewhere.groups} groups gave a positive total in ${kam.same_sequence_elsewhere.positive}. The geometry helps in some places and hurts in most.</li>
       </ul>
-      <p><a class="action" href="#lab/kamchatka">Play the sequence →</a><a class="action" href="#kamchatka">See the first study's map →</a></p>`)],
+      <p><a class="action" href="#lab/kamchatka">Explore Kamchatka in 3D →</a><a class="action" href="#kamchatka">See the first study's map →</a></p>`)],
 
     ['when', 'When', section('when', 'Sheet geometry does not improve timing', `
       <p>Most earthquakes at this scale follow others. The standard ${paper('epidemic-type aftershock model', '10.1023/A:1003403601725')} (ETAS) captures that. We asked whether curvature and crossings change the steady background rate or the number of aftershocks.</p>
@@ -218,7 +218,7 @@ export function story(all: Everything) {
       <p>ETAS itself gains ${plain(sequences.retrospective['etas over poisson'].gain, 1)} nats per event over a steady rate, because aftershocks cluster. Adding geometry to aftershock numbers lowered the score for 2000–2013 and made no clear difference after that. Nothing here says when an earthquake will happen.</p>`)],
 
     ['outlook', 'Live forecast', section('outlook', 'Folds in eleven dimensions sharpen the odds a little', `
-      <p>The <a href="#live">Forecast</a> page starts from the aftershock model above and issues odds ahead of time. We asked whether a richer description of each place and moment improves them. Eleven numbers cover recent activity, long-run rates, typical depth and clustering, so every place and moment is a point in eleven dimensions. makoto-learn searched that space for folds: lines past which the standard model runs too high or too low.</p>
+      <p>The <a href="#live">forecast</a> starts from the aftershock model above and issues odds ahead of time. We asked whether a richer description of each place and moment improves them. Eleven numbers cover recent activity, long-run rates, typical depth and clustering, so every place and moment is a point in eleven dimensions. makoto-learn searched that space for folds: lines past which the standard model runs too high or too low.</p>
       ${intervals({
         title: 'What each part adds to the forecast, 2000–2026',
         note: 'Nats per event with 95% block resampling ranges, magnitude 5 and above. Each two-year window is scored with a model fitted to earlier years.',
@@ -310,7 +310,7 @@ export function story(all: Everything) {
         <li><strong>We found no support for bending stress.</strong> If deep events gather where strong mantle meets weak, they should sit on steep temperature gradients. The ${polar.deep_against_shallow.deep} deep events we could compare leaned the other way (${odds(polar.deep_against_shallow.gradient_p)}). This catalog stops at 100 km, so it cannot test the ${paper('deeper upper-mantle earthquakes', '10.1126/science.aea9895')} reported in 2026.</li>
         <li><strong>A resolved depth does not mean a tectonic earthquake.</strong> At Whillans Ice Stream, ${whillans.independent} separate events placed below the surface follow the daily and twice-daily tides (${odds(Math.max(whillans.solar_day, whillans.m2_tide))}). Ice slip there is ${paper('known to follow the tides', '10.1038/nature06990')}. The catalog does not label event types.</li>
       </ul>
-      <p><a class="action" href="#antarctica">Open the Antarctic map →</a></p>`)],
+      <p><a class="action" href="#antarctica">Go to Antarctica →</a></p>`)],
 
     ['blind', 'Blind spots', section('blind', 'What the catalogs cannot show', `
       <p>Many reported depths are placeholders. When arrival times cannot fix a depth, catalogs assign one, often 33 km in older records and 10 km today. Such values draw flat layers that no earthquake made.</p>
@@ -332,7 +332,7 @@ export function story(all: Everything) {
         <li>Where a depth was resolved, its median reported error is ${plain(observation.summary.median_depth_error_km, 1)} km.</li>
         <li>We could estimate the smallest reliably recorded magnitude in ${observation.summary.cells_with_completeness} regions. In ${observation.summary.completeness_above_4_8} it exceeds our 4.8 cutoff, so quiet there may only mean unrecorded.</li>
       </ul>
-      <p>To see this on the globe, open the <a href="#">Explorer</a> and choose a <b>Map fill</b>.</p>`)],
+      <p>To see this on the globe, open <a href="#">Comparison layers</a> and choose a <b>Map fill</b>.</p>`)],
 
     ['confirm', 'The 2026 test', section('confirm', `2026 ${passed === tested.length ? 'confirmed every claim' : passed ? 'confirmed ' + words[passed] + ' of ' + words[tested.length] + ' claims' : 'confirmed none of our claims'}`, `
       <p>Any model can look good on data that shaped it. On ${months(confirmation.protocol.frozen_at)} we wrote down five claims, how to test each one and what we expected, and recorded a digest of the code. Only then did we download ${count(confirmation.events)} earthquakes from 2026 and run the test, once.</p>
@@ -362,7 +362,7 @@ export function story(all: Everything) {
       <p>A nat measures how much more probability one model gave to what happened. A gain of 0.1 nats per event means about ${percent(Math.exp(0.1) - 1)} more, on average. Zero is a tie. When a 95% range includes zero, the data do not settle it.</p>
       <h3>Fair scoring</h3>
       <p>Every model is fitted before the events it is scored on. No score picks a sheet by looking at the depth it is trying to predict. We had already looked at events from 2015 to 2025 while building the models, so only 2026 counts as confirmation.</p>
-      <p><a class="action" href="#model">The first model →</a><a class="action" href="#results">The first study →</a></p>
+      <p><a class="action" href="#model">How the geometry is learned →</a><a class="action" href="#results">The first study →</a></p>
       <p>The <a href="https://github.com/takemiyamakoto/earthquakes/blob/master/docs/methods.md">methods page</a> gives every equation and setting.</p>`)],
 
     ['data', 'Downloads', section('data', 'Downloads', `
