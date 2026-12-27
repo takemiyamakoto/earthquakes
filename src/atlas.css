@@ -169,6 +169,12 @@ header nav:after {
 .trackpad-help {
   display: block;
 }
+#tune-trackpad {
+  color: var(--ice);
+  font-weight: 550;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .touch-help,
 .trackpad-help {
   margin-top: 10px;

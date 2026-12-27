@@ -8,7 +8,7 @@ type Heading = { heading: number; start: Segment }
 /** A short stroke can curve without turning its tangent very far. For
  * a shallow arc of chord length d, twice its signed area is approximately
  * d² × sweep / 6, with the sweep in radians. */
-function smallArc(path: Heading[], end: Segment, rounded: boolean, bend: number) {
+function smallArc(path: Heading[], end: Segment, unit: number, bend: number) {
   let x = 0, y = 0, area = 0
   for (let i = 0; i <= path.length; i++) {
     const step = i === path.length ? end : path[i].start
@@ -17,14 +17,14 @@ function smallArc(path: Heading[], end: Segment, rounded: boolean, bend: number)
     y += step.y
   }
   const d = Math.hypot(x, y)
-  if (d < (rounded ? 10 : 0.1) || d > 64) return 0
+  if (d < (unit ? 10 * unit : 0.1) || d > 64 * (unit || 1)) return 0
   const sweep = 6 * area / (d * d * rad)
   const degrees = Math.abs(sweep)
-  if (degrees < (rounded ? 16 : 0.7) || degrees > 42 || bend / sweep < 0.35) return 0
+  if (degrees < (unit ? 16 : 0.7) || degrees > 42 || bend / sweep < 0.35) return 0
 
   // A 1° pivot can travel a fraction of a pixel. Require repeated bends
   // in the same direction so a wobble doesn't take over a straight slide.
-  let tolerance = rounded ? 0.8 : 0.003 * d
+  let tolerance = unit ? 0.8 * unit : 0.003 * d
   if (degrees < 8) {
     // Compare over a quarter of the stroke to smooth dense samples.
     const gap = Math.max(1, Math.floor(path.length / 4))
@@ -54,8 +54,8 @@ function smallArc(path: Heading[], end: Segment, rounded: boolean, bend: number)
     peak = Math.max(peak, Math.abs(offset))
   }
   // With rounded positions, the chord and a sample can each be half
-  // a pixel off on each axis. Preserve the slide inside that band.
-  if (rounded && (peak <= Math.abs(x) + Math.abs(y) || Math.abs(area) < d)) return 0
+  // a step off on each axis. Preserve the slide inside that band.
+  if (unit && (peak <= (Math.abs(x) + Math.abs(y)) * unit || Math.abs(area) < d * unit)) return 0
   return sweep
 }
 
@@ -77,13 +77,27 @@ function sustainedTurn(path: Heading[], sweep: number) {
   return consistent >= 3 && net * Math.sign(sweep) >= Math.max(20, 0.75 * travel)
 }
 
+/** Some drivers quantize in device pixels before Chrome scales the
+ * deltas. Estimate the common increment on both axes. Treat finer
+ * input as continuous. Allow for rounding to single precision. */
+function scrollStep(step: number | undefined, delta: number) {
+  if (!delta || step === 0) return step
+  let a = step ?? 0, b = Math.abs(delta)
+  while (b > 1e-5) {
+    const remainder = Math.abs(a - Math.round(a / b) * b)
+    a = b
+    b = remainder
+  }
+  return a >= 0.125 - 1e-5 ? a : 0
+}
+
 /** With one finger resting and the other tracing an arc, the midpoint
  * travels half as far but turns through the same angle. Chrome can pass
  * us this path as scroll deltas. Reversing both axes (natural scrolling)
  * leaves the signed change in direction unchanged. */
 function circularSlide() {
   const path: Heading[] = []
-  let rounded = true
+  let quantum: number | undefined
   let previous: Segment | undefined, current: Segment | undefined
   let level: number | undefined
   let pending = 0
@@ -91,15 +105,24 @@ function circularSlide() {
     // Keep the last tangent and any inertia from becoming a tilt.
     const idle = level === undefined ? undefined : null
     if (momentum) return idle
-    rounded &&= Number.isInteger(dx) && Number.isInteger(dy)
-    current ??= { x: 0, y: 0, tilt, slide }
-    current.x += dx
-    current.y += dy
+    quantum = scrollStep(scrollStep(quantum, dx), dy)
+    // The first few deltas may be multiples of a smaller step.
+    const unit = quantum === undefined || quantum > 4 ? 1 : quantum
+    const rounded = unit > 0
     // Start at 1/128 px on precise trackpads. Double the spacing every
     // six headings until we recognize a turn, so slow, wide circles
     // still fit in the same window.
     const scale = level === undefined ? Math.floor(path.length / 6) : 0
-    const spacing = rounded ? 2 : Math.min(2, 2 ** scale / 128)
+    const spacing = rounded ? 2 * unit : Math.min(2, 2 ** scale / 128)
+    // The second packet can reveal that the first was already long
+    // enough to give a heading. Keep it separate before adding more.
+    if (!previous && current && Math.hypot(current.x, current.y) >= spacing) {
+      previous = current
+      current = undefined
+    }
+    current ??= { x: 0, y: 0, tilt, slide }
+    current.x += dx
+    current.y += dy
     if (Math.hypot(current.x, current.y) < spacing) return idle
     const a = previous, b = current
     previous = b
@@ -125,28 +148,51 @@ function circularSlide() {
     if (!n) return idle
     const span = Math.min(n, 3)
     const turn = (path[n].heading - path[n - span].heading) / span
+    let catchUp = rounded ? 9 : 4
     if (level === undefined) {
-      if (n < 3) return
+      // A short stroke can arrive in just four packets. With only
+      // three headings, require both bends to have the same sign.
+      if (n < 2 || (n === 2 && (!rounded || bend * (last - path[0].heading) <= 0))) return
       const sweep = path[n].heading - path[0].heading
-      const short = smallArc(path, b, rounded, sweep)
-      if (!short && !sustainedTurn(path, sweep)) return
+      // If the direction changed almost entirely in the last two
+      // samples, wait for a curve after the corner.
+      const recentBend = path[n].heading - path[n - 2].heading
+      if (rounded && n >= 4 && Math.abs(sweep) >= 25 && Math.abs(recentBend) >= Math.abs(sweep) * 0.85) {
+        const start = path[0].start
+        a.tilt = start.tilt
+        a.slide = start.slide
+        path.splice(0, n)
+        return
+      }
+      let short = smallArc(path, b, unit, sweep)
+      if (!short && !sustainedTurn(path, sweep)) {
+        // Recheck the most recent part of a stroke if the driver initially
+        // constrained motion to one axis, or the user started with a slide.
+        if (n < 7 || !rounded) return
+        const recent = path.slice(-Math.max(6, Math.ceil(path.length / 2)))
+        short = smallArc(recent, b, unit, path[n].heading - recent[0].heading)
+        if (!short) return
+      }
       // Subtract any turn already applied as a horizontal slide.
       level = path[0].start.tilt
-      pending = (short ? short - turn : sweep) - (slide - path[0].start.slide)
+      const applied = slide - path[0].start.slide
+      pending = (short ? short - turn : sweep) - applied
+      // Undo an opposing slide first, even if the stroke ends here.
+      if ((short || sweep) * applied < 0) catchUp += Math.abs(applied)
     }
     // Ease in the turn that accumulated while the stroke was ambiguous.
-    const catchUp = rounded ? 9 : 4
-    const extra = clamp(pending, -catchUp, catchUp)
-    pending -= extra
-    return { turn: clamp(turn + extra, -18, 18), tilt: clamp(level - tilt, -5, 5) }
+    const yaw = clamp(turn + clamp(pending, -catchUp, catchUp), -18, 18)
+    pending -= yaw - turn
+    return { turn: yaw, tilt: clamp(level - tilt, -5, 5) }
   }
 }
 
 /** A trackpad slide and a mouse wheel both arrive as wheel events. Keep
  * the first action through momentum, including when a zoom reaches 3D. */
-export function wheelGesture(circles = true) {
+export function wheelGesture(circles = true, calibratedTurn?: number) {
   let last = -Infinity, turning = false, coasting = false
   let arc: ReturnType<typeof circularSlide> | undefined
+  let horizontalGain: number | undefined
   let x = 0, y = 0, slide = 0
   return (event: Scroll, close: boolean, height: number, pitch = 0) => {
     const { deltaMode, deltaX, deltaY, ctrlKey, timeStamp, momentum = false } = event
@@ -167,11 +213,13 @@ export function wheelGesture(circles = true) {
       turning = close && !notch
       arc = circles && turning ? circularSlide() : undefined
       x = y = slide = 0
+      horizontalGain = undefined
     }
     last = timeStamp
     coasting = momentum
     if (!turning) return { zoom: Math.exp(-clamp(pixels, -120, 120) * 0.0025) }
 
+    if (calibratedTurn && momentum && horizontalGain !== 0) return
     const rotation = arc?.(deltaX, deltaY, pitch, slide, momentum)
     if (rotation === null) return
     if (rotation) return rotation
@@ -180,8 +228,15 @@ export function wheelGesture(circles = true) {
     // Accumulate subpixel input so a slow, deliberate slide still works.
     if (Math.abs(deltaX) > Math.abs(deltaY) * 0.1) x += clamp(deltaX, -90, 90)
     if (Math.abs(deltaY) > Math.abs(deltaX) * 0.1) y += clamp(deltaY, -90, 90)
-    const turn = Math.abs(x) >= 2 ? -x * 0.18 : 0
-    const tilt = Math.abs(y) >= 2 ? y * 0.12 : 0
+    // A calibrated upper-finger sweep may arrive as horizontal scrolling.
+    // Use its signed travel until the browser reports a recognizable curve.
+    // Keep slight vertical motion in that sweep from tilting the view.
+    if (calibratedTurn && horizontalGain === undefined) {
+      if (Math.max(Math.abs(x), Math.abs(y)) < Math.min(2, 1 / Math.abs(calibratedTurn))) return
+      horizontalGain = Math.abs(x) > 1.5 * Math.abs(y) ? calibratedTurn : 0
+    }
+    const turn = horizontalGain ? clamp(x * horizontalGain, -18, 18) : Math.abs(x) >= 2 ? -x * 0.18 : 0
+    const tilt = !horizontalGain && Math.abs(y) >= 2 ? y * 0.12 : 0
     slide += turn
     if (turn) x = 0
     if (tilt) y = 0

@@ -87,19 +87,23 @@ open the relevant controls, location or study directly.
 
 ### Trackpad twist in Chrome
 
-Zoom in or choose **Tonga in 3D**. With the pointer over the globe, rest
-one finger on the trackpad and sweep the other around it in a short arc.
-With precise scroll input, an arc as small as 1° in either direction can turn
-the globe. Keep the distance between your fingers steady to avoid zooming.
-Lift both fingers before sliding to tilt. No installation is needed.
+Zoom in or choose **Tonga in 3D**. With the pointer over the globe, slide
+both fingers slightly, then hold one still and curve the other around it
+without lifting. Keep the distance between your fingers steady to avoid
+zooming. Lift both fingers before sliding up or down to tilt.
 
 Chrome doesn't provide the [angle of a trackpad twist](https://developer.mozilla.org/en-US/docs/Web/API/GestureEvent).
-The globe estimates the turn from the curve of the reported scroll movement.
-The smallest turns need precise, fractional movement. If Chrome rounds the
-motion to whole pixels, a tiny arc can look like a straight slide. Try
-a wider arc of 15–25°. Some trackpads send no scroll movement
-during a twist. In that case, circle both fingers together or slide them sideways.
-For an exact 1° step, focus **Turn** under **Subsurface** and press ← or →.
+The globe estimates the turn from the curve of the reported scroll movement,
+allowing for rounded steps and display scaling. Small arcs can look straight.
+If that happens, use **Subsurface → Tune trackpad**. Move the pointer back
+over the globe, place one finger above the other, and hold the lower one
+still. Sweep the upper finger clockwise from 12 to 1 o’clock and lift both.
+This sets the direction and sensitivity for mostly horizontal sweeps. The
+browser saves just that setting locally. **Reset trackpad** clears it.
+
+Some trackpads send no scroll movement during a twist. Try circling both
+fingers together or sliding them sideways. For exact 1° steps, focus **Turn**
+and press ← or →. No installation is needed.
 
 ## How it works
 

@@ -1,5 +1,6 @@
 import { camera, centerOn, closeZoom, coverage, detailAt, overhead, pan, underPointer, zoomOffset, type Angles } from './subsurface.ts'
 import { twoFingers, webkitGesture, wheelGesture } from './globe-gesture.ts'
+import { trackpad } from './trackpad.ts'
 import { rocks, comparison, scale, type LocalSurface } from './rock.ts'
 import type { SlabMesh } from './slabs.ts'
 import { crossings, seamColor, sheetColors, supportXY } from './manifolds.ts'
@@ -179,6 +180,8 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
   const tilt = $<HTMLInputElement>('tilt')
   const turn = $<HTMLInputElement>('turn')
   const touchHint = $('touch-hint')
+  const nativeTwist = 'GestureEvent' in window
+  const pad = nativeTwist ? undefined : trackpad($('trackpad-note'), $<HTMLButtonElement>('tune-trackpad'))
   let day = 0
   // Plate boundaries draw themselves once, as the globe arrives.
   let drawn = 1
@@ -212,6 +215,7 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     const y = view.y = middle + r * (1 - 350 / R) * Math.sin(view.tilt * rad)
     const bearing = Math.atan2(Math.sin(view.turn * rad), Math.cos(view.turn * rad) * Math.cos(view.tilt * rad))
     compass.style.transform = `rotate(${bearing}rad)`
+    if (weight !== 1) pad?.cancel()
     if (weight === 1) {
       tilt.value = String(view.tilt)
       turn.value = String(view.turn)
@@ -656,6 +660,7 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
   }
   /** Taking hold of the globe ends flights and rotation. */
   function hold() {
+    pad?.cancel()
     nativeGesture = undefined
     anchor = undefined
     flight = undefined
@@ -679,8 +684,7 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     aim = clamp(aim * k, 0.75, 14)
     wake()
   }
-  const nativeTwist = 'GestureEvent' in window
-  const scroll = wheelGesture(!nativeTwist)
+  const scroll = pad?.move ?? wheelGesture(false)
   const canOrbit = () => view.zoom >= closeZoom && !!layers.learned
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault()
@@ -723,7 +727,10 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
   }
   for (const type of ['gesturestart', 'gesturechange', 'gestureend'])
     canvas.addEventListener(type, trackpadGesture, { passive: false })
-  window.addEventListener('blur', () => { nativeGesture = undefined })
+  window.addEventListener('blur', () => {
+    nativeGesture = undefined
+    pad?.cancel()
+  })
   document.addEventListener('keydown', (e) => {
     if (e.defaultPrevented) return
     const focused = e.target === canvas

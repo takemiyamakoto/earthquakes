@@ -115,6 +115,55 @@ test('precise pivots down to one degree turn in place even with subpixel travel'
   }
 })
 
+test('the same rounded pivot survives display scaling, fractional pixels and reversed scrolling', () => {
+  for (const scale of [1 / 3, 0.5, 0.8, 1, -1.25, 2, 3]) for (const sign of [1, -1]) {
+    for (const [sweep, radius, samples] of [[25, 60, 18], [90, 12, 18], [20, 120, 4]]) {
+      const move = wheelGesture()
+      let tilt = 53, turn = 0
+      for (const e of arc(sweep * sign, radius, samples, 90)) {
+        const step = move({
+          ...e, deltaX: Math.fround(e.deltaX * scale), deltaY: Math.fround(e.deltaY * scale),
+        }, true, 800, tilt)
+        if (!step) continue
+        tilt += step.tilt
+        turn += step.turn
+      }
+      assert.equal(tilt, 53)
+      assert.ok(sign * turn > sweep * 0.45 && sign * turn < sweep * 1.4, String(turn))
+    }
+  }
+})
+
+test('a short straight slide can flow into a rounded pivot without lifting', () => {
+  const steps = [[0, 5], [0, 5], [0, 6], [0, 5], [0, 5], [0, 5], [0, 6], [0, 5],
+    [0, 5], [0, 5], [-1, 6], [-1, 5], [-1, 5], [-1, 5], [-2, 5], [-1, 5]]
+  for (const sign of [1, -1]) {
+    const move = wheelGesture()
+    let tilt = 50, turn = 0
+    for (const [i, [x, y]] of steps.entries()) {
+      const step = move(wheel(12 * i, x * sign, y), true, 800, tilt)
+      if (!step) continue
+      tilt += step.tilt
+      turn += step.turn
+    }
+    assert.equal(tilt, 50)
+    assert.ok(turn * sign > 14 && turn * sign < 28)
+  }
+})
+
+test('a tuned trackpad can turn on one axis while vertical slides, zoom and momentum stay separate', () => {
+  for (const gain of [-2, 2]) {
+    const move = wheelGesture(true, gain)
+    assert.deepEqual(move(wheel(0, 0.5, 0), true, 800), { turn: gain / 2, tilt: 0 })
+    assert.deepEqual(move(wheel(10, 3, 2), true, 800), { turn: 3 * gain, tilt: 0 })
+    assert.equal(move({ ...wheel(20, 4, 0), momentum: true }, true, 800), undefined)
+    assert.deepEqual(move(wheel(30, 0, 25), true, 800), { turn: 0, tilt: 3 })
+    assert.ok(move({ ...wheel(40, 0, -10), ctrlKey: true }, true, 800).zoom > 1)
+    assert.ok(move(wheel(50, 0, 120), true, 800).zoom < 1)
+    assert.ok(move(wheel(60, 0, -10), false, 800).zoom > 1)
+  }
+})
+
 test('tiny movements without a clear curve keep their ordinary slide behavior', () => {
   for (const events of [
     arc(1, 60, 18),
@@ -144,10 +193,10 @@ test('a few pixels of straight motion or a small tremor retain slide controls', 
 })
 
 test('pixel rounding on a slow diagonal slide never becomes a pivot', () => {
-  for (const slope of [0.18, 0.47, 0.75, -0.35, -0.83]) {
+  for (const scale of [0.5, 0.8, 1, 2, 3]) for (const slope of [0.18, 0.47, 0.75, -0.35, -0.83]) {
     const move = wheelGesture(), plain = wheelGesture(false)
     for (let i = 0; i < 80; i++) {
-      const e = wheel(i * 12, 1, Math.round((i + 1) * slope) - Math.round(i * slope))
+      const e = wheel(i * 12, scale, scale * (Math.round((i + 1) * slope) - Math.round(i * slope)))
       assert.deepEqual(move(e, true, 800), plain(e, true, 800))
     }
   }

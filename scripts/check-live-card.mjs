@@ -399,7 +399,7 @@ const visits = {
     // Simulate the scroll path Chrome can deliver. With one finger at
     // rest, the midpoint follows an arc half the moving finger's radius.
     // Send each stroke together so slow rendering can't split it in two.
-    const arc = async (direction, radius, degrees, precise) => {
+    const arc = async (direction, radius, degrees, precise, scale = 1) => {
       await sleep(300)
       await page.js(`(() => {
         let x = 0, y = ${radius}
@@ -409,7 +409,7 @@ const visits = {
           const u = sample(${-direction * radius} * Math.sin(a))
           const v = sample(${radius} * Math.cos(a))
           document.getElementById('globe').dispatchEvent(new WheelEvent('wheel', {
-            cancelable: true, deltaX: u - x, deltaY: v - y,
+            cancelable: true, deltaX: (u - x) * ${scale}, deltaY: (v - y) * ${scale},
           }))
           x = u
           y = v
@@ -418,17 +418,31 @@ const visits = {
       await page.settle()
       return angles(page)
     }
-    for (const [radius, degrees, precise] of [
+    for (const [radius, degrees, precise, scale] of [
       [16 / 2, 1, true], [24 / 2, 5, true], [24 / 2, 15, true], [60, 25], [24 / 2, 90], [70, 180],
+      [60, 25, false, 0.5], [24 / 2, 90, false, 1.25],
     ]) {
-      const [location, incline, right] = await arc(1, radius, degrees, precise)
+      const [location, incline, right] = await arc(1, radius, degrees, precise, scale)
       const turned = (right - (yaw - 2) + 360) % 360
       page.expect(location === center && incline === pitch && turned > degrees / 3 && turned < degrees * 1.3, 'a clockwise arc must turn in place')
       if (precise) page.expect(Math.abs(turned - degrees) <= 1, 'a fine pivot must follow the reported arc')
-      const [there, slope, left] = await arc(-1, radius, degrees, precise)
+      const [there, slope, left] = await arc(-1, radius, degrees, precise, scale)
       page.expect(there === center && slope === pitch && left === yaw - 2, 'a mirrored arc must return to the original angle')
     }
     await page.shot('trackpad-turn')
+    // A trackpad can send just the horizontal component of a sweep.
+    // Setup must learn its direction without moving the globe.
+    await page.press('#tune-trackpad')
+    await page.js(`[2, 3, 4, 3, 3].forEach(deltaX => document.getElementById('globe')
+      .dispatchEvent(new WheelEvent('wheel', { deltaX, cancelable: true })))`)
+    await page.until(`document.getElementById('tune-trackpad').textContent === 'Reset trackpad'`, 'trackpad setup')
+    page.expect((await angles(page))[2] === yaw - 2, 'setup moved the globe')
+    await wheel(4, 1)
+    const [place, steady, tuned] = await angles(page)
+    page.expect(place === center && steady === pitch && tuned === yaw - 2 + 8, 'a calibrated sweep must turn in place')
+    await page.press('#tune-trackpad')
+    await wheel(4, 0)
+    page.expect((await angles(page))[2] === tuned - 1, 'reset must restore the normal slide')
     // Chrome sends trackpad pinches as Ctrl+wheel.
     await wheel(0, 110, 2)
     page.expect(await page.js(`!document.body.classList.contains('zoomed')`), 'pinching out must return to the overview')
