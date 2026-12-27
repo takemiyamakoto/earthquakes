@@ -31,6 +31,7 @@ import recentUrl from '../data/confirm-2026.csv?url'
 import {
   dot,
   count,
+  formatCoordinate,
   parseCatalog,
   prepare,
   R,
@@ -60,10 +61,9 @@ import {
   type Trial,
 } from './footprint.ts'
 import { live, type LocalChance } from './live.ts'
-import { inside, radius, type Fit, type Surface } from './subsurface.ts'
+import { closeZoom, type Fit, type Surface } from './subsurface.ts'
 import { slabMesh, type SlabData, type SlabMesh } from './slabs.ts'
 import type { Source } from './source.ts'
-import type { View } from './earth.ts'
 import { filters } from './filters.ts'
 import { showInfo, showEvent, showSection } from './sections.ts'
 import { fill, fills, get, stations, type Fill, type Overlay } from './overlays.ts'
@@ -144,13 +144,17 @@ async function main() {
     const pair = t.pairs[question]
     return otherMap ? pair.right : pair.left
   }
-  function trialHash(item?: Feature | Quake) {
+  const nearTonga = (lat: number, lon: number) =>
+    Math.abs(lat - regions[1][1]) < 0.01 && Math.abs(lon - regions[1][2]) < 0.01
+  function trialHash(
+    item?: Feature | Quake,
+    atTonga = globe.view.zoom >= closeZoom && nearTonga(globe.view.lat, globe.view.lon),
+  ) {
     const suffix = item && 'mag' in item ? '/' + encodeURIComponent(item.id) : ''
     const params = new URLSearchParams()
     if (question !== 'history') params.set('compare', question)
     if (otherMap) params.set('map', 'other')
-    if (!item && layers.cut?.lat === regions[1][1] && layers.cut.lon === regions[1][2])
-      params.set('cut', 'tonga')
+    if (!item && atTonga) params.set('cut', 'tonga')
     return '#backtest' + suffix + (params.size ? '?' + params : '')
   }
   let pending = 0
@@ -160,10 +164,7 @@ async function main() {
       const { geometry, history } = comparison(trial, question)
       list = list.filter((e) => geometry.layer.outcomes.get(e) !== history.layer.outcomes.get(e))
     }
-    const c = layers.cut
-    if (!c) return list
-    const center = xyz(c.lat, c.lon)
-    return list.filter((e) => inside(e.point, center))
+    return list
   }
   let filtered = events
   let filling = 0
@@ -174,8 +175,9 @@ async function main() {
   let localChance: LocalChance | undefined
   let fit: Fit | undefined
   let slabs: SlabMesh | undefined
-  let before: View = { ...initial }
-  let previousRegion = regions[0][0]
+  let zoomed = false
+  let tracing: XYZ | undefined
+  const surfaceStatus = $('surface-status')
   let generation = 0
   let builder: Worker | undefined
   let atlas: Fit | undefined
@@ -192,8 +194,7 @@ async function main() {
     })
   function activateFit(next = atlas) {
     if (next === fit && builder) return
-    // Each worker caches a density grid by location. Changing the fit also
-    // invalidates a cut at exactly the same coordinates and density level.
+    // Each worker caches one grid. Never reuse it across different fits.
     builder?.terminate()
     builder = undefined
     layers.cloud = undefined
@@ -208,11 +209,9 @@ async function main() {
         }: MessageEvent<{ cloud: Float32Array } | { id: number; surface: Surface }>) => {
           if (worker !== builder) return
           if ('cloud' in data) layers.cloud = data.cloud
-          else if (data.id === generation && layers.cut) {
-            layers.surface = data.surface
-            $('cut-status').textContent = data.surface.triangles.length
-              ? ''
-              : 'No volume at this level. Try a lower density.'
+          else if (data.id === generation && tracing) {
+            layers.surface = { ...data.surface, center: tracing }
+            tracing = undefined
           } else return
           globe.draw()
         }
@@ -220,7 +219,7 @@ async function main() {
           if (worker !== builder) return
           worker.terminate()
           builder = undefined
-          $('learning').textContent = $('cut-status').textContent = 'Could not draw the learned volume.'
+          $('learning').textContent = surfaceStatus.textContent = 'Could not draw the learned volume.'
         }
         worker.postMessage({ fit })
       } catch (error) {
@@ -232,87 +231,93 @@ async function main() {
     } else {
       $('learning').textContent = loadingAtlas ? 'Loading learned geometry…' : 'Learned geometry unavailable.'
     }
-    rebuild()
+    invalidateSurface()
     if (layers.selected) detail()
+  }
+  function invalidateSurface() {
+    generation++
+    tracing = undefined
+    layers.surface = undefined
+    surfaceStatus.textContent = ''
     globe.draw()
   }
-  function rebuild() {
-    const id = ++generation
-    layers.surface = undefined
-    const cut = layers.cut
-    if (!cut) return
-    $('cut-status').textContent = 'Tracing the learned volume…'
-    if (!builder) {
-      $('cut-status').textContent = $('learning').textContent
+  $('density').onchange = invalidateSurface
+  let destination = { name: regions[0][0], point: xyz(initial.lat, initial.lon) }
+  layers.onView = ({ lat, lon, zoom }, moving) => {
+    const close = zoom >= closeZoom && !!layers.learned
+    if (!moving) {
+      // A free zoom can end far from the last named destination. On phones
+      // this label is also the only visible readout of the map center.
+      const here = dot(destination.point, xyz(lat, lon)) > Math.cos(100 / R)
+      const named = here && destination.name !== regions[0][0] && destination.name !== 'Map center'
+      showRegion(zoom <= 1.1 ? regions[0][0] : named ? destination.name : formatCoordinate(lat, lon))
+    }
+    if (close !== zoomed) {
+      zoomed = close
+      $('example').hidden = close
+      $('depth-info').hidden = $('density-controls').hidden = !close
+      document.body.classList.toggle('zoomed', close)
+      geometryNote()
+    }
+    if (!close) return
+    $('center-odds').textContent = !moving && layers.forecast && localChance ? localChance(lat, lon) : ''
+    if (moving) {
+      surfaceStatus.textContent = ''
       return
     }
-    builder.postMessage({ id, lat: cut.lat, lon: cut.lon, level: +$<HTMLSelectElement>('density').value })
+    // The mesh lives in Earth coordinates. Keep it through small pans,
+    // changes of angle and zoom. Only sample again when the globe rests.
+    const center = xyz(lat, lon)
+    if (layers.surface && dot(layers.surface.center, center) > Math.cos(100 / R)) {
+      surfaceStatus.textContent = layers.surface.triangles.length ? '' : 'No fitted surface nearby at this density.'
+      return
+    }
+    if (!builder) {
+      surfaceStatus.textContent = $('learning').textContent
+      return
+    }
+    // One grid at a time. Its reply redraws the globe, so a rapid series
+    // of pans requests only the latest center after the worker finishes.
+    surfaceStatus.textContent = 'Tracing the fitted surface…'
+    if (tracing) return
+    tracing = center
+    builder.postMessage({ id: ++generation, lat, lon, level: +$<HTMLSelectElement>('density').value })
   }
-  $('density').onchange = () => {
-    rebuild()
-    globe.draw()
+  function setRegion(name: string, lat: number, lon: number) {
+    destination = { name, point: xyz(lat, lon) }
+    showRegion(name)
   }
-  function setRegion(name: string) {
-    $('region').querySelector('span')!.textContent = name
+  function showRegion(name: string) {
+    const label = $('region').querySelector('span')!
+    if (label.textContent === name) return
+    label.textContent = name
     document
       .querySelectorAll('#locations button')
       .forEach((b) => b.setAttribute('aria-pressed', String(b.textContent === name)))
   }
-  function cutaway(lat: number, lon: number, title: string, keepPick = false) {
-    const view = globe.view
-    if (!layers.cut) {
-      before = { lat: view.lat, lon: view.lon, zoom: view.zoom }
-      previousRegion = $('region').querySelector('span')!.textContent!
-    }
-    if (!keepPick) select()
+  function zoomToDepth(lat: number, lon: number, title: string, keepSelection = false) {
+    $<HTMLInputElement>('learned').checked = true
+    if (keepSelection) {
+      // Fold the inspector where it would cover the map, keeping the ring,
+      // depth connector and the replay link attached to the selected event.
+      panel.classList.add('compact')
+      sync()
+    } else select()
     mobile(false)
     locations(false)
     $('controls').scrollTop = 0
-    const next = { lat, lon, tilt: layers.cut?.tilt ?? 64, turn: layers.cut?.turn ?? 24 }
-    globe.focus(next, { lat, lon, zoom: 1 })
-    $('cut-caption').textContent = title + ' · ' + radius + ' km radius'
-    setRegion(title)
-    $('cutaway').setAttribute('aria-pressed', 'true')
-    $('cutaway').querySelector('span')!.textContent = 'Exit cutaway'
-    $('cut-info').hidden = $('density-controls').hidden = false
-    $('example').hidden = true
-    document.body.classList.add('cut')
-    $<HTMLInputElement>('learned').checked = true
-    geometryNote()
+    setRegion(title, lat, lon)
+    globe.spin(false)
+    globe.focusDepth({ lat, lon, zoom: keepSelection ? Math.max(6.5, globe.view.zoom) : 6.5 })
     if (trial && location.hash.startsWith('#backtest'))
-      history.replaceState(null, '', trialHash(layers.selected))
-    rebuild()
-    scope(inScope())
+      history.replaceState(null, '', trialHash(layers.selected, nearTonga(lat, lon)))
   }
-  function leaveCut() {
-    if (!layers.cut) return
-    generation++
-    globe.focus(undefined, before)
-    layers.surface = undefined
-    $('cutaway').setAttribute('aria-pressed', 'false')
-    $('cutaway').querySelector('span')!.textContent = '3D cutaway'
-    $('cut-info').hidden = $('density-controls').hidden = true
-    $('example').hidden = false
-    document.body.classList.remove('cut')
-    geometryNote()
-    setRegion(previousRegion)
-    select()
-    scope(inScope())
-  }
-  $('cutaway').onclick = () => {
-    if (layers.cut) return leaveCut()
+  $('example').onclick = () => {
     const { lat, lon } = globe.view
     const target = layers.selected
-    if (target && 'mag' in target) cutaway(target.lat, target.lon, 'Selected event')
-    else if (target) cutaway(...target.center, 'Selected group')
-    else
-      cutaway(
-        lat,
-        lon,
-        $('region').querySelector('span')!.textContent === 'Global view'
-          ? 'Map center'
-          : $('region').querySelector('span')!.textContent!,
-      )
+    if (target && 'mag' in target) zoomToDepth(target.lat, target.lon, 'Selected event', true)
+    else if (target) zoomToDepth(...target.center, 'Selected group', true)
+    else zoomToDepth(lat, lon, 'Map center')
   }
   // Raised places on the Explorer, and the one a reader picked, by cell.
   let places: Place[] = []
@@ -333,8 +338,6 @@ async function main() {
   function sync() {
     const replay = document.body.classList.contains('replaying')
     layers.forecast = !trial && checked('raised') && !replay ? forecast : undefined
-    const cut = layers.cut
-    $('cut-odds').textContent = cut && layers.forecast && localChance ? localChance(cut.lat, cut.lon) : ''
     layers.comparison = checked('slab-lines') ? slabs : undefined
     layers.learned = checked('learned')
     $('structure').classList.toggle('muted', !layers.learned)
@@ -428,13 +431,16 @@ async function main() {
     $('test-panel').hidden = !trial || !!target
     document.querySelector<HTMLElement>('.side')!.hidden = Boolean(target)
     if (!target) return
+    const summary = 'plane' in target ? 'Group ' + target.id : `M${target.mag.toFixed(1)} · ${target.depth} km`
+    $('inspect-summary').querySelector('span')!.textContent = summary
+    $('inspect-summary').setAttribute('aria-label', 'Show details for ' + summary)
     if ('plane' in target) {
       const run = levels === models[1] ? study : levels === models[2] ? study.sensitivity : undefined
       const contribution = level === 2 ? run?.groups.find((g) => g.group === target.id) : undefined
       showSection(target, level, filtered, contribution)
       $('show3d').onclick = () => {
         pause()
-        cutaway(...target.center, 'Selected group')
+        zoomToDepth(...target.center, 'Selected group', true)
       }
       $('how').onclick = () => info(false)
       document
@@ -444,12 +450,13 @@ async function main() {
       const profile = trial && ['history', 'depth'].includes(activeMap(trial)) ? undefined : fit
       showEvent(target, level, profile, checked('slab-lines') ? slabs : undefined)
       if (trial) explainOutcome(trial, question, otherMap, target)
-      $('event-cut').onclick = () => cutaway(target.lat, target.lon, 'Selected event')
+      $('event-zoom').onclick = () => zoomToDepth(target.lat, target.lon, 'Selected event', true)
       $('event-section').onclick = () => select(target.branch[level], target.point)
     }
   }
   function select(item?: Feature | Quake, point?: XYZ) {
     interrupt()
+    panel.classList.remove('compact')
     focus = point ?? item?.point
     layers.selected = item
     if (trial && location.hash.startsWith('#backtest')) {
@@ -497,7 +504,6 @@ async function main() {
   }
   function showMap(omit: boolean, kamchatka = false) {
     stopTest()
-    leaveCut()
     dataset(omit ? 2 : 1)
     const from = $<HTMLInputElement>('from')
     from.value = '108'
@@ -508,7 +514,7 @@ async function main() {
     } else fly(0)
   }
   function tonga() {
-    cutaway(regions[1][1], regions[1][2], regions[1][0])
+    zoomToDepth(regions[1][1], regions[1][2], regions[1][0])
   }
   function info(data: boolean) {
     pause()
@@ -523,7 +529,7 @@ async function main() {
     dataset(0)
     fly(0)
   }
-  $('example').onclick = tonga
+  $('tonga-zoom').onclick = tonga
   $('explain').onclick = () => info(false)
   const firstResults = () => {
     pause()
@@ -575,11 +581,9 @@ async function main() {
       button.onclick = () => {
         collapseTest()
         $<HTMLInputElement>(hit ? 'test-hits' : 'test-misses').checked = true
-        if (!layers.cut) {
-          globe.spin(false)
-          setRegion('Selected event')
-          globe.go({ lat: e.lat, lon: e.lon, zoom: 2.6 })
-        }
+        globe.spin(false)
+        setRegion('Selected event', e.lat, e.lon)
+        globe.go({ lat: e.lat, lon: e.lon, zoom: Math.max(globe.view.zoom, 2.6) })
         select(e)
       }
       host.append(button)
@@ -590,14 +594,14 @@ async function main() {
     $('geom-note').textContent =
       current === 'history' || current === 'depth'
         ? 'The blue volume is shown for comparison only. This map uses no depth variation.'
-        : layers.cut
-          ? 'Drag to tilt the fitted volume. Density alone can’t establish a cause.'
+        : zoomed
+          ? 'Blue shows fitted density. It can’t establish a cause.'
           : current === 'trained' && trial
             ? count(trial.volume.patches.length) +
               ' components learned from ' +
               count(trial.volume.fit.events) +
               ' M4+ earthquake depths.'
-            : 'Blue traces fitted concentrations at depth. The cause remains uncertain.'
+            : 'Zoom in to see the blue fit at depth. It can’t establish a cause.'
   }
   function compare(other: boolean, updateURL = true) {
     if (!trial) return
@@ -709,9 +713,7 @@ async function main() {
     today.close()
     const [x, y, z] = e.point
     globe.spin(false)
-    if (layers.cut) cutaway(Math.asin(z) / rad, Math.atan2(y, x) / rad, 'Recent event')
-    else
-      globe.go({ lat: Math.asin(z) / rad, lon: Math.atan2(y, x) / rad, zoom: Math.max(2.4, globe.view.zoom) })
+    globe.go({ lat: Math.asin(z) / rad, lon: Math.atan2(y, x) / rad, zoom: Math.max(2.4, globe.view.zoom) })
     globe.ping(e)
   }
   /** Fly to a raised place, or let go of it. */
@@ -725,11 +727,8 @@ async function main() {
       const [x, y, z] = e.point
       const lat = Math.asin(z) / rad,
         lon = Math.atan2(y, x) / rad
-      if (layers.cut) cutaway(lat, lon, e.name, true)
-      else {
-        setRegion(e.name)
-        globe.go({ lat, lon, zoom: 2.6 })
-      }
+      setRegion(e.name, lat, lon)
+      globe.go({ lat, lon, zoom: Math.max(2.6, globe.view.zoom) })
     }
     sync()
   }
@@ -754,7 +753,7 @@ async function main() {
   const weekly = notice(({ lat, lon, name }) => {
     interrupt()
     weekly.close()
-    if (layers.cut) return cutaway(lat, lon, name)
+    setRegion(name, lat, lon)
     globe.spin(false)
     globe.go({ lat, lon, zoom: Math.max(2.4, globe.view.zoom) })
   })
@@ -900,9 +899,7 @@ async function main() {
     select()
     mobile(false)
     locations(false)
-    if (index && layers.cut) return cutaway(lat, lon, name)
-    if (!index) leaveCut()
-    setRegion(name)
+    setRegion(name, lat, lon)
     globe.spin(false)
     globe.go({ lat, lon, zoom })
   }
@@ -934,11 +931,18 @@ async function main() {
     else if ($('now').classList.contains('open')) today.close()
     else if ($('notice').classList.contains('open')) weekly.close()
     else if ($('test-panel').classList.contains('open')) collapseTest()
-    else if (layers.cut && !layers.selected) leaveCut()
     else if (trial && !layers.selected) stopTest()
     else select()
   }
-  $('close').onclick = () => select()
+  $('inspect-summary').onclick = () => {
+    panel.classList.remove('compact')
+    panel.scrollTop = 0
+    $('close').focus({ preventScroll: true })
+  }
+  $('close').onclick = () => {
+    select()
+    $('globe').focus({ preventScroll: true })
+  }
   $('dismiss').onclick = () => modal.close()
   $('data').onclick = $('sources').onclick = () => info(true)
   $('center').onclick = $('orient').onclick = () => fly(0)
@@ -1011,21 +1015,20 @@ async function main() {
       if (id) {
         const e = trial.events.find((q) => q.id === id)
         if (e) {
-          leaveCut()
           $<HTMLInputElement>('test-changes').checked = false
           $<HTMLInputElement>('test-hits').checked = $<HTMLInputElement>('test-misses').checked = true
-          scope(trial.events)
+          scope(inScope())
           $('reset').click()
-          setRegion('Selected event')
+          setRegion('Selected event', e.lat, e.lon)
           globe.go({ lat: e.lat, lon: e.lon, zoom: 2.6 })
           select(e)
         }
       } else if (params.get('cut') === 'tonga') {
+        $<HTMLDetailsElement>('test-search').open = false
+        $('test-panel').scrollTop = 0
+        collapseTest()
         tonga()
-      } else if (layers.selected || layers.cut) {
-        leaveCut()
-        select()
-      }
+      } else if (layers.selected) select()
       return
     }
     if (!page || page === '#antarctica') stopTest()
@@ -1041,7 +1044,6 @@ async function main() {
     if (page === '#data') info(true)
     if (page === '#live') options()
     if (page === '#antarctica') {
-      leaveCut()
       fly(regions.length - 1)
       if (!checked('stations')) $('stations').click()
     }
@@ -1049,7 +1051,7 @@ async function main() {
       const region = regions.find(([name]) => name.toLowerCase().startsWith(id || 'tonga')) ?? regions[1]
       const params = new URLSearchParams(query)
       if (params.get('slab') === '1' && !checked('slab-lines')) $('slab-lines').click()
-      cutaway(region[1], region[2], region[0])
+      zoomToDepth(region[1], region[2], region[0])
     }
     if (page === '#findings') {
       pause()

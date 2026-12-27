@@ -1,6 +1,6 @@
 import { heatGrid, ramp } from './curvature-map.ts'
 import type { Feature } from './catalog.ts'
-import type { Axes, Cut } from './subsurface.ts'
+import type { Angles, Axes } from './subsurface.ts'
 import { clamp, rad } from './catalog.ts'
 
 // Build a north-west hillshade directly from NOAA's elevation samples. An
@@ -41,7 +41,7 @@ export async function loadTerrain() {
 }
 
 export type View = { lat: number; lon: number; zoom: number }
-export type Scene = View & { axes?: Axes; cut?: Cut; x: number; y: number; r: number; width: number; height: number }
+export type Scene = View & Angles & { axes?: Axes; x: number; y: number; r: number; width: number; height: number }
 export class Earth {
   terrain?: Awaited<ReturnType<typeof loadTerrain>>
   buffer = document.createElement('canvas')
@@ -58,7 +58,7 @@ export class Earth {
   draw(ctx: CanvasRenderingContext2D, v: Scene, moving: boolean, dpr: number) {
     const { x, y, r, width, height, lat, lon } = v
     const res = moving ? Math.min(0.82, 500 / Math.min(2 * r, height)) : Math.min(2, Math.max(1.25, dpr))
-    const key = [x, y, r, width, height, lat, lon, v.cut?.turn, v.cut?.tilt, res, !!this.terrain].join(',')
+    const key = [x, y, r, width, height, lat, lon, v.turn, v.tilt, res, !!this.terrain].join(',')
     if (this.key === key) return
     this.key = key
     ctx.clearRect(0, 0, width, height)

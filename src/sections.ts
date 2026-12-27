@@ -67,9 +67,10 @@ export function showInfo(model: Model, local: Feature[], data: boolean, csv: str
     <h3>Explorer and original 3D fit</h3>
     <p>We fitted the 3D distribution of 53,096 earthquake locations and depths from 1990–2023. We excluded 44,814 events at depths often assigned by convention. Neither plate boundaries nor Slab2 enters the fit.</p>
     <p>Nearby earthquakes can belong to several groups. The model alternates between estimating memberships and learning each group’s shape. Within each group, makoto-learn fits how height varies in two directions along that group’s own axes. The group also has a fitted thickness, width and weight.</p>
-    <p>The blue glow samples the combined density of all 355 fitted components. In the cutaway, we add them in 3D and trace a surface at the chosen density. Broader levels can join separate concentrations. Higher levels can split them. The broad background is omitted. The 10 km sampling grid can miss thin features.</p>
+    <p>The blue glow samples the combined density of all 355 fitted components. As you zoom in, the globe tilts to show a surface traced at the chosen density. Slide two fingers up or down to tilt, sideways to turn, or pinch to zoom. In Chrome, rest one finger on the trackpad and sweep the other around it. An arc as small as 1° can work with precise input. If the globe stays still, widen the arc. For 1° steps, focus Turn and press ← or →. On a touchscreen or in Safari on a Mac, twist two fingers in place. With a mouse, hold Shift and drag or use the controls under Subsurface.</p>
+    <p>Broader levels can join separate concentrations. Higher levels can split them. The broad background is omitted. The 10 km sampling grid can miss thin features.</p>
     <p>Each level is in fitted events per million cubic kilometres over the training period. The geometry stays fixed as you filter the 2015–2025 catalog. <strong>These concentrations do not identify a unique fault or establish what caused an event.</strong> Live odds use a separate model of location and recent activity. Choose “Why did the first fit lose?” to replay that original location test.</p>
-    <button class="action" id="tonga">Explore the Tonga cutaway →</button>
+    <button class="action" id="tonga">Zoom to Tonga in 3D →</button>
     <h3>First study · comparison layers</h3>
     <p>Could earthquakes trace the shape of structures underground? We used only epicenters and reported depths to fit curved sheets. A sheet describes a pattern in those observations. Many different structures could produce the same pattern.</p>
     <p><strong>This is our first model.</strong> A <a href="#findings/crossings">later study</a> found that most of its crossings lie near default depths, and that crossings seldom repeat.</p>
@@ -114,7 +115,7 @@ export function showEvent(e: Quake, level: number, fit?: Fit, slabs?: SlabMesh) 
     <p id="place"></p><p class="mono">${formatCoordinate(e.lat, e.lon)}<br>${e.time.slice(11, 19)} UTC</p>
     ${fit ? column(e,fit) : ''}
     ${slabs ? '<p>Slab2 comparison · ' + (slabDepths(slabs,e.lat,e.lon).map(s => slabName(s.slab) + ' ' + fixed(s.depth) + ' km').join(', ') || 'No coverage here') + '</p>' : ''}
-    <button class="action" id="event-cut">3D cutaway here</button>
+    <button class="action" id="event-zoom">Zoom to this event in 3D</button>
     <details><summary>First study · depth estimates</summary>
     <dl><dt>Plane depth</dt><dd>${fixed(predict(f, ...xy))} km</dd><dt>Pooled curve depth</dt><dd>${fixed(estimate)} km</dd><dt>Observed − curve</dt><dd>${fixed(e.depth - estimate)} km</dd></dl>
     <button class="action" id="event-section">${levelNames[level]} depth section →</button></details>
@@ -201,7 +202,7 @@ export function showSection(f: Feature, level: number, filtered: Quake[], contri
       ? 'The model selected a single sheet.'
       : 'No crossing met the overlap, depth and angle criteria.'
   $('detail').innerHTML = `<h2>${levelNames[level]} feature ${String(f.id).padStart(2, '0')}</h2>
-    <h1>Depth section<button id="show3d">3D cutaway</button></h1><p class="mono">Group center · ${coordinates(f)}</p>
+    <h1>Depth section<button id="show3d">Zoom to 3D</button></h1><p class="mono">Group center · ${coordinates(f)}</p>
     <div id="scales" class="segmented">${levelNames.map((label, i) => '<button aria-pressed="' + (i === level) + '">' + label + '</button>').join('')}</div>
     <div class="key">Depth (km)<span>Sheet 1</span>${sheets[1] ? '<span>Sheet 2</span>' : ''}${nearest ? '<span class="cut">Crossing</span>' : ''}</div>
     <svg id="plot" role="img" aria-label="Slice through the fitted sheets with ${rows.length} projected observations" viewBox="0 0 330 179">

@@ -1,5 +1,5 @@
 /* The test replaces live odds on the same map. */
-.cut-switch,
+.map-actions,
 #backtest {
   display: flex;
   align-items: center;
@@ -262,7 +262,7 @@ body:has(#test-area:not(:checked)) #test-key span:last-child {
     display: none;
   }
   #backtest,
-  #cutaway {
+  #tonga-zoom {
     padding: 8px 11px;
   }
   #test-panel {
@@ -277,15 +277,15 @@ body:has(#test-area:not(:checked)) #test-key span:last-child {
 }
 @media (max-width: 820px) {
   #backtest svg,
-  #cutaway svg {
+  #tonga-zoom svg {
     display: none;
   }
   #backtest,
-  #cutaway {
+  #tonga-zoom {
     font-size: 12px;
     padding: 7px 10px;
   }
-  .cut-switch {
+  .map-actions {
     gap: 6px;
   }
 }
@@ -299,7 +299,7 @@ body:has(#test-area:not(:checked)) #test-key span:last-child {
 }
 @media (max-width: 355px) {
   #backtest,
-  #cutaway {
+  #tonga-zoom {
     padding: 7px 6px;
     font-size: 11px;
   }
@@ -368,7 +368,7 @@ body:has(#test-area:not(:checked)) #test-key span:last-child {
     bottom: calc(var(--bar) + var(--foot) + 5px);
     font-size: 11px;
   }
-  .testing #cut-info {
+  .testing #depth-info {
     display: none;
   }
   #test-panel {
@@ -593,10 +593,10 @@ header .brand small {
   #test-examples .section-head {
     margin-bottom: 0;
   }
-  .testing.cut #controls .group {
+  .testing.zoomed #controls .group {
     padding-block: 9px;
   }
-  .testing.cut #controls .toggle + .toggle {
+  .testing.zoomed #controls .toggle + .toggle {
     margin-top: 8px;
   }
 }

@@ -30,7 +30,7 @@ questions. Nobody can name the time, place and size of the next earthquake. The 
 [forecast](docs/outlook.md) gives odds, and is no substitute for official warnings
 or hazard assessments.
 
-![The combined density learned beneath Tonga, with earthquakes at their reported depths](docs/tonga.png)
+![Fitted density beneath the Tonga region on the globe, with a dashed line from a selected epicenter to its reported depth](docs/tonga.png)
 
 ## Look around
 
@@ -50,17 +50,28 @@ different questions.
 - **History.** Filter 2015–2025 by month, depth and magnitude. Select a dot to
   compare its reported depth with the full fitted depth profile at its location.
   Green marks show recent USGS epicenters. **Replay week** shows them in order.
-- **Learned geometry.** Choose **Explore Tonga in 3D**, or center the globe
-  anywhere and open **3D cutaway**. Drag or use the arrow keys to turn and
-  tilt the volume. The cutaway extends 950 km from the center and 700 km down.
-  Change the density level to see where concentrations merge or separate.
+- **Learned geometry.** Scroll or pinch over a place to zoom in, or choose
+  **Tonga in 3D**. The globe tilts to reveal fitted concentrations of
+  earthquakes at depths of up to 700 km. Drag with one finger to pan.
+  Twist two fingers on a touchscreen or on a Mac trackpad in Safari to
+  turn around the map center. On a Mac, check **System Settings → Trackpad
+  → Scroll & Zoom → Rotate** if twisting has no effect. In any browser,
+  slide two fingers sideways to turn, up or down to tilt, or pinch to zoom.
+  In Chrome, try [sweeping one finger around the other](#trackpad-twist-in-chrome)
+  on the trackpad to turn the globe.
+  With a mouse or keyboard, hold **Shift** while dragging or pressing the
+  arrow keys to turn and tilt the view.
+  You can also use the sliders under **Subsurface**. Change the density level to
+  see where concentrations merge or separate. Select a historical event and
+  choose **Zoom to this event in 3D** to follow it at its reported depth.
+  On a phone, tap the magnitude and depth to reopen the event details.
   The [learned volume](docs/methods.md#learned-volume-on-the-globe) stays fixed
   as you filter the catalog. **Comparison layers** can add independent Slab2
   contours and the first study's curves.
 - **Forecast odds.** Red and orange shade the cells containing 90% of expected
   events in the next day, week or month from issue time. Circles summarize
-  odds within 300 km. The live M5+ forecast also gives odds around the cutaway
-  center. Events can occur elsewhere. The [weekly notice](docs/outlook.md#the-notice-on-the-main-page)
+  odds within 300 km. Zoom in to see the live M5+ odds around the center
+  of the map. Events can occur elsewhere. The [weekly notice](docs/outlook.md#the-notice-on-the-main-page)
   and [experimental first-week design](docs/soon.md#on-the-website) have
   separate checks.
 - **2024–25 test.** Inspect the [forecast-trained geometry](docs/discovery.md)
@@ -73,6 +84,22 @@ different questions.
 **Findings** and **Data** open over the globe. Links such as `#backtest`, `#live`,
 `#lab/japan`, `#findings/kamchatka`, `#antarctica`, `#tonga` and `#results`
 open the relevant controls, location or study directly.
+
+### Trackpad twist in Chrome
+
+Zoom in or choose **Tonga in 3D**. With the pointer over the globe, rest
+one finger on the trackpad and sweep the other around it in a short arc.
+With precise scroll input, an arc as small as 1° in either direction can turn
+the globe. Keep the distance between your fingers steady to avoid zooming.
+Lift both fingers before sliding to tilt. No installation is needed.
+
+Chrome doesn't provide the [angle of a trackpad twist](https://developer.mozilla.org/en-US/docs/Web/API/GestureEvent).
+The globe estimates the turn from the curve of the reported scroll movement.
+The smallest turns need precise, fractional movement. If Chrome rounds the
+motion to whole pixels, a tiny arc can look like a straight slide. Try
+a wider arc of 15–25°. Some trackpads send no scroll movement
+during a twist. In that case, circle both fingers together or slide them sideways.
+For an exact 1° step, focus **Turn** under **Subsurface** and press ← or →.
 
 ## How it works
 

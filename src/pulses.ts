@@ -2,7 +2,7 @@
 // attention should go. Ripples are decoration, not a picture of seismic waves.
 // The marks that do carry information of their own are in signals.ts.
 import { dot, type XYZ } from './catalog.ts'
-import { alertColor, crossing, drawDial, drawRaised, drawWaves, liveColor, nameWaves, travelling, type Frame, type Raised, type Sparks, type Wave } from './signals.ts'
+import { alertColor, crossing, drawDial, drawRaised, drawWaves, liveColor, nameWaves, travelling, type Box, type Frame, type Raised, type Sparks, type Wave } from './signals.ts'
 
 /** A recent earthquake. It has no depth, by design. See feed.ts. */
 export interface Live {
@@ -48,7 +48,9 @@ export class Pulses {
   replaying = false
   /** Free pixels around the globe for the dial, and where panels begin. */
   room = 0
+  left = 0
   right = Infinity
+  reserved: Box[] = []
   private ripples: Ripple[] = []
   private waves: Wave[] = []
   private born = new Map<string, number>()
@@ -81,13 +83,13 @@ export class Pulses {
     const [east, north, center] = axes
     ctx.clearRect(0, 0, v.width, v.height)
     const grown = this.growth(now, clock, calm)
-    const frame: Frame = { ctx, v, axes, scale, now, clock, calm, grown, right: Math.min(this.right, v.width) - 8, labels: [], marks: [] }
+    const frame: Frame = { ctx, v, axes, scale, now, clock, calm, grown, left: this.left + 8, right: Math.min(this.right, v.width) - 8, labels: [...this.reserved], marks: [] }
     // A replay hides what had not happened yet.
     const live = this.live.filter((e) => e.time <= clock)
-    if (live.length && !v.cut) drawDial(frame, live, this.room)
+    if (live.length && !v.tilt) drawDial(frame, live, this.room)
     this.sparks?.show(frame)
-    const moving = this.replaying || v.cut ? [] : travelling(live, clock)
-    drawWaves(frame, moving, calm || v.cut ? [] : this.waves)
+    const moving = this.replaying || v.tilt ? [] : travelling(live, clock)
+    drawWaves(frame, moving, calm || v.tilt ? [] : this.waves)
     const place = (p: XYZ) => {
       const z = dot(p, center)
       return z > 0.02 ? { x: v.x + dot(p, east) * v.r, y: v.y - dot(p, north) * v.r, z } : undefined
@@ -101,7 +103,7 @@ export class Pulses {
     // Beams stand up from Earth. Past the edge, tall ones still show their tips.
     ctx.lineCap = 'round'
     for (const e of live) {
-      const tall = v.cut ? 0 : beam(e.mag) * grown(e)
+      const tall = v.tilt ? 0 : beam(e.mag) * grown(e)
       if (tall <= 0) continue
       const [u, w] = [dot(e.point, east), dot(e.point, north)]
       const out = Math.hypot(u, w)
@@ -166,7 +168,7 @@ export class Pulses {
     nameWaves(frame, moving)
     ctx.save()
     for (const { point, color, reach, text, start } of this.ripples) {
-      if (v.cut && !live.some(e => e.point === point)) continue
+      if (v.tilt && !live.some(e => e.point === point)) continue
       const at = place(point)
       const t = (now - start) / length
       if (!at || t < 0 || t > 1) continue

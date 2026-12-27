@@ -24,7 +24,8 @@ export interface Frame {
   calm: boolean
   /** How far a new mark has grown, from 0 to 1. */
   grown: (e: Live) => number
-  /** Where the panels on the right begin. */
+  /** Horizontal space between the panels. */
+  left: number
   right: number
   /** Labels placed so far in this frame, and marks they should leave clear. */
   labels: Box[]
@@ -36,7 +37,7 @@ const meet = (a: Box, b: Box) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1
 /** The first free box. It may cover a mark, but never another label. */
 export const free = (boxes: Box[], labels: Box[], marks: Box[]) =>
   boxes.find((b) => ![...labels, ...marks].some((o) => meet(b, o))) ?? boxes.find((b) => !labels.some((o) => meet(b, o)))
-const spot = ({ v, axes: [east, north, center] }: Frame, p: XYZ) => ({ x: v.x + dot(p, east) * v.r, y: v.y - dot(p, north) * v.r, z: dot(p, center) })
+const spot = ({ v, axes: [east, north, center] }: Pick<Frame, 'v' | 'axes'>, p: XYZ) => ({ x: v.x + dot(p, east) * v.r, y: v.y - dot(p, north) * v.r, z: dot(p, center) })
 
 /** Points on the sphere at one angle from `p`. */
 export function around(p: XYZ, angle: number, n = 72, from = 0, to = tau): XYZ[] {
@@ -75,8 +76,8 @@ export function tag(f: Frame, x: number, gap: number, y: number, drop: number, w
     const w = ctx.measureText(text).width + 14
     const boxes = [y, y + drop].flatMap((at) => {
       const top = Math.max(5.5, at - 10.5)
-      const sides = [x + gap, x - gap - w].filter((left) => left >= 8 && left + w <= f.right)
-      return (sides.length ? sides : [Math.max(8, Math.min(f.right - w, x - gap - w))]).map((left): Box => [left, top, w, 21])
+      const sides = [x + gap, x - gap - w].filter((left) => left >= f.left && left + w <= f.right)
+      return (sides.length ? sides : [Math.max(f.left, Math.min(f.right - w, x - gap - w))]).map((left): Box => [left, top, w, 21])
     })
     last ??= boxes[0]
     const box = free(boxes, f.labels, f.marks)
@@ -116,21 +117,39 @@ export interface Raised {
 const zone = circle / R
 /** Drawn at true size once it is large enough to see. */
 export const zoneRadius = (r: number) => Math.max(13, r * Math.sin(zone))
+/** The short axis points away from the projected center of Earth. */
+function zoneShape(v: Scene, axes: Frame['axes'], point: XYZ) {
+  const { x, y, z } = spot({ v, axes }, point)
+  if (z < 0.06) return
+  return { x, y, z, angle: Math.atan2(y - v.y, x - v.x), scale: Math.max(0.25, z) }
+}
+
+export function inZone(v: Scene, axes: [XYZ, XYZ, XYZ], point: XYZ, x: number, y: number): boolean {
+  const shape = zoneShape(v, axes, point)
+  if (!shape) return false
+  // Undo the rotation and allow four screen pixels for taps on either axis.
+  const dx = x - shape.x, dy = y - shape.y
+  const c = Math.cos(shape.angle), s = Math.sin(shape.angle)
+  const radius = zoneRadius(v.r)
+  return Math.hypot((dx * c + dy * s) / (radius * shape.scale + 4), (dy * c - dx * s) / (radius + 4)) <= 1
+}
+
 export function drawRaised(f: Frame, list: Raised[], picked: number, color = alertColor) {
   const { ctx, v, now, calm } = f
   ctx.save()
   const size = zoneRadius(v.r)
   // The highest chance is drawn last, so it stays on top in a crowd.
   for (const e of [...list].reverse()) {
-    const { x, y, z } = spot(f, e.point)
-    if (z < 0.06) continue
+    const shape = zoneShape(v, f.axes, e.point)
+    if (!shape) continue
+    const { x, y, z, angle, scale } = shape
     const on = e.cell === picked
     f.marks.push([x - size * z * 0.8, y - size * 0.8, size * z * 1.6, size * 1.6])
     ctx.save()
     ctx.translate(x, y)
     // Lie flat on the sphere: circles narrow toward the edge.
-    ctx.rotate(Math.atan2(y - v.y, x - v.x))
-    ctx.scale(Math.max(0.25, z), 1)
+    ctx.rotate(angle)
+    ctx.scale(scale, 1)
     ctx.globalAlpha = Math.min(1, z * 3)
     const breath = calm ? 0.5 : 0.5 + 0.5 * Math.sin(now / 900 + e.rank * 1.7)
     const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, size * 1.9)
@@ -170,7 +189,7 @@ export function drawRaised(f: Frame, list: Raised[], picked: number, color = ale
   for (const e of [...list].sort((a, b) => Number(b.cell === picked) - Number(a.cell === picked) || a.rank - b.rank)) {
     const { x, y, z } = spot(f, e.point)
     // Under a panel, a label would lose its place.
-    if (z < 0.2 || x > f.right) continue
+    if (z < 0.2 || x < f.left || x > f.right || y < 0 || y > v.height) continue
     const on = e.cell === picked
     const short = [`${e.rank} · ${e.chance}`, `${e.rank}`]
     tag(f, x, size * z + 9, y - size * 0.55 - 5, size * 1.1 + 10, on || v.zoom > 2 ? [`${e.rank} · ${e.name} · ${e.chance}`, ...short] : short, color, on)
@@ -231,7 +250,7 @@ export function nameWaves(f: Frame, live: Live[]) {
       (a, p) => {
         const at = spot(f, p)
         // Above the timeline, and clear of the panels.
-        return at.z > a.z && at.x < f.right && at.y > 30 && at.y < 2 * f.v.y - 20 ? at : a
+        return at.z > a.z && at.x > f.left && at.x < f.right && at.y > 30 && at.y < 2 * f.v.y - 20 ? at : a
       },
       { x: 0, y: 0, z: 0.25 },
     )

@@ -122,15 +122,18 @@ The exported weights retain their original scale. The broad background terms
 are absent from the export. Neither the Slab2 comparison nor the forecast
 supplies any part of this field.
 
-On the full globe a deterministic sample of the mixture gives a faint glow.
-The cutaway evaluates [the density](../src/density.ts) on a 10 km grid to
-700 km depth. Horizontal coordinates use an azimuthal equidistant projection
-about the selected point. We skip contributions beyond eight standard
-deviations in normalized distance and use [surface nets](../src/isosurface.ts)
-to trace one level of the sum, clipped to a 950 km radius. Vertical scale
-matches horizontal scale. A lower level can connect concentrations and a
-higher level can split them. The grid can miss thin structures. A contour
-cannot by itself identify a fault or establish a physical cause.
+From a distance, a deterministic sample of the mixture gives a faint glow.
+As you zoom in, the globe tilts to reveal a contour of the same density.
+We evaluate [the density](../src/density.ts) on a 10 km grid to 700 km depth.
+Horizontal coordinates use an azimuthal equidistant projection about the
+map center. We skip contributions beyond eight standard deviations in
+normalized distance and use [surface nets](../src/isosurface.ts) to trace
+one level of the sum. The contour fades toward the edge of the 950 km
+sampling radius. Vertical scale matches horizontal scale.
+
+A lower level can connect concentrations and a higher level can split them.
+The grid can miss thin structures. A contour cannot by itself identify a
+fault or establish a physical cause.
 
 For a selected historical event, we evaluate the same sum at 1 km depth
 intervals beneath its epicenter, retaining every peak. The reported depth

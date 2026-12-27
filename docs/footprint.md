@@ -47,10 +47,11 @@ of clustered activity. These results give no clear advantage to geometry.
 ![2024–25 location test on the atlas globe, with green hits, pink misses and the monthly counts below](footprint.png)
 
 Open `#backtest?compare=first`. Green circles are hits, pink diamonds are misses and orange
-cells form the forecast area. The full globe plots epicenters. In the 3D
-cutaway, dots descend to their recorded depths while outcomes still depend on
-the epicenter alone. The timeline and map legend follow the filters. The
-global score stays fixed. **Show only disagreements** isolates 138 events.
+cells form the forecast area. The full globe plots epicenters. Zoom in with
+**Learned geometry** on to see events at their reported depths. Only the
+epicenter determines a hit or miss. The timeline and legend count events
+worldwide unless you apply filters. Zooming leaves the counts unchanged.
+The global score stays fixed. **Show only disagreements** isolates 138 events.
 Changing models reverses which of those count as hits.
 
 The following examples were chosen after scoring. Ranks run from 1 to
@@ -82,8 +83,8 @@ The following examples were chosen after scoring. Ranks run from 1 to
   The 1990–2023 M4.8+ snapshot has 97,910 events, of which 53,096 remain
   after excluding common default depths. This sample overlaps the extended
   archive. The two catalogs are never added together as counts. Training
-  targets come from the atlas snapshot, including defaults. Holding the
-  geometry sample fixed keeps the forecast consistent with the cutaway.
+  targets come from the atlas snapshot, including defaults. The forecast
+  and the fitted volume on the globe use the same geometry sample.
 
 Coverage varies over time and by location, particularly for smaller events.
 These maps describe the distribution of cataloged earthquakes. They provide

@@ -20,14 +20,13 @@ self.onmessage = ({ data }: MessageEvent<Request>) => {
   }
   const { values, nx, ny, nz, position } = grid
   const { positions, triangles } = isoSurface(values, nx, ny, nz, level)
-  // The sampling square includes four corners outside the circular cut.
-  // Only keep faces with a visible vertex. Pixels crossing the rim get
-  // clipped to the exact circle by the renderer.
+  // Skip the corners of the sampling grid. The renderer blends back into
+  // the global field before the edge of the sampled area.
   const half = (nx - 1) / 2
-  const inCut = (i: number) => (positions[3 * i] - half) ** 2 + (positions[3 * i + 1] - half) ** 2 <= half ** 2
+  const sampled = (i: number) => (positions[3 * i] - half) ** 2 + (positions[3 * i + 1] - half) ** 2 <= half ** 2
   let count = 0
   for (let i = 0; i < triangles.length; i += 3) {
-    if (!inCut(triangles[i]) && !inCut(triangles[i + 1]) && !inCut(triangles[i + 2])) continue
+    if (!sampled(triangles[i]) && !sampled(triangles[i + 1]) && !sampled(triangles[i + 2])) continue
     triangles[count++] = triangles[i]
     triangles[count++] = triangles[i + 1]
     triangles[count++] = triangles[i + 2]

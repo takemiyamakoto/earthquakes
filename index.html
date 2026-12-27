@@ -19,12 +19,12 @@
         </svg>
         <span>Seismic Atlas<small>makoto-learn</small></span>
       </div>
-      <div class="cut-switch">
+      <div class="map-actions">
         <button id="backtest" aria-pressed="false" title="Explore how makoto-learn forecasts earthquake locations">
           <i data-lucide="chart-no-axes-combined"></i><span>2024–25 test</span>
         </button>
-        <button id="cutaway" aria-pressed="false" title="Tilt the map to see the learned geometry below">
-          <i data-lucide="box"></i><span>3D cutaway</span>
+        <button id="tonga-zoom" title="Zoom to the fitted geometry beneath Tonga">
+          <i data-lucide="box"></i><span>Tonga in 3D</span>
         </button>
       </div>
       <nav aria-label="Research and data">
@@ -56,7 +56,7 @@
           id="globe"
           tabindex="0"
           role="application"
-          aria-label="Earthquake globe. Drag or use arrow keys to rotate. Use plus and minus to zoom. Press Enter to inspect the feature at the center."
+          aria-label="Earthquake globe. Drag or use arrow keys to move. Pinch or use plus and minus to zoom. In 3D, slide two fingers up or down to tilt and sideways to turn. In Chrome, rest one finger on the trackpad and sweep the other around it. Start with a small arc and widen it if needed. On a touchscreen or in Safari, twist two fingers. Hold Shift while dragging or using arrow keys to tilt and turn. Press Enter to inspect the center."
         ></canvas>
         <canvas id="pulses" aria-hidden="true"></canvas>
         <div id="tip" class="glass" hidden></div>
@@ -68,10 +68,10 @@
         </div>
       </div>
       <div id="test-status" role="status" hidden></div>
-      <div id="cut-info" hidden>
-        <span id="cut-caption"></span>
-        <span id="cut-odds"></span>
-        <span id="cut-status" role="status"></span>
+      <div id="depth-info" hidden>
+        <span id="center-odds"></span>
+        <span id="surface-status" role="status"></span>
+        <span id="touch-hint" aria-hidden="true">Two fingers · Drag to tilt · Twist to turn</span>
       </div>
       <div class="toolbox">
         <div class="location">
@@ -141,9 +141,13 @@
                 <h2>Subsurface</h2><button id="explain">Method <i data-lucide="arrow-up-right"></i></button>
               </div>
               <p id="learning">makoto-learn · 1990–2023</p>
-              <p id="geom-note">Blue traces fitted concentrations at depth. The cause remains uncertain.</p>
-              <button id="example"><i data-lucide="box"></i>Explore Tonga in 3D<i data-lucide="arrow-up-right"></i></button>
+              <p id="geom-note">Zoom in to see the blue fit at depth. It can’t establish a cause.</p>
+              <button id="example"><i data-lucide="locate-fixed"></i>Zoom in here<i data-lucide="arrow-up-right"></i></button>
               <div id="density-controls" hidden>
+                <small id="trackpad-help" class="trackpad-help">Rest one finger and sweep the other to turn. Try 1° and widen the arc if needed. Slide both up or down to tilt.</small>
+                <small class="touch-help">Slide two fingers up or down to tilt. Twist or slide sideways to turn.</small>
+                <label class="angle">Tilt<input id="tilt" type="range" min="0" max="76" /><output id="tilt-value" for="tilt"></output></label>
+                <label class="angle">Turn<input id="turn" type="range" min="-180" max="180" /><output id="turn-value" for="turn"></output></label>
                 <label class="pick">Density level<select id="density"><option value="1">1 · Broad</option><option value="10" selected>10 · Medium</option><option value="100">100 · Dense</option></select></label>
                 <p>Fitted events per million km³ over the training period. Depth is true to scale.</p>
               </div>
@@ -378,6 +382,9 @@
       <div id="odds-stamp"></div>
       <div class="readout" id="coords"></div>
       <aside id="inspect" class="glass" hidden aria-label="Selection">
+        <button id="inspect-summary" aria-controls="detail" title="Show details">
+          <span></span><i data-lucide="chevron-down"></i>
+        </button>
         <button id="close" aria-label="Close details"><i data-lucide="x"></i></button>
         <div id="detail"></div>
       </aside>
@@ -408,8 +415,7 @@
             >makoto-learn</a
           ></span
         ><span id="gesture"
-          ><i data-lucide="mouse"></i>Drag to rotate <em>·</em> Scroll to zoom <em>·</em> Click to
-          inspect</span
+          ><i data-lucide="mouse"></i><span class="wide-hint">Drag to rotate <em>·</em> Scroll or pinch to zoom</span><span class="near-hint"><span id="near-controls">Two fingers · Sweep an arc to turn · Slide to tilt</span> <em>·</em> Pinch or wheel to zoom</span> <em>·</em> Click to inspect</span
         ><button id="sources">USGS ComCat <em>·</em> Map credits</button>
       </footer>
     </main>

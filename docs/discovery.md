@@ -121,7 +121,7 @@ are independent of the new model search.
    same transformation of a 45 km smoothed map of the eligible epicenters,
    the share deeper than 70 km, dip and log curvature. The last three
    are mass-weighted sums divided by mass plus one uniform cell's share.
-   The cutaway uses the same mixture. The chosen display contour never
+   The globe shows the same mixture. The chosen display contour never
    enters the forecast.
 4. **Learn a correction to history.** Keep the [history forecast](footprint.md)
    fixed. Makoto proposes nonlinear terms combining the five inputs.
@@ -156,8 +156,9 @@ validation results and final coefficients.
 
 ## Inspect a decision on the globe
 
-- Open `#backtest?cut=tonga` for the 950 km cutaway. Select **Did retraining
-  help?** and alternate the map buttons to compare volumes at the same location.
+- Open `#backtest?compare=original&cut=tonga` to zoom in on Tonga. Select
+  **Did retraining help?** and alternate the map buttons to compare volumes
+  at the same location.
 - Open `#backtest/us6000pxvx?compare=original` for the March 2025 M6.5 near
   Jan Mayen. Its cell rose from rank 3,783 to 3,419.
 - Open `#backtest/us6000qvbw?compare=first` for the Macquarie Island example.

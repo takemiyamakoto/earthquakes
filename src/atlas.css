@@ -21,7 +21,7 @@ header nav:after {
 .github {
   color: var(--sub);
 }
-#cutaway {
+#tonga-zoom {
   gap: 9px;
   font-size: 14px;
   font-weight: 560;
@@ -31,8 +31,7 @@ header nav:after {
   padding: 9px 18px;
   border-radius: 9px;
 }
-#cutaway:hover,
-#cutaway[aria-pressed='true'] {
+#tonga-zoom:hover {
   color: #071922;
   background: var(--ice);
 }
@@ -147,7 +146,7 @@ header nav:after {
 #advanced {
   border-top: 1px solid var(--line);
 }
-#cut-info {
+#depth-info {
   position: absolute;
   top: 7%;
   left: 50%;
@@ -160,40 +159,89 @@ header nav:after {
   pointer-events: none;
   text-shadow: 0 1px 5px #051120;
 }
-#cut-status {
+#surface-status {
   color: var(--ice);
 }
-#cut-info span:empty {
+#touch-hint,
+.touch-help {
   display: none;
 }
-#cut-odds {
+.trackpad-help {
+  display: block;
+}
+.touch-help,
+.trackpad-help {
+  margin-top: 10px;
+  line-height: 1.45;
+  color: #c6e9f5;
+}
+@media (pointer: coarse) {
+  .trackpad-help {
+    display: none;
+  }
+  .touch-help {
+    display: block;
+  }
+}
+@media (any-pointer: coarse) and (min-height: 541px) {
+  #surface-status:empty + #touch-hint {
+    display: block;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: #080e17db;
+    color: #e0f7ff;
+    font: 11px/1.35 Geist, system-ui, sans-serif;
+    text-align: center;
+  }
+}
+#depth-info span:empty {
+  display: none;
+}
+#center-odds {
   color: #ffb899;
-  font:
-    12px/1.4 Geist,
-    sans-serif;
+  font: 12px/1.4 Geist, system-ui, sans-serif;
   text-align: center;
 }
 @media (max-width: 760px) {
-  #cut-odds {
+  #center-odds {
     font-size: 11px;
   }
 }
 @media (max-height: 540px) {
-  #cut-odds {
+  #center-odds {
     display: none;
   }
 }
-#cut-info:has(~ #study:not([hidden])) {
+#depth-info:has(~ #study:not([hidden])) {
   top: 14%;
 }
-body.cut #stage {
-  background: radial-gradient(ellipse at 50% 40%, #0f2134, #060b14 65%);
-}
-body.cut #stage #dots {
+body.zoomed #stage #dots {
   opacity: 0.74;
 }
-body.cut .toggle:has(#glass-earth) {
+.zoomed #gesture .wide-hint,
+body:not(.zoomed) #gesture .near-hint {
   display: none;
+}
+.angle {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  font-size: 13px;
+  gap: 6px;
+}
+.angle output {
+  text-align: right;
+  font: 12px var(--mono);
+  color: var(--ice);
+}
+.angle input[type='range'] {
+  position: static;
+  appearance: auto;
+  accent-color: var(--ice);
+  height: 21px;
+  pointer-events: auto;
+  cursor: pointer;
+  min-width: 0;
 }
 #detail .profile {
   width: 100%;
@@ -208,8 +256,70 @@ body.cut .toggle:has(#glass-earth) {
 #detail details {
   margin-top: 20px;
 }
-#detail #event-cut {
+#detail #event-zoom {
   background: var(--ice);
+}
+#inspect-summary {
+  display: none;
+}
+@media (max-width: 1080px) {
+  #inspect.compact {
+    top: var(--edge);
+    bottom: auto;
+    width: auto;
+    padding: 0 41px 0 0;
+    overflow: hidden;
+  }
+  #inspect.compact #detail {
+    display: none;
+  }
+  #inspect.compact #inspect-summary {
+    display: flex;
+    height: 39px;
+    padding: 0 10px 0 12px;
+    color: var(--ice);
+    gap: 7px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  #inspect-summary svg {
+    width: 15px;
+  }
+  #inspect.compact #close {
+    inset: 0 0 auto auto;
+    height: 39px;
+    width: 39px;
+    border-left: 1px solid var(--line);
+    border-radius: 0;
+  }
+}
+@media (max-width: 760px) {
+  /* Share the top row with the region picker and map controls. */
+  main:has(#inspect.compact:not([hidden])) #region {
+    width: 41px;
+    gap: 0;
+  }
+  main:has(#inspect.compact:not([hidden])) #region .lucide:last-child {
+    display: none;
+  }
+  main:has(#inspect.compact:not([hidden])) .location {
+    width: 41px;
+  }
+  #inspect.compact {
+    top: 14px;
+    left: calc(var(--edge) + 49px);
+    right: auto;
+    max-width: calc(100% - 2 * var(--edge) - 98px);
+  }
+  #inspect.compact #inspect-summary {
+    max-width: 100%;
+    padding-inline: 9px;
+    font-size: 12px;
+  }
+  #inspect-summary span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
 #research-notes {
   width: min(1120px, 95vw);
@@ -283,7 +393,7 @@ body.cut .toggle:has(#glass-earth) {
   #controls {
     padding-inline: 14px;
   }
-  #cut-info {
+  #depth-info {
     left: 58%;
     top: 12%;
     text-align: center;
@@ -318,12 +428,12 @@ body.cut .toggle:has(#glass-earth) {
     display: block;
     width: 17px;
   }
-  #cutaway {
+  #tonga-zoom {
     font-size: 12px;
     padding: 7px 10px;
     gap: 5px;
   }
-  #cutaway svg {
+  #tonga-zoom svg {
     width: 15px;
   }
   #controls {
@@ -333,7 +443,7 @@ body.cut .toggle:has(#glass-earth) {
   .toolbox:has(#locations:not([hidden])) {
     z-index: 4;
   }
-  #cut-info {
+  #depth-info {
     top: auto;
     bottom: calc(var(--foot) + var(--bar) + 56px);
     left: 45%;
@@ -342,6 +452,9 @@ body.cut .toggle:has(#glass-earth) {
   }
 }
 @media (max-width: 365px) {
+  #surface-status:empty + #touch-hint {
+    font-size: 10px;
+  }
   header .brand {
     font-size: 14px;
     gap: 4px;
@@ -349,7 +462,7 @@ body.cut .toggle:has(#glass-earth) {
   header .brand svg {
     width: 22px;
   }
-  #cutaway {
+  #tonga-zoom {
     padding: 6px;
   }
   header nav {
@@ -360,7 +473,7 @@ body.cut .toggle:has(#glass-earth) {
   }
 }
 @media (max-height: 540px) {
-  #cut-info {
+  #depth-info {
     top: auto;
     bottom: calc(var(--foot) + var(--bar) + 7px);
     left: 52%;
@@ -429,7 +542,7 @@ body.cut .toggle:has(#glass-earth) {
   }
 }
 @media (max-height: 540px) {
-  body.mapped #cut-info {
+  body.mapped #depth-info {
     bottom: calc(var(--foot) + var(--bar) + 32px);
   }
 }

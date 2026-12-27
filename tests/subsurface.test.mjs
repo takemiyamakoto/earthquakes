@@ -4,7 +4,7 @@ import { dot, R, rad, xyz } from '../src/catalog.ts'
 import { densityGrid } from '../src/density.ts'
 import { isoSurface } from '../src/isosurface.ts'
 import { ecef, height } from '../src/patches.ts'
-import { camera, cloud, geometry, inside, radius } from '../src/subsurface.ts'
+import { camera, centerOn, cloud, coverage, detailAt, geometry, pan, radius, underPointer, zoomOffset } from '../src/subsurface.ts'
 
 const near = (a, b, tolerance = 1e-8) => assert.ok(Math.abs(a - b) < tolerance, `${a} != ${b}`)
 const deep = (p, depth) => p.map((x) => x * (1 - depth / R))
@@ -29,16 +29,101 @@ test('camera turns about the selected site and projects depth downward at true s
   }
 })
 
-test('the cutaway and the eastward projection cross the date line at every depth', () => {
+test('the globe tilts continuously from an overhead view to full detail', () => {
+  assert.equal(detailAt(1), 0)
+  assert.equal(detailAt(2.6), 0)
+  assert.equal(detailAt(6), 1)
+  assert.equal(detailAt(14), 1)
+  for (let z = 2.6; z < 6; z += 0.01) {
+    const change = detailAt(z + 0.01) - detailAt(z)
+    assert.ok(change >= 0 && change < 0.006)
+  }
+})
+
+test('dragging follows the same screen directions after both tilt and turn', () => {
+  for (const angles of [{ tilt: 0, turn: 0 }, { tilt: 65, turn: -28 }, { tilt: 76, turn: 145 }]) {
+    const [right, up] = camera({ lat: 0, lon: 0, ...angles })
+    const { east, north } = pan(24, -17, angles)
+    // At 0°, 0° east and north are the positive y and z directions.
+    near(dot([0, -east, -north], right), 24)
+    near(dot([0, -east, -north], up), 17)
+  }
+})
+
+test('an off-center zoom follows the same location through tilt and across the date line', () => {
+  const start = { lat: -20, lon: 175, tilt: 0, turn: 0 }
+  const point = underPointer(0.24, 0.13, 0, camera(start))
+  let center = start
+  for (const zoom of [1.5, 2.5, 3.8, 4.5, 5.9, 8, 4, 2, 1]) {
+    const detail = detailAt(zoom)
+    const view = { ...center, tilt: detail * 65, turn: -28 * detail }
+    const r = zoom * (1 - detail * 350 / R)
+    center = centerOn(point, 0.24 / r, 0.13 / r, view)
+    if (zoom > 4) assert.ok(center.lon < -160)
+    const [right, up, eye] = camera({ ...view, ...center })
+    near(dot(point, right) * r, 0.24)
+    near((Math.sin(view.tilt * rad) - dot(point, up)) * r, 0.13)
+    assert.ok(dot(point, eye) > 0)
+  }
+  near(center.lat, start.lat)
+  near(center.lon, start.lon)
+})
+
+test('a centered zoom stays put and the inverse camera recovers an offset on the tilted globe', () => {
+  const point = xyz(51, 160)
+  const view = { lon: 160, tilt: 65, turn: -28 }
+  const still = centerOn(point, 0, 0, view)
+  near(still.lat, 51)
+  near(still.lon, 160)
+  const next = centerOn(point, 0.04, -0.02, view)
+  const [right, up] = camera({ ...view, ...next })
+  near(dot(point, right), 0.04)
+  near(Math.sin(view.tilt * rad) - dot(point, up), -0.02)
+})
+
+test('zooming over Tonga, Japan or Kamchatka brings the pointed location into the full detail area', () => {
+  const start = { lat: 12, lon: 145, tilt: 0, turn: 0 }
+  const [right, up] = camera(start)
+  for (const point of [xyz(-20.5, -178.2), xyz(38, 141), xyz(54.45, 161.69)]) {
+    const dx = dot(point, right), dy = -dot(point, up)
+    let lon = start.lon
+    for (const zoom of [1, 2, 3, 4, 5, 6, 8, 14, 6, 4, 2, 1]) {
+      const detail = detailAt(zoom)
+      const tilt = 65 * detail
+      const r = zoom * (1 - detail * 350 / R)
+      const { x, y } = zoomOffset(dx / r, dy / r, tilt, detail)
+      const center = centerOn(point, x, y, { lon, tilt, turn: -28 * detail })
+      if (zoom >= 6) assert.equal(coverage(dot(point, xyz(center.lat, center.lon))), 1)
+      if (zoom === 1) {
+        near(center.lat, start.lat)
+        near(center.lon, start.lon)
+      }
+      lon = center.lon
+    }
+  }
+})
+
+test('zoom falls back to the center over empty sky or beyond a reachable polar latitude', () => {
+  const view = { lat: 0, lon: 0, tilt: 0, turn: 0 }
+  assert.equal(underPointer(0.9, 0.7, 0, camera(view)), undefined)
+  assert.equal(centerOn(xyz(20, 0), 1.1, 0, view), undefined)
+  assert.equal(centerOn(xyz(89, 0), 0.2, 0, view), undefined)
+  assert.equal(centerOn(xyz(85, 0), 0, 0.5, view), undefined)
+})
+
+test('local detail fades across the date line without hiding the surrounding globe', () => {
   const lon = 179.8,
     center = xyz(0, lon)
-  const [right] = camera({ lat: 0, lon, turn: 0, tilt: 65 })
+  const [right, , eye] = camera({ lat: 0, lon, turn: 0, tilt: 65 })
   for (const depth of [0, 350, 700]) {
     const at = (km) => deep(xyz(0, lon - 360 + km / (R * rad)), depth)
     assert.ok(dot(at(50), right) > 0)
-    assert.ok(inside(at(radius - 1), center))
-    assert.ok(!inside(at(radius + 1), center))
-    assert.ok(!inside(at(Math.PI * R), center))
+    const opacity = (p) => coverage(dot(p, center) / Math.hypot(...p))
+    assert.equal(opacity(at(500)), 1)
+    assert.ok(opacity(at(800)) > 0 && opacity(at(800)) < 1)
+    assert.equal(opacity(at(radius + 1)), 0)
+    assert.ok(dot(at(radius + 1), eye) > 0)
+    assert.ok(dot(at(Math.PI * R), eye) < 0)
   }
 })
 
