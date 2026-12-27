@@ -87,23 +87,23 @@ open the relevant controls, location or study directly.
 
 ### Trackpad twist in Chrome
 
-Zoom in or choose **Tonga in 3D**. With the pointer over the globe, slide
-both fingers slightly, then hold one still and curve the other around it
-without lifting. Keep the distance between your fingers steady to avoid
-zooming. Lift both fingers before sliding up or down to tilt.
+Zoom in or choose **Tonga in 3D**. With the pointer over the globe, place
+one finger above the other on the trackpad. Hold the lower finger still
+and sweep the upper one left or right in a small arc. Keep the distance
+between them steady to avoid zooming. No setup is needed.
 
-Chrome doesn't provide the [angle of a trackpad twist](https://developer.mozilla.org/en-US/docs/Web/API/GestureEvent).
-The globe estimates the turn from the curve of the reported scroll movement,
-allowing for rounded steps and display scaling. Small arcs can look straight.
-If that happens, use **Subsurface → Tune trackpad**. Move the pointer back
-over the globe, place one finger above the other, and hold the lower one
-still. Sweep the upper finger clockwise from 12 to 1 o’clock and lift both.
-This sets the direction and sensitivity for mostly horizontal sweeps. The
-browser saves just that setting locally. **Reset trackpad** clears it.
+Chrome reports [scroll movement](https://github.com/chromium/chromium/blob/main/third_party/blink/renderer/core/events/wheel_event.idl)
+without a trackpad twist angle. The globe follows the curve when it can.
+If a small arc comes through as a sideways slide, the first pixel turns
+the view about 1°. The direction then follows your scroll settings.
+If the globe stays still, start with a short sideways slide using both
+fingers, then curve one around the other without lifting. For exact 1°
+steps, focus **Turn** and press ← or →.
 
-Some trackpads send no scroll movement during a twist. Try circling both
-fingers together or sliding them sideways. For exact 1° steps, focus **Turn**
-and press ← or →. No installation is needed.
+To customize the direction and sensitivity of sideways sweeps, choose
+**Subsurface → Tune trackpad**. With the pointer over the globe, sweep
+the upper finger clockwise from 12 to 1 o’clock and lift both. The browser
+saves just that setting locally. **Reset trackpad** restores the default.
 
 ## How it works
 

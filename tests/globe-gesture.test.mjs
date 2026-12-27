@@ -151,6 +151,55 @@ test('a short straight slide can flow into a rounded pivot without lifting', () 
   }
 })
 
+test('a first horizontal sweep turns without tuning, even when Chrome rounds a 1° arc to one pixel', () => {
+  for (const sign of [1, -1]) {
+    const move = wheelGesture()
+    let turn = 0
+    for (const e of arc(sign, 60, 18, 90)) {
+      const step = move(e, true, 800, 65)
+      if (!step) continue
+      assert.equal(step.tilt, 0)
+      turn += step.turn
+    }
+    assert.equal(Math.round(sign * turn), 1)
+    assert.equal(move({ ...wheel(220, -sign * 8, 2), momentum: true }, true, 800), undefined)
+    assert.deepEqual(move(wheel(230, 0, 25), true, 800), { turn: 0, tilt: 3 })
+  }
+})
+
+test('sideways sweeps depend on net travel, including fractional steps, reversals and long slides', () => {
+  function replay(steps) {
+    const move = wheelGesture()
+    let turn = 0
+    for (const [i, x] of steps.entries()) {
+      const step = move(wheel(i * 12, x, 0), true, 800)
+      if (!step) continue
+      assert.equal(step.tilt, 0)
+      assert.ok(Math.abs(step.turn) <= 18)
+      turn += step.turn
+    }
+    return turn
+  }
+  assert.equal(replay([0.2, -0.2, 0.2, -0.2]), 0)
+  assert.ok(replay([-0.5]) > 0.5)
+  assert.equal(replay([0.25, 0.25, 0.25, 0.25]), replay([1]))
+  assert.equal(replay([1, 1, 2, -3, -1]), 0)
+  const long = replay(Array(60).fill(-1))
+  assert.equal(long, replay([-60]))
+  assert.ok(long >= 60 * 0.18 && long < 60 * 0.18 + 2.5)
+})
+
+test('sideways sweeps ignore vertical drift and release for deliberate tilt and diagonal travel', () => {
+  const move = wheelGesture()
+  for (const [i, [x, y]] of [[-4, 1], [-3, 1], [-3, 1], [-2, 1]].entries()) {
+    const step = move(wheel(i * 12, x, y), true, 800)
+    assert.ok(step.turn > 0)
+    assert.equal(step.tilt, 0)
+  }
+  assert.deepEqual(move(wheel(50, 0, 25), true, 800), { turn: 0, tilt: 3 })
+  assert.deepEqual(move(wheel(60, -50, 25), true, 800), { turn: 9, tilt: 3 })
+})
+
 test('a tuned trackpad can turn on one axis while vertical slides, zoom and momentum stay separate', () => {
   for (const gain of [-2, 2]) {
     const move = wheelGesture(true, gain)

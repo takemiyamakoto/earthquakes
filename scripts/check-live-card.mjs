@@ -349,6 +349,14 @@ const visits = {
       await page.settle()
     }
     const [center, tilt, turn] = await angles(page)
+    // With no saved preference, a very short pivot may arrive as just
+    // one horizontal pixel. Check both directions before any other input.
+    await wheel(-1, 0)
+    const [origin, level, first] = await angles(page)
+    page.expect(origin === center && level === tilt && first === turn + 1, 'first one-pixel sweep must turn in place without setup')
+    await wheel(1, 0)
+    page.expect((await angles(page))[2] === turn, 'reversing a short sweep must restore the angle')
+    await sleep(300)
     // A direct link starts with no control focused, just like a pinch.
     await page.call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 700, y: 405 })
     await page.key('ArrowRight', true)
@@ -441,8 +449,8 @@ const visits = {
     const [place, steady, tuned] = await angles(page)
     page.expect(place === center && steady === pitch && tuned === yaw - 2 + 8, 'a calibrated sweep must turn in place')
     await page.press('#tune-trackpad')
-    await wheel(4, 0)
-    page.expect((await angles(page))[2] === tuned - 1, 'reset must restore the normal slide')
+    await wheel(1, 0)
+    page.expect((await angles(page))[2] === tuned - 1, 'reset must restore the first-use sweep response')
     // Chrome sends trackpad pinches as Ctrl+wheel.
     await wheel(0, 110, 2)
     page.expect(await page.js(`!document.body.classList.contains('zoomed')`), 'pinching out must return to the overview')

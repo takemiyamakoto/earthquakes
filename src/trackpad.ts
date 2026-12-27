@@ -17,7 +17,7 @@ function preference() {
 /** Ask for one clockwise sweep with a known starting direction. Even
  * devices that flatten arcs to one axis can report its horizontal travel. */
 export function trackpad(note: HTMLElement, button: HTMLButtonElement) {
-  const help = note.textContent
+  const help = note.textContent, tune = button.textContent
   let gain = preference()
   let scroll = wheelGesture(true, gain)
   let sampling = false, timer = 0
@@ -29,7 +29,7 @@ export function trackpad(note: HTMLElement, button: HTMLButtonElement) {
     note.textContent = message ?? (gain
       ? 'Trackpad tuned. Hold the lower finger still and sweep the upper one left or right. Slide both up or down to tilt.'
       : help)
-    button.textContent = gain ? 'Reset trackpad' : 'Tune trackpad'
+    button.textContent = gain ? 'Reset trackpad' : tune
   }
   function save(value?: number) {
     gain = value

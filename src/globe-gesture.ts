@@ -187,12 +187,20 @@ function circularSlide() {
   }
 }
 
+/** A short pivot can look exactly like a sideways slide. Give the first
+ * pixel about one degree, then ease back to the normal slide rate. The
+ * extra turn peaks at 2.5° after 10 px. Use net travel so combining packets
+ * or retracing the stroke doesn't change the result. */
+function sidewaysTurn(x: number) {
+  return -x * (0.18 + 1 / (1 + Math.abs(x) / 10) ** 2)
+}
+
 /** A trackpad slide and a mouse wheel both arrive as wheel events. Keep
  * the first action through momentum, including when a zoom reaches 3D. */
 export function wheelGesture(circles = true, calibratedTurn?: number) {
   let last = -Infinity, turning = false, coasting = false
   let arc: ReturnType<typeof circularSlide> | undefined
-  let horizontalGain: number | undefined
+  let motion: 'sweep' | 'slide' | undefined
   let x = 0, y = 0, slide = 0
   return (event: Scroll, close: boolean, height: number, pitch = 0) => {
     const { deltaMode, deltaX, deltaY, ctrlKey, timeStamp, momentum = false } = event
@@ -213,33 +221,55 @@ export function wheelGesture(circles = true, calibratedTurn?: number) {
       turning = close && !notch
       arc = circles && turning ? circularSlide() : undefined
       x = y = slide = 0
-      horizontalGain = undefined
+      motion = undefined
     }
     last = timeStamp
     coasting = momentum
     if (!turning) return { zoom: Math.exp(-clamp(pixels, -120, 120) * 0.0025) }
 
-    if (calibratedTurn && momentum && horizontalGain !== 0) return
+    if (momentum && motion !== 'slide') return
     const rotation = arc?.(deltaX, deltaY, pitch, slide, momentum)
     if (rotation === null) return
     if (rotation) return rotation
 
     // Small cross-axis drift is common on a mostly straight swipe.
     // Accumulate subpixel input so a slow, deliberate slide still works.
-    if (Math.abs(deltaX) > Math.abs(deltaY) * 0.1) x += clamp(deltaX, -90, 90)
+    const dx = Math.abs(deltaX) > Math.abs(deltaY) * 0.1 ? clamp(deltaX, -90, 90) : 0
+    x += dx
     if (Math.abs(deltaY) > Math.abs(deltaX) * 0.1) y += clamp(deltaY, -90, 90)
-    // A calibrated upper-finger sweep may arrive as horizontal scrolling.
-    // Use its signed travel until the browser reports a recognizable curve.
-    // Keep slight vertical motion in that sweep from tilting the view.
-    if (calibratedTurn && horizontalGain === undefined) {
-      if (Math.max(Math.abs(x), Math.abs(y)) < Math.min(2, 1 / Math.abs(calibratedTurn))) return
-      horizontalGain = Math.abs(x) > 1.5 * Math.abs(y) ? calibratedTurn : 0
+    // A clear horizontal start turns immediately, even if the trackpad
+    // rounds away the curve. The arc detector above still sees every sample.
+    if (!motion) {
+      const start = calibratedTurn ? Math.min(2, 1 / Math.abs(calibratedTurn)) : 0.5
+      const ratio = calibratedTurn ? 1.5 : 2.5
+      if (Math.abs(x) >= start && Math.abs(x) > ratio * Math.abs(y)) motion = 'sweep'
+      else if (Math.max(Math.abs(x), Math.abs(y)) >= (calibratedTurn ? start : 2)) motion = 'slide'
+      else return
     }
-    const turn = horizontalGain ? clamp(x * horizontalGain, -18, 18) : Math.abs(x) >= 2 ? -x * 0.18 : 0
-    const tilt = !horizontalGain && Math.abs(y) >= 2 ? y * 0.12 : 0
+    if (motion === 'sweep' && !calibratedTurn) {
+      // Ignore minor drift, but let a deliberate diagonal or vertical
+      // movement take over without replaying earlier sideways travel.
+      if (Math.abs(deltaY) <= Math.abs(deltaX) / 2) y = 0
+      if (Math.abs(y) >= 3) {
+        motion = 'slide'
+        x = dx
+      }
+    }
+    let turn = 0, tilt = 0
+    if (motion === 'sweep') {
+      turn = clamp(calibratedTurn ? x * calibratedTurn : sidewaysTurn(x) - slide, -18, 18)
+      if (calibratedTurn) x = 0
+    } else {
+      if (Math.abs(x) >= 2) {
+        turn = -x * 0.18
+        x = 0
+      }
+      if (Math.abs(y) >= 2) {
+        tilt = y * 0.12
+        y = 0
+      }
+    }
     slide += turn
-    if (turn) x = 0
-    if (tilt) y = 0
     if (turn || tilt) return { turn, tilt }
   }
 }

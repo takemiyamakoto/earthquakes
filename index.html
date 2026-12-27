@@ -56,7 +56,7 @@
           id="globe"
           tabindex="0"
           role="application"
-          aria-label="Earthquake globe. Drag or use arrow keys to move. Pinch or use plus and minus to zoom. In 3D, slide two fingers up or down to tilt and sideways to turn. In Chrome, start with a short slide, then hold one finger still and sweep the other around it. To adjust sensitivity, use Tune trackpad under Subsurface. On a touchscreen or in Safari, twist two fingers. Hold Shift while dragging or using arrow keys to tilt and turn. Press Enter to inspect the center."
+          aria-label="Earthquake globe. Drag or use arrow keys to move. Pinch or use plus and minus to zoom. In 3D, slide two fingers up or down to tilt and sideways to turn. On a trackpad in Chrome, hold the lower finger still and sweep the upper finger left or right. On a touchscreen or in Safari, twist two fingers. Hold Shift while dragging or using arrow keys to tilt and turn. Press Enter to inspect the center."
         ></canvas>
         <canvas id="pulses" aria-hidden="true"></canvas>
         <div id="tip" class="glass" hidden></div>
@@ -145,8 +145,8 @@
               <button id="example"><i data-lucide="locate-fixed"></i>Zoom in here<i data-lucide="arrow-up-right"></i></button>
               <div id="density-controls" hidden>
                 <small id="trackpad-help" class="trackpad-help">
-                  <span id="trackpad-note" role="status">Slide both fingers slightly, then hold one still and sweep the other to turn. Slide up or down to tilt.</span>
-                  <button type="button" id="tune-trackpad" aria-describedby="trackpad-note">Tune trackpad</button>
+                  <span id="trackpad-note" role="status">Hold the lower finger still. Sweep the upper finger left or right to turn. Slide both up or down to tilt.</span>
+                  <button type="button" id="tune-trackpad" aria-describedby="trackpad-note">Tune trackpad (optional)</button>
                 </small>
                 <small class="touch-help">Slide two fingers up or down to tilt. Twist or slide sideways to turn.</small>
                 <label class="angle">Tilt<input id="tilt" type="range" min="0" max="76" /><output id="tilt-value" for="tilt"></output></label>
