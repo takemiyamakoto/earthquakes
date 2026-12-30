@@ -1,0 +1,952 @@
+{
+  "cells": 73336,
+  "selected": 3667,
+  "events": 6382,
+  "transportScore": {
+    "bands": 240,
+    "area": 0.05,
+    "cells": 73336,
+    "selected": 3667,
+    "mass": 0.8753589918960643,
+    "historyMass": 0.8752914858414442,
+    "events": 6382,
+    "hits": 5710,
+    "misses": 672,
+    "empty": 1942,
+    "historyHits": 5711,
+    "historyEmpty": 1941,
+    "geometryOnly": 0,
+    "historyOnly": 1,
+    "gain": -0.00040716000388986185,
+    "years": {
+      "2024": {
+        "events": 2678,
+        "hits": 2428,
+        "misses": 250,
+        "empty": 2552,
+        "historyHits": 2428,
+        "historyEmpty": 2552,
+        "geometryOnly": 0,
+        "historyOnly": 0,
+        "gain": -0.000253806653082289
+      },
+      "2025": {
+        "events": 3704,
+        "hits": 3282,
+        "misses": 422,
+        "empty": 2528,
+        "historyHits": 3283,
+        "historyEmpty": 2527,
+        "geometryOnly": 0,
+        "historyOnly": 1,
+        "gain": -0.0005180348077404759
+      }
+    },
+    "firstPerMonth": {
+      "events": 4175,
+      "hits": 3671,
+      "misses": 504,
+      "empty": 1942,
+      "historyHits": 3672,
+      "historyEmpty": 1941,
+      "geometryOnly": 0,
+      "historyOnly": 1,
+      "gain": -0.0001641546925969762
+    },
+    "withoutTen": {
+      "events": 3406,
+      "hits": 3221,
+      "misses": 185,
+      "empty": 2632,
+      "historyHits": 3221,
+      "historyEmpty": 2632,
+      "geometryOnly": 0,
+      "historyOnly": 0,
+      "gain": -0.0008363207932018788
+    },
+    "bootstrap": {
+      "draws": 2000,
+      "seed": 2024,
+      "blocks": 20736,
+      "degrees": 5,
+      "months": 3,
+      "interval": [
+        -0.0009628031217317902,
+        0.000024861792575848276
+      ],
+      "hitRateInterval": [
+        -0.0005651846269781462,
+        0
+      ]
+    },
+    "catalogSha256": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+    "mapSha256": "c4e7be75bf7b474f6020f499bf4f2fd4d8792a607470563efbd55817b710c880"
+  },
+  "notes": [
+    "Exploratory 2024–25 replay. Hits and natural log scores subtract the second map from the first. Nats are totals and gain is the mean per event.",
+    "Shift only and cutoff only use different areas for accounting. All scored maps use the same 5% area.",
+    "Transport with Direct compares full to Direct only. Transport alone compares transport only to both muted. Every arm retains the original priors and the activity block.",
+    "Depth support counts eligible 1973–2023 M4+ depths in the exact cell. It excludes defaults and does not count neighboring data. Bins run up to the next minimum.",
+    "Cases include every occupied cell whose selection changed vs Combined or any geometry ablation. Ranks prior and shifted precede reconciliation. Other ranks use projected probabilities.",
+    "The largest loss cell was selected after scoring. First counts one event per cell and UTC month. The remaining events are repeats."
+  ],
+  "boundary": {
+    "priorCutoff": 0.00004671044371207245,
+    "correctedCutoff": 0.00004620873005478643,
+    "combined": {
+      "cells": 3667,
+      "hits": 5713
+    },
+    "shiftOnly": {
+      "cells": 3645,
+      "hits": 5702
+    },
+    "cutoffOnly": {
+      "cells": 3690,
+      "hits": 5716
+    },
+    "residual": {
+      "cells": 3667,
+      "hits": 5710
+    }
+  },
+  "comparisons": {
+    "residualVsCombined": {
+      "added": {
+        "cells": 14,
+        "occupied": 2,
+        "events": 2,
+        "noDepths": 1
+      },
+      "removed": {
+        "cells": 14,
+        "occupied": 4,
+        "events": 5,
+        "noDepths": 0
+      },
+      "all": {
+        "events": 6382,
+        "hits": -3,
+        "nats": 2.964948843167641,
+        "gain": 0.00046457988767904123
+      },
+      "first": {
+        "events": 4175,
+        "hits": -3,
+        "nats": -1.0890959560639486,
+        "gain": -0.0002608613068416643
+      },
+      "repeats": {
+        "events": 2207,
+        "hits": 0,
+        "nats": 4.054044799231571,
+        "gain": 0.0018369029448262668
+      },
+      "changed": {
+        "events": 7,
+        "hits": -3,
+        "nats": -1.4410370777054544,
+        "gain": -0.20586243967220777
+      },
+      "withoutTen": {
+        "events": 3406,
+        "hits": -3,
+        "nats": 17.58771939769294,
+        "gain": 0.005163746153168802
+      },
+      "independent": {
+        "events": 2873,
+        "hits": -2,
+        "nats": -1.556409513410226,
+        "gain": -0.0005417366910582061
+      }
+    },
+    "transportWithDirect": {
+      "added": {
+        "cells": 1,
+        "occupied": 0,
+        "events": 0,
+        "noDepths": 0
+      },
+      "removed": {
+        "cells": 1,
+        "occupied": 1,
+        "events": 1,
+        "noDepths": 1
+      },
+      "all": {
+        "events": 6382,
+        "hits": -1,
+        "nats": -2.5984951448250984,
+        "gain": -0.00040716000388986185
+      },
+      "first": {
+        "events": 4175,
+        "hits": -1,
+        "nats": -0.6853458415923757,
+        "gain": -0.0001641546925969762
+      },
+      "repeats": {
+        "events": 2207,
+        "hits": 0,
+        "nats": -1.9131493032327198,
+        "gain": -0.0008668551441924421
+      },
+      "changed": {
+        "events": 1,
+        "hits": -1,
+        "nats": -0.09832078023894972,
+        "gain": -0.09832078023894972
+      },
+      "withoutTen": {
+        "events": 3406,
+        "hits": 0,
+        "nats": -2.8485086216455993,
+        "gain": -0.0008363207932018788
+      },
+      "independent": {
+        "events": 2873,
+        "hits": -1,
+        "nats": -0.11201374633379249,
+        "gain": -0.000038988425455549074
+      }
+    },
+    "transportAlone": {
+      "added": {
+        "cells": 2,
+        "occupied": 0,
+        "events": 0,
+        "noDepths": 0
+      },
+      "removed": {
+        "cells": 2,
+        "occupied": 1,
+        "events": 1,
+        "noDepths": 1
+      },
+      "all": {
+        "events": 6382,
+        "hits": -1,
+        "nats": -1.9495303101800976,
+        "gain": -0.00030547325449390436
+      },
+      "first": {
+        "events": 4175,
+        "hits": -1,
+        "nats": -0.6833079609317438,
+        "gain": -0.00016366657746868116
+      },
+      "repeats": {
+        "events": 2207,
+        "hits": 0,
+        "nats": -1.2662223492483509,
+        "gain": -0.0005737301084043276
+      },
+      "changed": {
+        "events": 1,
+        "hits": -1,
+        "nats": -0.08513491367255002,
+        "gain": -0.08513491367255002
+      },
+      "withoutTen": {
+        "events": 3406,
+        "hits": 0,
+        "nats": -2.223366708096627,
+        "gain": -0.000652779421050096
+      },
+      "independent": {
+        "events": 2873,
+        "hits": -1,
+        "nats": -0.18203530365903184,
+        "gain": -0.00006336070437139987
+      }
+    },
+    "directWithTransport": {
+      "added": {
+        "cells": 7,
+        "occupied": 2,
+        "events": 2,
+        "noDepths": 1
+      },
+      "removed": {
+        "cells": 7,
+        "occupied": 1,
+        "events": 1,
+        "noDepths": 0
+      },
+      "all": {
+        "events": 6382,
+        "hits": 1,
+        "nats": 2.8052811784746394,
+        "gain": 0.00043956145071680344
+      },
+      "first": {
+        "events": 4175,
+        "hits": 1,
+        "nats": -2.9226873095755836,
+        "gain": -0.000700044864569002
+      },
+      "repeats": {
+        "events": 2207,
+        "hits": 0,
+        "nats": 5.727968488050225,
+        "gain": 0.0025953640634572834
+      },
+      "changed": {
+        "events": 3,
+        "hits": 1,
+        "nats": -0.32509438373320976,
+        "gain": -0.10836479457773658
+      },
+      "withoutTen": {
+        "events": 3406,
+        "hits": -1,
+        "nats": -0.4905554072802271,
+        "gain": -0.00014402683713453526
+      },
+      "independent": {
+        "events": 2873,
+        "hits": 1,
+        "nats": -2.2038577957754377,
+        "gain": -0.000767092863131026
+      }
+    },
+    "directAlone": {
+      "added": {
+        "cells": 5,
+        "occupied": 2,
+        "events": 2,
+        "noDepths": 1
+      },
+      "removed": {
+        "cells": 5,
+        "occupied": 1,
+        "events": 1,
+        "noDepths": 0
+      },
+      "all": {
+        "events": 6382,
+        "hits": 1,
+        "nats": 3.4542460131196515,
+        "gain": 0.0005412482001127627
+      },
+      "first": {
+        "events": 4175,
+        "hits": 1,
+        "nats": -2.920649428914966,
+        "gain": -0.0006995567494407104
+      },
+      "repeats": {
+        "events": 2207,
+        "hits": 0,
+        "nats": 6.374895442034659,
+        "gain": 0.0028884890992454276
+      },
+      "changed": {
+        "events": 3,
+        "hits": 1,
+        "nats": -0.311036874323917,
+        "gain": -0.10367895810797234
+      },
+      "withoutTen": {
+        "events": 3406,
+        "hits": -1,
+        "nats": 0.13458650626877913,
+        "gain": 0.00003951453501725753
+      },
+      "independent": {
+        "events": 2873,
+        "hits": 1,
+        "nats": -2.2738793531006927,
+        "gain": -0.0007914651420468823
+      }
+    },
+    "connectedVsLocal": {
+      "added": {
+        "cells": 5,
+        "occupied": 0,
+        "events": 0,
+        "noDepths": 0
+      },
+      "removed": {
+        "cells": 5,
+        "occupied": 0,
+        "events": 0,
+        "noDepths": 1
+      },
+      "all": {
+        "events": 6382,
+        "hits": 0,
+        "nats": -3.7006800499453227,
+        "gain": -0.0005798621200165031
+      },
+      "first": {
+        "events": 4175,
+        "hits": 0,
+        "nats": -0.38897425144958153,
+        "gain": -0.00009316748537714528
+      },
+      "repeats": {
+        "events": 2207,
+        "hits": 0,
+        "nats": -3.3117057984957246,
+        "gain": -0.0015005463518331331
+      },
+      "changed": {
+        "events": 0,
+        "hits": 0,
+        "nats": 0,
+        "gain": null
+      },
+      "withoutTen": {
+        "events": 3406,
+        "hits": 0,
+        "nats": 24.23867457311756,
+        "gain": 0.007116463468325766
+      },
+      "independent": {
+        "events": 2873,
+        "hits": 0,
+        "nats": -4.809887392513084,
+        "gain": -0.0016741689497086962
+      }
+    },
+    "connectedVsActivity": {
+      "added": {
+        "cells": 20,
+        "occupied": 4,
+        "events": 4,
+        "noDepths": 3
+      },
+      "removed": {
+        "cells": 20,
+        "occupied": 3,
+        "events": 3,
+        "noDepths": 0
+      },
+      "all": {
+        "events": 6382,
+        "hits": 1,
+        "nats": 68.4604320449843,
+        "gain": 0.010727112510965888
+      },
+      "first": {
+        "events": 4175,
+        "hits": 1,
+        "nats": -10.663087454942314,
+        "gain": -0.0025540329233394764
+      },
+      "repeats": {
+        "events": 2207,
+        "hits": 0,
+        "nats": 79.12351949992694,
+        "gain": 0.03585116425008018
+      },
+      "changed": {
+        "events": 7,
+        "hits": 1,
+        "nats": 0.0477067794130602,
+        "gain": 0.0068152542018657435
+      },
+      "withoutTen": {
+        "events": 3406,
+        "hits": 0,
+        "nats": -13.623560102209984,
+        "gain": -0.003999870846215497
+      },
+      "independent": {
+        "events": 2873,
+        "hits": 2,
+        "nats": -3.3293765779961366,
+        "gain": -0.0011588501837786762
+      }
+    },
+    "incrementalVsFixed": {
+      "added": {
+        "cells": 17,
+        "occupied": 3,
+        "events": 6,
+        "noDepths": 0
+      },
+      "removed": {
+        "cells": 17,
+        "occupied": 3,
+        "events": 3,
+        "noDepths": 0
+      },
+      "all": {
+        "events": 6382,
+        "hits": 3,
+        "nats": 26.184819461712713,
+        "gain": 0.004102917496351099
+      },
+      "first": {
+        "events": 4175,
+        "hits": 0,
+        "nats": -9.54232484824516,
+        "gain": -0.0022855867899988407
+      },
+      "repeats": {
+        "events": 2207,
+        "hits": 3,
+        "nats": 35.72714430995821,
+        "gain": 0.016188103448100684
+      },
+      "changed": {
+        "events": 9,
+        "hits": 3,
+        "nats": -0.18262382959396956,
+        "gain": -0.020291536621552173
+      },
+      "withoutTen": {
+        "events": 3406,
+        "hits": -1,
+        "nats": 1.088729889605289,
+        "gain": 0.0003196505841471782
+      },
+      "independent": {
+        "events": 2873,
+        "hits": 1,
+        "nats": -10.188770920292633,
+        "gain": -0.003546387372186785
+      }
+    }
+  },
+  "cases": [
+    {
+      "cell": 59650,
+      "id": "us7000m9rx",
+      "place": "194 km ESE of Bingtuan Sanshiliu Tuan, China",
+      "events": 1,
+      "months": 1,
+      "depths": 1,
+      "priorRank": 3704,
+      "shiftedRank": 3658,
+      "priorLogMargin": -0.01999336691329999,
+      "logShift": 0.015318716876208782,
+      "geometryLogShift": 0.0020790426060557365,
+      "shiftedLogMargin": 0.006124381265476517,
+      "combined": 3824,
+      "full": 3486,
+      "muted": 3819,
+      "directOnly": 3483,
+      "transportOnly": 3820,
+      "transportNats": 0.00008833526007924385,
+      "networkNats": -0.00487411073628279
+    },
+    {
+      "cell": 67376,
+      "id": "us6000n0pe",
+      "place": "63 km WSW of Novaya Chara, Russia",
+      "events": 1,
+      "months": 1,
+      "depths": 4,
+      "priorRank": 3636,
+      "shiftedRank": 3691,
+      "priorLogMargin": 0.012959379630418716,
+      "logShift": -0.03607914596796036,
+      "geometryLogShift": 0.0013979598879814148,
+      "shiftedLogMargin": -0.012320735034974183,
+      "combined": 3653,
+      "full": 4134,
+      "muted": 4138,
+      "directOnly": 4132,
+      "transportOnly": 4136,
+      "transportNats": 0.0000882621232215693,
+      "networkNats": 0.004323447806441699
+    },
+    {
+      "cell": 40902,
+      "id": "us7000myfa",
+      "place": "106 km WSW of Sangay, Philippines",
+      "events": 1,
+      "months": 1,
+      "depths": 11,
+      "priorRank": 3622,
+      "shiftedRank": 3714,
+      "priorLogMargin": 0.02076239686997055,
+      "logShift": -0.05553281307220459,
+      "geometryLogShift": -0.020152751356363297,
+      "shiftedLogMargin": -0.023971384899666524,
+      "combined": 3555,
+      "full": 3881,
+      "muted": 3883,
+      "directOnly": 3881,
+      "transportOnly": 3884,
+      "transportNats": 0.00008831351335365554,
+      "networkNats": 0.00941893368454241
+    },
+    {
+      "cell": 15112,
+      "id": "us6000nymi",
+      "place": "119 km ENE of Pauanui, New Zealand",
+      "events": 1,
+      "months": 1,
+      "depths": 38,
+      "priorRank": 3625,
+      "shiftedRank": 3704,
+      "priorLogMargin": 0.019038818031858213,
+      "logShift": -0.048353563994169235,
+      "geometryLogShift": -0.02769334428012371,
+      "shiftedLogMargin": -0.018515714659743367,
+      "combined": 3491,
+      "full": 4492,
+      "muted": 3503,
+      "directOnly": 4489,
+      "transportOnly": 3500,
+      "transportNats": 0.00008841456032820968,
+      "networkNats": -0.001139704214555634
+    },
+    {
+      "cell": 13828,
+      "id": "us6000pkle",
+      "place": "Southwest Indian Ridge",
+      "events": 1,
+      "months": 1,
+      "depths": 0,
+      "priorRank": 3656,
+      "shiftedRank": 3651,
+      "priorLogMargin": 0.006211437119256503,
+      "logShift": -0.007805007044225931,
+      "geometryLogShift": 0.00149062043055892,
+      "shiftedLogMargin": 0.00920546137759832,
+      "combined": 3490,
+      "full": 3505,
+      "muted": 3502,
+      "directOnly": 3507,
+      "transportOnly": 3934,
+      "transportNats": -0.0010709072417666565,
+      "networkNats": -0.0023178124778026723
+    },
+    {
+      "cell": 4897,
+      "id": "us7000py39",
+      "place": "Macquarie Island region",
+      "events": 1,
+      "months": 1,
+      "depths": 0,
+      "priorRank": 3671,
+      "shiftedRank": 3668,
+      "priorLogMargin": -0.001252919658429233,
+      "logShift": -0.009912206791341305,
+      "geometryLogShift": 0.0032517462968826294,
+      "shiftedLogMargin": -0.00036609514720283855,
+      "combined": 3675,
+      "full": 3674,
+      "muted": 3674,
+      "directOnly": 3375,
+      "transportOnly": 3674,
+      "transportNats": -0.09832078023894972,
+      "networkNats": -0.00726053258127617
+    },
+    {
+      "cell": 33598,
+      "id": "us7000qbp5",
+      "place": "18 km SSE of Basotu, Tanzania",
+      "events": 2,
+      "months": 2,
+      "depths": 2,
+      "priorRank": 3637,
+      "shiftedRank": 3677,
+      "priorLogMargin": 0.012950384534475728,
+      "logShift": -0.029658488929271698,
+      "geometryLogShift": -0.006536221131682396,
+      "shiftedLogMargin": -0.0059090730922284245,
+      "combined": 3535,
+      "full": 4392,
+      "muted": 4391,
+      "directOnly": 4390,
+      "transportOnly": 4393,
+      "transportNats": 0.00017656328308608796,
+      "networkNats": -0.016790984814653992
+    },
+    {
+      "cell": 4431,
+      "id": "us7000rp7d",
+      "place": "Balleny Islands region",
+      "events": 1,
+      "months": 1,
+      "depths": 0,
+      "priorRank": 3670,
+      "shiftedRank": 3648,
+      "priorLogMargin": -0.0006050272446814646,
+      "logShift": 0,
+      "geometryLogShift": 0,
+      "shiftedLogMargin": 0.0101940040578861,
+      "combined": 3670,
+      "full": 3424,
+      "muted": 3428,
+      "directOnly": 3425,
+      "transportOnly": 3424,
+      "transportNats": 0.00008829579330364525,
+      "networkNats": -0.0006794075997981326
+    }
+  ],
+  "support": [
+    {
+      "minimum": 0,
+      "cells": 273,
+      "all": {
+        "events": 446,
+        "hits": -1,
+        "nats": -0.19881192875742623,
+        "gain": -0.00044576665640678526
+      },
+      "first": {
+        "events": 336,
+        "hits": -1,
+        "nats": -0.19539309011671485,
+        "gain": -0.0005815270539187942
+      },
+      "repeats": {
+        "events": 110,
+        "hits": 0,
+        "nats": -0.0034188386407112193,
+        "gain": -0.0000310803512791929
+      },
+      "residualVsCombined": {
+        "events": 446,
+        "hits": 1,
+        "nats": -6.874527431839962,
+        "gain": -0.01541373863641247
+      },
+      "connectedVsLocal": {
+        "events": 446,
+        "hits": 0,
+        "nats": -1.4921036374522405,
+        "gain": -0.0033455238507897767
+      }
+    },
+    {
+      "minimum": 1,
+      "cells": 519,
+      "all": {
+        "events": 956,
+        "hits": 0,
+        "nats": 0.02971345387318524,
+        "gain": 0.00003108101869580046
+      },
+      "first": {
+        "events": 700,
+        "hits": 0,
+        "nats": -0.003973197582458358,
+        "gain": -0.000005675996546369083
+      },
+      "repeats": {
+        "events": 256,
+        "hits": 0,
+        "nats": 0.033686651455643736,
+        "gain": 0.00013158848224860834
+      },
+      "residualVsCombined": {
+        "events": 956,
+        "hits": -2,
+        "nats": -13.156494020838917,
+        "gain": -0.013762023034350332
+      },
+      "connectedVsLocal": {
+        "events": 956,
+        "hits": 0,
+        "nats": -8.569067830442073,
+        "gain": -0.008963460073684176
+      }
+    },
+    {
+      "minimum": 10,
+      "cells": 837,
+      "all": {
+        "events": 2116,
+        "hits": 0,
+        "nats": 1.4144212425043994,
+        "gain": 0.0006684410408810961
+      },
+      "first": {
+        "events": 1351,
+        "hits": 0,
+        "nats": 1.220782561867984,
+        "gain": 0.0009036140354315203
+      },
+      "repeats": {
+        "events": 765,
+        "hits": 0,
+        "nats": 0.19363868063641373,
+        "gain": 0.0002531224583482532
+      },
+      "residualVsCombined": {
+        "events": 2116,
+        "hits": -2,
+        "nats": -7.68037894539273,
+        "gain": -0.003629668688748927
+      },
+      "connectedVsLocal": {
+        "events": 2116,
+        "hits": 0,
+        "nats": -0.7182323406398452,
+        "gain": -0.0003394292725141045
+      }
+    },
+    {
+      "minimum": 100,
+      "cells": 529,
+      "all": {
+        "events": 2864,
+        "hits": 0,
+        "nats": -3.843817912445245,
+        "gain": -0.001342115192892893
+      },
+      "first": {
+        "events": 1788,
+        "hits": 0,
+        "nats": -1.7067621157611859,
+        "gain": -0.000954564941700887
+      },
+      "repeats": {
+        "events": 1076,
+        "hits": 0,
+        "nats": -2.1370557966840633,
+        "gain": -0.001986111335208237
+      },
+      "residualVsCombined": {
+        "events": 2864,
+        "hits": 0,
+        "nats": 30.67634924123871,
+        "gain": 0.010711015796521896
+      },
+      "connectedVsLocal": {
+        "events": 2864,
+        "hits": 0,
+        "nats": 7.07872375858882,
+        "gain": 0.002471621424088275
+      }
+    }
+  ],
+  "transportLoss": {
+    "largest": {
+      "cell": 66034,
+      "id": "us6000m579",
+      "place": "109 km E of Petropavlovsk-Kamchatsky, Russia",
+      "events": 134,
+      "months": 11,
+      "depths": 134,
+      "priorRank": 384,
+      "shiftedRank": 368,
+      "priorLogMargin": 2.381985290420971,
+      "logShift": 0.04141395911574364,
+      "geometryLogShift": 0.01009286567568779,
+      "shiftedLogMargin": 2.4341982808392824,
+      "combined": 366,
+      "full": 349,
+      "muted": 344,
+      "directOnly": 345,
+      "transportOnly": 356,
+      "transportNats": -1.808662970325967,
+      "networkNats": -4.0693301849395445
+    },
+    "withoutLargest": {
+      "all": {
+        "events": 6248,
+        "hits": -1,
+        "nats": -0.789832174499143,
+        "gain": -0.0001264136002719499
+      },
+      "first": {
+        "events": 4164,
+        "hits": -1,
+        "nats": -0.5368735082074079,
+        "gain": -0.0001289321585512507
+      },
+      "repeats": {
+        "events": 2084,
+        "hits": 0,
+        "nats": -0.252958666291718,
+        "gain": -0.00012138131779832917
+      }
+    }
+  },
+  "earlier": {
+    "issues": [
+      2004,
+      2006,
+      2008,
+      2010,
+      2012,
+      2014,
+      2016,
+      2018,
+      2020,
+      2022
+    ],
+    "rank": {
+      "activity": {
+        "pairwiseCosine": 0.39308371541638804,
+        "earlyLateCosine": 0.5811799264903738,
+        "sameSign": 10
+      },
+      "transport": {
+        "pairwiseCosine": -0.009679839555057095,
+        "earlyLateCosine": 0.15002422884940483,
+        "sameSign": 8
+      },
+      "direct": {
+        "pairwiseCosine": 0.20650736714515575,
+        "earlyLateCosine": 0.7617334865430045,
+        "sameSign": 14
+      }
+    },
+    "intensity": {
+      "activity": {
+        "pairwiseCosine": 0.14326166757103864,
+        "earlyLateCosine": 0.3437057211199683,
+        "sameSign": 9
+      },
+      "transport": {
+        "pairwiseCosine": 0.019182945758400103,
+        "earlyLateCosine": 0.2435110588668815,
+        "sameSign": 6
+      },
+      "direct": {
+        "pairwiseCosine": 0.037482207137736465,
+        "earlyLateCosine": 0.024455368263214303,
+        "sameSign": 9
+      }
+    },
+    "connectedVsLocal": {
+      "events": 24665,
+      "hits": 12,
+      "gain": -0.0010131062214688744
+    },
+    "pairs": [
+      {
+        "events": 5726,
+        "hits": 1,
+        "gain": -0.0002656855661901714
+      },
+      {
+        "events": 6162,
+        "hits": 11,
+        "gain": 0.0005799674081137036
+      },
+      {
+        "events": 6532,
+        "hits": 0,
+        "gain": -0.0030367753178419162
+      },
+      {
+        "events": 6245,
+        "hits": 0,
+        "gain": -0.0011536416642398534
+      }
+    ]
+  },
+  "sources": {
+    "catalog": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+    "history": "b420d85563ab0bf383025fc9f0b58d944d8b7c022754e6a2014f607c647aa354",
+    "model": "e8b2f38db2441a17ad782d7d7ac358d4aca80c2d8505d9e375e1693d65826555",
+    "effects": "7f3e871922ede88d98ade4fc783e1a36541e5313890b72a0fce2bacc37424f8c",
+    "maps": "c9c66dc7c13f346318e92025e5df2394d183fd08514d33155c6c3015c98351e6",
+    "network": "bb96eedf3955694326a33acef428db52ff538d47ca5398aa96dc1a249fa07127",
+    "networkModel": "edbb618b63914a6f45190f04e31f57d4d571fc8a61d206f33da9a460ec091561",
+    "combined": "cc2c4a4e9c257ac80244c759d493c5bd494983710f22af401835620f5b0d6f61",
+    "ablations": "ac9e71623b939cc4d85277971f6f08bc232c612ac30d3a04565149cd0ee2a477"
+  }
+}

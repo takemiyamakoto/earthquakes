@@ -1,0 +1,41 @@
+{
+  "through": 2023,
+  "training": [
+    2004,
+    2023
+  ],
+  "validation": [
+    2016,
+    2023
+  ],
+  "start": "2024-01-01",
+  "endExclusive": "2026-01-01",
+  "target": "M4.8+ epicenter, top 3667 of 73336 cells and mean log probability",
+  "primary": "One daily map scored on all events and again on the first in each cell per UTC month. Both scores must strictly beat each control on both samples.",
+  "secondary": "Renormalize and rerank every map after removing cells occupied on earlier days of that month.",
+  "hashes": {
+    "scripts/novel-prepare.mjs": "5cfe322e2d7cf5111e14934ee396dfe347bc6a38a6c083a9a81a6b7a77c37605",
+    "scripts/train-novel.mjs": "e8fd7ad282d99bab209da7cdd3d4d1d6277f271576049a8c2df70fdba6d29ae7",
+    "scripts/novel-validate.mjs": "e1307f76eb347796f5b01c741b7f84fccde39261db701a61da31c3459440c281",
+    "scripts/novel-lock.mjs": "13acc57454f1a1bb5b85260787db6f0d668075d840ccea9d2d51e2dd713dffe9",
+    "scripts/score-novel.mjs": "f5b92942635637fa4d6adc9555d87eaa5b6d189c82528609b26c0b2eb54ae324",
+    "scripts/novel-report.mjs": "8ce14440d1649f2071fb94db1d00f270a806a7f547f8dc2a56c4a3549e199589",
+    "scripts/novel-check-dev.mjs": "589a4ff1c86cbd6ae103df1019e0e726d38ced08bf4d6406b66743aaad021083",
+    "scripts/novel-margin.mjs": "c45b1a2fd50fa8c02d40115c40419d8261d08ac7a656affd8a85eb536e03079a",
+    "scripts/novel-update.mjs": "77d9b2986ac3770083d921127aa11def1c52d825a2db66ac9c5c79e60e961a16",
+    "scripts/novel-controls.mjs": "73bcdee2f52e2221f36f4c1583e2e7e9090da5a9128a05323cea558de201e6f5",
+    "scripts/novel-static.mjs": "5974bd5aa1ca61aaba5785b8bed5fca74ed4bf36bf4ce502b3a3303875ff78cf",
+    "scripts/novel-small.mjs": "ab24df804342fa913f7fff5adf67370c1bc1e1c408aa97dbc921b6ab76e240ef",
+    "src/novel.ts": "1ea624ee912ec8eabc911c1753c0dbef46cc4f70ec89cf00381a7c3611b46973",
+    "src/novel-geometry.ts": "22080f7b37b5a246beba4e71e09f9176891c0f04216cf13aba55a3c768d702f6",
+    "src/novel-small.ts": "c6b073ad20b1bc3bec21aa14bef02441be78a3b8992fe2203d8c325f8d352fbb",
+    "src/novel-replay.ts": "6efde6a86a6a7d4ec34ac6fafd7c266adca04b194a9b51609c6d18584468374b",
+    "src/deform.ts": "2ea226396a7dc7e25fc2b47e1d510007eec2a8292da3cf64554645399016feb0",
+    "public/data/response-lock.json": "e5b87c755a24f879be5b8824e6728b348e29bcb8708b90e7be87a4084d2fcb71",
+    "public/data/response-model.json": "1aa1be11b0d0201fd2588e9a64b5addb244a6c5833ee8b8f65d7fcdbaa9259c4",
+    "public/data/novel-model.json": "3f2f4fdf0367e502ea93170453d21f8c9717f6faadb35cb29912797f70220516",
+    "public/data/novel-prior.bin": "89310ac65999058f5429fdea611d98b795cdc7ea9154063dff2670eb4dd8712a",
+    "public/data/discovery-volume.json": "47e1017d70eb97d7a23d8f70a13fde56a81dafa487702ea09b08aaa8159fe1fe",
+    "public/data/frontier.bin": "cc2c4a4e9c257ac80244c759d493c5bd494983710f22af401835620f5b0d6f61"
+  }
+}

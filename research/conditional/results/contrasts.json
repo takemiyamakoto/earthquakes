@@ -1,0 +1,49 @@
+{
+  "description": "Post-score diagnostic with the original 2000 paired block draws. Shuffled log differences use the mean across 99 shuffles per event. All differences are real minus comparator. Mean hit changes count individual observations switching hit status, averaged over shuffles.",
+  "static": {
+    "gainedVsMuted": 0,
+    "logWins": 2651,
+    "lostVsMuted": 0,
+    "meanHitChangesVsShuffles": 0.16161616161616163,
+    "muted": {
+      "hitRateDiff": 0.0,
+      "hitRateInterval": [
+        0.0,
+        0.0
+      ],
+      "logDiff": 0.003135533216745028,
+      "logInterval": [
+        0.0007335033539767253,
+        0.005746032105782246
+      ]
+    },
+    "shuffleLogDiff": 0.00045699180886092975,
+    "shuffleLogRange": [
+      -0.0001225943059795154,
+      0.0011304621692068634
+    ]
+  },
+  "active": {
+    "gainedVsMuted": 3,
+    "logWins": 442,
+    "lostVsMuted": 1,
+    "meanHitChangesVsShuffles": 2.02020202020202,
+    "muted": {
+      "hitRateDiff": 0.00234192037470726,
+      "hitRateInterval": [
+        -0.0023446658851113715,
+        0.007050528789659225
+      ],
+      "logDiff": 0.0025747947887990474,
+      "logInterval": [
+        0.0013795090763174598,
+        0.0038334418388857976
+      ]
+    },
+    "shuffleLogDiff": 0.00035390651084352647,
+    "shuffleLogRange": [
+      -9.425261939430111e-05,
+      0.0008132601260639424
+    ]
+  }
+}

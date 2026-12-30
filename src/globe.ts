@@ -366,7 +366,7 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
       ctx.save()
       ctx.textAlign = 'center'
       ctx.letterSpacing = '2.1px'
-      ctx.font = '500 10px Geist'
+      ctx.font = '500 10px Sora, system-ui, sans-serif'
       ctx.shadowColor = '#000'
       ctx.shadowBlur = 4
       ctx.fillStyle = '#d9e6f5a0'
@@ -443,7 +443,7 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     const width = canvas.clientWidth,
       height = canvas.clientHeight
     const mobile = width <= 760
-    const below = '.timeline'
+    const below = $('daily-time').hidden ? '.timeline' : '#daily-time'
     const free = edge(document.querySelector<HTMLElement>(below)!, 'offsetTop')
     // Keep globe labels clear of the zoom buttons, especially on narrow phones.
     const buttons = document.querySelector<HTMLElement>('.map-buttons')!

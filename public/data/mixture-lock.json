@@ -1,0 +1,14 @@
+{
+  "scorerSha256": "1bd3df50a70887787c5eea222ccecfed8f2800bebc468165f16a485fdc29e760",
+  "modelSha256": "3cc7ba704d9a27592b68b20cae088186a1b30e8b90e7084db86f4c21917e983f",
+  "mapsSha256": "0ca4c928c57edbd062521c7d6e347d4d6e4b55ee5f55d6ba417b0b2f43c921ab",
+  "weightsSha256": "9f978395b83e3c16ed95553078ea5f61aeb67cef9e3085603753c2ca5747f82e",
+  "sourceSha256": {
+    "mixture.rs": "2d0f0c7a229d66b0f2e4d1dc051714eca09f29b923bdda8ce8878aacd40420dd",
+    "mixture/context.rs": "1061cbb869f058251262f37c9ea1814228c46a657ed80a2d67a1f3aa247ccd97",
+    "mixture/gate.rs": "0893aa5503f1a0d5cf5d2ac3ee9375a85cba7c3dbe4b11c1fb429515d0887750",
+    "mixture/rolling.rs": "b961d3e581ceb4e2be4223e438cc089e4db1dfbd0e9230654f645756986d13e8",
+    "mixture/study.rs": "dbc3ceb526b14ab5da470d20211093cc4c1806c9b54860843e38781bb6c7f66f"
+  },
+  "densityLockSha256": "70bb4d72c636e6752850dbd86da8c5f65a2e3bbd2b417eb3f732489b98396b90"
+}

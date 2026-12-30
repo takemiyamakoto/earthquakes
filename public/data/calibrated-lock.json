@@ -1,0 +1,12 @@
+{
+  "note": "Exploratory follow-up after seeing the initial clean replay. Same population and protocol. Add interactions fitted on earlier years. Compare with all original forecasts and additional matched controls. No selection on the replay.",
+  "hashes": {
+    "public/data/clean-lock.json": "9191382b2092a52075b1d109340624a0817283b9b1f02fb087a5e858838b7496",
+    "public/data/clean-score.json": "6991feea57f254973f8247049b29e80a8e80fa077eed01c309398cd4ded932d6",
+    "scripts/clean-interactions.mjs": "72297cd2d05d765dd1139deb75d45432303b7c410d16255a869f4d7b94e17495",
+    "scripts/score-interactions.mjs": "946b2b21f62fe8d2b6e25a41bf5eeba75b0277e2badb2af771285de201aa68d2",
+    "src/clean-lift.ts": "9a4536ff4422d78fcbfc0dd4668cbfefd751477e3d944c9d6902f5682ef7119b",
+    "src/interaction-replay.ts": "e9148fbd8fb6ec633b48ae00476144635104e56718befdd12b5835b69ce41612",
+    "public/data/calibrated-model.json": "e7e49d267451811028708e4273ae48e41a29102dc2abda5e99499ed49555b6a4"
+  }
+}

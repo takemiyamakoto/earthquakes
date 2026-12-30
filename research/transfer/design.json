@@ -1,0 +1,121 @@
+{
+  "status": "Exploratory retrospective evaluation on previously inspected years. No prospective claim.",
+  "issue": 2024,
+  "through": 2025,
+  "trainingThrough": 2023,
+  "minimumMagnitude": 4.8,
+  "rollingBaseStart": 2000,
+  "trainIssues": [
+    2004,
+    2006,
+    2008,
+    2010,
+    2012,
+    2014,
+    2016,
+    2018,
+    2020,
+    2022
+  ],
+  "calibrationIssues": [
+    2016,
+    2018,
+    2020,
+    2022
+  ],
+  "yearsPerFold": 2,
+  "static": "All 73336 cells, unchanged throughout the pair. Factor probabilities into mass in a 5 degree square by cell center and conditional probability of each cell within it.",
+  "active": "Conditional on a first available M4.8+ follow-up within 100 km and 30 days of an M4.8+ start with no such neighbor during the preceding 30 days. Require a full follow-up horizon in the pair. Latest unmatched eligible start has priority. Use start epicenter and magnitude without its depth. Factor 100 equal-area tiles into five distance rings and conditional direction within each ring.",
+  "geometry": {
+    "minimumYear": 1973,
+    "minimumMagnitude": 4,
+    "excludePinned": true,
+    "depthKm": [
+      0,
+      700
+    ],
+    "kernelKm": 75,
+    "radiusKm": 150,
+    "maxReportsPerKernel": 48,
+    "branchCount": [
+      1,
+      2
+    ],
+    "fit": "Radial quadratic surfaces in east, north and positive-down depth. Fit one or two branches to assigned historical depths with support, entropy and complexity penalties. No routing by outcome depth.",
+    "quadrature": "Four equal-area subtiles per original cell or tile. Lift signed depth changes by branch and apply nonlinear features before spatial averaging. Local and broader quadratic fits contribute separate change, alignment and steepness. Use two-point Gauss-Legendre path length. Sum compatible start, midpoint and destination branches with the same midpoint branch and positive support, testing depths and slopes at transitions. Collapse repeated adjacent cells.",
+    "broadKernelKm": 150,
+    "broadRadiusKm": 300,
+    "broadMaxReports": 64,
+    "stability": "Interleaved halves of the local sample, fit independently. Compare predicted depths at the center and four 75 km offsets. Stability is 1/(1+MSE/225), zero if unavailable. Use it directly and in interactions."
+  },
+  "controls": {
+    "history": "Rolling prior plus historical quiet-source displacement mixture and small-event initialized activity-only fits. All later arms inherit this prior.",
+    "fixed": "Add horizontal fabric and connectivity after assigning all eligible depths 30 km.",
+    "summary": "Add within-cell historical depth distribution without within-cell depth assignments.",
+    "real": "Add centered multiscale historical geometry, support, stability and lag interactions with actual historical depth assignments.",
+    "permutation": "Same stages as real. Shuffle full eligible depths within cell, decade and magnitude below or at least 4.8 before extracting a common geographically sampled fit design. Separate assignment at each origin.",
+    "referenceSeeds": [
+      700001,
+      700012
+    ],
+    "firstTestSeed": 800001,
+    "lastTestSeed": 800999,
+    "shuffles": 999,
+    "previous": "Also replay the earlier Conditional and Directional history and fixed controls, outside the primary decision."
+  },
+  "learner": {
+    "architecture": "Pinned Makoto affine search. Two 16-input heads, one for regional or radial mass and one for within-group choice. Center after nonlinear transformation using 12 independent reference assignments. Five additional four-input fits estimate residual angle effects in the distance rings using columns 2,8,9,11 (zero-based) of the current stage.",
+    "training": "1,536 event-vs-prior contrasts and up to 512 logistic working-response pairs straddling the five area cuts. Use half weight for dependent M4.8+ static outcomes while fitting slopes. Average the ten two-year estimates equally. Within-ring deviations fitted after the pooled slopes use only same-ring pairs and 1024 ridge units per column, with RMS floor 0.04. Directional step sizes shrink toward the pooled angular step.",
+    "ridge": "Scale each feature difference by its training RMS with floor 0.025. Truncate at five units. Ridge mass relative to training rows is 0.12 on first eight terms and 0.32 on remaining eight.",
+    "calibration": "Use predictions issued before each of the four 2016-2023 windows. Compute normalized log-likelihood gradient and information at zero, plus the derivative of smooth coverage averaged across five area budgets. Logistic temperature 0.18 on log probabilities at the geometric mean across the cutoff, with fixed total soft membership. Penalize the log gradient by 0.25 times the greater centered L2 norm of its contributions across windows or across six sectors. Add four information units centered at 0.25 for coarse and global fine, two centered at the pooled angle for individual rings. Choose the largest of 0.5,0.25,0.125,0 for the smooth coverage derivative retaining at least 75% of the optimum local penalized log utility, staying at zero when the unaugmented optimum is zero. Clamp all multipliers to [0,1]."
+  },
+  "diagnostics": "Also report the real coarse correction alone, the real local correction alone and a fixed quarter step with both corrections. These checks cannot replace the primary model or change the decision.",
+  "areas": [
+    0.02,
+    0.04,
+    0.05,
+    0.06,
+    0.1
+  ],
+  "primaryArea": 0.05,
+  "required": 950,
+  "consistency": "For each task, require strict improvement on 5% hits and mean log probability over history, fixed and the shuffle median pooled, both years, each of six longitude-sector omissions and outcomes excluding exact 10 km. Also require both metrics on quiet and first-per-cell-month events for static maps. Require more pooled hits at four or more budgets against each comparator, and wins over 950 or more of the 999 permutations on each pooled primary metric separately. Report joint wins and a literal sweep of all 999 separately. Both tasks must pass.",
+  "bootstrap": {
+    "block": "5 degrees by 5 degrees by UTC quarter, including empty blocks",
+    "draws": 2000,
+    "seed": 2024,
+    "confidence": 0.95
+  },
+  "displacement": {
+    "history": "Use quiet starts from M4.8+ targets since 1990, with 30 days each side before issue. Give each follow-up to one start within 100 km and 30 days, latest unmatched first. Estimate the first and later counts separately.",
+    "magnitudeCuts": [
+      5.2,
+      5.6,
+      6,
+      6.5
+    ],
+    "lagDays": [
+      1,
+      7,
+      30
+    ],
+    "ringEdgesKm": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100
+    ],
+    "shrinkage": "One area-uniform pseudo-observation for the pooled distribution, shrink magnitude strata to the pool with 32 observations.",
+    "static": "15% mixture with normalized quiet-start intensity plus learned successor multiplicity convolved over 100 equal-area offsets per historical source. Use its magnitude with weight 25% and the historical magnitude mix with 75%. Add one diffuse count across the globe.",
+    "active": "20% mixture of first-successor radial mass with the rolling prior, retaining its within-ring odds. Integrate lag before prediction. Model rapid vs later connectivity using the conditional probability of a first-day arrival at each candidate, with no observed future time."
+  },
+  "pretraining": {
+    "magnitude": "4.0 to below 4.8",
+    "screen": "In each 5 degree region require at least 20 in each preceding three-year half and lower half-band count >= upper in both. Pooled ratio >= 1.5 and M4.0-4.19 count >= M4.2-4.39. Proxy for coverage only.",
+    "static": "Restrict all positive and negative training alternatives to screened regions. Use square-root counts.",
+    "active": "Use M4+ matching then require a smaller start and smaller successor, coverage of source and all 100 tile centers, cap at 200 matches per window by a shared seeded sample.",
+    "transfer": "In each rolling window, initialize the main fit at 25% of the auxiliary slopes. Fit the M4.8+ residual with ridge centered there. Apply to both heads at every stage including all permutations, without supplying either label set to that window's forecasts."
+  }
+}

@@ -1,0 +1,1024 @@
+{
+  "scope": {
+    "postHoc": true,
+    "from": "2025-07-01",
+    "untilExclusive": "2025-10-01",
+    "minimum": 4.8,
+    "blockDegrees": 5,
+    "selected": 3667,
+    "cells": 73336
+  },
+  "blocks": [
+    {
+      "southWest": [
+        50,
+        155
+      ],
+      "events": 342,
+      "nats": -7.3589511
+    },
+    {
+      "southWest": [
+        50,
+        160
+      ],
+      "events": 292,
+      "nats": -6.0472963
+    },
+    {
+      "southWest": [
+        45,
+        155
+      ],
+      "events": 73,
+      "nats": -4.9820595
+    }
+  ],
+  "all": {
+    "events": 707,
+    "hits": {
+      "initial": 693,
+      "direct": 693,
+      "history": 681,
+      "fixed30": 680
+    },
+    "gained": {
+      "initial": 0,
+      "direct": 0,
+      "history": 13,
+      "fixed30": 13
+    },
+    "lost": {
+      "initial": 0,
+      "direct": 0,
+      "history": 1,
+      "fixed30": 0
+    },
+    "directMinusNats": {
+      "initial": -18.388307,
+      "direct": 0,
+      "history": -55.89253,
+      "fixed30": -1.2159404
+    }
+  },
+  "firstPerMonth": {
+    "events": 66,
+    "hits": {
+      "initial": 60,
+      "direct": 60,
+      "history": 59,
+      "fixed30": 58
+    },
+    "gained": {
+      "initial": 0,
+      "direct": 0,
+      "history": 2,
+      "fixed30": 2
+    },
+    "lost": {
+      "initial": 0,
+      "direct": 0,
+      "history": 1,
+      "fixed30": 0
+    },
+    "directMinusNats": {
+      "initial": -1.0625331,
+      "direct": 0,
+      "history": -0.032761531,
+      "fixed30": 2.2982183
+    }
+  },
+  "firstPerCell": {
+    "events": 32,
+    "hits": {
+      "initial": 27,
+      "direct": 27,
+      "history": 27,
+      "fixed30": 26
+    },
+    "gained": {
+      "initial": 0,
+      "direct": 0,
+      "history": 1,
+      "fixed30": 1
+    },
+    "lost": {
+      "initial": 0,
+      "direct": 0,
+      "history": 1,
+      "fixed30": 0
+    },
+    "directMinusNats": {
+      "initial": -0.19793875,
+      "direct": 0,
+      "history": -0.046104855,
+      "fixed30": 1.4363701
+    }
+  },
+  "largestCell": 65743,
+  "afterLargest": {
+    "events": 623,
+    "nats": -16.381512
+  },
+  "occupiedMass": {
+    "initial": 0.0092705514,
+    "direct": 0.0091517793,
+    "history": 0.0084981983,
+    "fixed30": 0.0088072193
+  },
+  "occupiedMassNats": -9.1164449,
+  "withinOccupiedNats": -9.271862,
+  "learnedMassNatsAtInitialShape": -14.697937,
+  "shapeNats": {
+    "length": -17.600423,
+    "width": -2.2140553,
+    "thickness": 0.092268102,
+    "heightAndTilt": 1.0361641,
+    "curvature": 0.29774738
+  },
+  "replay": {
+    "components": 4048,
+    "samples": 512,
+    "power": 0.6,
+    "maximumRelativeError": 1.166302e-7,
+    "maskDifferences": 0,
+    "fine": {
+      "samples": 4096,
+      "nats": -18.090844
+    }
+  },
+  "byCell": [
+    {
+      "id": 65448,
+      "lat": 51.37548,
+      "lon": 160.2,
+      "events": 69,
+      "nats": -4.6744443,
+      "rank": {
+        "initial": 1002,
+        "direct": 1081,
+        "history": 570,
+        "fixed30": 579
+      },
+      "probabilityPpm": {
+        "initial": 207.79944,
+        "direct": 194.18821,
+        "history": 380.78602,
+        "fixed30": 370.93504
+      },
+      "components": 5,
+      "initialProjectionPpm": 48.870762,
+      "directProjectionPpm": 41.973179,
+      "shapeNats": {
+        "length": -2.5161073,
+        "width": -1.085476,
+        "thickness": -0.010375151,
+        "heightAndTilt": -1.2441504,
+        "curvature": 0.18166679
+      },
+      "largest": {
+        "id": "us6000qwfe",
+        "time": "2025-07-30T09:56:13.780Z",
+        "mag": 6.1,
+        "lat": 51.6041,
+        "lon": 160.0013
+      },
+      "largestSourceOfLoss": {
+        "index": 3029,
+        "n": 65,
+        "origin": [
+          51.115006,
+          159.32978,
+          35.276022
+        ],
+        "seedWeightPpm": 244.14338,
+        "learnedWeightPpm": 207.17452,
+        "initial": {
+          "lengthKm": 42.613777,
+          "widthKm": 32.023616,
+          "thicknessKm": 12.628052,
+          "dipDegrees": 7.9149396,
+          "bendPerKm": 0.0012688594
+        },
+        "direct": {
+          "lengthKm": 55.301071,
+          "widthKm": 29.417281,
+          "thicknessKm": 13.083667,
+          "dipDegrees": 6.8068499,
+          "bendPerKm": 0.0013619731
+        },
+        "initialShareToCell": 0.13814517,
+        "directShareToCell": 0.108399,
+        "projectedLossPpm": 6.1626482
+      }
+    },
+    {
+      "id": 64840,
+      "lat": 49.874201,
+      "lon": 157.28155,
+      "events": 29,
+      "nats": -4.2420286,
+      "rank": {
+        "initial": 1249,
+        "direct": 1446,
+        "history": 1253,
+        "fixed30": 1640
+      },
+      "probabilityPpm": {
+        "initial": 170.5928,
+        "direct": 147.37828,
+        "history": 183.46542,
+        "fixed30": 131.52327
+      },
+      "components": 8,
+      "initialProjectionPpm": 177.72947,
+      "directProjectionPpm": 135.72603,
+      "shapeNats": {
+        "length": -4.2486878,
+        "width": -0.60286988,
+        "thickness": 0.02285745,
+        "heightAndTilt": 0.56677557,
+        "curvature": 0.01989691
+      },
+      "largest": {
+        "id": "us6000qwk1",
+        "time": "2025-07-30T16:07:46.668Z",
+        "mag": 6,
+        "lat": 49.6696,
+        "lon": 157.2746
+      },
+      "largestSourceOfLoss": {
+        "index": 3034,
+        "n": 66,
+        "origin": [
+          50.197909,
+          156.77398,
+          57.971692
+        ],
+        "seedWeightPpm": 247.89943,
+        "learnedWeightPpm": 364.00331,
+        "initial": {
+          "lengthKm": 31.966574,
+          "widthKm": 14.504534,
+          "thicknessKm": 11.528561,
+          "dipDegrees": 61.326403,
+          "bendPerKm": 0.0096515927
+        },
+        "direct": {
+          "lengthKm": 45.95202,
+          "widthKm": 13.765803,
+          "thicknessKm": 11.734946,
+          "dipDegrees": 62.172462,
+          "bendPerKm": 0.0093743495
+        },
+        "initialShareToCell": 0.24544954,
+        "directShareToCell": 0.18668827,
+        "projectedLossPpm": 21.389298
+      }
+    },
+    {
+      "id": 65744,
+      "lat": 52.126373,
+      "lon": 161.08475,
+      "events": 78,
+      "nats": -3.2126918,
+      "rank": {
+        "initial": 957,
+        "direct": 1002,
+        "history": 712,
+        "fixed30": 1497
+      },
+      "probabilityPpm": {
+        "initial": 218.065,
+        "direct": 209.26572,
+        "history": 297.20133,
+        "fixed30": 144.10721
+      },
+      "components": 8,
+      "initialProjectionPpm": 137.97048,
+      "directProjectionPpm": 127.34478,
+      "shapeNats": {
+        "length": -2.9582853,
+        "width": -1.0292198,
+        "thickness": -0.15183296,
+        "heightAndTilt": 0.88675577,
+        "curvature": 0.039893007
+      },
+      "largest": {
+        "id": "us6000qu2r",
+        "time": "2025-07-22T01:59:28.404Z",
+        "mag": 6,
+        "lat": 52.4133,
+        "lon": 160.6453
+      },
+      "largestSourceOfLoss": {
+        "index": 967,
+        "n": 66,
+        "origin": [
+          52.481801,
+          160.59016,
+          32.694031
+        ],
+        "seedWeightPpm": 247.89943,
+        "learnedWeightPpm": 159.52335,
+        "initial": {
+          "lengthKm": 13.687573,
+          "widthKm": 11.577729,
+          "thicknessKm": 8.8269181,
+          "dipDegrees": 17.946499,
+          "bendPerKm": 0.027453076
+        },
+        "direct": {
+          "lengthKm": 18.799946,
+          "widthKm": 11.926883,
+          "thicknessKm": 8.5216686,
+          "dipDegrees": 19.756769,
+          "bendPerKm": 0.027658416
+        },
+        "initialShareToCell": 0.402681,
+        "directShareToCell": 0.37059101,
+        "projectedLossPpm": 5.1191022
+      }
+    },
+    {
+      "id": 65447,
+      "lat": 51.37548,
+      "lon": 159,
+      "events": 101,
+      "nats": -2.7934048,
+      "rank": {
+        "initial": 379,
+        "direct": 389,
+        "history": 419,
+        "fixed30": 412
+      },
+      "probabilityPpm": {
+        "initial": 542.61129,
+        "direct": 527.80967,
+        "history": 507.47691,
+        "fixed30": 515.04106
+      },
+      "components": 9,
+      "initialProjectionPpm": 297.36307,
+      "directProjectionPpm": 282.16196
+    },
+    {
+      "id": 66034,
+      "lat": 52.877191,
+      "lon": 160.75862,
+      "events": 116,
+      "nats": -2.6037682,
+      "rank": {
+        "initial": 495,
+        "direct": 501,
+        "history": 501,
+        "fixed30": 488
+      },
+      "probabilityPpm": {
+        "initial": 435.40949,
+        "direct": 425.74503,
+        "history": 433.45304,
+        "fixed30": 440.96075
+      },
+      "components": 13,
+      "initialProjectionPpm": 513.2305,
+      "directProjectionPpm": 491.84944
+    },
+    {
+      "id": 64841,
+      "lat": 49.874201,
+      "lon": 158.4466,
+      "events": 13,
+      "nats": -2.2332591,
+      "rank": {
+        "initial": 3132,
+        "direct": 3537,
+        "history": 4077,
+        "fixed30": 3827
+      },
+      "probabilityPpm": {
+        "initial": 57.729907,
+        "direct": 48.617629,
+        "history": 42.373802,
+        "fixed30": 43.131691
+      },
+      "components": 2,
+      "initialProjectionPpm": 95.069979,
+      "directProjectionPpm": 67.6777,
+      "largest": {
+        "id": "us6000qwd8",
+        "time": "2025-07-30T04:29:45.318Z",
+        "mag": 5.2,
+        "lat": 50.1538,
+        "lon": 157.9433
+      }
+    },
+    {
+      "id": 64530,
+      "lat": 49.124742,
+      "lon": 156.49682,
+      "events": 22,
+      "nats": -1.5701093,
+      "rank": {
+        "initial": 256,
+        "direct": 293,
+        "history": 377,
+        "fixed30": 351
+      },
+      "probabilityPpm": {
+        "initial": 726.09977,
+        "direct": 676.08501,
+        "history": 541.16,
+        "fixed30": 590.28849
+      },
+      "components": 10,
+      "initialProjectionPpm": 666.89766,
+      "directProjectionPpm": 588.15613
+    },
+    {
+      "id": 65147,
+      "lat": 50.624391,
+      "lon": 159.34426,
+      "events": 22,
+      "nats": -0.89159341,
+      "rank": {
+        "initial": 2656,
+        "direct": 2729,
+        "history": 2851,
+        "fixed30": 2717
+      },
+      "probabilityPpm": {
+        "initial": 72.158989,
+        "direct": 69.29307,
+        "history": 72.676106,
+        "fixed30": 70.543974
+      },
+      "components": 4,
+      "initialProjectionPpm": 58.191569,
+      "directProjectionPpm": 53.231038
+    },
+    {
+      "id": 65446,
+      "lat": 51.37548,
+      "lon": 157.8,
+      "events": 13,
+      "nats": -0.40489593,
+      "rank": {
+        "initial": 712,
+        "direct": 728,
+        "history": 925,
+        "fixed30": 805
+      },
+      "probabilityPpm": {
+        "initial": 294.42261,
+        "direct": 285.39391,
+        "history": 233.88049,
+        "fixed30": 257.67769
+      },
+      "components": 15,
+      "initialProjectionPpm": 449.34404,
+      "directProjectionPpm": 424.1616
+    },
+    {
+      "id": 66032,
+      "lat": 52.877191,
+      "lon": 158.27586,
+      "events": 3,
+      "nats": -0.31141644,
+      "rank": {
+        "initial": 992,
+        "direct": 1115,
+        "history": 1129,
+        "fixed30": 1200
+      },
+      "probabilityPpm": {
+        "initial": 209.54905,
+        "direct": 188.88764,
+        "history": 199.55612,
+        "fixed30": 179.58219
+      },
+      "components": 10,
+      "initialProjectionPpm": 317.0851,
+      "directProjectionPpm": 263.42807
+    },
+    {
+      "id": 66035,
+      "lat": 52.877191,
+      "lon": 162,
+      "events": 6,
+      "nats": -0.27137787,
+      "rank": {
+        "initial": 2853,
+        "direct": 2980,
+        "history": 2748,
+        "fixed30": 2745
+      },
+      "probabilityPpm": {
+        "initial": 64.804379,
+        "direct": 61.938597,
+        "history": 76.913297,
+        "fixed30": 69.564267
+      },
+      "components": 3,
+      "initialProjectionPpm": 59.036456,
+      "directProjectionPpm": 53.489378
+    },
+    {
+      "id": 64215,
+      "lat": 48.374682,
+      "lon": 155.73668,
+      "events": 3,
+      "nats": -0.19953503,
+      "rank": {
+        "initial": 953,
+        "direct": 1020,
+        "history": 896,
+        "fixed30": 1116
+      },
+      "probabilityPpm": {
+        "initial": 219.70634,
+        "direct": 205.56868,
+        "history": 239.88711,
+        "fixed30": 191.37096
+      },
+      "components": 8,
+      "initialProjectionPpm": 195.73516,
+      "directProjectionPpm": 173.01458
+    },
+    {
+      "id": 66320,
+      "lat": 53.628063,
+      "lon": 161.68421,
+      "events": 3,
+      "nats": -0.17058314,
+      "rank": {
+        "initial": 698,
+        "direct": 727,
+        "history": 706,
+        "fixed30": 815
+      },
+      "probabilityPpm": {
+        "initial": 302.50684,
+        "direct": 285.78588,
+        "history": 300.50881,
+        "fixed30": 253.99204
+      },
+      "components": 6,
+      "initialProjectionPpm": 230.38494,
+      "directProjectionPpm": 207.43151
+    },
+    {
+      "id": 65145,
+      "lat": 50.624391,
+      "lon": 156.98361,
+      "events": 18,
+      "nats": -0.13046712,
+      "rank": {
+        "initial": 640,
+        "direct": 637,
+        "history": 849,
+        "fixed30": 651
+      },
+      "probabilityPpm": {
+        "initial": 335.5176,
+        "direct": 333.0945,
+        "history": 254.06515,
+        "fixed30": 320.49313
+      },
+      "components": 10,
+      "initialProjectionPpm": 535.7365,
+      "directProjectionPpm": 526.96367
+    },
+    {
+      "id": 65449,
+      "lat": 51.37548,
+      "lon": 161.4,
+      "events": 1,
+      "nats": -0.058830484,
+      "rank": {
+        "initial": 4142,
+        "direct": 4311,
+        "history": 3610,
+        "fixed30": 4618
+      },
+      "probabilityPpm": {
+        "initial": 37.191574,
+        "direct": 35.066692,
+        "history": 51.321862,
+        "fixed30": 31.099022
+      },
+      "components": 2,
+      "initialProjectionPpm": 11.045657,
+      "directProjectionPpm": 8.6507566,
+      "largest": {
+        "id": "us6000r1e1",
+        "time": "2025-07-30T04:06:29.064Z",
+        "mag": 4.8,
+        "lat": 51.6771,
+        "lon": 161.082
+      }
+    },
+    {
+      "id": 64839,
+      "lat": 49.874201,
+      "lon": 156.1165,
+      "events": 14,
+      "nats": -0.056324802,
+      "rank": {
+        "initial": 203,
+        "direct": 209,
+        "history": 322,
+        "fixed30": 206
+      },
+      "probabilityPpm": {
+        "initial": 840.10832,
+        "direct": 836.73518,
+        "history": 612.46211,
+        "fixed30": 835.06765
+      },
+      "components": 13,
+      "initialProjectionPpm": 959.71382,
+      "directProjectionPpm": 949.33249
+    },
+    {
+      "id": 65745,
+      "lat": 52.126373,
+      "lon": 162.30508,
+      "events": 1,
+      "nats": -0.040098261,
+      "rank": {
+        "initial": 5369,
+        "direct": 5505,
+        "history": 5511,
+        "fixed30": 5545
+      },
+      "probabilityPpm": {
+        "initial": 23.010642,
+        "direct": 22.106209,
+        "history": 23.351422,
+        "fixed30": 21.894106
+      },
+      "components": 3,
+      "initialProjectionPpm": 19.763824,
+      "directProjectionPpm": 17.479401
+    },
+    {
+      "id": 64529,
+      "lat": 49.124742,
+      "lon": 155.35032,
+      "events": 3,
+      "nats": -0.033473689,
+      "rank": {
+        "initial": 164,
+        "direct": 163,
+        "history": 289,
+        "fixed30": 211
+      },
+      "probabilityPpm": {
+        "initial": 951.58193,
+        "direct": 941.02329,
+        "history": 660.5658,
+        "fixed30": 826.85362
+      },
+      "components": 13,
+      "initialProjectionPpm": 1127.0796,
+      "directProjectionPpm": 1101.573
+    },
+    {
+      "id": 64531,
+      "lat": 49.124742,
+      "lon": 157.64331,
+      "events": 4,
+      "nats": 0.0092345509,
+      "rank": {
+        "initial": 2017,
+        "direct": 2005,
+        "history": 2749,
+        "fixed30": 2380
+      },
+      "probabilityPpm": {
+        "initial": 103.4649,
+        "direct": 103.70403,
+        "history": 76.898592,
+        "fixed30": 84.197949
+      },
+      "components": 3,
+      "initialProjectionPpm": 154.90545,
+      "directProjectionPpm": 154.87684
+    },
+    {
+      "id": 64838,
+      "lat": 49.874201,
+      "lon": 154.95146,
+      "events": 1,
+      "nats": 0.043125141,
+      "rank": {
+        "initial": 1179,
+        "direct": 1125,
+        "history": 1017,
+        "fixed30": 1028
+      },
+      "probabilityPpm": {
+        "initial": 179.30719,
+        "direct": 187.20899,
+        "history": 215.37898,
+        "fixed30": 206.04269
+      },
+      "components": 13,
+      "initialProjectionPpm": 249.47478,
+      "directProjectionPpm": 267.94855
+    },
+    {
+      "id": 66318,
+      "lat": 53.628063,
+      "lon": 159.15789,
+      "events": 1,
+      "nats": 0.045358649,
+      "rank": {
+        "initial": 945,
+        "direct": 899,
+        "history": 1018,
+        "fixed30": 1169
+      },
+      "probabilityPpm": {
+        "initial": 222.10799,
+        "direct": 232.41449,
+        "history": 215.36752,
+        "fixed30": 183.66073
+      },
+      "components": 12,
+      "initialProjectionPpm": 365.10322,
+      "directProjectionPpm": 393.20728
+    },
+    {
+      "id": 65445,
+      "lat": 51.37548,
+      "lon": 156.6,
+      "events": 1,
+      "nats": 0.048324947,
+      "rank": {
+        "initial": 1305,
+        "direct": 1236,
+        "history": 1566,
+        "fixed30": 1234
+      },
+      "probabilityPpm": {
+        "initial": 162.34592,
+        "direct": 170.38394,
+        "history": 148.50835,
+        "fixed30": 173.40005
+      },
+      "components": 14,
+      "initialProjectionPpm": 332.92611,
+      "directProjectionPpm": 360.48759
+    },
+    {
+      "id": 66319,
+      "lat": 53.628063,
+      "lon": 160.42105,
+      "events": 5,
+      "nats": 0.065535527,
+      "rank": {
+        "initial": 447,
+        "direct": 429,
+        "history": 605,
+        "fixed30": 452
+      },
+      "probabilityPpm": {
+        "initial": 476.30037,
+        "direct": 482.58438,
+        "history": 357.99586,
+        "fixed30": 473.01548
+      },
+      "components": 11,
+      "initialProjectionPpm": 852.85739,
+      "directProjectionPpm": 868.44346
+    },
+    {
+      "id": 64216,
+      "lat": 48.374682,
+      "lon": 156.8652,
+      "events": 1,
+      "nats": 0.10771035,
+      "rank": {
+        "initial": 3116,
+        "direct": 2868,
+        "history": 2989,
+        "fixed30": 2846
+      },
+      "probabilityPpm": {
+        "initial": 58.186462,
+        "direct": 64.803724,
+        "history": 68.390895,
+        "fixed30": 65.842738
+      },
+      "components": 4,
+      "initialProjectionPpm": 43.521873,
+      "directProjectionPpm": 54.487107
+    },
+    {
+      "id": 65144,
+      "lat": 50.624391,
+      "lon": 155.80328,
+      "events": 2,
+      "nats": 0.15231785,
+      "rank": {
+        "initial": 1571,
+        "direct": 1462,
+        "history": 1691,
+        "fixed30": 1607
+      },
+      "probabilityPpm": {
+        "initial": 134.92168,
+        "direct": 145.59858,
+        "history": 136.47173,
+        "fixed30": 134.22441
+      },
+      "components": 9,
+      "initialProjectionPpm": 250.65787,
+      "directProjectionPpm": 285.22411
+    },
+    {
+      "id": 65148,
+      "lat": 50.624391,
+      "lon": 160.52459,
+      "events": 1,
+      "nats": 0.15369676,
+      "rank": {
+        "initial": 4147,
+        "direct": 3813,
+        "history": 3830,
+        "fixed30": 4067
+      },
+      "probabilityPpm": {
+        "initial": 37.071481,
+        "direct": 43.230433,
+        "history": 46.946472,
+        "fixed30": 39.118597
+      },
+      "components": 2,
+      "initialProjectionPpm": 15.223238,
+      "directProjectionPpm": 23.49948
+    },
+    {
+      "id": 66033,
+      "lat": 52.877191,
+      "lon": 159.51724,
+      "events": 23,
+      "nats": 0.28670734,
+      "rank": {
+        "initial": 294,
+        "direct": 294,
+        "history": 364,
+        "fixed30": 312
+      },
+      "probabilityPpm": {
+        "initial": 665.75053,
+        "direct": 674.10141,
+        "history": 550.52171,
+        "fixed30": 637.74746
+      },
+      "components": 19,
+      "initialProjectionPpm": 932.13977,
+      "directProjectionPpm": 948.1231
+    },
+    {
+      "id": 64532,
+      "lat": 49.124742,
+      "lon": 158.78981,
+      "events": 3,
+      "nats": 0.34747285,
+      "rank": {
+        "initial": 4697,
+        "direct": 4392,
+        "history": 4757,
+        "fixed30": 4540
+      },
+      "probabilityPpm": {
+        "initial": 30.099472,
+        "direct": 33.795644,
+        "history": 31.541993,
+        "fixed30": 32.05191
+      },
+      "components": 2,
+      "initialProjectionPpm": 37.988435,
+      "directProjectionPpm": 48.729831
+    },
+    {
+      "id": 65742,
+      "lat": 52.126373,
+      "lon": 158.64407,
+      "events": 16,
+      "nats": 0.41142037,
+      "rank": {
+        "initial": 478,
+        "direct": 461,
+        "history": 415,
+        "fixed30": 508
+      },
+      "probabilityPpm": {
+        "initial": 448.20318,
+        "direct": 459.87763,
+        "history": 508.30661,
+        "fixed30": 427.71833
+      },
+      "components": 13,
+      "initialProjectionPpm": 320.86105,
+      "directProjectionPpm": 334.10809
+    },
+    {
+      "id": 64842,
+      "lat": 49.874201,
+      "lon": 159.61165,
+      "events": 8,
+      "nats": 0.6072701,
+      "rank": {
+        "initial": 6129,
+        "direct": 5938,
+        "history": 5967,
+        "fixed30": 6260
+      },
+      "probabilityPpm": {
+        "initial": 17.49162,
+        "direct": 18.871082,
+        "history": 19.587753,
+        "fixed30": 17.112612
+      },
+      "components": 2,
+      "initialProjectionPpm": 13.916734,
+      "directProjectionPpm": 17.507273
+    },
+    {
+      "id": 65743,
+      "lat": 52.126373,
+      "lon": 159.86441,
+      "events": 97,
+      "nats": 0.62766105,
+      "rank": {
+        "initial": 169,
+        "direct": 165,
+        "history": 168,
+        "fixed30": 160
+      },
+      "probabilityPpm": {
+        "initial": 933.55158,
+        "direct": 939.61193,
+        "history": 893.80215,
+        "fixed30": 942.56637
+      },
+      "components": 12,
+      "initialProjectionPpm": 616.6831,
+      "directProjectionPpm": 620.96297,
+      "shapeNats": {
+        "length": 0.13313954,
+        "width": 0.065098785,
+        "thickness": -0.0025636852,
+        "heightAndTilt": 0.47414735,
+        "curvature": -0.042160072
+      },
+      "largest": {
+        "id": "us6000qw60",
+        "time": "2025-07-29T23:24:52.483Z",
+        "mag": 8.8,
+        "lat": 52.4948,
+        "lon": 160.2395
+      }
+    },
+    {
+      "id": 65146,
+      "lat": 50.624391,
+      "lon": 158.16393,
+      "events": 29,
+      "nats": 2.6041599,
+      "rank": {
+        "initial": 2180,
+        "direct": 2033,
+        "history": 1938,
+        "fixed30": 2130
+      },
+      "probabilityPpm": {
+        "initial": 92.883078,
+        "direct": 101.60981,
+        "history": 117.37485,
+        "fixed30": 96.393822
+      },
+      "components": 8,
+      "initialProjectionPpm": 88.558976,
+      "directProjectionPpm": 104.58186,
+      "shapeNats": {
+        "length": 2.2186582,
+        "width": -0.20397015,
+        "thickness": 0.14812594,
+        "heightAndTilt": 0.34176731,
+        "curvature": 0.099578172
+      },
+      "largest": {
+        "id": "us6000qxt4",
+        "time": "2025-08-03T05:37:55.148Z",
+        "mag": 6.8,
+        "lat": 50.5853,
+        "lon": 157.8643
+      }
+    }
+  ]
+}

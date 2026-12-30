@@ -148,7 +148,7 @@
   overflow: visible;
 }
 .chart svg text {
-  font: 12px Geist;
+  font: 12px var(--sans);
   fill: #a1adbd;
 }
 .chart .grid {
@@ -194,7 +194,7 @@
   color: var(--sub);
 }
 .intervals output {
-  font: 13px Geist;
+  font: 13px var(--sans);
   font-variant-numeric: tabular-nums;
   text-align: right;
   color: #fff;
@@ -271,7 +271,7 @@
 }
 .scroll th,
 .scroll td {
-  font: 13px Geist;
+  font: 13px var(--sans);
   text-align: right;
   padding: 7px 10px 7px 0;
   border-bottom: 1px solid var(--line);

@@ -74,12 +74,123 @@ different questions.
   of the map. Events can occur elsewhere. The [weekly notice](docs/outlook.md#the-notice-on-the-main-page)
   and [experimental first-week design](docs/soon.md#on-the-website) have
   separate checks.
-- **2024–25 test.** Inspect the [forecast-trained geometry](docs/discovery.md)
-  and every hit and miss on the same globe. The highest-ranked 5% of Earth
-  captured 5,570 of 6,382 M4.8+ epicenters, compared with 5,533 for the
-  [first fit](docs/footprint.md) and 5,585 for history alone. Select an event
-  to see how the five inputs changed its cell's probability. Compare the
-  3D volumes in place with `#backtest?compare=original&cut=tonga`.
+- **Forecast lab.** [Daily learning](docs/learning.md) updates four weights
+  from completed UTC days. Open `#backtest?compare=learning` and move
+  the date to inspect each forecast. The learner uses earlier USGS
+  epicenters and magnitudes to adapt how much it trusts Makoto's fitted
+  3D volume. During 2024–25 it gained 0.0324 nats/event and lost one
+  hit against daily activity with fixed weights. The gain depended on
+  repeats. The experimental page catches up when reopened and pauses
+  before using 2027 reports. The registered forecasts stay separate.
+- **[Learning to move 3D patches](docs/warp.md)** tests whether a change
+  in the fitted geometry can improve both scores while holding the
+  activity and reporting model fixed. In the exploratory 2024–25
+  replay, the rule selected on earlier years tied movement off at
+  **2,265** hits. A planned comparison omitting two historical error
+  maps caught 2,266. A follow-up using just the six shifts learned
+  from earlier depth, reporting and activity patterns caught **2,267
+  of 2,348** first events away from 10 km and scored **−7.394126**.
+  This version keeps the adjusted shape fixed while activity updates
+  daily. Its lead emerged after inspection. Both paired ranges include
+  zero. Open
+  `#backtest?compare=learning&arm=novel&fit=six&ref=off&day=2024-01-19&cell=69575`
+  to inspect the gain near Salcha and compare weekly movement.
+- **[When to move the fitted geometry](docs/gate.md)** compares the
+  changes suggested by two magnitude bands on each patch. On 2,348
+  first events away from 10 km, gated 3D caught **2,265** with a mean
+  log probability of **−7.394261**. Both scores beat every earlier
+  comparison. The new movement-off control caught exactly the same
+  events and scored −7.394398. The small log difference is uncertain.
+  Open `#backtest?compare=learning&arm=novel&fit=gate&ref=earlier&day=2024-08-26&cell=47683`
+  to inspect a gain, a miss and the [earlier audit](docs/motion-audit.md)
+  on one globe. The 2024–25 replay is exploratory.
+- **[Weekly 3D updates](docs/support.md)** recovered the Azerbaijan miss
+  and scored 2,261 hits on 2,348 first events away from 10 km. The
+  earlier fixed refit caught one more. Disabling the new geometry updates
+  kept every hit and improved mean log from −7.398724 to −7.397030.
+  Open `#backtest?compare=learning&arm=novel&fit=support&ref=off&day=2024-01-19&cell=60347`
+  for the [Azerbaijan trace](docs/az-trace.md), [rolling audit](docs/rolling-audit.md)
+  and paired comparisons on the globe. This 2024–25 replay is exploratory.
+- **[First events without 10 km](docs/clean.md)** trains Makoto Learn on
+  29,507 earlier reports. Open
+  `#backtest?compare=learning&arm=novel&fit=clean&day=2025-05-05&cell=47193`
+  to inspect a gain in Mexico. In the exploratory 2024–25 replay, moving
+  the fitted patches caught 2,261 of 2,348 first reports at other depths.
+  A retrained fixed model caught one more. A calibrated follow-up led on
+  mean log probability but caught fewer events. The [earlier audit](docs/clean-audit.md)
+  explains why the previous gains depended on exact 10 km reports.
+- **[Adaptive field](docs/novel.md)** uses daily M4.0+ activity and
+  updates 4,048 fitted 3D patches every 14 days. Open
+  `#backtest?compare=learning&arm=novel&fit=joint&first=1&day=2024-05-12&cell=43961`
+  to inspect a gain off Colombia. Joint training caught 5,893 of 6,382
+  M4.8+ events in the 2024–25 replay and 3,741 of 4,175 first events
+  per cell per month. Movement alone added four first-event hits and
+  lowered first-event log score. The separate test that reranked
+  eligible cells favored joint training on both measures.
+- **[Learned response](docs/response.md)** learns a shape change for
+  each recent epicenter from 65,251 earlier forecast outcomes. Open
+  `#backtest?compare=learning&arm=response&day=2025-06-14&cell=14804` to inspect
+  all four extra hits over the retrained fixed shape. They share one
+  cell and one date. The 2024–25 replay caught 5,852 of 6,382 events,
+  six more than fixed weights, with a mean log score of −7.280970. Disabling
+  the shape step at forecast time tied the hits.
+- **[Evolving 3D](docs/deform.md)** updates the fitted shapes from
+  location errors each Monday. Open
+  `#backtest?compare=learning&arm=flex&day=2026-10-03` and select the
+  rank change. Hold the shapes fixed to compare the same local rates.
+  In 2024–25 shape alone improved mean log score by 0.000057 nats/event
+  and changed no hits. Two of three extra hits in the 2026 replay came
+  from the cutoff moving elsewhere.
+- **Fixed replay.** [Stable 3D](docs/stable.md) learns from the errors of
+  earlier two-year forecasts and compares fitted depths at two scales.
+  It caught 5,700 of 6,382 earthquakes in the top 5% of Earth. Combined
+  caught 13 more. Stable beat all 49 earlier maps on mean log probability
+  and 30 on both scores. Muting the new geometry terms tied hits and
+  slightly improved log score. Open `#backtest` for this exploratory replay.
+- **Directional features.** [Residual 3D](docs/residual.md) uses Makoto Learn to
+  correct the Combined forecast using activity, depth and fitted 3D
+  geometry. It caught 5,710 of 6,382 earthquakes, three fewer than
+  Combined, and improved mean log probability by 0.000465 nats/event.
+  It beat 35 of 41 earlier forecasts on both scores. Neither difference
+  from Combined was clear. Open `#backtest?compare=residual` for that replay
+  or `#backtest?compare=transport` for the [direction check](docs/direction-diagnosis.md).
+- **Activity and repeats.** [Frontier](docs/frontier.md) caught 5,712.
+  A single Kamchatka cell cost it more log probability than the entire
+  net loss to Combined. Open `#backtest?compare=frontier-initial` for
+  that comparison or `#backtest?compare=leaders` for the earlier leaders.
+- **Local weighting.** [Makoto's local mixture](docs/mixture.md) learns how much
+  weight to give activity, depth statistics and Density 3D in each cell.
+  It caught 5,655 of 6,382 events, 70 more than history and 26 fewer than
+  its matched 30 km control. Removing the 3D map gave six more hits and
+  a slightly better log score. This replay is exploratory. Open
+  `#backtest?compare=mix&weight=on` to map the largest weights or
+  `#backtest/us7000patf?compare=mix-fixed` to inspect 27 misses near Amorgós.
+- **Density study.** [Density 3D](docs/density.md) learns from recurring
+  activity, local depths and 4,048 fitted components. It caught 5,652
+  of 6,382 events, 67 more than original history and 29 fewer than its
+  matched 30 km control. The fitted surfaces added no clear skill over depth
+  summaries alone. Open `#backtest/us7000patf?compare=density-fixed` to
+  inspect a cell near Amorgós that accounted for 27 misses.
+- **Earlier weighting study.** [Adaptive 3D](docs/trust.md) learns how much of a 3D
+  adjustment to apply to history in each cell. It improved the log score
+  over history and the separately trained 30 km control. It caught 5,573
+  of 6,382 epicenters in the top 5% of Earth, against 5,585 and 5,582
+  respectively. The replay is exploratory. Open `#backtest?weight=on` to
+  map the weights and select any event to see the reasons. Open
+  `#backtest?compare=ungated&case=kamchatka&weight=on` for the
+  [Kamchatka diagnosis](docs/kamchatka-diagnosis.md). The
+  [Direct 3D fit](docs/direct.md), [earlier search](docs/discovery.md)
+  and [first fit](docs/footprint.md) remain on the same globe.
+- **Research follow-up.** [Activity on connected structures](docs/network.md)
+  raised the 2024–25 hit count to 5,700. Richer activity history alone
+  caught 5,699 and the new 30 km control caught 5,710. A separate depth
+  correction caught 5,713, but its three-hit lead disappeared when counting
+  one event per cell per month. These experiments are separate from the globe.
+- **[Matched depth comparison](docs/robust.md).** With the same learning
+  budget and forecasts made from earlier years, reported depths caught
+  5,703 events, history caught 5,691 and fixed depth caught 5,701.
+  Reported depths lost to both in 2024 and failed the consistency test
+  across areas. Seven of nine regional depth shuffles caught more events.
 
 **Findings** and **Data** open over the globe. Links such as `#backtest`, `#live`,
 `#lab/japan`, `#findings/kamchatka`, `#antarctica`, `#tonga` and `#results`
@@ -167,8 +278,36 @@ whether a [new design](docs/next.md) beats the live forecast. A
 | [research/next](research/next) | [Experiments](docs/next.md) toward a better forecast |
 | [research/latent](research/latent) | [Test](docs/latent.md) of learned latent features in the forecast |
 | [research/sky](research/sky) | [Test](docs/sky.md) of the Sun, tides and orbits in the forecast |
+| [research/loading](research/loading) | [Timing study](docs/loading.md) of Earth’s ringing, tides and weather, with [ocean loading, thermal expansion and pore pressure](docs/coupled.md) |
+| [Ocean loading in other years](docs/ocean-loading.md) | Repeat the ocean timing test on 6,696 earthquakes and compare depths, coast distances and fault mechanisms |
+| [Ocean stress at depth](docs/reversal.md) | Test the apparent sign reversal with bathymetry, layered elasticity and fluid diffusion |
+| [Depth or location?](docs/slab-loading.md) | Compare the same places and depths with Slab2 geometry, stiffness contrasts and local stress directions |
+| [Tectonic history and ocean timing](docs/loading-cycle.md) | Test whether prior stress regimes and local recurrence explain changes across years in the same places |
+| [GPS strain and ocean timing](docs/geodesy.md) | Compare the same 17 locations with GPS displacement, plate coupling and slow-slip records |
+| [Historical strain at the eleven locations](docs/transfer.md) | Reconstruct stress changes from earlier earthquakes and check historical surveys and seafloor motion against the ocean timing reversal |
+| [Fault friction and ocean timing](docs/state.md) | Test how healing, evolving pore pressure and aseismic creep affect tidal timing at the same eleven locations |
+| [Heat and water in subducting slabs](docs/petrology.md) | Test mineral dehydration, temperature-dependent creep and thermal runaway against the same timing reversal |
+| [Changing fault populations](docs/receivers.md) | Hold locations and mechanisms fixed, match earthquakes across eras and separate four tidal contributions |
+| [M2 phase and timing](docs/m2.md) | Compare lunar tidal phase, concentration and delays across eras in the same eleven locations |
+| [Fault pressure and tidal frequency](docs/hydraulics.md) | Test whether permeability, drainage and changing effective compression account for the M2 reversal and the other three tides |
+| [Spring–neap interactions](docs/beats.md) | Separate M2–S2 interference from nonlinear fault response and test whether either explains the reversal |
+| [Opposing tides in a larger sample](docs/opposition.md) | Compare 553 earthquakes at the same eleven locations and isolate the 341 added events |
+| [Tidal stress rate and direction](docs/stress-rate.md) | Test whether rising stress and shear relative to slip explain the larger M2 reversal during opposition |
+| [Magnitude and effective normal stress](docs/magnitude.md) | Compare the M2 reversal after accounting for fault orientation, location, depth and earthquake magnitude |
+| [Earthquake sequences and opposing tides](docs/clusters.md) | Test the M2 reversal with a rolling aftershock model, linked sequences and smaller nearby earthquakes |
+| [Smaller earthquakes and historical reporting](docs/m4.md) | Separate changes in M4.0–4.7 reporting from local fault activity in the eleven-cell tidal comparison |
+| [Seven earthquakes during opposing tides](docs/seven.md) | Examine the individual mechanisms, slab positions and prior stress changes behind the M2 phase comparison |
+| [Down-dip extension on other slabs](docs/downdip.md) | Test the seven-case pattern in distant slab systems and check the influence of 2016 |
+| [Two cells at 127° E](docs/east.md) | Compare local ocean resonance, 3D stress transmission and station records for the five nearby sequences |
 | [research/soon](research/soon) | [Experiments](docs/soon.md) toward a better forecast for the first week |
 | [research/first-week](research/first-week) | Writes that design in the form the site reads |
+| [research/transfer](research/transfer) | [Static maps and active sequences](docs/transfer.md) with smaller-event pretraining and 999 depth shuffles |
+| [research/transport](research/transport) | [Oriented geometry and earthquake displacement](docs/transport.md) on static maps and active sequences with 999 retrained depth shuffles |
+| [research/partition](research/partition) | [Regional and local probabilities](docs/partition.md) with separate distance and direction fits and 999 retrained depth shuffles |
+| [research/boundary](research/boundary) | [Cluster weighting and geometry near the 5% cutoff](docs/boundary.md) with fixed distance probabilities for the direction test and 999 matched depth shuffles |
+| [research/reliability](research/reliability) | [Learning when to use geometry](docs/reliability.md) with annual validation, conditional distance and direction, neighbor transfer, and two sets of 999 depth shuffles |
+| [research/contrastive](research/contrastive) | [What finer depth geometry adds](docs/contrastive.md) with shared reliability, location-specific surfaces, separate quiet and clustered rates, and both sets of 999 shuffles |
+| [research/replication](research/replication) | [Can fine depth geometry win on both location tasks?](docs/replication.md) Competing follow-ups, directional stability, companion destinations and training against independent depth permutations |
 | [public/data](public/data) | Published results, also used by the site |
 | [src](src) | Website, in TypeScript |
 
@@ -192,5 +331,7 @@ Code is [Apache 2.0](LICENSE). Earthquakes come from
 use [NOAA NCEI ETOPO 2022](public/earth/README.md) and
 [Peter Bird's PB2002 boundaries](public/plates/README.md) via Hugo Ahlenius,
 Nordpil and csterling under
-[ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/). See
-[third-party licenses](public/licenses/) for Geist, IBM Plex Mono and Lucide.
+[ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/).
+The interface and map labels use the [Sora 2.100 variable webfont](https://github.com/sora-xor/sora-font/blob/8ac36e43b0010acb2f1b2e7cb57442d0cfbee528/fonts/woff2/Sora%5Bwght%5D.woff2),
+bundled locally as [Sora.woff2](src/fonts/Sora.woff2).
+See [third-party licenses](public/licenses/) for Sora, IBM Plex Mono and Lucide.

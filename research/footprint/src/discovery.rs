@@ -13,6 +13,9 @@ use curved_patches::{
 use serde::Serialize;
 use serde_json::Value;
 
+#[path = "direct.rs"]
+pub mod direct;
+
 const VALIDATE: i64 = 2016;
 const FEATURES: [&str; 5] = [
     "projected density",

@@ -1,0 +1,15 @@
+# Keep the protocol-locked research workspaces untouched.
+[workspace]
+
+[package]
+name = "response"
+description = "Fit weighted affine updates to earthquake forecast errors with makoto-learn"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+curved-patches = { path = "../patches" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }

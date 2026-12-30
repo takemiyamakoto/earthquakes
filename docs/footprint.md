@@ -1,9 +1,9 @@
 # First location forecast with 3D geometry
 
-See the [retrained forecast and error analysis](discovery.md) for the
-current test. To replay this original comparison, open `#backtest?compare=first`.
+See [Stable 3D](stable.md) for the current test and the [24-way search](discovery.md)
+for the intermediate experiment. To replay this original comparison, open `#backtest?compare=first`.
 
-The **2024–25 test** on the globe compares two maps fixed at the start of
+The **Fixed replay** in Forecast lab compares two maps fixed at the start of
 2024. Conditional on an M4.8+ earthquake occurring somewhere on Earth in those
 two years, each map gives the probability of its epicenter falling in each
 cell. A hit means the epicenter fell within the highest-ranked 5% of Earth.

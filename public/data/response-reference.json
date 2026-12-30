@@ -1,0 +1,119 @@
+{
+  "note": "Validation only. Each two-year daily replay restarts with Combined for both background maps, the pre-issue initial geometry and nine years of magnitude history. Only the last 180 days supply recent sources.",
+  "selected": 3667,
+  "pooled": {
+    "events": 24665,
+    "constant": {
+      "hits": 22492,
+      "log": -7.634229564569779
+    },
+    "learning": {
+      "hits": 22483,
+      "log": -7.613127333250967
+    },
+    "radial": {
+      "hits": 22481,
+      "log": -7.614341953514256
+    }
+  },
+  "pairs": [
+    {
+      "year": 2016,
+      "prior": 31037,
+      "recent": 1467,
+      "events": 5726,
+      "constant": {
+        "hits": 5191,
+        "log": -7.72041120216075
+      },
+      "learning": {
+        "hits": 5191,
+        "log": -7.698730481821967
+      },
+      "radial": {
+        "hits": 5191,
+        "log": -7.7001535167222235
+      }
+    },
+    {
+      "year": 2018,
+      "prior": 29944,
+      "recent": 1375,
+      "events": 6162,
+      "constant": {
+        "hits": 5628,
+        "log": -7.7273473206790015
+      },
+      "learning": {
+        "hits": 5619,
+        "log": -7.705919436817644
+      },
+      "radial": {
+        "hits": 5617,
+        "log": -7.706953842074635
+      }
+    },
+    {
+      "year": 2020,
+      "prior": 28980,
+      "recent": 1458,
+      "events": 6532,
+      "constant": {
+        "hits": 5978,
+        "log": -7.487435535605689
+      },
+      "learning": {
+        "hits": 5976,
+        "log": -7.459252772432848
+      },
+      "radial": {
+        "hits": 5976,
+        "log": -7.4607515955058865
+      }
+    },
+    {
+      "year": 2022,
+      "prior": 27385,
+      "recent": 1809,
+      "events": 6245,
+      "constant": {
+        "hits": 5695,
+        "log": -7.616870225450885
+      },
+      "learning": {
+        "hits": 5697,
+        "log": -7.604025661572594
+      },
+      "radial": {
+        "hits": 5697,
+        "log": -7.604929743790119
+      }
+    }
+  ],
+  "inputsSha256": {
+    "geometry.csv": "39033b8d11aa3495c49b78e290df4699c3d1e624f42c2e994e773ea14e1bae30",
+    "direct/2016.json": "8173c45235e5570a946321783d44a56b5b06db218a542777f14697a7ecd12549",
+    "mixture-v1/2016.json": "a7b1b62d04fa15db2847b4ce7fc6df34ba3589fd0d3c1ce782f38cdc0dbd982e",
+    "frontier-v1/2016.bin": "eb2a581a927d698a5fb4c35ffcfc93904b1f78194fc1d28e8ca8eba6ee738d81",
+    "direct/2018.json": "e4c8afa4d5e03ad89f57a8edc5828f8e54a8c12de644c2477d8047c0c462db55",
+    "mixture-v1/2018.json": "f5cbde6d5cf55339131a628848c73520d2acd9fe745508e91d67d1552a1a2c7e",
+    "frontier-v1/2018.bin": "4f6c8a7645743535b4cf8b62fe7881b788f358c548620a7c0d3ac2dabb459789",
+    "direct/2020.json": "f2a4149b12603371e2c6bd757ea8de738be764b0d455640392e99b07b94245b9",
+    "mixture-v1/2020.json": "c01c0a8baea921ab4fed3f2ee65beeb17adcf03fabdac82a01484920df9a04a1",
+    "frontier-v1/2020.bin": "db6b4446bbec357a626a46ef0eed5be9baa51058a1f7d4e99696f3384e1fef8c",
+    "direct/2022.json": "2d58d2283d4b8360d45d77c059350e982ffa4b21bf68955804091d6d9b08d97c",
+    "mixture-v1/2022.json": "b332fe80a2381c39f0465af372d6d69980ee7884a0d35dc69955114de77970b4",
+    "frontier-v1/2022.bin": "f277224cdca199034e85e941f80feb4b06b85564a702a4790a4dfb83ee52d7ec"
+  },
+  "codeSha256": {
+    "scripts/response-reference.mjs": "8c4fcaf0dfd6802a389e67642d7ac81b06d5519114fdad42aa983e98f07bf3c4",
+    "scripts/response-inputs.mjs": "a1912ceafcd5c6845640fbd221860aec67f33979818d7986b434d91bdd0d80e4",
+    "src/feed.ts": "d59543fa5b61d616ce222205dff7d2da3055d4f3e5db16bb363e7089db70028c",
+    "src/learning.ts": "235a6403ba6a4802884f4d21d397428bbc4f8a9ce2e9dee359c85d03e6fdd637",
+    "src/learning-data.ts": "d278b3daa62ae672b9b410f123705212a52cac64b187ffdb675de30bd73e186c",
+    "src/learning-geometry.ts": "d7ed33e79d30ea0181f984904c2e2cb70b51b9b130fac00a023598541881ca40",
+    "src/outlook.ts": "916a49894c0d3a8c5f61476484c90e1a03a48833c18ee0f2c59ab5fc934cac9c",
+    "src/patches.ts": "8845784d1e51df16d422767ec6831f638990276f4b976cc153cb6e719a5eaa4a",
+    "src/catalog.ts": "048be6a38254d3b4b47770c411e4105616dde0a6d1bd6fe001a4217d1f5b9ce3"
+  }
+}

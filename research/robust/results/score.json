@@ -1,0 +1,708 @@
+{
+  "modelSha256": "67f34cccb6771be433c79d7e61dec0ee92e6e95d071497a3622ee073b00f090c",
+  "mapsSha256": "0c0ada98dd75751d22b0f9bd4524a02528ceb5b509079c9512dc0893b104cd1e",
+  "designSha256": "6531c616e25273b0ea0eb065634508aa27d56accfac8d017963cae2cf41def0a",
+  "sourceSha256": {
+    "research/robust/src/activity.rs": "000999b562f4edcf8f48dd5c8de1f5dc468c9e0a0e98a56a6977f85e5e533053",
+    "research/robust/src/learn.rs": "f168e731d6ad4c8597b5312a5d89d3386ec962949ae2a22228ec036afd1cb40a",
+    "research/robust/src/main.rs": "afdd57aff8b073c5788ae9c9de2d4c73561aa4f21bc4f0b6e0036b849cea722f",
+    "research/robust/src/shape.rs": "942e8946c2bdce0ce446b1dfdd3d18b86fec609e22d2097188c8ff7c4c559514",
+    "research/robust/Cargo.toml": "a548cbae56cf97e894e5afdaa9cd31bf3a17da4c884bbeba3daf8003ca98336c",
+    "research/robust/Cargo.lock": "c09eb4f6d465e4f1c6451a65f32d2c5a575d4b9c0a9f27a7f46ad43d7d17628c",
+    "research/patches/src/lib.rs": "e89b0fade659df6c3cbd1ff72a719de71895cc0c1550b04359fb6801bc0b8956",
+    "research/patches/src/linalg.rs": "d15bf08c1afd9d2a15ed823264e714121516665981dbe0aa271cbe0382ecdb75",
+    "research/patches/src/mixture.rs": "c6202af25a5864550dcac719ad5a593a06348f08df45da13cb7604323adb39f0",
+    "research/patches/src/parallel.rs": "4b71156f9b5fbda22e5128f0b47a686e65011f14838ddbdef99c92df19955c82",
+    "research/patches/src/patch.rs": "7c3bfb9fbdc38e63720ed082a72b0137833e9e1b8bfa3fb7ebb8be549630ef4b",
+    "research/patches/src/regress.rs": "ef042e5f9983379d99a5ed304c3695583e056f8a90a9a6074a41553612ba41d8",
+    "research/patches/src/rng.rs": "68c0ffedba229597398fc7d75d19e54de3af1d0b526b79c3c09e8996eef8332a",
+    "research/patches/src/seams.rs": "541d01bcb07c8db4dde63bf5fd2e6d1b958e5f4b1b348e2245e3853171c7f027",
+    "research/atlas/src/geo.rs": "0a6d3d3364c788d8b3f89123bb9fd7a9eccf5229e4aa7b4d3dfc89cdf826ecbe",
+    "research/atlas/src/data.rs": "feaaf8d82bed5dafe95eefa4343c683aeba79082f2e7bdbfd28fca57d8944a2f",
+    "research/atlas/src/grid.rs": "5fb28fc2b88ab329c44ec91259a8b19078af977d5261d1b338d3be624966ff31",
+    "research/footprint/src/main.rs": "3cb28f5920daa3959150ff4c6f43a7811f4da7a63ed5c8c36c47f2ed92a26fa1",
+    "research/footprint/src/discovery.rs": "7049b3fc509d97233a08942de17dd3eb5229cdf99955f9b9fa7e5888ef85f9c0",
+    "research/footprint/src/direct.rs": "031dfbe4e77584445f04230711c082296c285be9a1e318a46a39d2191098cb2e",
+    "research/footprint/src/layers.rs": "427140a808d2b65e92f3b3d9b3a9fb26c825cf6b3158064d094476c64a896e2c",
+    "research/outlook/src/fold.rs": "1580da31ae0da32f205d320d0812e2b41b1dae55daf5ef96fef2f93d3432a66d",
+    "scripts/setup-makoto.sh": "a88f2ce31a1de6fa82c72f69c280e7f08e65279f9ebedf0b5844aa2f53ae85fb",
+    "scripts/score-robust.mjs": "503ff777f8721090ca17a47e58c5e58b980bc401a45b1a453d1e12a4df5299a1",
+    "scripts/score-footprint.mjs": "a46cc76a55fb55b39c2a76dd0abe4b63957c7e8dedd2053bb8859d74ff5751f9",
+    "src/outlook.ts": "916a49894c0d3a8c5f61476484c90e1a03a48833c18ee0f2c59ab5fc934cac9c",
+    "src/catalog.ts": "048be6a38254d3b4b47770c411e4105616dde0a6d1bd6fe001a4217d1f5b9ce3"
+  },
+  "catalogSha256": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+  "activitySha256": "f7e5147485a68996fa3a26f15430390d5b6ee355892ca79b56336ee050c4dcd7",
+  "areas": [
+    0.02,
+    0.04,
+    0.05,
+    0.06,
+    0.1
+  ],
+  "selected": [
+    1467,
+    2934,
+    3667,
+    4401,
+    7334
+  ],
+  "consistentWin": false,
+  "consistency": {
+    "history": {
+      "pooledAreaWins": 1,
+      "failed": [
+        "2024",
+        "2025",
+        "pooled",
+        "firstPerMonth",
+        "omitSector0",
+        "omitSector2",
+        "omitSector3",
+        "omitSector4",
+        "omitSector5"
+      ],
+      "pass": false
+    },
+    "fixed": {
+      "pooledAreaWins": 2,
+      "failed": [
+        "2024",
+        "withoutTen",
+        "omitSector4"
+      ],
+      "pass": false
+    },
+    "shuffle1": {
+      "pooledAreaWins": 0,
+      "failed": [
+        "2024",
+        "pooled",
+        "firstPerMonth",
+        "withoutTen",
+        "omitSector0",
+        "omitSector1",
+        "omitSector2",
+        "omitSector3",
+        "omitSector4"
+      ],
+      "pass": false
+    },
+    "shuffle2": {
+      "pooledAreaWins": 1,
+      "failed": [
+        "2024",
+        "pooled",
+        "firstPerMonth",
+        "withoutTen",
+        "omitSector0",
+        "omitSector1",
+        "omitSector2",
+        "omitSector3",
+        "omitSector4"
+      ],
+      "pass": false
+    },
+    "shuffle3": {
+      "pooledAreaWins": 1,
+      "failed": [
+        "2024",
+        "pooled",
+        "firstPerMonth",
+        "withoutTen",
+        "omitSector0",
+        "omitSector1",
+        "omitSector2",
+        "omitSector3",
+        "omitSector4"
+      ],
+      "pass": false
+    },
+    "shuffle4": {
+      "pooledAreaWins": 0,
+      "failed": [
+        "2024",
+        "2025",
+        "pooled",
+        "firstPerMonth",
+        "withoutTen",
+        "omitSector0",
+        "omitSector1",
+        "omitSector2",
+        "omitSector3",
+        "omitSector4",
+        "omitSector5"
+      ],
+      "pass": false
+    },
+    "shuffle5": {
+      "pooledAreaWins": 5,
+      "failed": [
+        "2024",
+        "2025",
+        "pooled",
+        "withoutTen",
+        "omitSector1",
+        "omitSector2",
+        "omitSector3",
+        "omitSector4"
+      ],
+      "pass": false
+    },
+    "shuffle6": {
+      "pooledAreaWins": 3,
+      "failed": [
+        "2024",
+        "pooled",
+        "firstPerMonth",
+        "withoutTen",
+        "omitSector0",
+        "omitSector1",
+        "omitSector2",
+        "omitSector3",
+        "omitSector4"
+      ],
+      "pass": false
+    },
+    "shuffle7": {
+      "pooledAreaWins": 1,
+      "failed": [
+        "2024",
+        "pooled",
+        "firstPerMonth",
+        "withoutTen",
+        "omitSector0",
+        "omitSector1",
+        "omitSector2",
+        "omitSector3",
+        "omitSector4"
+      ],
+      "pass": false
+    },
+    "shuffle8": {
+      "pooledAreaWins": 2,
+      "failed": [
+        "2024",
+        "pooled",
+        "firstPerMonth",
+        "withoutTen",
+        "omitSector0",
+        "omitSector1",
+        "omitSector2",
+        "omitSector3",
+        "omitSector4"
+      ],
+      "pass": false
+    },
+    "shuffle9": {
+      "pooledAreaWins": 0,
+      "failed": [
+        "2024",
+        "pooled",
+        "firstPerMonth",
+        "withoutTen",
+        "omitSector0",
+        "omitSector1",
+        "omitSector2",
+        "omitSector3",
+        "omitSector4",
+        "omitSector5"
+      ],
+      "pass": false
+    },
+    "activity": {
+      "pooledAreaWins": 3,
+      "failed": [
+        "2024",
+        "2025",
+        "pooled",
+        "withoutTen",
+        "omitSector0",
+        "omitSector1",
+        "omitSector2",
+        "omitSector3",
+        "omitSector4"
+      ],
+      "pass": false
+    }
+  },
+  "shuffles": {
+    "count": 9,
+    "hits": {
+      "min": 5702,
+      "median": 5704,
+      "max": 5705,
+      "beatenByReal": 1,
+      "tiedWithReal": 1
+    },
+    "gain": {
+      "min": -0.003185859479682017,
+      "median": -0.002847244155746444,
+      "max": 0.000783463758100807,
+      "beatenByReal": 8,
+      "tiedWithReal": 0
+    }
+  },
+  "againstHistory": {
+    "bands": 240,
+    "area": 0.05,
+    "cells": 73336,
+    "selected": 3667,
+    "mass": 0.8824995252507506,
+    "historyMass": 0.883105157125101,
+    "events": 6382,
+    "hits": 5703,
+    "misses": 679,
+    "empty": 1942,
+    "historyHits": 5691,
+    "historyEmpty": 1948,
+    "geometryOnly": 20,
+    "historyOnly": 8,
+    "gain": -0.0018433110472291937,
+    "years": {
+      "2024": {
+        "events": 2678,
+        "hits": 2425,
+        "misses": 253,
+        "empty": 2553,
+        "historyHits": 2428,
+        "historyEmpty": 2552,
+        "geometryOnly": 4,
+        "historyOnly": 7,
+        "gain": -0.000280710254726624
+      },
+      "2025": {
+        "events": 3704,
+        "hits": 3278,
+        "misses": 426,
+        "empty": 2529,
+        "historyHits": 3263,
+        "historyEmpty": 2536,
+        "geometryOnly": 16,
+        "historyOnly": 1,
+        "gain": -0.0029730747951562685
+      }
+    },
+    "firstPerMonth": {
+      "events": 4175,
+      "hits": 3667,
+      "misses": 508,
+      "empty": 1942,
+      "historyHits": 3660,
+      "historyEmpty": 1948,
+      "geometryOnly": 14,
+      "historyOnly": 7,
+      "gain": -0.003297255991911471
+    },
+    "withoutTen": {
+      "events": 3406,
+      "hits": 3230,
+      "misses": 176,
+      "empty": 2623,
+      "historyHits": 3228,
+      "historyEmpty": 2625,
+      "geometryOnly": 3,
+      "historyOnly": 1,
+      "gain": 0.00510425941389344
+    },
+    "bootstrap": {
+      "draws": 2000,
+      "seed": 2024,
+      "blocks": 20736,
+      "degrees": 5,
+      "months": 3,
+      "interval": [
+        -0.0052608322584027515,
+        0.0013330288159772014
+      ],
+      "hitRateInterval": [
+        -0.0004998333888703765,
+        0.004406580493537015
+      ]
+    },
+    "catalogSha256": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+    "mapSha256": "a43e31ca5db0e0518d720fa455bfcfafc80fb0fc4bf6e64d694766a2b166d026"
+  },
+  "againstConstantDepth": {
+    "bands": 240,
+    "area": 0.05,
+    "cells": 73336,
+    "selected": 3667,
+    "mass": 0.8824995252507506,
+    "historyMass": 0.882233055854158,
+    "events": 6382,
+    "hits": 5703,
+    "misses": 679,
+    "empty": 1942,
+    "historyHits": 5701,
+    "historyEmpty": 1942,
+    "geometryOnly": 4,
+    "historyOnly": 2,
+    "gain": 0.0026148008455328816,
+    "years": {
+      "2024": {
+        "events": 2678,
+        "hits": 2425,
+        "misses": 253,
+        "empty": 2553,
+        "historyHits": 2427,
+        "historyEmpty": 2551,
+        "geometryOnly": 0,
+        "historyOnly": 2,
+        "gain": 0.0009756982276737016
+      },
+      "2025": {
+        "events": 3704,
+        "hits": 3278,
+        "misses": 426,
+        "empty": 2529,
+        "historyHits": 3274,
+        "historyEmpty": 2531,
+        "geometryOnly": 4,
+        "historyOnly": 0,
+        "gain": 0.003799875578423513
+      }
+    },
+    "firstPerMonth": {
+      "events": 4175,
+      "hits": 3667,
+      "misses": 508,
+      "empty": 1942,
+      "historyHits": 3666,
+      "historyEmpty": 1942,
+      "geometryOnly": 3,
+      "historyOnly": 2,
+      "gain": 0.00022492443296061914
+    },
+    "withoutTen": {
+      "events": 3406,
+      "hits": 3230,
+      "misses": 176,
+      "empty": 2623,
+      "historyHits": 3231,
+      "historyEmpty": 2622,
+      "geometryOnly": 1,
+      "historyOnly": 2,
+      "gain": 0.001845190111900108
+    },
+    "bootstrap": {
+      "draws": 2000,
+      "seed": 2024,
+      "blocks": 20736,
+      "degrees": 5,
+      "months": 3,
+      "interval": [
+        0.000510962139372402,
+        0.004810873585213332
+      ],
+      "hitRateInterval": [
+        -0.00047969299648225136,
+        0.0011890606420927466
+      ]
+    },
+    "catalogSha256": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+    "mapSha256": "4bce7bbe1f4c4a9f9e1fb06fa219abed1dd484bc07c310d7efeec95ec996d921"
+  },
+  "againstActivity": {
+    "bands": 240,
+    "area": 0.05,
+    "cells": 73336,
+    "selected": 3667,
+    "mass": 0.8824995252507506,
+    "historyMass": 0.8824976665528084,
+    "events": 6382,
+    "hits": 5703,
+    "misses": 679,
+    "empty": 1942,
+    "historyHits": 5699,
+    "historyEmpty": 1946,
+    "geometryOnly": 7,
+    "historyOnly": 3,
+    "gain": -0.004136611796662422,
+    "years": {
+      "2024": {
+        "events": 2678,
+        "hits": 2425,
+        "misses": 253,
+        "empty": 2553,
+        "historyHits": 2425,
+        "historyEmpty": 2553,
+        "geometryOnly": 2,
+        "historyOnly": 2,
+        "gain": -0.0028455098987359997
+      },
+      "2025": {
+        "events": 3704,
+        "hits": 3278,
+        "misses": 426,
+        "empty": 2529,
+        "historyHits": 3274,
+        "historyEmpty": 2533,
+        "geometryOnly": 5,
+        "historyOnly": 1,
+        "gain": -0.005070081257420264
+      }
+    },
+    "firstPerMonth": {
+      "events": 4175,
+      "hits": 3667,
+      "misses": 508,
+      "empty": 1942,
+      "historyHits": 3663,
+      "historyEmpty": 1946,
+      "geometryOnly": 7,
+      "historyOnly": 3,
+      "gain": 0.0027283072006092633
+    },
+    "withoutTen": {
+      "events": 3406,
+      "hits": 3230,
+      "misses": 176,
+      "empty": 2623,
+      "historyHits": 3230,
+      "historyEmpty": 2623,
+      "geometryOnly": 1,
+      "historyOnly": 1,
+      "gain": -0.014990125906099308
+    },
+    "bootstrap": {
+      "draws": 2000,
+      "seed": 2024,
+      "blocks": 20736,
+      "degrees": 5,
+      "months": 3,
+      "interval": [
+        -0.00870518502118519,
+        0.0008859299761170219
+      ],
+      "hitRateInterval": [
+        -0.0003204101249599487,
+        0.0016482610845557936
+      ]
+    },
+    "catalogSha256": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+    "mapSha256": "f214d3f8f877c34f13113dc63a7034d27a2e2c517fcb1b314b53e7c140584a27"
+  },
+  "quick": {
+    "pooled": {
+      "events": 6382,
+      "maps": {
+        "real": {"hits":[4429,5415,5703,5832,6149],"gain":-0.0018433110472291937,"realGain":0},
+        "history": {"hits":[4437,5422,5691,5836,6150],"gain":0,"realGain":-0.0018433110472291937},
+        "fixed": {"hits":[4434,5414,5701,5832,6149],"gain":-0.004458111892761985,"realGain":0.0026148008455328816},
+        "shuffle1": {"hits":[4432,5415,5704,5832,6149],"gain":-0.0031121439462557165,"realGain":0.0012688328990265467},
+        "shuffle2": {"hits":[4433,5415,5704,5831,6149],"gain":-0.002487631667220053,"realGain":0.0006443206199908922},
+        "shuffle3": {"hits":[4433,5416,5704,5832,6148],"gain":-0.0026476442756883877,"realGain":0.0008043332284592296},
+        "shuffle4": {"hits":[4431,5415,5705,5832,6149],"gain":-0.003185859479682017,"realGain":0.0013425484324528882},
+        "shuffle5": {"hits":[4422,5411,5702,5830,6147],"gain":0.000783463758100807,"realGain":-0.002626774805329999},
+        "shuffle6": {"hits":[4428,5417,5704,5831,6148],"gain":-0.0027608714813530536,"realGain":0.0009175604341238295},
+        "shuffle7": {"hits":[4434,5419,5704,5832,6148],"gain":-0.002900171775499326,"realGain":0.0010568607282702052},
+        "shuffle8": {"hits":[4431,5415,5703,5831,6148],"gain":-0.002847244155746444,"realGain":0.0010039331085172512},
+        "shuffle9": {"hits":[4429,5420,5704,5832,6149],"gain":-0.003124625559568259,"realGain":0.0012813145123390186},
+        "activity": {"hits":[4440,5416,5699,5830,6147],"gain":0.0022933007494332744,"realGain":-0.004136611796662422}
+      }
+    },
+    "years": {
+      "2024": {
+        "events": 2678,
+        "maps": {
+          "real": {"hits":[1882,2314,2425,2481,2597],"gain":-0.000280710254726624,"realGain":0},
+          "history": {"hits":[1890,2322,2428,2482,2598],"gain":0,"realGain":-0.000280710254726624},
+          "fixed": {"hits":[1887,2314,2427,2480,2597],"gain":-0.0012564084824003262,"realGain":0.0009756982276737016},
+          "shuffle1": {"hits":[1886,2313,2427,2480,2597],"gain":-0.0013281367694166558,"realGain":0.0010474265146900284},
+          "shuffle2": {"hits":[1888,2314,2427,2480,2597],"gain":-0.0011997706958533764,"realGain":0.0009190604411267588},
+          "shuffle3": {"hits":[1886,2314,2427,2480,2596],"gain":-0.0015312044112132407,"realGain":0.0012504941564866181},
+          "shuffle4": {"hits":[1885,2315,2427,2481,2597],"gain":-0.0007449252619469121,"realGain":0.00046421500722028787},
+          "shuffle5": {"hits":[1878,2314,2427,2480,2596],"gain":0.0004475401391658569,"realGain":-0.0007282503938924724},
+          "shuffle6": {"hits":[1881,2315,2427,2480,2596],"gain":-0.0010260458120521906,"realGain":0.0007453355573255621},
+          "shuffle7": {"hits":[1889,2318,2427,2480,2596],"gain":-0.001289646229941332,"realGain":0.0010089359752147205},
+          "shuffle8": {"hits":[1883,2314,2427,2480,2596],"gain":-0.0013725271596882666,"realGain":0.0010918169049616492},
+          "shuffle9": {"hits":[1884,2319,2427,2480,2597],"gain":-0.0012304116501179866,"realGain":0.0009497013953913575},
+          "activity": {"hits":[1895,2311,2425,2479,2596],"gain":0.002564799644009385,"realGain":-0.0028455098987359997}
+        }
+      },
+      "2025": {
+        "events": 3704,
+        "maps": {
+          "real": {"hits":[2547,3101,3278,3351,3552],"gain":-0.0029730747951562685,"realGain":0},
+          "history": {"hits":[2547,3100,3263,3354,3552],"gain":0,"realGain":-0.0029730747951562685},
+          "fixed": {"hits":[2547,3100,3274,3352,3552],"gain":-0.0067729503735796314,"realGain":0.003799875578423513},
+          "shuffle1": {"hits":[2546,3102,3277,3352,3552],"gain":-0.004401984988257634,"realGain":0.0014289101931013789},
+          "shuffle2": {"hits":[2545,3101,3277,3351,3552],"gain":-0.0034187579310753567,"realGain":0.00044568313591911835},
+          "shuffle3": {"hits":[2547,3102,3277,3352,3552],"gain":-0.003454832709021151,"realGain":0.00048175791386490126},
+          "shuffle4": {"hits":[2546,3100,3278,3351,3552],"gain":-0.00495066019110072,"realGain":0.0019775853959444947},
+          "shuffle5": {"hits":[2544,3097,3275,3350,3551],"gain":0.0010263372601277577,"realGain":-0.003999412055284031},
+          "shuffle6": {"hits":[2547,3102,3277,3351,3552],"gain":-0.00401515418718119,"realGain":0.0010420793920249594},
+          "shuffle7": {"hits":[2545,3101,3277,3352,3552],"gain":-0.00406458522339468,"realGain":0.0010915104282384768},
+          "shuffle8": {"hits":[2548,3101,3276,3351,3552],"gain":-0.0039134677290303364,"realGain":0.0009403929338741406},
+          "shuffle9": {"hits":[2545,3101,3277,3352,3552],"gain":-0.0044941463072753875,"realGain":0.0015210715121192263},
+          "activity": {"hits":[2545,3105,3274,3351,3551],"gain":0.0020970064622640376,"realGain":-0.005070081257420264}
+        }
+      }
+    },
+    "firstPerMonth": {
+      "events": 4175,
+      "maps": {
+        "real": {"hits":[2801,3466,3667,3770,3997],"gain":-0.003297255991911471,"realGain":0},
+        "history": {"hits":[2808,3474,3660,3774,3998],"gain":0,"realGain":-0.003297255991911471},
+        "fixed": {"hits":[2805,3465,3666,3770,3997],"gain":-0.003522180424872084,"realGain":0.00022492443296061914},
+        "shuffle1": {"hits":[2803,3466,3668,3770,3997],"gain":-0.0034560198916721153,"realGain":0.00015876389976064254},
+        "shuffle2": {"hits":[2804,3466,3668,3769,3997],"gain":-0.003465643072174501,"realGain":0.0001683870802630308},
+        "shuffle3": {"hits":[2804,3467,3668,3770,3996],"gain":-0.0035034390587403937,"realGain":0.00020618306682891756},
+        "shuffle4": {"hits":[2803,3466,3669,3770,3997],"gain":-0.0034500815902328537,"realGain":0.00015282559832137854},
+        "shuffle5": {"hits":[2795,3464,3666,3768,3995],"gain":-0.0073204899766696205,"realGain":0.004023233984758187},
+        "shuffle6": {"hits":[2801,3468,3668,3769,3996],"gain":-0.0036893404833298745,"realGain":0.00039208449141839215},
+        "shuffle7": {"hits":[2805,3468,3668,3770,3996],"gain":-0.0037785753423111505,"realGain":0.0004813193503996977},
+        "shuffle8": {"hits":[2804,3466,3667,3769,3996],"gain":-0.0036336758045275356,"realGain":0.00033641981261608534},
+        "shuffle9": {"hits":[2801,3469,3668,3770,3997],"gain":-0.003426660763736738,"realGain":0.00012940477182527978},
+        "activity": {"hits":[2800,3467,3663,3768,3995],"gain":-0.006025563192520735,"realGain":0.0027283072006092633}
+      }
+    },
+    "withoutTen": {
+      "events": 3406,
+      "maps": {
+        "real": {"hits":[2844,3158,3230,3272,3360],"gain":0.00510425941389344,"realGain":0},
+        "history": {"hits":[2842,3158,3228,3271,3361],"gain":0,"realGain":0.00510425941389344},
+        "fixed": {"hits":[2847,3157,3231,3272,3360],"gain":0.0032590693019933547,"realGain":0.001845190111900108},
+        "shuffle1": {"hits":[2844,3157,3232,3272,3360],"gain":0.0029918653158403294,"realGain":0.0021123940980531403},
+        "shuffle2": {"hits":[2845,3158,3232,3272,3360],"gain":0.004238651817765665,"realGain":0.0008656075961278273},
+        "shuffle3": {"hits":[2845,3157,3232,3272,3360],"gain":0.0038097702623661614,"realGain":0.001294489151527305},
+        "shuffle4": {"hits":[2846,3157,3232,3272,3360],"gain":0.0038065059351980427,"realGain":0.0012977534786954247},
+        "shuffle5": {"hits":[2853,3157,3232,3271,3360],"gain":0.02390358220529529,"realGain":-0.018799322791401864},
+        "shuffle6": {"hits":[2843,3159,3232,3272,3360],"gain":0.005520625590803702,"realGain":-0.00041636617691021916},
+        "shuffle7": {"hits":[2846,3159,3232,3272,3360],"gain":0.00416229251657657,"realGain":0.0009419668973169122},
+        "shuffle8": {"hits":[2848,3158,3232,3272,3360],"gain":0.00474971747070553,"realGain":0.0003545419431879798},
+        "shuffle9": {"hits":[2842,3158,3232,3272,3360],"gain":0.003495997798632261,"realGain":0.0016082616152612512},
+        "activity": {"hits":[2858,3155,3230,3271,3360],"gain":0.020094385319992775,"realGain":-0.014990125906099308}
+      }
+    },
+    "independent": {
+      "events": 2873,
+      "maps": {
+        "real": {"hits":[1724,2272,2438,2520,2715],"gain":-0.009728702382993976,"realGain":0},
+        "history": {"hits":[1734,2281,2435,2522,2716],"gain":0,"realGain":-0.009728702382993976},
+        "fixed": {"hits":[1728,2271,2438,2520,2715],"gain":-0.009969368739460764,"realGain":0.00024066635646678375},
+        "shuffle1": {"hits":[1726,2273,2439,2520,2715],"gain":-0.009771677692225606,"realGain":0.000042975309231618286},
+        "shuffle2": {"hits":[1726,2272,2439,2519,2715],"gain":-0.010361103519320297,"realGain":0.0006324011363263214},
+        "shuffle3": {"hits":[1726,2274,2439,2520,2714],"gain":-0.010184083201354615,"realGain":0.00045538081836064387},
+        "shuffle4": {"hits":[1726,2272,2440,2520,2715],"gain":-0.010049439493343786,"realGain":0.00032073711034978744},
+        "shuffle5": {"hits":[1722,2273,2436,2517,2713],"gain":-0.02549822101152753,"realGain":0.015769518628533517},
+        "shuffle6": {"hits":[1724,2274,2439,2519,2714],"gain":-0.010642243274554958,"realGain":0.0009135408915609578},
+        "shuffle7": {"hits":[1727,2274,2439,2520,2714],"gain":-0.01083752526411072,"realGain":0.0011088228811167561},
+        "shuffle8": {"hits":[1727,2272,2438,2519,2714],"gain":-0.010228267222020838,"realGain":0.0004995648390268456},
+        "shuffle9": {"hits":[1723,2274,2439,2520,2715],"gain":-0.00998724070284574,"realGain":0.00025853831985174936},
+        "activity": {"hits":[1725,2275,2433,2517,2713],"gain":-0.02195756384322554,"realGain":0.012228861460231511}
+      }
+    },
+    "omitSector": [
+      {
+        "events": 5544,
+        "maps": {
+          "real": {"hits":[3704,4623,4898,5015,5321],"gain":-0.004808315321639305,"realGain":0},
+          "history": {"hits":[3717,4631,4886,5019,5321],"gain":0,"realGain":-0.004808315321639305},
+          "fixed": {"hits":[3713,4622,4896,5015,5321],"gain":-0.008037296858338231,"realGain":0.003228981536698813},
+          "shuffle1": {"hits":[3711,4622,4899,5015,5321],"gain":-0.006483263999434113,"realGain":0.0016749486777948154},
+          "shuffle2": {"hits":[3710,4622,4899,5014,5321],"gain":-0.005861040308482556,"realGain":0.001052724986843162},
+          "shuffle3": {"hits":[3710,4623,4899,5015,5320],"gain":-0.005995636580313821,"realGain":0.0011873212586744624},
+          "shuffle4": {"hits":[3708,4622,4900,5015,5321],"gain":-0.006636480887696938,"realGain":0.001828165566057556},
+          "shuffle5": {"hits":[3698,4618,4897,5013,5319],"gain":-0.005347175790183734,"realGain":0.0005388604685444186},
+          "shuffle6": {"hits":[3705,4624,4899,5014,5320],"gain":-0.005936972539164853,"realGain":0.0011286572175254334},
+          "shuffle7": {"hits":[3711,4626,4899,5015,5320],"gain":-0.006318547776089226,"realGain":0.0015102324544498964},
+          "shuffle8": {"hits":[3706,4622,4898,5014,5320],"gain":-0.006075338387042818,"realGain":0.0012670230654034267},
+          "shuffle9": {"hits":[3706,4627,4899,5015,5321],"gain":-0.006544284955120776,"realGain":0.0017359696334812839},
+          "activity": {"hits":[3715,4624,4894,5013,5319],"gain":-0.003308622328747442,"realGain":-0.0014996929928919813}
+        }
+      },
+      {
+        "events": 5551,
+        "maps": {
+          "real": {"hits":[3964,4773,5018,5129,5376],"gain":0.0015935624480126935,"realGain":0},
+          "history": {"hits":[3957,4779,5009,5132,5377],"gain":0,"realGain":0.0015935624480126935},
+          "fixed": {"hits":[3966,4773,5016,5129,5376],"gain":-0.001167426541966062,"realGain":0.0027609889899787546},
+          "shuffle1": {"hits":[3966,4775,5019,5129,5376],"gain":0.0005554866993760378,"realGain":0.0010380757486366469},
+          "shuffle2": {"hits":[3967,4774,5019,5128,5376],"gain":0.0012769622140502653,"realGain":0.00031660023396242446},
+          "shuffle3": {"hits":[3967,4776,5019,5129,5375],"gain":0.0010949783833141791,"realGain":0.000498584064698518},
+          "shuffle4": {"hits":[3964,4774,5020,5129,5376],"gain":0.00025579180611524997,"realGain":0.0013377706418974183},
+          "shuffle5": {"hits":[3966,4770,5017,5128,5374],"gain":0.010711942797350611,"realGain":-0.009118380349337927},
+          "shuffle6": {"hits":[3960,4776,5019,5128,5375],"gain":0.0008617742045252169,"realGain":0.0007317882434874543},
+          "shuffle7": {"hits":[3968,4778,5019,5129,5375],"gain":0.0009354230971326919,"realGain":0.000658139350879984},
+          "shuffle8": {"hits":[3967,4774,5018,5128,5375],"gain":0.0006341329104188477,"realGain":0.000959429537593835},
+          "shuffle9": {"hits":[3963,4779,5019,5129,5376],"gain":0.0002576236330091163,"realGain":0.0013359388150035749},
+          "activity": {"hits":[3986,4775,5014,5127,5374],"gain":0.011836713571813548,"realGain":-0.010243151123800918}
+        }
+      },
+      {
+        "events": 5882,
+        "maps": {
+          "real": {"hits":[4153,5023,5281,5393,5679],"gain":-0.0009307814634714219,"realGain":0},
+          "history": {"hits":[4158,5030,5267,5397,5680],"gain":0,"realGain":-0.0009307814634714219},
+          "fixed": {"hits":[4156,5022,5279,5393,5679],"gain":-0.003983675444925613,"realGain":0.003052893981454221},
+          "shuffle1": {"hits":[4154,5023,5282,5393,5679],"gain":-0.0026591789790387367,"realGain":0.0017283975155672846},
+          "shuffle2": {"hits":[4155,5023,5282,5392,5679],"gain":-0.0018013888536650858,"realGain":0.0008706073901936368},
+          "shuffle3": {"hits":[4155,5024,5282,5393,5678],"gain":-0.0019514243171248336,"realGain":0.0010206428536533784},
+          "shuffle4": {"hits":[4153,5023,5283,5393,5679],"gain":-0.0025527703579199183,"realGain":0.0016219888944484717},
+          "shuffle5": {"hits":[4150,5019,5279,5391,5677],"gain":0.0032752593522880178,"realGain":-0.004206040815759441},
+          "shuffle6": {"hits":[4150,5025,5282,5392,5678],"gain":-0.0018171549664431207,"realGain":0.0008863735029716719},
+          "shuffle7": {"hits":[4156,5024,5282,5393,5678],"gain":-0.0021095611548100665,"realGain":0.001178779691338658},
+          "shuffle8": {"hits":[4153,5023,5281,5392,5678],"gain":-0.0020067754779272097,"realGain":0.0010759940144557788},
+          "shuffle9": {"hits":[4151,5025,5282,5393,5679],"gain":-0.00252872834834855,"realGain":0.0015979468848771436},
+          "activity": {"hits":[4165,5022,5276,5391,5677],"gain":0.0036222499325158954,"realGain":-0.004553031395987331}
+        }
+      },
+      {
+        "events": 6102,
+        "maps": {
+          "real": {"hits":[4385,5307,5524,5633,5922],"gain":-0.000356904798721181,"realGain":0},
+          "history": {"hits":[4390,5309,5510,5634,5923],"gain":0,"realGain":-0.000356904798721181},
+          "fixed": {"hits":[4387,5306,5522,5633,5922],"gain":-0.0028736906656151593,"realGain":0.0025167858668940085},
+          "shuffle1": {"hits":[4386,5307,5525,5633,5922],"gain":-0.0015443096517845335,"realGain":0.0011874048530633296},
+          "shuffle2": {"hits":[4386,5307,5525,5632,5922],"gain":-0.0009193031072153847,"realGain":0.000562398308494216},
+          "shuffle3": {"hits":[4388,5308,5525,5633,5921],"gain":-0.0011234312339512011,"realGain":0.0007665264352300101},
+          "shuffle4": {"hits":[4387,5307,5526,5633,5922],"gain":-0.0016712930880578838,"realGain":0.0013143882893366901},
+          "shuffle5": {"hits":[4377,5303,5524,5631,5920],"gain":0.0050033882663319765,"realGain":-0.005360293065053182},
+          "shuffle6": {"hits":[4384,5309,5525,5632,5921],"gain":-0.0010056526336418904,"realGain":0.0006487478349207134},
+          "shuffle7": {"hits":[4386,5311,5525,5633,5921],"gain":-0.0013021623342928802,"realGain":0.0009452575355717129},
+          "shuffle8": {"hits":[4387,5307,5524,5632,5921],"gain":-0.001235129757725274,"realGain":0.0008782249590040794},
+          "shuffle9": {"hits":[4382,5312,5525,5633,5922],"gain":-0.0016443155572543606,"realGain":0.00128741075853321},
+          "activity": {"hits":[4396,5308,5522,5631,5920],"gain":0.005340587980527561,"realGain":-0.0056974927792487985}
+        }
+      },
+      {
+        "events": 5735,
+        "maps": {
+          "real": {"hits":[4165,4975,5224,5322,5547],"gain":-0.0003638776376869757,"realGain":0},
+          "history": {"hits":[4179,4981,5214,5326,5548],"gain":0,"realGain":-0.0003638776376869757},
+          "fixed": {"hits":[4170,4974,5226,5323,5547],"gain":-0.002970915871635877,"realGain":0.002607038233948953},
+          "shuffle1": {"hits":[4168,4975,5226,5323,5547],"gain":-0.0014045720761542361,"realGain":0.0010406944384672412},
+          "shuffle2": {"hits":[4169,4975,5226,5322,5547],"gain":-0.0006730725704919183,"realGain":0.0003091949328049461},
+          "shuffle3": {"hits":[4169,4975,5226,5323,5547],"gain":-0.0008417840684539196,"realGain":0.00047790643076693373},
+          "shuffle4": {"hits":[4168,4975,5226,5322,5547],"gain":-0.0014996388763974528,"realGain":0.001135761238710452},
+          "shuffle5": {"hits":[4161,4972,5226,5320,5547],"gain":0.006227063353225806,"realGain":-0.006590940990912788},
+          "shuffle6": {"hits":[4168,4976,5226,5322,5547],"gain":-0.0008411473084940635,"realGain":0.00047726967080709775},
+          "shuffle7": {"hits":[4170,4978,5226,5323,5547],"gain":-0.0010686433564104235,"realGain":0.000704765718723446},
+          "shuffle8": {"hits":[4167,4975,5225,5322,5547],"gain":-0.0012010439354839045,"realGain":0.0008371662977969141},
+          "shuffle9": {"hits":[4169,4980,5226,5323,5547],"gain":-0.0015291916190166928,"realGain":0.0011653139813297265},
+          "activity": {"hits":[4179,4977,5222,5321,5547],"gain":0.00679903768267503,"realGain":-0.007162915320362061}
+        }
+      },
+      {
+        "events": 3096,
+        "maps": {
+          "real": {"hits":[1774,2374,2570,2668,2900],"gain":-0.010099836117817156,"realGain":0},
+          "history": {"hits":[1784,2380,2569,2672,2901],"gain":0,"realGain":-0.010099836117817156},
+          "fixed": {"hits":[1778,2373,2566,2667,2900],"gain":-0.010727955442017992,"realGain":0.0006281193242008348},
+          "shuffle1": {"hits":[1775,2373,2569,2667,2900],"gain":-0.010765153512194373,"realGain":0.0006653173943771828},
+          "shuffle2": {"hits":[1778,2374,2569,2667,2900],"gain":-0.010952748156234001,"realGain":0.0008529120384168122},
+          "shuffle3": {"hits":[1776,2374,2569,2667,2899],"gain":-0.011034773186773933,"realGain":0.0009349370689567496},
+          "shuffle4": {"hits":[1775,2374,2570,2668,2900],"gain":-0.01048900892966905,"realGain":0.0003891728118517804},
+          "shuffle5": {"hits":[1758,2373,2567,2667,2898],"gain":-0.029174703620278637,"realGain":0.019074867502461377},
+          "shuffle6": {"hits":[1773,2375,2569,2667,2899],"gain":-0.012377120195364797,"realGain":0.0022772840775475748},
+          "shuffle7": {"hits":[1779,2378,2569,2667,2899],"gain":-0.011700285262360234,"realGain":0.001600449144543078},
+          "shuffle8": {"hits":[1775,2374,2569,2667,2899],"gain":-0.011132220499040888,"realGain":0.0010323843812236506},
+          "shuffle9": {"hits":[1774,2377,2569,2667,2900],"gain":-0.01007036401519774,"realGain":-0.000029472102619445776},
+          "activity": {"hits":[1759,2374,2567,2667,2898],"gain":-0.021663498385828577,"realGain":0.011563662268011555}
+        }
+      }
+    ]
+  }
+}

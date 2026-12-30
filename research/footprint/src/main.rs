@@ -119,11 +119,28 @@ fn main() -> Result<()> {
     }
     let inputs = layers::locations()?;
     match std::env::args().nth(1).as_deref() {
+        Some("network") => return discovery::direct::trust::network::run(&grid, &inputs, true),
+        Some("network-dev") => {
+            return discovery::direct::trust::network::run(&grid, &inputs, false)
+        }
+        Some("trust") => return discovery::direct::trust::run(&grid, &inputs, true),
+        Some("trust-dev") => return discovery::direct::trust::run(&grid, &inputs, false),
+        Some("prepare-trust") => return discovery::direct::trust::prepare(&grid),
+        Some("direct") => return discovery::direct::run(&grid, true),
+        Some("direct-audit") => return discovery::direct::audit(&grid),
+        Some("direct-dev") => return discovery::direct::run(&grid, false),
+        Some("prepare-direct") => return discovery::direct::prepare(&grid, &catalog, &inputs),
         Some("discover") => return discovery::run(&grid, &catalog, &inputs),
         Some("explain") => return discovery::explain(&grid, &inputs),
         Some("audit") => return audit(&grid, &catalog, &inputs),
         None => {}
-        _ => return Err("expected no argument, discover, explain or audit".into()),
+        _ => {
+            return Err(concat!(
+                "expected discover, explain, audit, prepare-direct, direct-dev, direct-audit, ",
+                "direct, prepare-trust, trust-dev, trust, network-dev, network or no argument"
+            )
+            .into())
+        }
     }
     let mut history = layers::History::new(&grid)?;
     let (mut train, mut check, mut windows) = (vec![], vec![], vec![]);

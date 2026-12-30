@@ -1,0 +1,84 @@
+{
+  "status": "Exploratory. 2024-2025 has been inspected in earlier studies. Neither the primary rule nor a diagnostic can establish prospective performance.",
+  "issue": 2024,
+  "trainingThrough": 2023,
+  "through": 2025,
+  "magnitude": 4.8,
+  "tasks": {
+    "static": "One fixed distribution for two years on all 73336 grid cells. Rank float32 probabilities descending with lower cell index first for ties. Count every recorded epicenter including repeats.",
+    "active": "Location conditional on a matched follow-up. An eligible start has no earlier M4.8+ within 100 km and 30 days and has 30 days of follow-up in the pair. Assign each follow-up to the latest eligible unmatched start at most 100 km away and within 30 days. Predict 100 equal-area tiles from the known start location and magnitude without start or follow-up depth, target, or lag. Score by start year."
+  },
+  "base": "Rebuild Boundary's three earlier stages before each pair. Check final coefficients against the archived models and reuse the exact issued global control maps. Use the shared depth summary as the offset for every residual. Select real and shuffled corrections identically. Verify the matched improved history, fixed 30 km and depth summary on both tasks.",
+  "annual": {
+    "years": [
+      2004,
+      2023
+    ],
+    "gate": [
+      2010,
+      2013,
+      2016,
+      2019,
+      2022
+    ],
+    "selection": [
+      2011,
+      2014,
+      2017,
+      2020,
+      2023
+    ],
+    "timing": "Forecast from strictly earlier annual geometry and parameters with a common summary prior issued at the start of its pair. Only complete 30-day matches before the next January enter annual updates. Both tasks use the same ten years of slope training, five reliability years and five step-selection years, each with predictions before updates. Keep both final forecasts fixed from the start of 2024 through 2025.",
+    "slopes": [
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2012,
+      2015,
+      2018,
+      2021
+    ]
+  },
+  "geometry": {
+    "source": "1973 through issue minus one, M4+, reported depths 0 to 700 km excluding pinned values by the common atlas rule. Sites are cell centers irrespective of outcomes. Use all observations from cells whose centers are within 150 km and a cell-constant Gaussian with 100 km scale. Fit depth on east, north and squared tangent distance with a ridge. Keep the earlier surface construction for comparability. Only the depth, spread, support, gradient, bend, reliability and reporting features specified by the fitted models enter this comparison.",
+    "orientation": "Refit 19 independent rotations, fixed by cell across years, rotating both the full and expected gradients by the same angle. Seeds 910001 through 910019.",
+    "nulls": "Use 999 original persistent forward-insertion permutations within cell, decade and magnitude class at 4.8, seeds 800001 through 800999. Refit another 999 with the same range of seeds on a separate stream stratified also by geographic quadrant within cell. Every patch retains its weighted distribution of reported depths under both controls. No subsampling. Use the same procedure for every assignment including the unpermuted one.",
+    "conditional": "For each assignment compute the mean location vector within cell, decade, magnitude class and quadrant. Sum its product with assigned depth to form the conditional expected geometry statistics. Fit the surface from these statistics, and expose full minus conditional estimates. Recompute the expectation after each broad shuffle. For real and tight the expectation is identical. Include a separate forecast fitted using only this quadrant projection.",
+    "locations": "Evaluate both surfaces and gradients in the fitted tangent frame at the known epicenter and depth changes to every candidate tile center in that frame. No start depth is observed."
+  },
+  "static": "Fit separate conditional quiet rates, numbers of companions and probabilities of leaving the start cell, using geometry residuals. Associate annual connected groups through 100 km and 30 days. Credit the most recent preceding quiet member of that group. Use earlier destination weights with 90 km Gaussian scale inside 200 km and the ratio to the same model with geometry coefficients zero. Protect probability mass in each 5 degree square. Permit redistribution between regions only when it improves earlier protected and shared scores, each in a strict majority of gate years, overall and in both reporting regimes. Require at least two earlier gate years. Otherwise the protected candidate must independently beat the shared forecast on the same criteria before a nonzero step is eligible.",
+  "active": "Train a common compact versus diffuse lag and distance model. Incorporate partially pooled ring terms, large-start terms, and a diffuse area-distributed tail increasing from zero at M5.5 to 35% of the diffuse component at M7. Train a separate correction from common and within-quadrant shape terms. Earlier gate errors of the common distance tilt alone learn a common weight. Fit a geometry adjustment to that weight of at most 0.10 in either direction on the same prior forecasts. Clip final weight to [0,1]. Correct bearings independently within each ring using start, tile and residual features. Unknown follow-up location and delay and both depths never enter issued forecasts.",
+  "selection": "On five separate earlier years choose among static steps 0, 0.5 and 1 and the Cartesian product of those steps for distance and direction. Each nonzero candidate requires at least two years assessed, a strict majority of positive log gains, positive cumulative log gain overall and in each of the two reporting regimes, and nonnegative net 5% hits versus the shared summary. Prefer higher hit gain, then higher total log gain, then lower row-major index. Zero always available.",
+  "areas": [
+    0.02,
+    0.04,
+    0.05,
+    0.06,
+    0.1
+  ],
+  "primaryArea": 0.05,
+  "required": 950,
+  "consistency": "Require strictly more hits at 5% and greater mean log probability than improved history, fixed depth and each shuffle median pooled, separately in 2024 and 2025, excluding each 60 degree sector in turn, excluding outcomes at exactly 10 km and on quiet and first-cell-month subsets for static. Require more pooled hits at four or more area budgets against each and 950 or more pooled wins on each primary metric separately against each 999. Report ties and literal sweeps separately. Require both tasks. Additionally require strict wins on both metrics over history, fixed depth and the relevant shuffle median in high- and low-default regions on both tasks. Count literal sweeps and same-assignment wins separately.",
+  "diagnostics": "Force full steps for all fitted models without applying the step selector. Retain the regional protection rule. Compare unprotected maps, shared gate only, ungated distance, active corrections without shape, and distance and direction separately. Report full-strength components by year, M6 start split, follow-up radius and the static isolation by exact-10 km split. These checks never select the primary forecast. Use 2000 paired draws of 5 degree square by quarter blocks including empty blocks, seed 2024. Use the observed start for sequences.",
+  "solver": {
+    "method": "Form an upper triangular square root of each regularized information matrix after scaling each column to unit norm. Use paired opposite rows to cancel the intercept. Train the pinned Makoto Learn affine learner three times, restore units and average slopes. Compare each solution and the average with the continuous ridge solution, without using the latter to choose predictions.",
+    "scales": [
+      [
+        64,
+        997
+      ],
+      [
+        113,
+        1301
+      ],
+      [
+        181,
+        1499
+      ]
+    ]
+  },
+  "reporting": "Shrink local historical default share toward the global estimate with eight reports. Include local prevalence among active inputs. Discount static residual features and remove reporting-stratum intercepts during fitting. A high default region has at least half its depth reports pinned. Low and high groups require at least eight valid reports since 1973 in a 5 degree square before the issue. Others count in overall scores but neither group."
+}

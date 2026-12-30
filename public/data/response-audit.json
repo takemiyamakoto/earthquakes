@@ -1,0 +1,137 @@
+{
+  "selected": 3667,
+  "rows": [
+    {
+      "issue": "2024-04-04",
+      "id": "us7000m9rx",
+      "cell": 59650,
+      "lat": 38.4599,
+      "lon": 90.8993,
+      "change": "lost",
+      "ranks": {
+        "constant": 3653,
+        "learning": 3675,
+        "local": 3674,
+        "flex": 3674,
+        "radial": 3679,
+        "muted": 3671,
+        "response": 3936,
+        "plain": 3942,
+        "frozen": 3936,
+        "isotropic": 3936
+      },
+      "localPct": 0.00009550058879259637,
+      "cutoffPct": 0.7577113992588869
+    },
+    {
+      "issue": "2025-03-13",
+      "id": "us6000pyj7",
+      "cell": 4521,
+      "lat": -61.1785,
+      "lon": -56.4668,
+      "change": "lost",
+      "ranks": {
+        "constant": 3666,
+        "learning": 3719,
+        "local": 3717,
+        "flex": 3716,
+        "radial": 3721,
+        "muted": 3710,
+        "response": 3733,
+        "plain": 3739,
+        "frozen": 3733,
+        "isotropic": 3736
+      },
+      "localPct": -0.059541119598405245,
+      "cutoffPct": 2.7376614722862236
+    },
+    {
+      "issue": "2025-03-22",
+      "id": "us7000plrn",
+      "cell": 20451,
+      "lat": -26.0219,
+      "lon": -178.7644,
+      "change": "lost",
+      "ranks": {
+        "constant": 3644,
+        "learning": 3693,
+        "local": 3692,
+        "flex": 3692,
+        "radial": 3698,
+        "muted": 3692,
+        "response": 3747,
+        "plain": 3754,
+        "frozen": 3747,
+        "isotropic": 3746
+      },
+      "localPct": 0.7202182364949739,
+      "cutoffPct": 2.8348434136364453
+    },
+    {
+      "issue": "2025-07-31",
+      "id": "us6000qx4e",
+      "cell": 57782,
+      "lat": 34.5635,
+      "lon": 136.8457,
+      "change": "lost",
+      "ranks": {
+        "constant": 3614,
+        "learning": 3666,
+        "local": 3676,
+        "flex": 3676,
+        "radial": 3666,
+        "muted": 3661,
+        "response": 3822,
+        "plain": 3826,
+        "frozen": 3822,
+        "isotropic": 3822
+      },
+      "localPct": -0.3942787726141428,
+      "cutoffPct": 3.180117664343163
+    },
+    {
+      "issue": "2025-11-23",
+      "id": "us6000rq2x",
+      "cell": 45513,
+      "lat": 13.588,
+      "lon": 40.672,
+      "change": "gained",
+      "ranks": {
+        "constant": 4140,
+        "learning": 2786,
+        "local": 2788,
+        "flex": 2785,
+        "radial": 2792,
+        "muted": 2792,
+        "response": 5814,
+        "plain": 5670,
+        "frozen": 5817,
+        "isotropic": 5853
+      },
+      "localPct": 108.21235783044378,
+      "cutoffPct": 6.488844546044148
+    },
+    {
+      "issue": "2025-11-23",
+      "id": "us6000rq2y",
+      "cell": 45513,
+      "lat": 13.588,
+      "lon": 40.672,
+      "change": "gained",
+      "ranks": {
+        "constant": 4140,
+        "learning": 2786,
+        "local": 2788,
+        "flex": 2785,
+        "radial": 2792,
+        "muted": 2792,
+        "response": 5814,
+        "plain": 5670,
+        "frozen": 5817,
+        "isotropic": 5853
+      },
+      "localPct": 108.21235783044378,
+      "cutoffPct": 6.488844546044148
+    }
+  ]
+}

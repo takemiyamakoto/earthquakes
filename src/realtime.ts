@@ -4,6 +4,7 @@
 // parser, and do not link to USGS event pages from here: they show depth.
 import { xyz } from './catalog.ts'
 import { day, reports } from './feed.ts'
+import { displayPlace } from './place.ts'
 import type { Live } from './pulses.ts'
 
 export const source = 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.csv'
@@ -12,7 +13,7 @@ export const minute = 60_000
 /** Newest first. */
 export const recent = (csv: string): Live[] =>
   reports(csv)
-    .map((e) => ({ id: e.id, point: xyz(e.lat, e.lon), mag: e.mag, time: Math.round(e.time * day), place: e.place || 'Unnamed place' }))
+    .map((e) => ({ id: e.id, point: xyz(e.lat, e.lon), mag: e.mag, time: Math.round(e.time * day), place: displayPlace(e.place) || 'Unnamed place' }))
     .reverse()
 
 /** Earthquakes that an earlier answer did not have. The first answer is not news. */

@@ -98,7 +98,7 @@
 }
 body:has(#test-hits:not(:checked)) #test-key span:first-child,
 body:has(#test-misses:not(:checked)) #test-key span:nth-child(2),
-body:has(#test-area:not(:checked)) #test-key span:last-child {
+body:has(#test-area:not(:checked)) #area-key {
   opacity: 0.47;
 }
 #test-panel {
@@ -155,9 +155,7 @@ body:has(#test-area:not(:checked)) #test-key span:last-child {
 #test-body p,
 #test-list {
   margin-top: 9px;
-  font:
-    12px/1.45 Geist,
-    sans-serif;
+  font: 12px/1.45 var(--sans);
   color: #adbcd0;
 }
 #test-body #test-comparison {
@@ -197,9 +195,7 @@ body:has(#test-area:not(:checked)) #test-key span:last-child {
 }
 #test-pick {
   width: 84px;
-  font:
-    12px Geist,
-    sans-serif;
+  font: 12px var(--sans);
   padding: 4px 6px;
 }
 #test-list button {
@@ -232,10 +228,12 @@ body:has(#test-area:not(:checked)) #test-key span:last-child {
   font: 10px var(--mono);
   color: #9dacbf;
 }
-.hit b {
+.hit > b,
+.density-ranks b.hit {
   color: #48edbd;
 }
-.miss b {
+.miss > b,
+.density-ranks b.miss {
   color: #ff71bd;
 }
 #test-list {
@@ -420,9 +418,7 @@ header .brand small {
 #test-pair {
   width: 100%;
   max-width: none;
-  font:
-    530 14px Geist,
-    sans-serif;
+  font: 530 14px var(--sans);
   color: #e9f3ff;
   padding: 7px 0;
   margin-bottom: 9px;
@@ -538,9 +534,7 @@ header .brand small {
   position: absolute;
   left: -94px;
   top: 0;
-  font:
-    11px/14px Geist,
-    sans-serif;
+  font: 11px/14px var(--sans);
 }
 .test-effect span:last-child {
   left: auto;
@@ -599,4 +593,237 @@ header .brand small {
   .testing.zoomed #controls .toggle + .toggle {
     margin-top: 8px;
   }
+}
+#test-pair optgroup {
+  background: #0c1421;
+}
+#test-training table {
+  width: 100%;
+  text-align: right;
+  font: 11px/1.7 var(--mono);
+  margin-top: 6px;
+}
+#test-training :is(th, td):first-child {
+  text-align: left;
+}
+#test-training th {
+  font-weight: 400;
+  color: #a5b3cc;
+}
+#test-training a {
+  color: var(--ice);
+}
+.test-curve {
+  margin: 12px 0;
+  padding: 10px 12px;
+  background: #070f1bb8;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: #cddcee;
+  font: 11px/1.6 var(--mono);
+}
+.test-curve b {
+  font: 500 12px var(--sans);
+}
+.test-curve svg,
+.test-curve input {
+  display: block;
+  width: 100%;
+  margin: 4px 0;
+}
+.test-curve input {
+  cursor: pointer;
+  accent-color: var(--ice);
+}
+.test-curve div {
+  display: flex;
+  justify-content: space-between;
+  color: #9fadc3;
+}
+.test-curve span:nth-child(2) {
+  color: #ffac82;
+}
+.test-curve output {
+  display: block;
+  margin-top: 6px;
+  color: #dcebf9;
+}
+.test-shifts {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  font-size: 12px;
+  gap: 5px;
+  margin: 9px 0;
+}
+#detail .test-shifts b {
+  font: 12px var(--mono);
+  color: var(--ice);
+}
+#test-step {
+  position: static;
+  height: 20px;
+  touch-action: pan-y;
+  pointer-events: auto;
+  background: linear-gradient(#354558, #354558) center/100% 3px no-repeat;
+}
+#test-training .test-curve output {
+  font-size: 10px;
+}
+
+#test-weight-row {
+  margin-top: 12px;
+}
+#test-weight-row .toggle {
+  margin: 0;
+}
+#test-weight:checked {
+  background: #9d7ee3;
+}
+.key-weight {
+  display: inline-block;
+  width: 12px;
+  height: 9px;
+  background: linear-gradient(to right, #bc9aff 33.33%, #6dd9ff 33.33% 66.66%, #ffca60 66.66%);
+  border-radius: 2px;
+  margin-right: 5px;
+}
+.trust-scale {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  font: 10px var(--mono);
+  gap: 3px;
+  margin-top: 12px;
+  text-align: center;
+}
+.trust-scale span {
+  border-top: 4px solid;
+  padding-top: 5px;
+  color: #bc9aff;
+}
+.trust-scale span:nth-child(2) {
+  color: #6dd9ff;
+}
+.trust-scale span:last-child {
+  color: #ffca60;
+}
+#weight-key p {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #b2bfd1;
+}
+#test-key {
+  padding: 5px 7px;
+  background: #080f1dc9;
+  border-radius: 6px;
+}
+#clear-kam:not([hidden]) + #test-key {
+  bottom: calc(var(--bar) + var(--foot) + 19px);
+}
+@media (max-width: 920px) {
+  #clear-kam:not([hidden]) + #test-key {
+    bottom: calc(var(--bar) + var(--foot) + 10px);
+  }
+}
+@media (max-height: 540px) {
+  #clear-kam:not([hidden]) + #test-key {
+    bottom: calc(var(--bar) + var(--foot) + 3px);
+  }
+}
+#test-kam {
+  margin-top: 10px;
+  font-size: 12px;
+}
+#test-kam summary,
+#test-kam-content a {
+  color: var(--ice);
+}
+#test-kam[open] {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+#test-kam-content table {
+  margin-top: 8px;
+  font: 11px/1.6 var(--mono);
+  width: 100%;
+}
+#test-kam-content th {
+  font-weight: 400;
+  color: #a5b3cc;
+}
+#test-kam-content :is(td, th):first-child {
+  text-align: left;
+}
+#test-kam-content :is(td, th):last-child {
+  text-align: right;
+}
+#clear-kam {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(var(--bar) + var(--foot) + 19px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 7px 12px;
+  background: #102333;
+  color: var(--ice);
+  border: 1px solid #50ccf94d;
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+#clear-kam span {
+  margin-left: 8px;
+}
+.trust-weight {
+  display: flex;
+  justify-content: space-between;
+  margin: 12px 0 7px;
+  font-size: 12px;
+}
+#detail .trust-weight b {
+  font: 12px var(--mono);
+  color: white;
+}
+.trust-track {
+  height: 5px;
+  border-radius: 4px;
+  background: linear-gradient(to right, #bc9aff, #6dd9ff, #ffca60);
+  position: relative;
+  margin: 5px 6px 14px;
+}
+.trust-track i {
+  position: absolute;
+  top: -4px;
+  width: 4px;
+  height: 13px;
+  transform: translateX(-50%);
+  background: white;
+  box-shadow: 0 0 0 1px #101827;
+  border-radius: 4px;
+}
+.trust-term {
+  margin-left: 128px;
+  margin-right: 43px;
+}
+.trust-term span {
+  left: -128px;
+}
+.trust-term span:last-child {
+  right: -43px;
+}
+@media (max-width: 920px) {
+  #clear-kam {
+    bottom: calc(var(--bar) + var(--foot) + 40px);
+  }
+}
+.density-ranks {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 5px 10px;
+  margin: 12px 0 8px;
+  font: 11px/1.4 var(--mono);
+  text-align: right;
+}
+.density-ranks span:nth-child(3n + 1) {
+  text-align: left;
 }

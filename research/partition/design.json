@@ -1,0 +1,134 @@
+{
+  "status": "Exploratory retrospective evaluation on previously inspected years. No prospective claim.",
+  "issue": 2024,
+  "through": 2025,
+  "trainingThrough": 2023,
+  "minimumMagnitude": 4.8,
+  "rollingBaseStart": 2000,
+  "trainIssues": [
+    2004,
+    2006,
+    2008,
+    2010,
+    2012,
+    2014,
+    2016,
+    2018,
+    2020,
+    2022
+  ],
+  "calibrationIssues": [
+    2016,
+    2018,
+    2020,
+    2022
+  ],
+  "yearsPerFold": 2,
+  "static": "One fixed normalized distribution on 73336 cells for the two-year window, retaining empty cells. Decompose its log score by 5 degree square and conditional location for reporting.",
+  "active": "Conditional on a first available M4.8+ follow-up within 100 km and 30 days of an M4.8+ start with no such neighbor during the preceding 30 days. Require a full follow-up horizon in the pair. Latest unmatched eligible start has priority. Use start epicenter and magnitude without its depth. Normalize over all 100 equal-area tiles per cap. Decompose the log score into distance ring and conditional direction for reporting.",
+  "geometry": {
+    "minimumYear": 1973,
+    "minimumMagnitude": 4,
+    "excludePinned": true,
+    "depthKm": [
+      0,
+      700
+    ],
+    "kernelKm": 75,
+    "radiusKm": 150,
+    "maxReportsPerKernel": 48,
+    "branchCount": [
+      1,
+      2
+    ],
+    "fit": "Retain local one- and two-branch radial fits. Also fit a weighted orthogonal plane and a quadratic normal height with independent strike and dip curvatures and a cross term. Project on the linearized surface once and refit. Scale weights by effective support, eigengap and offset.",
+    "quadrature": "Evaluate radial features and conditional interaction terms on four subtiles per cell or cap tile. Use the signed curvature lift on averaged raw features. Evaluate oriented projection at the actual active starts and marginalize the displacement law analytically. Split each historical static-source tile in four for deposition.",
+    "broadKernelKm": 150,
+    "broadRadiusKm": 300,
+    "broadMaxReports": 64,
+    "stability": "Interleaved halves of the local sample, fit independently. Compare predicted depths at the center and four 75 km offsets. Stability is 1/(1+MSE/225), zero if unavailable. Use it directly and in interactions.",
+    "sites": "Grid centers, plus each actual start and sampled historical quiet start. Extend local fits into empty cells with at least eight nearby observations. Require effective count >=8 and a nondegenerate plane for oriented fits. Never impute an observed count or depth distribution."
+  },
+  "controls": {
+    "history": "Transfer history prior and its cutoff-trained parent and local corrections. Omit small-event initialization on maps and retain it for active sequences. Shared static source mixture requires validation.",
+    "fixed": "Transfer horizontal connectivity on occupied grid cells only, with every eligible depth fixed at 30 km.",
+    "summary": "Add invariant within-cell depth summaries. All geometry corrections are learned on this matched prior.",
+    "real": "Seven experts for both regional or radial mass and conditional location, trained on the actual historical depth arrangement.",
+    "permutation": "Identical training with historical depths permuted across reports within cell, decade and below/at least M4.8 before sampling. Independent seed per stratum and forward Fisher-Yates insertion in chronological order. New reports can displace one prior assignment each. Closed strata remain unchanged.",
+    "referenceSeeds": [
+      700001,
+      700012
+    ],
+    "firstTestSeed": 800001,
+    "lastTestSeed": 800999,
+    "shuffles": 999,
+    "previous": "Replay Conditional, Directional and Transfer history and fixed controls on identical outcomes as diagnostics.",
+    "contrastSeeds": [
+      710001,
+      710004
+    ]
+  },
+  "learner": {
+    "architecture": "Seven separate 16-input Makoto slope fits per task and component. Retain signed curvature, connectivity, multiscale shape, uncertainty and continuous transport. Add conditional directional reliability and a separately trained matched contrast. Center transformed inputs on twelve independent reference depth assignments.",
+    "base": "Three hierarchical Transfer stages with original 1536 ordinary pairs and up to 512 additional cutoff pairs. No static small-event initialization. Retain screened active small-event initialization, earlier ring-specific corrections and the original rolling rules.",
+    "geometry": "A parent estimates probability for a 5-degree square or distance ring using prior-weighted mean inputs. A conditional correction renormalizes within each square or ring without changing its mass. Apply the two multiplicative ratios together. Empty cells remain candidates.",
+    "contrast": "Within each historical task, window and geographic half use 256 systematic outcomes and one prior draw per outcome in the same half or active cap. Compare their feature difference under the candidate depth assignment with the same difference under one of four matched training shuffles, rotated by draw. Makoto fits standardized signed differences with mirrored labels and 0.5 ridge. Use only earlier slopes from the other half for the next training window, both halves for deployment. Identical procedure in all 999 competing assignments.",
+    "reliability": "Learn conditional directional effects using depth reconstruction skill and support, branch ambiguity, stability, magnitude, background density, depth mix and rapid-arrival propensity.",
+    "training": "Separate exact multinomial gradients for mass and within-group location on earlier windows. For static residuals average the unweighted outcome counts with a version giving every occupied region-month equal total weight, rescaled to the number of outcomes. Active matches have weight one. The same loss also guards calibration. Preserve the original unweighted primary endpoints.",
+    "ridge": "Estimate conditional covariance using 1024 stratified prior draws, centered by exact within-choice expectations, RMS floor 0.025, standardized draws clipped at 8. Encode a Cholesky factor and gradient as 64 signed rows with total ridge 0.5. Clip each logit to +/-0.7.",
+    "validation": "Cross-predict 2016–2023 before updating each two-year fold, using earlier residual slopes from opposite parity of six longitude sectors. Each entire sequence stays together. Reassemble complete maps and caps for normalization and ranking, using map export precision for static hits. Pre-issue catalogs, priors and displacement estimates can use both halves.",
+    "calibration": "Fit nonnegative blends per head with cross terms and the Transport time/region information-based ridge. Test all 25 pairs of multipliers from [0,0.25,0.5,0.75,1]. Each nonzero component alone must add >1e-10 normalized log, lose no weighted log, and improve in at least two of four windows (three for static regional mass). The pair must pass the same two-window log rule, preserve net 5% hits and nonnegative bounded coverage across five budgets. Choose best coverage, then log gain then earliest row-major. Zero is always available."
+  },
+  "diagnostics": "Also report each head alone, each of seven expert omissions, each baseline before mixing, and archived Conditional, Directional and Transfer controls. Compare equal-weight 5-degree square-months, connected sequence blocks and isolated starts, and regions with at least eight historical depth reports split at 50% pinned (1973 through 2023, M4+, 0–700 km). Connect matched starts separated by <=30 days and <=200 km transitively. These checks never change the primary decision.",
+  "areas": [
+    0.02,
+    0.04,
+    0.05,
+    0.06,
+    0.1
+  ],
+  "primaryArea": 0.05,
+  "required": 950,
+  "consistency": "For each task, require strict improvement on 5% hits and mean log probability over history, fixed and the shuffle median pooled, both years, each of six longitude-sector omissions and outcomes excluding exact 10 km. Also require both metrics on quiet and first-per-cell-month events for static maps. Require more pooled hits at four or more budgets against each comparator, and wins over 950 or more of the 999 permutations on each pooled primary metric separately. Report joint wins and a literal sweep of all 999 separately. Both tasks must pass.",
+  "bootstrap": {
+    "block": "5 degrees by 5 degrees by UTC quarter, including empty blocks",
+    "draws": 2000,
+    "seed": 2024,
+    "confidence": 0.95
+  },
+  "displacement": {
+    "history": "Use quiet starts from M4.8+ targets since 1990, with 30 days each side before issue. Give each follow-up to one start within 100 km and 30 days, latest unmatched first. Estimate the first and later counts separately.",
+    "magnitudeCuts": [
+      5.2,
+      5.6,
+      6,
+      6.5
+    ],
+    "lagDays": [
+      1,
+      7,
+      30
+    ],
+    "ringEdgesKm": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100
+    ],
+    "shrinkage": "One area-uniform pseudo-observation for the pooled distribution, shrink magnitude strata to the pool with 32 observations.",
+    "static": "15% mixture with normalized quiet-start intensity plus learned successor multiplicity convolved over 100 equal-area offsets per historical source. Use its magnitude with weight 25% and the historical magnitude mix with 75%. Add one diffuse count across the globe.",
+    "active": "20% first-successor ring mass and 80% rolling ring mass with rolling directional odds. Sum over unknown lags. Use the continuous law as a separate geometry-dependent input.",
+    "sourceLaw": "Use five magnitude bands. Match the first-day fraction to a 1/(t+0.1) lag density mixed with a uniform background. Adjust odds by the inverse square root of relative local quiet-start density. Estimate a continuous radial CDF from inner-ring mass. Give historical matches posterior weights based on lag, distance and background.",
+    "direction": "Learn dip and strike harmonics in two depth regimes and a shared radial tilt from exact earlier displacements, with ridge 48 and coefficient limits +/-0.28. Integrate analytically over 100 equal-area tiles. Update only after issue. Use the same law for static and active inputs.",
+    "latent": "Integrate plausible historical branch identity and depth by support-weighted contributions from the two radial branches and oriented fit. Use three-point quadrature per branch and reserve unsupported mass for isotropic displacement.",
+    "staticGeometry": "Sample up to 6144 quiet starts before issue with one per occupied 60-degree longitude by magnitude stratum and remaining allocations proportional to remaining sizes. Use systematic chronological midpoints and population weights. Deposit the integrated probability in 400 equal-area subtiles per source at their centers. Apply the geometry-induced movement before aggregation, with a 0.05 floor for relative changes.",
+    "quietAndCluster": "Combine historical quiet counts and a separate cluster distribution based on successor productivity, historical non-quiet share and regional rate ratios shrunk by 64 starts and clipped to [0.5,2]. Add one diffuse count. Consider source prior fractions of 0%, 1%, 2.5%, 5%, 10% on static forecasts. Use only completed earlier validation windows, requiring no loss of log or primary hits across all three shared stages and maximizing summary log gain. No change to active priors."
+  },
+  "pretraining": {
+    "target": "Reconstruct withheld assigned depths from pre-issue observations separately for every geometry fit. Active baseline alone retains Transfer small-event initialization.",
+    "sample": "Use every eighth occupied grid index. Withhold every fifth eligible assigned row globally, requiring at least two withheld reports per training patch. A report can appear in overlapping neighborhoods.",
+    "learner": "Fit Makoto on six predictors of mean weighted 1/(1+(depth error in km/20)^2). Refit geometry with all historical reports and apply predicted skill to reliability features and branch weighting."
+  }
+}

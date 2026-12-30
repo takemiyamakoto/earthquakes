@@ -79,6 +79,11 @@
 #tour svg {
   color: var(--alert);
 }
+#tour {
+  gap: 4px;
+  padding-inline: 5px 7px;
+  white-space: nowrap;
+}
 #tour:hover,
 #tour[aria-pressed='true'] {
   color: #fff;
@@ -215,6 +220,7 @@
 #now #odds-note {
   font-size: 12px;
   line-height: 1.42;
+  text-wrap: balance;
   color: var(--sub);
   margin-top: 10px;
 }
@@ -222,7 +228,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 5px;
   padding: 8px 0 7px;
   border-top: 1px solid var(--line);
 }
@@ -274,7 +280,7 @@
   color: inherit;
 }
 :is(#odds-list, .live-spots) i {
-  font: 600 11px Geist;
+  font: 600 11px var(--sans);
   width: 20px;
   height: 20px;
   display: grid;
@@ -626,6 +632,11 @@
   }
   #odds-list {
     margin-top: 0;
+    min-height: 56px;
+  }
+  #odds-list button {
+    padding-block: 4px;
+    row-gap: 4px;
   }
   #odds-care {
     padding-block: 3px;

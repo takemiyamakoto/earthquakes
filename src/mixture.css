@@ -1,0 +1,93 @@
+.mix-parts {
+  width: 100%;
+  margin-top: 10px;
+  table-layout: fixed;
+  border-spacing: 0;
+  text-align: right;
+  color: #edf4fc;
+  font: 11px/1.5 var(--mono);
+}
+.mix-parts th {
+  font: 12px/1.4 var(--sans);
+}
+.mix-parts thead th {
+  color: #adbcd0;
+}
+.mix-parts th:first-child {
+  text-align: left;
+  width: 38%;
+}
+.mix-parts td {
+  padding: 3px 0;
+}
+.mix-parts td::after {
+  content: '';
+  display: block;
+  height: 3px;
+  margin: 2px 0 0 12%;
+  background: linear-gradient(to right, var(--ice) var(--portion), #ffffff20 var(--portion));
+}
+:is(#test-amorgos, #test-leaders, #test-combined, #test-swaps, #test-direction) {
+  margin-top: 10px;
+}
+:is(#test-amorgos, #test-leaders, #test-combined, #test-swaps, #test-direction) :is(summary, a) {
+  color: var(--ice);
+  font-size: 12px;
+}
+:is(#amorgos-content, #leaders-content, #combined-content, #swaps-content, #direction-content) table {
+  width: 100%;
+  text-align: right;
+  font: 11px/1.7 var(--mono);
+  margin-top: 6px;
+}
+:is(#amorgos-content, #leaders-content, #combined-content, #swaps-content, #direction-content)
+  :is(th, td):first-child {
+  text-align: left;
+}
+:is(#amorgos-content, #leaders-content, #combined-content, #swaps-content, #direction-content) th {
+  color: #a5b3cc;
+  font-weight: 400;
+}
+
+#swaps-content :is(th, td):last-child {
+  padding-left: 12px;
+}
+#swaps-content td.hit {
+  color: #48edbd;
+}
+#swaps-content td.miss {
+  color: #ff85c5;
+}
+
+.frontier-board {
+  width: 100%;
+  font: 11px/1.7 var(--mono);
+  border-spacing: 0;
+  margin: 9px 0 6px;
+  text-align: right;
+  color: #c8d6e7;
+}
+.frontier-board :is(th, td) {
+  padding: 3px 0;
+}
+.frontier-board tbody td:nth-child(3) {
+  color: inherit;
+}
+.frontier-board th {
+  padding-bottom: 3px;
+  color: #a5b3cc;
+  font-weight: 400;
+  border-bottom: 1px solid var(--line);
+}
+.frontier-board :is(td, th):first-child {
+  font: 12px/1.55 var(--sans);
+  text-align: left;
+}
+.frontier-board tbody tr:first-child td {
+  padding-top: 4px;
+  color: #f6f8ff;
+  font-weight: 550;
+}
+.frontier-board a {
+  color: var(--ice);
+}

@@ -1,0 +1,144 @@
+{
+  "mapsSha256": "c9c66dc7c13f346318e92025e5df2394d183fd08514d33155c6c3015c98351e6",
+  "swaps": 14,
+  "samples": {
+    "all": {
+      "events": 6382,
+      "hits": -3,
+      "gain": 0.00046457988767904123,
+      "maskOnly": -0.00025817061248031766,
+      "intensityOnly": 0.0007244481614107781,
+      "maskGain": -0.0002590194431060273,
+      "intensityGain": 0.0007235993307850685,
+      "geometryGain": 0.000134088196222907,
+      "geometryHits": 0
+    },
+    "first": {
+      "events": 4175,
+      "hits": -3,
+      "gain": -0.0002608613068416643,
+      "maskOnly": -0.00036796572249541586,
+      "intensityOnly": 0.00011101690554080932,
+      "maskGain": -0.00036992196743894476,
+      "intensityGain": 0.00010906066059728045,
+      "geometryGain": -0.0008637114420376824,
+      "geometryHits": 0
+    },
+    "repeats": {
+      "events": 2207,
+      "hits": 0,
+      "gain": 0.0018369029448262668,
+      "maskOnly": -0.00005047030241550741,
+      "intensityOnly": 0.0018848810989989654,
+      "maskGain": -0.00004922422829410308,
+      "intensityGain": 0.0018861271731203698,
+      "geometryGain": 0.0020216339550529782,
+      "geometryHits": 0
+    },
+    "bothHit": {
+      "events": 5708,
+      "hits": 0,
+      "gain": 0.0028011971646135616,
+      "maskOnly": -0.000042454643592533776,
+      "intensityOnly": 0.0028435989176592877,
+      "maskGain": -0.00004242819831912995,
+      "intensityGain": 0.0028436253629326915,
+      "geometryGain": 0.00043004006633493995,
+      "geometryHits": 0
+    },
+    "changed": {
+      "events": 7,
+      "hits": -3,
+      "gain": -0.20586243967220777,
+      "maskOnly": -0.18984762284933085,
+      "intensityOnly": -0.013693472482761732,
+      "maskGain": -0.19100829501938843,
+      "intensityGain": -0.01485414465281934,
+      "geometryGain": -0.058351868015069475,
+      "geometryHits": 0
+    },
+    "bothMiss": {
+      "events": 667,
+      "hits": 0,
+      "gain": -0.017366188148037625,
+      "maskOnly": -0.00011451331825769947,
+      "intensityOnly": -0.017259340552468114,
+      "maskGain": -0.00011068045691360433,
+      "intensityGain": -0.017255507691124022,
+      "geometryGain": -0.0017847897364913945,
+      "geometryHits": 0
+    }
+  },
+  "disagreements": [
+    {
+      "id": "us7000m9rx",
+      "cell": 59650,
+      "place": "194 km ESE of Bingtuan Sanshiliu Tuan, China",
+      "time": "2024-04-04T00:39:38.283Z",
+      "hits": 1,
+      "before": 3824,
+      "after": 3486,
+      "muted": 3819
+    },
+    {
+      "id": "us6000n0pe",
+      "cell": 67376,
+      "place": "63 km WSW of Novaya Chara, Russia",
+      "time": "2024-05-24T13:58:50.613Z",
+      "hits": -1,
+      "before": 3653,
+      "after": 4134,
+      "muted": 4138
+    },
+    {
+      "id": "us7000myfa",
+      "cell": 40902,
+      "place": "106 km WSW of Sangay, Philippines",
+      "time": "2024-07-11T02:13:18.585Z",
+      "hits": -1,
+      "before": 3555,
+      "after": 3881,
+      "muted": 3883
+    },
+    {
+      "id": "us6000nymi",
+      "cell": 15112,
+      "place": "119 km ENE of Pauanui, New Zealand",
+      "time": "2024-10-14T16:01:26.392Z",
+      "hits": -1,
+      "before": 3491,
+      "after": 4492,
+      "muted": 3503
+    },
+    {
+      "id": "us7000qbp5",
+      "cell": 33598,
+      "place": "18 km SSE of Basotu, Tanzania",
+      "time": "2025-07-09T22:12:56.764Z",
+      "hits": -1,
+      "before": 3535,
+      "after": 4392,
+      "muted": 4391
+    },
+    {
+      "id": "us6000qz20",
+      "cell": 33598,
+      "place": "24 km E of Mungaa, Tanzania",
+      "time": "2025-08-08T07:38:24.824Z",
+      "hits": -1,
+      "before": 3535,
+      "after": 4392,
+      "muted": 4391
+    },
+    {
+      "id": "us7000rp7d",
+      "cell": 4431,
+      "place": "Balleny Islands region",
+      "time": "2025-12-18T20:09:34.139Z",
+      "hits": 1,
+      "before": 3670,
+      "after": 3424,
+      "muted": 3428
+    }
+  ]
+}

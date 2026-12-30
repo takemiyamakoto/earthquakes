@@ -1,0 +1,466 @@
+{
+  "hashes": {
+    "public/data/clean-score.json": "6991feea57f254973f8247049b29e80a8e80fa077eed01c309398cd4ded932d6",
+    "public/data/clean-lock.json": "9191382b2092a52075b1d109340624a0817283b9b1f02fb087a5e858838b7496",
+    "scripts/rolling-audit.mjs": "b73366b66d61cad4c5dfbcd315742bafa13c4ddfd449cf39ae3882b3f0eff4e8",
+    "scripts/clean-audit.mjs": "5d815ae322dddc683ecc45ea2dd4bb2084c1d5d7c0210f4a1bf96f2d033764be"
+  },
+  "issues": 731,
+  "selected": 3667,
+  "stride": 14,
+  "periods": 53,
+  "replaced": 16088,
+  "maxDaily": 31,
+  "changedDays": 731,
+  "replacedVsHeld": 16334,
+  "scores": {
+    "events": 2348,
+    "clean": {
+      "hits": 2261,
+      "log": -7.408616681809257
+    },
+    "staticUpdate": {
+      "hits": 2261,
+      "log": -7.409070836400455
+    },
+    "held": {
+      "hits": 2260,
+      "log": -7.408975298846347
+    }
+  },
+  "allFirst": {
+    "events": 4175,
+    "clean": {
+      "hits": 3480,
+      "log": -8.40943686939436
+    },
+    "staticUpdate": {
+      "hits": 3479,
+      "log": -8.40908513922379
+    },
+    "held": {
+      "hits": 3479,
+      "log": -8.408783449143515
+    }
+  },
+  "vsStatic": {
+    "gained": 0,
+    "lost": 0,
+    "hitRate": [
+      0,
+      0
+    ],
+    "log": [
+      -0.0008613911153426393,
+      0.0019196911875657015
+    ]
+  },
+  "vsHeld": {
+    "gained": 1,
+    "lost": 0,
+    "hitRate": [
+      0,
+      0.0013077593722755014
+    ],
+    "log": [
+      -0.001226761027190901,
+      0.0020894867950219252
+    ]
+  },
+  "allFirstVsStatic": {
+    "gained": 2,
+    "lost": 1,
+    "hitRate": [
+      -0.00048828125,
+      0.0009835259404966806
+    ],
+    "log": [
+      -0.0013716595006009397,
+      0.00066125852937741
+    ]
+  },
+  "targets": {
+    "events": 2348,
+    "hits": 2261,
+    "unsupported": 34,
+    "priorSince": 386,
+    "localUp": 1138,
+    "localDown": 1176,
+    "medianAbsLocal": 0.011759914497657772,
+    "maxAbsLocal": 0.2564988581561453,
+    "meanLocal": 0.0011657605874263828,
+    "meanThreshold": -0.003658368092488442,
+    "meanLogGain": 0.0004541545912063154,
+    "rankUp": 973,
+    "rankDown": 976,
+    "localOnlyFlips": 0,
+    "peersOnlyFlips": 0,
+    "marginUp": 1410,
+    "minAbsBefore": 0.002852090381382513,
+    "minAbsAfter": 0.01298378001139457
+  },
+  "hits": {
+    "events": 2261,
+    "hits": 2261,
+    "unsupported": 9,
+    "priorSince": 386,
+    "localUp": 1114,
+    "localDown": 1138,
+    "medianAbsLocal": 0.012083040157682053,
+    "maxAbsLocal": 0.2564988581561453,
+    "meanLocal": 0.0013041993756884853,
+    "meanThreshold": -0.0036238619205138886,
+    "meanLogGain": 0.0005900387010009031,
+    "rankUp": 928,
+    "rankDown": 943,
+    "localOnlyFlips": 0,
+    "peersOnlyFlips": 0,
+    "marginUp": 1353,
+    "minAbsBefore": 0.002852090381382513,
+    "minAbsAfter": 0.01298378001139457
+  },
+  "misses": {
+    "events": 87,
+    "hits": 0,
+    "unsupported": 25,
+    "priorSince": 0,
+    "localUp": 24,
+    "localDown": 38,
+    "medianAbsLocal": 0.0017503414116729103,
+    "maxAbsLocal": 0.15772395147120855,
+    "meanLocal": -0.0024320566569484984,
+    "meanThreshold": -0.004555131941160464,
+    "meanLogGain": -0.0030772703771334885,
+    "rankUp": 45,
+    "rankDown": 33,
+    "localOnlyFlips": 0,
+    "peersOnlyFlips": 0,
+    "marginUp": 57,
+    "minAbsBefore": 0.017615396037678276,
+    "minAbsAfter": 0.014898094122360506
+  },
+  "firstWeek": {
+    "events": 1177,
+    "hits": 1124,
+    "unsupported": 22,
+    "priorSince": 111,
+    "localUp": 568,
+    "localDown": 587,
+    "medianAbsLocal": 0.01158180621997973,
+    "maxAbsLocal": 0.19446524897354914,
+    "meanLocal": 0.0010050672621243484,
+    "meanThreshold": -0.0037969268567716197,
+    "meanLogGain": 0.00038066834999173516,
+    "rankUp": 492,
+    "rankDown": 471,
+    "localOnlyFlips": 0,
+    "peersOnlyFlips": 0,
+    "marginUp": 716,
+    "minAbsBefore": 0.002852090381382513,
+    "minAbsAfter": 0.013772850711480005
+  },
+  "secondWeek": {
+    "events": 1171,
+    "hits": 1137,
+    "unsupported": 12,
+    "priorSince": 275,
+    "localUp": 570,
+    "localDown": 589,
+    "medianAbsLocal": 0.012144499270840024,
+    "maxAbsLocal": 0.2564988581561453,
+    "meanLocal": 0.0013272772773328652,
+    "meanThreshold": -0.0035190993772353904,
+    "meanLogGain": 0.0005280173631188354,
+    "rankUp": 481,
+    "rankDown": 505,
+    "localOnlyFlips": 0,
+    "peersOnlyFlips": 0,
+    "marginUp": 694,
+    "minAbsBefore": 0.0370642746339254,
+    "minAbsAfter": 0.01298378001139457
+  },
+  "nearInside": {
+    "events": 5,
+    "hits": 5,
+    "unsupported": 0,
+    "priorSince": 0,
+    "localUp": 3,
+    "localDown": 2,
+    "medianAbsLocal": 0.021049263435989445,
+    "maxAbsLocal": 0.04398340941589994,
+    "meanLocal": 0.011079446790525098,
+    "meanThreshold": -0.005008955609642351,
+    "meanLogGain": 0.00945683055728388,
+    "rankUp": 4,
+    "rankDown": 1,
+    "localOnlyFlips": 0,
+    "peersOnlyFlips": 0,
+    "marginUp": 3,
+    "minAbsBefore": 0.002852090381382513,
+    "minAbsAfter": 0.01298378001139457
+  },
+  "nearOutside": {
+    "events": 3,
+    "hits": 0,
+    "unsupported": 0,
+    "priorSince": 0,
+    "localUp": 0,
+    "localDown": 3,
+    "medianAbsLocal": 0.001157068949330852,
+    "maxAbsLocal": 0.03921596544027262,
+    "meanLocal": -0.013486405186044206,
+    "meanThreshold": -0.00950767296717955,
+    "meanLogGain": -0.013695640664381633,
+    "rankUp": 2,
+    "rankDown": 1,
+    "localOnlyFlips": 0,
+    "peersOnlyFlips": 0,
+    "marginUp": 2,
+    "minAbsBefore": 0.017615396037678276,
+    "minAbsAfter": 0.014898094122360506
+  },
+  "closestInside": [
+    {
+      "id": "us6000rjkg",
+      "issue": "2025-10-26",
+      "cell": 54907,
+      "lat": 29.2614,
+      "lon": 99.6697,
+      "mag": 4.9,
+      "ten": false,
+      "lag": 6,
+      "priorSince": 0,
+      "supported": true,
+      "hit": {
+        "clean": 1,
+        "staticUpdate": 1,
+        "held": 1
+      },
+      "log": {
+        "clean": -10.782384909578536,
+        "staticUpdate": -10.801271762480612,
+        "held": -10.742065349357508
+      },
+      "before": 0.002852090381382513,
+      "after": 0.02973214320381282,
+      "local": 0.019911604389817313,
+      "threshold": -0.006968448432612881,
+      "staticRank": 3658,
+      "rollingRank": 3615,
+      "localRank": 3630,
+      "peersRank": 3650
+    },
+    {
+      "id": "us6000rsy1",
+      "issue": "2025-12-06",
+      "cell": 68451,
+      "lat": 60.3127,
+      "lon": -139.5412,
+      "mag": 7,
+      "ten": false,
+      "lag": 5,
+      "priorSince": 0,
+      "supported": true,
+      "hit": {
+        "clean": 1,
+        "staticUpdate": 1,
+        "held": 1
+      },
+      "log": {
+        "clean": -10.869829483681297,
+        "staticUpdate": -10.865998475302671,
+        "held": -10.879132749268267
+      },
+      "before": 0.014227986044939453,
+      "after": 0.013772850711480005,
+      "local": -0.0016468440771498726,
+      "threshold": -0.001191708743690334,
+      "staticRank": 3646,
+      "rollingRank": 3645,
+      "localRank": 3648,
+      "peersRank": 3643
+    },
+    {
+      "id": "us7000px7i",
+      "issue": "2025-05-05",
+      "cell": 47193,
+      "lat": 16.5292,
+      "lon": -92.5534,
+      "mag": 5.8,
+      "ten": false,
+      "lag": 0,
+      "priorSince": 0,
+      "supported": true,
+      "hit": {
+        "clean": 1,
+        "staticUpdate": 1,
+        "held": 0
+      },
+      "log": {
+        "clean": -10.80080512451224,
+        "staticUpdate": -10.84242924810269,
+        "held": -10.886222584908978
+      },
+      "before": 0.022414106666715984,
+      "after": 0.07080247556461984,
+      "local": 0.04398340941589994,
+      "threshold": -0.004404959482004081,
+      "staticRank": 3625,
+      "rollingRank": 3553,
+      "localRank": 3566,
+      "peersRank": 3619
+    }
+  ],
+  "closestOutside": [
+    {
+      "id": "us7000q10j",
+      "issue": "2025-05-23",
+      "cell": 38723,
+      "lat": 3.3141,
+      "lon": -77.507,
+      "mag": 4.8,
+      "ten": false,
+      "lag": 4,
+      "priorSince": 0,
+      "supported": true,
+      "hit": {
+        "clean": 0,
+        "staticUpdate": 0,
+        "held": 0
+      },
+      "log": {
+        "clean": -10.80617610745747,
+        "staticUpdate": -10.806876017301267,
+        "held": -10.850615803929008
+      },
+      "before": -0.017615396037678276,
+      "after": -0.014898094122360506,
+      "local": -0.00008618116852914217,
+      "threshold": -0.0028034830838469423,
+      "staticRank": 3699,
+      "rollingRank": 3691,
+      "localRank": 3699,
+      "peersRank": 3691
+    },
+    {
+      "id": "us6000m4sd",
+      "issue": "2024-01-19",
+      "cell": 60347,
+      "lat": 39.8359,
+      "lon": 48.8025,
+      "mag": 4.8,
+      "ten": false,
+      "lag": 4,
+      "priorSince": 0,
+      "supported": true,
+      "hit": {
+        "clean": 0,
+        "staticUpdate": 0,
+        "held": 0
+      },
+      "log": {
+        "clean": -10.92107691591582,
+        "staticUpdate": -10.881124312890119,
+        "held": -10.922498868799144
+      },
+      "before": -0.03028829529491032,
+      "after": -0.05217315515743056,
+      "local": -0.03921596544027262,
+      "threshold": -0.017331105577752453,
+      "staticRank": 3714,
+      "rollingRank": 3776,
+      "localRank": 3786,
+      "peersRank": 3698
+    },
+    {
+      "id": "us7000pdvt",
+      "issue": "2025-02-15",
+      "cell": 64781,
+      "lat": 49.9991,
+      "lon": 88.2237,
+      "mag": 5.7,
+      "ten": false,
+      "lag": 5,
+      "priorSince": 0,
+      "supported": true,
+      "hit": {
+        "clean": 0,
+        "staticUpdate": 0,
+        "held": 0
+      },
+      "log": {
+        "clean": -10.849002425520611,
+        "staticUpdate": -10.84716819670937,
+        "held": -10.84931531238146
+      },
+      "before": -0.036588595031219674,
+      "after": -0.029357233740611468,
+      "local": -0.001157068949330852,
+      "threshold": -0.008388430239939257,
+      "staticRank": 3716,
+      "rollingRank": 3706,
+      "localRank": 3719,
+      "peersRank": 3704
+    }
+  ],
+  "closestAfter": {
+    "id": "us7000q10j",
+    "issue": "2025-05-23",
+    "cell": 38723,
+    "lat": 3.3141,
+    "lon": -77.507,
+    "mag": 4.8,
+    "ten": false,
+    "lag": 4,
+    "priorSince": 0,
+    "supported": true,
+    "hit": {
+      "clean": 0,
+      "staticUpdate": 0,
+      "held": 0
+    },
+    "log": {
+      "clean": -10.80617610745747,
+      "staticUpdate": -10.806876017301267,
+      "held": -10.850615803929008
+    },
+    "before": -0.017615396037678276,
+    "after": -0.014898094122360506,
+    "local": -0.00008618116852914217,
+    "threshold": -0.0028034830838469423,
+    "staticRank": 3699,
+    "rollingRank": 3691,
+    "localRank": 3699,
+    "peersRank": 3691
+  },
+  "biggestLift": {
+    "id": "us7000nu90",
+    "issue": "2024-11-26",
+    "cell": 58942,
+    "lat": 36.9549,
+    "lon": 136.3653,
+    "mag": 6.1,
+    "ten": false,
+    "lag": 8,
+    "priorSince": 0,
+    "supported": true,
+    "hit": {
+      "clean": 0,
+      "staticUpdate": 0,
+      "held": 0
+    },
+    "log": {
+      "clean": -11.273250625348586,
+      "staticUpdate": -11.4311345549356,
+      "held": -11.375328069400203
+    },
+    "before": -0.6489246302342595,
+    "after": -0.4928987149105549,
+    "local": 0.15772395147120855,
+    "threshold": 0.001698036147504159,
+    "staticRank": 4932,
+    "rollingRank": 4592,
+    "localRank": 4601,
+    "peersRank": 4934
+  }
+}

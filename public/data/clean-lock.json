@@ -1,0 +1,43 @@
+{
+  "training": [
+    2004,
+    2023
+  ],
+  "development": [
+    2004,
+    2015
+  ],
+  "validation": [
+    2016,
+    2023
+  ],
+  "replay": [
+    2024,
+    2025
+  ],
+  "population": "First M4.8+ event per cell per UTC month, then exclude reports at exactly 10 km. Ties use ID order.",
+  "issuance": "At midnight UTC, mask cells occupied on earlier days of the month before normalizing and selecting 3667 of 73336 cells for every model. Test depths are for scoring only.",
+  "verdict": "Strictly higher hits and mean natural log probability than every matched control on the common filtered sample. No selection using replay scores.",
+  "checks": "First including 10 km, first without any pinned depths, years, paired month intervals and unchanged original static rankings.",
+  "hashes": {
+    "scripts/clean-labels.mjs": "a4284e74c82e67706d387065a61764cdb14af63309dcfadc34a95b9aba6fc810",
+    "scripts/clean-prior.mjs": "ae50d59913808d5bca3fd6b12303cad4f40fbecece8e984c006f2e53f25c4d5e",
+    "scripts/clean-prefix.mjs": "2dba6054228784db702f70925f81f84f05e8d1df1e9e8dd49e38e397cc509258",
+    "scripts/clean-sample.mjs": "f07058df31a998f78807e495c3c15df2a2853c28b9a24f6a7c8bcb784808e6b3",
+    "scripts/train-clean.mjs": "31c8458a9c0a283fec6d57afac70ae8943e6564b25f90266d6454397710ff5a8",
+    "scripts/clean-validate.mjs": "8a56ce2b7657ce64f8e0ce98cd0461e69682d92dad1c118d3d63f271f7c78f7e",
+    "scripts/clean-static.mjs": "82f4b66ab5ae1aabc2a78aa084a38cc0292061a7e3c560a7418c7efd0d14c57c",
+    "scripts/score-clean.mjs": "7b5e979bc2191652c859ffae2395dc1d3056dd2c14977f3a566781a5f3a7933b",
+    "scripts/clean-lock.mjs": "0b7de9d996623177fc67468db7e3e9968d9bf8ea105d53057d7d4e3037314abe",
+    "src/clean-geometry.ts": "3239e271ea849c4c2a2dc32864e681dc83984be3bc77cff3fd3a9f676d93d591",
+    "src/clean-replay.ts": "11ea424dfe956acf5e4fe3ea32acefc9d46c9c08849165c37f32bdf01552c366",
+    "scripts/novel-lock.mjs": "13acc57454f1a1bb5b85260787db6f0d668075d840ccea9d2d51e2dd713dffe9",
+    "public/data/novel-lock.json": "862402b3145fb48d1f837a6a20d9a5b4c7a5e959f01aeff6100b7f0a2eb34c3c",
+    "public/data/novel-small.bin": "5efa780f0e7ccecb4f4a00d96d9ca7a1cb4848ede7ae04acf002f61479937fae",
+    "public/data/novel-score.json": "5a4a804470899149a2088410c9ed4f839aa72d63ec5d9f2cefb7d225fc28f955",
+    "public/data/novel-paired.json": "610c89f2396ac2330be38a8c88de266445dea44a929dbbaca17fa9c8135afc45",
+    "data/catalog.csv": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+    "public/data/clean-model.json": "65428639ea7ebcc00ad8090d2613d9110487cc0363b0e2beff0712097eadb868",
+    "public/data/clean-prior.bin": "21f54750e1ad672723d7fbc0a46f8960543a16ea7d0d841130915f88489a5f36"
+  }
+}
