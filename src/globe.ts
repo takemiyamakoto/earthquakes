@@ -11,7 +11,9 @@ import { drawOutcomes, type BacktestLayer, type OutcomeMark } from './backtest-l
 import { above, beam, core, liveColor, Pulses, type Live } from './pulses.ts'
 import { alertColor, inZone, type Box, type Raised, type Sparks } from './signals.ts'
 import { ago } from './realtime.ts'
-import { dots, sky } from './sphere.ts'
+import { dots, sky, type Veil } from './sphere.ts'
+import { shells, type Shown, type Volume } from './shells.ts'
+import { cutting, removed, site } from './voxels.ts'
 import { sunlight } from './sun.ts'
 import {
   band,
@@ -36,7 +38,12 @@ export interface Layers {
   onView?: (view: Scene, moving: boolean) => void
   learned?: boolean
   cloud?: Float32Array
+  /** One shell as a mesh, for browsers that can't draw the volume. */
   surface?: LocalSurface
+  volume?: Volume
+  shown?: Shown
+  /** How much of the near side to cut away, from 0 to 1. */
+  cut?: number
   comparison?: SlabMesh
   forecast?: Overlay
   backtest?: BacktestLayer
@@ -111,6 +118,7 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
   ])
   let sprites: HTMLCanvasElement[] = []
   let gpu: { sky: ReturnType<typeof sky>; dots: ReturnType<typeof dots> } | undefined
+  let solid: ReturnType<typeof shells> | undefined
   const earth = new Earth()
   try {
     gpu = { sky: sky(terrain, relief, () => draw()), dots: dots(catalog, events, () => draw()) }
@@ -122,6 +130,11 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     terrain = fresh
     earth.terrain = await loadTerrain()
     sprites = colors.map(sprite)
+  }
+  try {
+    if (gpu) solid = shells()
+  } catch (error) {
+    console.info('Drawing the learned volume as one shell.', error)
   }
   document.body.classList.toggle('software', !gpu)
   const pulses = new Pulses()
@@ -156,6 +169,7 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
   const tooltip = $('tip')
   const calm = matchMedia('(prefers-reduced-motion: reduce)')
   let axes: [XYZ, XYZ, XYZ] = [xyz(0, 90), xyz(90, 0), xyz(0, 0)]
+  let veil: Veil | undefined
   let manual: Angles | undefined
   const pointers = new Map<number, PointerEvent>()
   let pair: ReturnType<typeof twoFingers> | undefined
@@ -268,8 +282,12 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     const path = trace(ctx),
       line = trace(low)
     const pen = { ctx: low, X, Y, front, path: line, r }
-    const mesh = layers.surface
+    const mesh = layers.volume ?? layers.surface
+    const spot = layers.volume && site(layers.volume.center)
+    const cut = spot && cutting(layers.cut ?? 0, view.turn, center, spot)
     const opacity = mesh ? reveal * detail * coverage(dot(center, mesh.center)) : 0
+    const shown = layers.shown ?? 'all'
+    veil = layers.volume && opacity ? { volume: layers.volume, axes, shown, cut, opacity } : undefined
     if (layers.learned && layers.cloud) rock.distant(low, view, axes, layers.cloud, moving, opacity, mesh)
     if (backtest) backtest.overlay(pen)
     else layers.forecast?.(pen)
@@ -289,7 +307,18 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
       low.stroke()
       low.setLineDash([])
     }
-    if (mesh && opacity) rock.local(low, view, axes, mesh, moving, opacity)
+    if (veil && solid) {
+      solid.draw(low, view, axes, veil.volume, shown, cut, moving, opacity)
+      // Plate boundaries lie on the ground, above everything drawn below it.
+      if (layers.plates) {
+        low.beginPath()
+        lines.forEach(line)
+        low.strokeStyle = `rgba(190, 222, 238, ${0.55 * opacity})`
+        low.setLineDash([4, 3])
+        low.stroke()
+        low.setLineDash([])
+      }
+    } else if (layers.surface && opacity) rock.local(low, view, axes, layers.surface, moving, opacity)
     if (layers.comparison) comparison(pen, layers.comparison)
     layers.marks?.forEach((mark) => mark(pen))
     const displays = [...layers.features]
@@ -321,7 +350,7 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
       tooltip.hidden = true
       over.getContext('2d')!.clearRect(0, 0, width, height)
     }
-    if (!backtest) gpu?.dots.draw(view, dpr, size, both(), depths())
+    if (!backtest) gpu?.dots.draw(view, dpr, size, both(), depths(), veil)
     // The GPU draws the dots. Here they only need to be found by the pointer.
     for (const event of gpu && moving && !backtest ? [] : layers.events) {
       const p = event.point
@@ -331,6 +360,7 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
       const u = x + dot(q, east) * r,
         v = y - dot(q, north) * r
       if (u < -30 || u > width + 30 || v < -30 || v > height + 30) continue
+      if (veil?.cut && removed(p, spot!, veil.cut)) continue
       if (backtest) {
         const hit = backtest.outcomes.get(event)
         if (hit === undefined) continue
@@ -559,7 +589,8 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
       dirty = true
       if (t === 1) finish()
     }
-    if (!layers.surface || !layers.learned) reveal = 0
+    const shape = layers.volume ?? layers.surface
+    if (!shape || !layers.learned) reveal = 0
     else if (reveal < 1) {
       reveal = calm.matches ? 1 : Math.min(1, reveal + dt / 240)
       dirty = true
@@ -585,7 +616,7 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     }
     const flaring = !layers.backtest && Boolean(gpu?.dots.busy())
     if (moved || dirty) {
-      const busy = moved || dragging || now < trackpadUntil || Boolean(replay) || Boolean(layers.surface && layers.learned && reveal < 1)
+      const busy = moved || dragging || now < trackpadUntil || Boolean(replay) || Boolean((layers.volume ?? layers.surface) && layers.learned && reveal < 1)
       paint(busy)
       dirty = false
       // A still frame has full detail and can be pointed at.
@@ -593,7 +624,7 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     } else if (!settled && now - movedAt > 120) {
       paint()
       settled = true
-    } else if (flaring) gpu!.dots.draw(view, dpr, dotScale(), both(), depths())
+    } else if (flaring) gpu!.dots.draw(view, dpr, dotScale(), both(), depths(), veil)
     pulses.live = layers.live ?? []
     pulses.raised = layers.raised ?? []
     pulses.picked = layers.picked ?? -1
@@ -983,10 +1014,15 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     changeAngles(yaw, pitch)
     refresh()
   }
+  /** Redraw coarsely while a control moves, then once in full detail. */
+  function adjust() {
+    trackpadUntil = performance.now() + 120
+    refresh()
+  }
   tilt.oninput = turn.oninput = () => {
     hold()
     manual = { turn: +turn.value, tilt: +tilt.value }
     refresh()
   }
-  return { view, go, focusDepth, zoom, draw, resize, ping, play, spin, arrive, gpu: Boolean(gpu) }
+  return { view, go, focusDepth, zoom, draw, resize, ping, play, spin, arrive, adjust, gpu: Boolean(gpu), solid: Boolean(solid) }
 }

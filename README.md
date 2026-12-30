@@ -61,8 +61,10 @@ different questions.
   on the trackpad to turn the globe.
   With a mouse or keyboard, hold **Shift** while dragging or pressing the
   arrow keys to turn and tilt the view.
-  You can also use the sliders under **Subsurface**. Change the density level to
-  see where concentrations merge or separate. Select a historical event and
+  You can also use the sliders under **Subsurface**. Three shells of rising
+  density are drawn one inside another. Choose one under **Density** to see where
+  concentrations merge or separate, or slide **Cut** to slice the near side away
+  and look at the density inside. Select a historical event and
   choose **Zoom to this event in 3D** to follow it at its reported depth.
   On a phone, tap the magnitude and depth to reopen the event details.
   The [learned volume](docs/methods.md#learned-volume-on-the-globe) stays fixed

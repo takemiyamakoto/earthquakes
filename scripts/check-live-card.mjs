@@ -366,7 +366,7 @@ const visits = {
     await page.key('ArrowLeft', true)
     await page.settle()
     page.expect((await angles(page))[2] === turn, 'Shift+Left must restore the angle')
-    await page.js(`document.getElementById('density').focus()`)
+    await page.js(`document.getElementById('shell').focus()`)
     await page.key('ArrowRight', true)
     await page.settle()
     page.expect((await angles(page))[2] === turn, 'a focused control must keep its arrow keys')

@@ -57,6 +57,13 @@ export function scale(ctx: CanvasRenderingContext2D, v: Scene, axes: Axes, x: nu
   ctx.lineWidth = 1
   ctx.strokeStyle = '#b4ddf6bd'
   ctx.stroke()
+  // The bar doubles as the key to the shape's colors, as in shells.ts.
+  const tones = ctx.createLinearGradient(0, top, 0, top + length)
+  tones.addColorStop(0, '#5cf7f2')
+  tones.addColorStop(0.45, '#299eff')
+  tones.addColorStop(1, '#545cff')
+  ctx.fillStyle = tones
+  ctx.fillRect(x - 1, top, 5, length)
   ctx.restore()
   return [x - 48, top - 10, 54, length + 20]
 }
@@ -83,7 +90,7 @@ export function rocks() {
   glow.fillRect(0, 0, 32, 32)
   function distant(
     ctx: CanvasRenderingContext2D, v: Scene, axes: Axes, cloud: Float32Array,
-    moving: boolean, opacity: number, mesh?: LocalSurface,
+    moving: boolean, opacity: number, mesh?: { center: XYZ },
   ) {
     const s = clamp(v.r / 100, 3.5, 16)
     const jump = moving ? 4 : 1

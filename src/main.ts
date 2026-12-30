@@ -65,6 +65,8 @@ import {
 } from './footprint.ts'
 import { live, type LocalChance } from './live.ts'
 import { closeZoom, type Fit, type Surface } from './subsurface.ts'
+import type { Shown } from './shells.ts'
+import { levels as shellLevels, type Voxels } from './voxels.ts'
 import { slabMesh, type SlabData, type SlabMesh } from './slabs.ts'
 import type { Source } from './source.ts'
 import { filters } from './filters.ts'
@@ -217,11 +219,12 @@ async function main() {
         builder = worker
         worker.onmessage = ({
           data,
-        }: MessageEvent<{ cloud: Float32Array } | { id: number; surface: Surface }>) => {
+        }: MessageEvent<{ cloud: Float32Array } | { id: number; surface: Surface } | { id: number; volume: Voxels }>) => {
           if (worker !== builder) return
           if ('cloud' in data) layers.cloud = data.cloud
           else if (data.id === generation && tracing) {
-            layers.surface = { ...data.surface, center: tracing }
+            if ('volume' in data) layers.volume = { ...data.volume, center: tracing }
+            else layers.surface = { ...data.surface, center: tracing }
             tracing = undefined
           } else return
           globe.draw()
@@ -248,11 +251,34 @@ async function main() {
   function invalidateSurface() {
     generation++
     tracing = undefined
-    layers.surface = undefined
+    layers.surface = layers.volume = undefined
     surfaceStatus.textContent = ''
     globe.draw()
   }
-  $('density').onchange = invalidateSurface
+  $('shell').onchange = () => {
+    const value = $<HTMLSelectElement>('shell').value
+    layers.shown = value === 'all' ? 'all' : (+value as Shown)
+    // The GPU holds every level at once. A mesh has to be traced again.
+    if (globe.solid) globe.adjust()
+    else invalidateSurface()
+  }
+  $('cut').oninput = () => {
+    layers.cut = +$<HTMLInputElement>('cut').value / 100
+    $('cut-value').textContent = layers.cut ? $<HTMLInputElement>('cut').value + '%' : 'Off'
+    $('cut-key').hidden = !layers.cut
+    globe.adjust()
+  }
+  if (!globe.solid) {
+    // A mesh traces one level at a time and can't be cut open.
+    $('cut').closest('label')!.hidden = true
+    $<HTMLSelectElement>('shell').options[0].remove()
+    $<HTMLSelectElement>('shell').value = '1'
+  }
+  /** The density of the shell that a mesh traces, or the lowest one shown. */
+  const shownLevel = () => {
+    const value = $<HTMLSelectElement>('shell').value
+    return value === 'all' ? 0 : +value
+  }
   let destination = { name: regions[0][0], point: xyz(initial.lat, initial.lon) }
   layers.onView = ({ lat, lon, zoom }, moving) => {
     const close = zoom >= closeZoom && !!layers.learned
@@ -279,8 +305,10 @@ async function main() {
     // The mesh lives in Earth coordinates. Keep it through small pans,
     // changes of angle and zoom. Only sample again when the globe rests.
     const center = xyz(lat, lon)
-    if (layers.surface && dot(layers.surface.center, center) > Math.cos(100 / R)) {
-      surfaceStatus.textContent = layers.surface.triangles.length ? '' : 'No fitted surface nearby at this density.'
+    const shape = layers.volume ?? layers.surface
+    if (shape && dot(shape.center, center) > Math.cos(100 / R)) {
+      const some = 'peak' in shape ? shape.peak > Math.log10(shellLevels[shownLevel()]) : shape.triangles.length
+      surfaceStatus.textContent = some ? '' : 'No fitted surface nearby at this density.'
       return
     }
     if (!builder) {
@@ -292,7 +320,7 @@ async function main() {
     surfaceStatus.textContent = 'Tracing the fitted surface…'
     if (tracing) return
     tracing = center
-    builder.postMessage({ id: ++generation, lat, lon, level: +$<HTMLSelectElement>('density').value })
+    builder.postMessage({ id: ++generation, lat, lon, level: globe.solid ? undefined : shellLevels[shownLevel()] })
   }
   function setRegion(name: string, lat: number, lon: number) {
     destination = { name, point: xyz(lat, lon) }

@@ -79,6 +79,9 @@ a unique fault surface, hazard or future event times.
   directions of up at a geodetic latitude, so pass them through `onEarth` or `screen`
   to draw them, and never scale them toward the center for depth. Its shader functions
   repeat its TypeScript ones, so change both together.
+  `voxels.ts` packs the sampled density and `shells.ts` draws it by ray marching.
+  Their interpolation and local coordinates are also repeated in the shader and in
+  the dots of `sphere.ts`. `rock.ts` draws one level as a mesh without WebGL 2.
   Skip motion when the reader prefers less.
 - `src/realtime.ts` asks the USGS summary feed for the past week once a minute.
   `now.ts` shows it in the Live card and `pulses.ts` on the globe. The Explorer must

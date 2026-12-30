@@ -1,9 +1,12 @@
 // The moving parts of the globe on the GPU: stars, Earth and earthquake dots.
 // Browsers without WebGL 2 use the software renderer in earth.ts instead.
-import { band, colors, R, xyz, type Feature, type Quake, type XYZ } from './catalog.ts'
+import { band, colors, xyz, type Feature, type Quake, type XYZ } from './catalog.ts'
 import { heatGrid, ramp } from './curvature-map.ts'
 import type { Scene } from './earth.ts'
 import { shape } from './ellipsoid.ts'
+import { fieldShader, look, plane, seen, upload, type Shown, type Volume } from './shells.ts'
+import type { Axes } from './subsurface.ts'
+import type { Cut } from './voxels.ts'
 
 type GL = WebGL2RenderingContext
 const options = { alpha: true, antialias: false, premultipliedAlpha: true, failIfMajorPerformanceCaveat: true }
@@ -144,10 +147,24 @@ void main() {
 const dotVertex = `
 layout(location=0) in vec3 at; layout(location=1) in vec3 look; layout(location=2) in float born;
 uniform mat3 basis; uniform vec2 size, middle; uniform float r, scale, ratio, now, glass;
-uniform vec3 inks[4], pole; uniform float depthScale;
-const float R = ${R}.;
-${shape}
+uniform vec3 inks[4]; uniform float depthScale;
+uniform float veiled, level; // How far the learned shape has faded in, and its main shell.
 out vec3 tint; out float strength, heat;
+${fieldShader}
+float haze(vec3 k) {
+  vec3 n = vec3(textureSize(field, 0));
+  return textureLod(field, (vec3(k.xy / (2. * REACH) + .5, k.z / 700.) * (n - 1.) + .5) / n, 0.).r;
+}
+/** Light left after the fitted shape between a hypocenter and the reader. */
+float through(vec3 q) {
+  float depth = 0.;
+  for (int i = 1; i <= 22; i++) {
+    vec3 k = local(q + vec3(0., 0., float(i) * 16. / R));
+    if (k.z < 0. || length(k.xy) > REACH || gone(k)) break;
+    depth += smoothstep(level - .2, level + .35, haze(k));
+  }
+  return mix(.13, 1., exp(-.3 * depth));
+}
 void main() {
   vec3 v = at * basis;
   float age = now - born;
@@ -164,14 +181,22 @@ void main() {
   gl_PointSize = 2. * s * ratio;
   tint = inks[int(look.z)];
   strength = v.z < 0. ? .22 : mix(.35, 1., smoothstep(0., .16, v.z));
+  if (veiled > 0. && v.z > 0.) {
+    vec3 k = local(q);
+    if (length(k.xy) < REACH) {
+      if (gone(k)) { gl_Position = vec4(2., 2., 2., 1.); gl_PointSize = 0.; return; }
+      strength *= mix(1., through(q), veiled);
+    }
+  }
 }`
 const dotFragment = `
-in vec3 tint; in float strength, heat; out vec4 ink;
+in vec3 tint; in float strength, heat; uniform float veiled; out vec4 ink;
 void main() {
   float d = 2. * length(gl_PointCoord - .5);
   if (d > 1.) discard;
   float core = smoothstep(.27, .19, d);
-  float halo = (.42 + .3 * heat) * pow(1. - d, 2.1);
+  // Halos pile up over a shape and hide it, so they shrink beside one.
+  float halo = (.42 + .3 * heat) * pow(1. - d, 2.1) * (1. - .7 * veiled);
   vec3 color = mix(vec3(1., .957, .79), tint, smoothstep(0., .13, d));
   color = mix(color, vec3(1., .97, .9), heat * .75);
   float a = max(core * .97, halo) * strength;
@@ -262,6 +287,15 @@ export function sky(canvas: HTMLCanvasElement, relief: ImageBitmap | HTMLImageEl
   }
 }
 
+/** The learned shape, which hides part of what lies behind it. */
+export interface Veil {
+  volume: Volume
+  axes: Axes
+  shown: Shown
+  cut?: Cut
+  opacity: number
+}
+
 /** Earthquake dots. Each flares when it first appears, whether by loading,
  * playback or a filter. */
 export function dots(canvas: HTMLCanvasElement, events: Quake[], redraw: () => void) {
@@ -284,7 +318,9 @@ export function dots(canvas: HTMLCanvasElement, events: Quake[], redraw: () => v
       const times = attribute(gl, 2, 1, born, gl.DYNAMIC_DRAW)
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer())
       fresh = true
-      return { set, times, program: build(gl, dotVertex, dotFragment) }
+      // An idle sampler still needs a texture of its own type.
+      const field = upload(gl, 0, new Float32Array(1), [1, 1, 1], gl.LINEAR)
+      return { set, times, field, held: undefined as Volume | undefined, program: build(gl, dotVertex, dotFragment) }
     },
     redraw,
   )
@@ -313,7 +349,7 @@ export function dots(canvas: HTMLCanvasElement, events: Quake[], redraw: () => v
       fresh = true
       return added
     },
-    draw(v: Scene, ratio: number, scale: number, glass: boolean, depths: boolean) {
+    draw(v: Scene, ratio: number, scale: number, glass: boolean, depths: boolean, veil?: Veil) {
       const { gl, parts } = held
       if (gl.isContextLost()) return
       gl.viewport(0, 0, canvas.width, canvas.height)
@@ -342,6 +378,17 @@ export function dots(canvas: HTMLCanvasElement, events: Quake[], redraw: () => v
       gl.uniform1f(at('now'), clock())
       gl.uniform1f(at('glass'), glass ? 1 : 0)
       gl.uniform1f(at('depthScale'), depths ? 1 : 0)
+      if (veil && parts.held !== veil.volume) {
+        parts.field = upload(gl, 0, veil.volume.haze, veil.volume.hazeSize, gl.LINEAR, parts.field)
+        parts.held = veil.volume
+      }
+      gl.uniform1i(at('field'), 0)
+      gl.uniform1f(at('veiled'), veil?.opacity ?? 0)
+      gl.uniform3f(at('cut'), ...plane(veil?.cut))
+      if (veil) {
+        gl.uniformMatrix3fv(at('site'), false, seen(veil.axes, veil.volume.center))
+        gl.uniform1f(at('level'), look(veil.shown).level[veil.shown === 'all' ? 1 : 0])
+      }
       gl.uniform3fv(at('inks'), inks)
       gl.drawElements(gl.POINTS, index.length, gl.UNSIGNED_INT, 0)
     },

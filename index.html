@@ -72,6 +72,7 @@
       <div id="depth-info" hidden>
         <span id="center-odds"></span>
         <span id="surface-status" role="status"></span>
+        <span id="cut-key" hidden>1<i></i>1,000 <span>fitted events per million km³</span></span>
         <span id="touch-hint" aria-hidden="true">Two fingers · Drag to tilt · Twist to turn</span>
       </div>
       <div class="toolbox">
@@ -165,7 +166,8 @@
                 <small class="touch-help">Slide two fingers up or down to tilt. Twist or slide sideways to turn.</small>
                 <label class="angle">Tilt<input id="tilt" type="range" min="0" max="76" /><output id="tilt-value" for="tilt"></output></label>
                 <label class="angle">Turn<input id="turn" type="range" min="-180" max="180" /><output id="turn-value" for="turn"></output></label>
-                <label class="pick">Density level<select id="density"><option value="1">1 · Broad</option><option value="10" selected>10 · Medium</option><option value="100">100 · Dense</option></select></label>
+                <label class="angle">Cut<input id="cut" type="range" min="0" max="100" value="0" aria-label="Cut away the near side" /><output id="cut-value" for="cut">Off</output></label>
+                <label class="pick">Density<select id="shell"><option value="all" selected>All three</option><option value="0">1 · Broad</option><option value="1">10 · Medium</option><option value="2">100 · Dense</option></select></label>
                 <p>Fitted events per million km³ over the training period. Depth is true to scale.</p>
               </div>
             </div>

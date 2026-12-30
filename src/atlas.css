@@ -159,6 +159,12 @@ header nav:after {
   pointer-events: none;
   text-shadow: 0 1px 5px #051120;
 }
+/* Keep these lines readable over ice and a bright horizon. */
+#depth-info > span {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #080e17b8;
+}
 #surface-status {
   color: var(--ice);
 }
@@ -207,6 +213,7 @@ header nav:after {
   color: #ffb899;
   font: 12px/1.4 var(--sans);
   text-align: center;
+  text-wrap: balance;
 }
 @media (max-width: 760px) {
   #center-odds {
@@ -248,6 +255,26 @@ body:not(.zoomed) #gesture .near-hint {
   pointer-events: auto;
   cursor: pointer;
   min-width: 0;
+}
+/* The colors of a cut face, as in byDensity in shells.ts. */
+#cut-key:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font: 11px var(--mono);
+  color: #d5e6f2;
+}
+#cut-key i {
+  width: 96px;
+  min-width: 56px;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #082657, #1270c7 33%, #61e6ff 67%, #fffadb);
+}
+#cut-key span {
+  font-family: var(--sans);
+  white-space: nowrap;
 }
 #detail .profile {
   width: 100%;
@@ -455,6 +482,11 @@ body:not(.zoomed) #gesture .near-hint {
     left: 45%;
     font-size: 10px;
     width: 70%;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Stay clear of the zoom buttons. */
+  #cut-key i {
+    width: 56px;
   }
 }
 @media (max-width: 365px) {
