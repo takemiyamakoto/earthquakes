@@ -310,6 +310,7 @@ whether a [new design](docs/next.md) beats the live forecast. A
 | [research/reliability](research/reliability) | [Learning when to use geometry](docs/reliability.md) with annual validation, conditional distance and direction, neighbor transfer, and two sets of 999 depth shuffles |
 | [research/contrastive](research/contrastive) | [What finer depth geometry adds](docs/contrastive.md) with shared reliability, location-specific surfaces, separate quiet and clustered rates, and both sets of 999 shuffles |
 | [research/replication](research/replication) | [Can fine depth geometry win on both location tasks?](docs/replication.md) Competing follow-ups, directional stability, companion destinations and training against independent depth permutations |
+| [research/consistency](research/consistency) | [Does fine depth geometry win year after year?](research/consistency/README.md) The same models on ten earlier years, and why counting beaten shuffles overstates certainty |
 | [public/data](public/data) | Published results, also used by the site |
 | [src](src) | Website, in TypeScript |
 

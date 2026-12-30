@@ -1,0 +1,100 @@
+#[derive(Clone)]
+pub struct Event {
+    pub year: i64,
+    pub time: f64,
+    pub lat: f64,
+    pub lon: f64,
+    pub depth: Option<f64>,
+    pub mag: f64,
+    pub independent: bool,
+}
+
+// A causal proximity screen. Every earlier M4.8+ event can contribute,
+// including those itself preceded by another one. Simultaneous events
+// cannot affect one another, and Jan 1 never resets the 30-day window.
+fn screen(rows: &mut [Event]) {
+    let mut earlier = std::collections::VecDeque::new();
+    for e in rows {
+        if e.mag < 4.8 {
+            continue;
+        }
+        let here = geo::unit(e.lat, e.lon);
+        while earlier.front().is_some_and(|&(t, _)| t < e.time - 30.) {
+            earlier.pop_front();
+        }
+        e.independent = !earlier
+            .iter()
+            .rev()
+            .any(|&(t, p)| t < e.time && geo::arc(p, here) <= 100.);
+        earlier.push_back((e.time, here));
+    }
+}
+
+const PERMUTATIONS: usize = 999;
+const FIRST_SEED: u64 = 800001;
+
+fn sha(bytes: &[u8]) -> String {
+    format!("{:x}", Sha256::digest(bytes))
+}
+fn map_bytes(p: &[f64]) -> Vec<u8> {
+    assert!(
+        p.iter().all(|v| *v > 0. && v.is_finite()) && (p.iter().sum::<f64>() - 1.).abs() < 1e-6
+    );
+    p.iter().flat_map(|v| (*v as f32).to_le_bytes()).collect()
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct Start {
+    pub cell: usize,
+    pub mag: f64,
+    pub sector: usize,
+    pub origin: [f32; 2],
+    pub offsets: [[f32; 2]; 100],
+    pub label: usize,
+    pub lag: f64,
+    /// Historical rapid share conditional on a matched follow-up.
+    pub competition: f64,
+    /// Rapid share of the underlying rates for lag-conditioned training.
+    pub intensity_share: f64,
+    /// Observed distance (km), withheld from predictions like label and lag.
+    pub radius: f64,
+}
+#[derive(Clone, Copy, Debug)]
+pub struct Obs {
+    pub cell: usize,
+    pub month: usize,
+    pub quiet: bool,
+    pub cluster: usize,
+    pub weight: f64,
+}
+impl Start {
+    fn new(c: &sequences::Case, events: &[Event], competition: &priors::Competition) -> Self {
+        let source = &events[c.source];
+        let target = &events[c.target];
+        let (competition, intensity_share) = competition.shares(source);
+        Self {
+            cell: c.cell,
+            mag: source.mag,
+            sector: c.sector,
+            origin: c.origin,
+            offsets: c.offsets.as_slice().try_into().unwrap(),
+            label: c.label,
+            lag: target.time - source.time,
+            competition,
+            intensity_share,
+            radius: geo::arc(
+                geo::unit(source.lat, source.lon),
+                geo::unit(target.lat, target.lon),
+            ),
+        }
+    }
+    fn blind(&self) -> Self {
+        Self {
+            label: usize::MAX,
+            lag: f64::NAN,
+            radius: f64::NAN,
+            intensity_share: f64::NAN,
+            ..*self
+        }
+    }
+}
