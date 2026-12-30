@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1000" role="img" aria-labelledby="t d">
+<title id="t">Aftershocks of large earthquakes against size alone, and what each input is worth</title>
+<desc id="d">Above, recorded aftershocks relative to a law that reads size only, for five equal groups ranked by the forecast. Below, what each kind of input is worth.</desc>
+<rect width="900" height="1000" fill="white"/>
+<g font-family="system-ui,sans-serif">
+<text x="24.0" y="38.0" font-size="21" fill="#191919" font-weight="650" text-anchor="start">How many aftershocks followed, against what size alone predicts</text>
+<text x="24.0" y="64.0" font-size="15" fill="#666666" font-weight="400" text-anchor="start">1,337 earthquakes of M6 and above, 2014–26, in five equal groups ranked by Makoto’s forecast.</text>
+<text x="24.0" y="85.0" font-size="15" fill="#666666" font-weight="400" text-anchor="start">Each forecast used earlier years only. Lines hold 95% of resamples.</text>
+<path d="M266.1 132.0L266.1 362.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="266.1" y="124.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">0.03×</text>
+<path d="M375.2 132.0L375.2 362.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="375.2" y="124.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">0.1×</text>
+<path d="M474.8 132.0L474.8 362.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="474.8" y="124.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">0.3×</text>
+<path d="M583.9 132.0L583.9 362.0" stroke="#9c9c9c" stroke-width="1.0"/>
+<text x="583.9" y="124.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">1×</text>
+<path d="M683.5 132.0L683.5 362.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="683.5" y="124.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">3×</text>
+<text x="760.0" y="124.0" font-size="13" fill="#666666" font-weight="400" text-anchor="start">Had none</text>
+<text x="24.0" y="161.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">Lowest fifth</text>
+<text x="190.0" y="161.0" font-size="15" fill="#191919" font-weight="650" text-anchor="end">0.06×</text>
+<path d="M280.2 156.0L367.8 156.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="333.4" cy="156.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="760.0" y="161.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">89%</text>
+<text x="24.0" y="207.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">Second</text>
+<text x="190.0" y="207.0" font-size="15" fill="#191919" font-weight="650" text-anchor="end">0.37×</text>
+<path d="M452.1 202.0L530.6 202.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="493.6" cy="202.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="760.0" y="207.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">69%</text>
+<text x="24.0" y="253.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">Middle</text>
+<text x="190.0" y="253.0" font-size="15" fill="#191919" font-weight="650" text-anchor="end">0.91×</text>
+<path d="M545.9 248.0L600.9 248.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="575.7" cy="248.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="760.0" y="253.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">57%</text>
+<text x="24.0" y="299.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">Fourth</text>
+<text x="190.0" y="299.0" font-size="15" fill="#191919" font-weight="650" text-anchor="end">1.9×</text>
+<path d="M621.1 294.0L663.4 294.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="643.5" cy="294.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="760.0" y="299.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">46%</text>
+<text x="24.0" y="345.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">Highest fifth</text>
+<text x="190.0" y="345.0" font-size="15" fill="#191919" font-weight="650" text-anchor="end">2.9×</text>
+<path d="M660.2 340.0L697.4 340.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="680.8" cy="340.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="760.0" y="345.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">27%</text>
+<text x="24.0" y="438.0" font-size="21" fill="#191919" font-weight="650" text-anchor="start">What each kind of input is worth</text>
+<text x="24.0" y="462.0" font-size="15" fill="#666666" font-weight="400" text-anchor="start">Score lost in later years when the law is refitted without it, in nats per earthquake.</text>
+<text x="24.0" y="484.0" font-size="15" fill="#666666" font-weight="400" text-anchor="start">Activity is mostly older sequences still running. In zones silent for a year it is worth nothing.</text>
+<path d="M286.2 508.0L286.2 918.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="286.2" y="938.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">-0.02</text>
+<path d="M437.7 508.0L437.7 918.0" stroke="#9c9c9c" stroke-width="1.0"/>
+<text x="437.7" y="938.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">0</text>
+<path d="M589.1 508.0L589.1 918.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="589.1" y="938.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">+0.02</text>
+<path d="M740.5 508.0L740.5 918.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="740.5" y="938.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">+0.04</text>
+<text x="24.0" y="527.0" font-size="15" fill="#191919" font-weight="650" text-anchor="start">Recent and usual activity</text>
+<path d="M554.5 522.0L850.0 522.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="683.9" cy="522.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="24.0" y="561.0" font-size="15" fill="#191919" font-weight="650" text-anchor="start">Earlier sequences nearby</text>
+<path d="M528.9 556.0L635.0 556.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="578.5" cy="556.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="24.0" y="595.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">Crust thickness</text>
+<path d="M446.1 590.0L605.4 590.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="524.8" cy="590.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="24.0" y="629.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">Position on a slab</text>
+<path d="M451.2 624.0L594.3 624.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="524.7" cy="624.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="24.0" y="663.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">Depth</text>
+<path d="M387.4 658.0L514.8 658.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="454.6" cy="658.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="24.0" y="697.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">Years since an equal shock</text>
+<path d="M437.1 692.0L443.6 692.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="440.4" cy="692.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="24.0" y="731.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">Local share of larger shocks</text>
+<path d="M416.1 726.0L466.5 726.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="439.9" cy="726.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="24.0" y="765.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">Fault aligned with slab</text>
+<path d="M347.4 760.0L515.8 760.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="427.1" cy="760.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="24.0" y="799.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">Slow rupture</text>
+<path d="M334.2 794.0L504.0 794.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="416.3" cy="794.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="24.0" y="833.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">Fault type</text>
+<path d="M320.6 828.0L497.5 828.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="409.9" cy="828.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="24.0" y="867.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">Odd-shaped source</text>
+<path d="M280.0 862.0L469.7 862.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="376.6" cy="862.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="24.0" y="901.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">High-frequency energy</text>
+<path d="M288.8 896.0L432.6 896.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="368.0" cy="896.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+</g></svg>
