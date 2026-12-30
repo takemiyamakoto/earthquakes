@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 724" role="img" aria-labelledby="title desc">
+<title id="title">M2 stress phase in two cells at 127° E</title>
+<desc id="desc">Only the northern cell has a positive contrast. It has two early opposing earthquakes. All three resampling ranges cross zero.</desc>
+<rect width="1100" height="724" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<text x="38" y="45" font-size="31" font-weight="700" text-anchor="start" fill="#142d3f">How the two locations differ at 127° E</text>
+<text x="38" y="77" font-size="18" font-weight="400" text-anchor="start" fill="#435d70">Mean M2 cosine by period. Negative values place events closer to the modeled stress minimum.</text>
+<circle cx="755.00" cy="38" r="6" fill="#a83b23"/>
+<text x="769" y="44" font-size="17" font-weight="700" text-anchor="start" fill="#a83b23">Opposing</text>
+<circle cx="895.00" cy="38" r="6" fill="#006f75"/>
+<text x="909" y="44" font-size="17" font-weight="700" text-anchor="start" fill="#006f75">Reinforcing</text>
+<path d="M550.00 110 L550.00 384" stroke="#d2dee4" stroke-width="1"/>
+<text x="38" y="132" font-size="24" font-weight="700" text-anchor="start" fill="#142d3f">2° N</text>
+<text x="122" y="131" font-size="17" font-weight="400" text-anchor="start" fill="#435d70">45 earthquakes</text>
+<text x="158.5" y="166" font-size="15" font-weight="400" text-anchor="middle" fill="#435d70">−0.5</text>
+<path d="M158.50 177 L158.50 382" stroke="#d2dee4" stroke-width="1"/>
+<text x="266" y="166" font-size="15" font-weight="400" text-anchor="middle" fill="#435d70">0</text>
+<path d="M266.00 177 L266.00 382" stroke="#8499aa" stroke-width="1.5"/>
+<text x="373.5" y="166" font-size="15" font-weight="400" text-anchor="middle" fill="#435d70">+0.5</text>
+<path d="M373.50 177 L373.50 382" stroke="#d2dee4" stroke-width="1"/>
+<text x="449" y="166" font-size="15" font-weight="400" text-anchor="end" fill="#435d70">Mean</text>
+<text x="514" y="166" font-size="15" font-weight="400" text-anchor="end" fill="#435d70">Count</text>
+<text x="38" y="212" font-size="17" font-weight="700" text-anchor="start" fill="#142d3f">1990–99</text>
+<path d="M266.00 194 L205.02 194" stroke="#a83b23" stroke-width="10"/>
+<text x="449" y="200" font-size="17" font-weight="700" text-anchor="end" fill="#a83b23">−0.28</text>
+<text x="505" y="200" font-size="17" font-weight="700" text-anchor="end" fill="#a83b23">9</text>
+<path d="M266.00 218 L323.37 218" stroke="#006f75" stroke-width="10"/>
+<text x="449" y="224" font-size="17" font-weight="700" text-anchor="end" fill="#006f75">+0.27</text>
+<text x="505" y="224" font-size="17" font-weight="700" text-anchor="end" fill="#006f75">5</text>
+<text x="38" y="284" font-size="17" font-weight="700" text-anchor="start" fill="#142d3f">2000–13</text>
+<path d="M266.00 266 L240.92 266" stroke="#a83b23" stroke-width="10"/>
+<text x="449" y="272" font-size="17" font-weight="700" text-anchor="end" fill="#a83b23">−0.12</text>
+<text x="505" y="272" font-size="17" font-weight="700" text-anchor="end" fill="#a83b23">10</text>
+<path d="M266.00 290 L335.73 290" stroke="#006f75" stroke-width="10"/>
+<text x="449" y="296" font-size="17" font-weight="700" text-anchor="end" fill="#006f75">+0.32</text>
+<text x="505" y="296" font-size="17" font-weight="700" text-anchor="end" fill="#006f75">9</text>
+<text x="38" y="356" font-size="17" font-weight="700" text-anchor="start" fill="#142d3f">2014–25</text>
+<path d="M266.00 338 L166.38 338" stroke="#a83b23" stroke-width="10"/>
+<text x="449" y="344" font-size="17" font-weight="700" text-anchor="end" fill="#a83b23">−0.46</text>
+<text x="505" y="344" font-size="17" font-weight="700" text-anchor="end" fill="#a83b23">7</text>
+<path d="M266.00 362 L224.89 362" stroke="#006f75" stroke-width="10"/>
+<text x="449" y="368" font-size="17" font-weight="700" text-anchor="end" fill="#006f75">−0.19</text>
+<text x="505" y="368" font-size="17" font-weight="700" text-anchor="end" fill="#006f75">5</text>
+<text x="570" y="132" font-size="24" font-weight="700" text-anchor="start" fill="#142d3f">6° N</text>
+<text x="654" y="131" font-size="17" font-weight="400" text-anchor="start" fill="#435d70">35 earthquakes</text>
+<text x="690.5" y="166" font-size="15" font-weight="400" text-anchor="middle" fill="#435d70">−0.5</text>
+<path d="M690.50 177 L690.50 382" stroke="#d2dee4" stroke-width="1"/>
+<text x="798" y="166" font-size="15" font-weight="400" text-anchor="middle" fill="#435d70">0</text>
+<path d="M798.00 177 L798.00 382" stroke="#8499aa" stroke-width="1.5"/>
+<text x="905.5" y="166" font-size="15" font-weight="400" text-anchor="middle" fill="#435d70">+0.5</text>
+<path d="M905.50 177 L905.50 382" stroke="#d2dee4" stroke-width="1"/>
+<text x="981" y="166" font-size="15" font-weight="400" text-anchor="end" fill="#435d70">Mean</text>
+<text x="1046" y="166" font-size="15" font-weight="400" text-anchor="end" fill="#435d70">Count</text>
+<text x="570" y="212" font-size="17" font-weight="700" text-anchor="start" fill="#142d3f">1990–99</text>
+<path d="M798.00 194 L832.66 194" stroke="#a83b23" stroke-width="10"/>
+<text x="981" y="200" font-size="17" font-weight="700" text-anchor="end" fill="#a83b23">+0.16</text>
+<text x="1037" y="200" font-size="17" font-weight="700" text-anchor="end" fill="#a83b23">2</text>
+<path d="M798.00 218 L838.33 218" stroke="#006f75" stroke-width="10"/>
+<text x="981" y="224" font-size="17" font-weight="700" text-anchor="end" fill="#006f75">+0.19</text>
+<text x="1037" y="224" font-size="17" font-weight="700" text-anchor="end" fill="#006f75">4</text>
+<text x="570" y="284" font-size="17" font-weight="700" text-anchor="start" fill="#142d3f">2000–13</text>
+<path d="M798.00 266 L807.18 266" stroke="#a83b23" stroke-width="10"/>
+<text x="981" y="272" font-size="17" font-weight="700" text-anchor="end" fill="#a83b23">+0.04</text>
+<text x="1037" y="272" font-size="17" font-weight="700" text-anchor="end" fill="#a83b23">5</text>
+<path d="M798.00 290 L724.60 290" stroke="#006f75" stroke-width="10"/>
+<text x="981" y="296" font-size="17" font-weight="700" text-anchor="end" fill="#006f75">−0.34</text>
+<text x="1037" y="296" font-size="17" font-weight="700" text-anchor="end" fill="#006f75">9</text>
+<text x="570" y="356" font-size="17" font-weight="700" text-anchor="start" fill="#142d3f">2014–25</text>
+<path d="M798.00 338 L703.03 338" stroke="#a83b23" stroke-width="10"/>
+<text x="981" y="344" font-size="17" font-weight="700" text-anchor="end" fill="#a83b23">−0.44</text>
+<text x="1037" y="344" font-size="17" font-weight="700" text-anchor="end" fill="#a83b23">7</text>
+<path d="M798.00 362 L862.26 362" stroke="#006f75" stroke-width="10"/>
+<text x="981" y="368" font-size="17" font-weight="700" text-anchor="end" fill="#006f75">+0.30</text>
+<text x="1037" y="368" font-size="17" font-weight="700" text-anchor="end" fill="#006f75">8</text>
+<rect x="20" y="408" width="1060" height="296" rx="10" fill="#f2f6f8"/>
+<text x="39" y="448" font-size="23" font-weight="700" text-anchor="start" fill="#142d3f">How much more did the mean decline during opposition?</text>
+<text x="39" y="478" font-size="17" font-weight="400" text-anchor="start" fill="#435d70">Positive values favor a larger decline during opposition. Lines span the central 95% of year resamples.</text>
+<text x="238" y="515" font-size="16" font-weight="400" text-anchor="middle" fill="#435d70">−1</text>
+<path d="M238.00 523 L238.00 645" stroke="#d2dee4" stroke-width="1"/>
+<text x="416" y="515" font-size="16" font-weight="400" text-anchor="middle" fill="#435d70">0</text>
+<path d="M416.00 523 L416.00 645" stroke="#8499aa" stroke-width="1.5"/>
+<text x="594" y="515" font-size="16" font-weight="400" text-anchor="middle" fill="#435d70">+1</text>
+<path d="M594.00 523 L594.00 645" stroke="#d2dee4" stroke-width="1"/>
+<text x="772" y="515" font-size="16" font-weight="400" text-anchor="middle" fill="#435d70">+2</text>
+<path d="M772.00 523 L772.00 645" stroke="#d2dee4" stroke-width="1"/>
+<text x="854" y="515" font-size="15" font-weight="400" text-anchor="end" fill="#435d70">Contrast</text>
+<text x="1040" y="515" font-size="15" font-weight="400" text-anchor="end" fill="#435d70">95% range</text>
+<text x="39" y="548" font-size="18" font-weight="700" text-anchor="start" fill="#142d3f">2° N</text>
+<path d="M207.12 542 L590.36 542" stroke="#435d70" stroke-width="2"/>
+<path d="M207.12 536 L207.12 548" stroke="#435d70" stroke-width="2"/>
+<path d="M590.36 536 L590.36 548" stroke="#435d70" stroke-width="2"/>
+<circle cx="366.47" cy="542" r="7" fill="#142d3f"/>
+<text x="854" y="548" font-size="18" font-weight="700" text-anchor="end" fill="#142d3f">−0.28</text>
+<text x="1040" y="548" font-size="17" font-weight="400" text-anchor="end" fill="#435d70">−1.17 to +0.98</text>
+<text x="39" y="591" font-size="18" font-weight="700" text-anchor="start" fill="#142d3f">6° N</text>
+<path d="M290.85 585 L782.96 585" stroke="#435d70" stroke-width="2"/>
+<path d="M290.85 579 L290.85 591" stroke="#435d70" stroke-width="2"/>
+<path d="M782.96 579 L782.96 591" stroke="#435d70" stroke-width="2"/>
+<circle cx="543.14" cy="585" r="7" fill="#142d3f"/>
+<text x="854" y="591" font-size="18" font-weight="700" text-anchor="end" fill="#142d3f">+0.71</text>
+<text x="1040" y="591" font-size="17" font-weight="400" text-anchor="end" fill="#435d70">−0.70 to +2.06</text>
+<text x="39" y="634" font-size="18" font-weight="700" text-anchor="start" fill="#142d3f">Both cells</text>
+<path d="M285.78 628 L607.91 628" stroke="#435d70" stroke-width="2"/>
+<path d="M285.78 622 L285.78 634" stroke="#435d70" stroke-width="2"/>
+<path d="M607.91 622 L607.91 634" stroke="#435d70" stroke-width="2"/>
+<circle cx="428.17" cy="628" r="7" fill="#142d3f"/>
+<text x="854" y="634" font-size="18" font-weight="700" text-anchor="end" fill="#142d3f">+0.07</text>
+<text x="1040" y="634" font-size="17" font-weight="400" text-anchor="end" fill="#435d70">−0.73 to +1.08</text>
+<text x="39" y="681" font-size="17" font-weight="400" text-anchor="start" fill="#142d3f">At 6° N the early opposing mean uses just two events. Omitting one gives a contrast of −0.01 or +1.44.</text>
+</g>
+</svg>

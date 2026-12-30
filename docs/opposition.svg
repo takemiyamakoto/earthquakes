@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 848" role="img" aria-labelledby="title desc">
+<title id="title">M2 stress changes during opposing and reinforcing tides</title>
+<desc id="desc">Deep earthquake stress changes from the first to last era. The opposing decline is larger across three samples, though year ranges span zero. In the expanded sample the solar contribution nearly cancels the lunar contrast.</desc>
+<rect width="1040" height="848" fill="#fff"/>
+<g font-family="system-ui,sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="26" y="41" font-size="27" font-weight="650" fill="#142e43" text-anchor="start">Did opposing tides show a larger decline?</text>
+<text x="26" y="72" font-size="16" font-weight="400" fill="#455f76" text-anchor="start">Deep earthquakes at the same eleven locations, 2014–25 compared with 1986–99. All stresses are modeled, in Pa.</text>
+<text x="26" y="115" font-size="20" font-weight="630" fill="#142e43" text-anchor="start">Deep M2 stress change at earthquake times</text>
+<circle cx="657" cy="109" r="6" fill="#12629b" stroke="white" stroke-width="1.5"/>
+<text x="671" y="115" font-size="16" font-weight="600" fill="#12629b" text-anchor="start">Reinforcing</text>
+<circle cx="844" cy="109" r="6" fill="#7941a8" stroke="white" stroke-width="1.5"/>
+<text x="858" y="115" font-size="16" font-weight="600" fill="#7941a8" text-anchor="start">Opposing</text>
+<path d="M335.0 161L335.0 325" stroke="#dae4ed" stroke-width="1"/>
+<text x="335.0" y="151" font-size="14" font-weight="500" fill="#455f76" text-anchor="middle">−1,200</text>
+<path d="M435.5 161L435.5 325" stroke="#dae4ed" stroke-width="1"/>
+<text x="435.5" y="151" font-size="14" font-weight="500" fill="#455f76" text-anchor="middle">−900</text>
+<path d="M536.0 161L536.0 325" stroke="#dae4ed" stroke-width="1"/>
+<text x="536.0" y="151" font-size="14" font-weight="500" fill="#455f76" text-anchor="middle">−600</text>
+<path d="M636.5 161L636.5 325" stroke="#dae4ed" stroke-width="1"/>
+<text x="636.5" y="151" font-size="14" font-weight="500" fill="#455f76" text-anchor="middle">−300</text>
+<path d="M737.0 161L737.0 325" stroke="#7993a8" stroke-width="1.6"/>
+<text x="737.0" y="151" font-size="14" font-weight="500" fill="#455f76" text-anchor="middle">0</text>
+<path d="M837.5 161L837.5 325" stroke="#dae4ed" stroke-width="1"/>
+<text x="837.5" y="151" font-size="14" font-weight="500" fill="#455f76" text-anchor="middle">+300</text>
+<text x="26" y="151" font-size="15" font-weight="600" fill="#455f76" text-anchor="start">Sample</text>
+<text x="277" y="151" font-size="15" font-weight="600" fill="#455f76" text-anchor="end">Deep</text>
+<text x="26" y="191" font-size="16" font-weight="450" fill="#142e43" text-anchor="start">Original · Mw ≥5.5</text>
+<text x="277" y="191" font-size="17" font-weight="570" fill="#142e43" text-anchor="end">112</text>
+<path d="M737.0 176L461.51 176" stroke="#12629b" stroke-width="6"/>
+<circle cx="461.51" cy="176" r="6" fill="#12629b" stroke="white" stroke-width="1.5"/>
+<text x="1008" y="181" font-size="16" font-weight="600" fill="#12629b" text-anchor="end">−822</text>
+<path d="M737.0 196L367.6 196" stroke="#7941a8" stroke-width="6"/>
+<circle cx="367.6" cy="196" r="6" fill="#7941a8" stroke="white" stroke-width="1.5"/>
+<text x="1008" y="201" font-size="16" font-weight="600" fill="#7941a8" text-anchor="end">−1,103</text>
+<text x="26" y="248" font-size="16" font-weight="450" fill="#142e43" text-anchor="start">Added · 5.0 ≤ Mw &lt;5.5</text>
+<text x="277" y="248" font-size="17" font-weight="570" fill="#142e43" text-anchor="end">178</text>
+<path d="M737.0 233L786.1 233" stroke="#12629b" stroke-width="6"/>
+<circle cx="786.1" cy="233" r="6" fill="#12629b" stroke="white" stroke-width="1.5"/>
+<text x="1008" y="238" font-size="16" font-weight="600" fill="#12629b" text-anchor="end">+147</text>
+<path d="M737.0 253L614.61 253" stroke="#7941a8" stroke-width="6"/>
+<circle cx="614.61" cy="253" r="6" fill="#7941a8" stroke="white" stroke-width="1.5"/>
+<text x="1008" y="258" font-size="16" font-weight="600" fill="#7941a8" text-anchor="end">−365</text>
+<text x="26" y="305" font-size="16" font-weight="620" fill="#142e43" text-anchor="start">Together · Mw ≥5.0</text>
+<text x="277" y="305" font-size="17" font-weight="570" fill="#142e43" text-anchor="end">290</text>
+<path d="M737.0 290L680.91 290" stroke="#12629b" stroke-width="6"/>
+<circle cx="680.91" cy="290" r="6" fill="#12629b" stroke="white" stroke-width="1.5"/>
+<text x="1008" y="295" font-size="16" font-weight="600" fill="#12629b" text-anchor="end">−167</text>
+<path d="M737.0 310L536.27 310" stroke="#7941a8" stroke-width="6"/>
+<circle cx="536.27" cy="310" r="6" fill="#7941a8" stroke="white" stroke-width="1.5"/>
+<text x="1008" y="315" font-size="16" font-weight="600" fill="#7941a8" text-anchor="end">−599</text>
+<path d="M26 346L1014 346" stroke="#dae4ed" stroke-width="1"/>
+<text x="26" y="385" font-size="20" font-weight="630" fill="#142e43" text-anchor="start">Extra decline during opposition</text>
+<text x="26" y="412" font-size="16" font-weight="400" fill="#455f76" text-anchor="start">Positive values mean a larger fall during opposition. Lines span the middle 95% of whole-year resamples.</text>
+<path d="M301.0 460L301.0 612" stroke="#dae4ed" stroke-width="1"/>
+<text x="301.0" y="450" font-size="14" font-weight="500" fill="#455f76" text-anchor="middle">−1,000</text>
+<path d="M394.5 460L394.5 612" stroke="#dae4ed" stroke-width="1"/>
+<text x="394.5" y="450" font-size="14" font-weight="500" fill="#455f76" text-anchor="middle">−500</text>
+<path d="M488.0 460L488.0 612" stroke="#7993a8" stroke-width="1.6"/>
+<text x="488.0" y="450" font-size="14" font-weight="500" fill="#455f76" text-anchor="middle">0</text>
+<path d="M581.5 460L581.5 612" stroke="#dae4ed" stroke-width="1"/>
+<text x="581.5" y="450" font-size="14" font-weight="500" fill="#455f76" text-anchor="middle">+500</text>
+<path d="M675.0 460L675.0 612" stroke="#dae4ed" stroke-width="1"/>
+<text x="675.0" y="450" font-size="14" font-weight="500" fill="#455f76" text-anchor="middle">+1,000</text>
+<path d="M768.5 460L768.5 612" stroke="#dae4ed" stroke-width="1"/>
+<text x="768.5" y="450" font-size="14" font-weight="500" fill="#455f76" text-anchor="middle">+1,500</text>
+<text x="26" y="450" font-size="15" font-weight="600" fill="#455f76" text-anchor="start">Deep sample</text>
+<text x="1010" y="450" font-size="15" font-weight="600" fill="#455f76" text-anchor="end">Estimate and range</text>
+<text x="26" y="490" font-size="17" font-weight="450" fill="#142e43" text-anchor="start">Original</text>
+<path d="M324.55 484L687.46 484" stroke="#006e62" stroke-width="2"/>
+<path d="M324.55 477L324.55 491" stroke="#006e62" stroke-width="2"/>
+<path d="M687.46 477L687.46 491" stroke="#006e62" stroke-width="2"/>
+<circle cx="540.42" cy="484" r="6" fill="#006e62" stroke="white" stroke-width="1.5"/>
+<text x="854" y="490" font-size="17" font-weight="650" fill="#006e62" text-anchor="end">+280</text>
+<text x="1010" y="490" font-size="15" font-weight="480" fill="#455f76" text-anchor="end">−874 to +1,067</text>
+<text x="26" y="542" font-size="17" font-weight="450" fill="#142e43" text-anchor="start">Added</text>
+<path d="M436.55 536L755.11 536" stroke="#006e62" stroke-width="2"/>
+<path d="M436.55 529L436.55 543" stroke="#006e62" stroke-width="2"/>
+<path d="M755.11 529L755.11 543" stroke="#006e62" stroke-width="2"/>
+<circle cx="583.73" cy="536" r="6" fill="#006e62" stroke="white" stroke-width="1.5"/>
+<text x="854" y="542" font-size="17" font-weight="650" fill="#006e62" text-anchor="end">+512</text>
+<text x="1010" y="542" font-size="15" font-weight="480" fill="#455f76" text-anchor="end">−275 to +1,428</text>
+<text x="26" y="594" font-size="17" font-weight="600" fill="#142e43" text-anchor="start">Together</text>
+<path d="M467.82 588L681.7 588" stroke="#006e62" stroke-width="2"/>
+<path d="M467.82 581L467.82 595" stroke="#006e62" stroke-width="2"/>
+<path d="M681.7 581L681.7 595" stroke="#006e62" stroke-width="2"/>
+<circle cx="568.74" cy="588" r="6" fill="#006e62" stroke="white" stroke-width="1.5"/>
+<text x="854" y="594" font-size="17" font-weight="650" fill="#006e62" text-anchor="end">+432</text>
+<text x="1010" y="594" font-size="15" font-weight="480" fill="#455f76" text-anchor="end">−108 to +1,036</text>
+<path d="M26 633L1014 633" stroke="#dae4ed" stroke-width="1"/>
+<text x="26" y="671" font-size="20" font-weight="630" fill="#142e43" text-anchor="start">What changes when we include the solar tide?</text>
+<text x="26" y="707" font-size="16" font-weight="600" fill="#7941a8" text-anchor="start">M2 · lunar</text>
+<text x="26" y="743" font-size="27" font-weight="660" fill="#7941a8" text-anchor="start">+432 Pa</text>
+<text x="367" y="707" font-size="16" font-weight="600" fill="#12629b" text-anchor="start">S2 · solar</text>
+<text x="367" y="743" font-size="27" font-weight="660" fill="#12629b" text-anchor="start">−392 Pa</text>
+<text x="708" y="707" font-size="16" font-weight="600" fill="#006e62" text-anchor="start">M2 + S2 together</text>
+<text x="708" y="743" font-size="27" font-weight="660" fill="#006e62" text-anchor="start">+39 Pa</text>
+<text x="26" y="789" font-size="15" font-weight="400" fill="#455f76" text-anchor="start">The bottom row uses the expanded sample and the same alignment groups for each stress calculation.</text>
+<text x="26" y="816" font-size="15" font-weight="400" fill="#455f76" text-anchor="start">Deep means over 70 through 150 km. Counts include all three eras. The timing comparison is exploratory.</text>
+</g></svg>

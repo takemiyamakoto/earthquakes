@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 909" role="img" aria-labelledby="title desc">
+<title id="title">Earthquake sequences and the M2 reversal during opposing tides</title>
+<desc id="desc">The upper panel compares the extra decline in modeled lunar M2 stress and mean phase cosine during opposition. Horizontal lines show 95% ranges from resampling years. The lower panel gives fitted aftershock fractions by group.</desc>
+<rect width="1130" height="909" fill="white"/>
+<g font-family="system-ui,sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="26" y="41" text-anchor="start" fill="#142e43" font-size="28" font-weight="650">Earthquake sequences and the M2 reversal during opposing tides</text>
+<text x="26" y="76" text-anchor="start" fill="#455f76" font-size="17" font-weight="400">We compared deep earthquakes at eleven locations from 1986 through 2025.</text>
+<text x="26" y="104" text-anchor="start" fill="#455f76" font-size="16" font-weight="400">Positive values mean a larger decline from 1986–99 to 2014–25 during opposition than during reinforcement.</text>
+<text x="26" y="153" text-anchor="start" fill="#142e43" font-size="19" font-weight="630">At earthquake times</text>
+<text x="504" y="153" text-anchor="middle" fill="#12629b" font-size="18" font-weight="640">Extra M2 decline (Pa)</text>
+<text x="900" y="153" text-anchor="middle" fill="#006e62" font-size="18" font-weight="640">Extra decline in mean cos(phase)</text>
+<text x="26" y="194" text-anchor="start" fill="#455f76" font-size="15" font-weight="580">Sample or weighting</text>
+<text x="334" y="194" text-anchor="end" fill="#455f76" font-size="15" font-weight="580">Events</text>
+<path d="M392.0 205L392.0 484" stroke="#dce5ec" stroke-width="1"/>
+<text x="392.0" y="194" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">−500</text>
+<path d="M448.0 205L448.0 484" stroke="#7b92a6" stroke-width="1.8"/>
+<text x="448.0" y="194" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">0</text>
+<path d="M504.0 205L504.0 484" stroke="#dce5ec" stroke-width="1"/>
+<path d="M560.0 205L560.0 484" stroke="#dce5ec" stroke-width="1"/>
+<path d="M616.0 205L616.0 484" stroke="#dce5ec" stroke-width="1"/>
+<text x="616.0" y="194" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">+1,500</text>
+<path d="M788.0 205L788.0 484" stroke="#dce5ec" stroke-width="1"/>
+<text x="788.0" y="194" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">−0.5</text>
+<path d="M862.67 205L862.67 484" stroke="#7b92a6" stroke-width="1.8"/>
+<text x="862.67" y="194" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">0</text>
+<path d="M937.33 205L937.33 484" stroke="#dce5ec" stroke-width="1"/>
+<path d="M1012.0 205L1012.0 484" stroke="#dce5ec" stroke-width="1"/>
+<text x="1012.0" y="194" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">+1.0</text>
+<text x="26" y="236" text-anchor="start" fill="#142e43" font-size="16" font-weight="550">All deep events</text>
+<text x="334" y="236" text-anchor="end" fill="#455f76" font-size="16" font-weight="520">310</text>
+<path d="M430.2 230L556.95 230" stroke="#12629b" stroke-width="2.5"/>
+<path d="M430.2 225L430.2 235" stroke="#12629b" stroke-width="2"/>
+<path d="M556.95 225L556.95 235" stroke="#12629b" stroke-width="2"/>
+<circle cx="489.61" cy="230" r="6" fill="#12629b" stroke="white" stroke-width="1.4"/>
+<text x="718" y="236" text-anchor="end" fill="#12629b" font-size="17" font-weight="630">+371.6</text>
+<path d="M833.05 230L948.62 230" stroke="#006e62" stroke-width="2.5"/>
+<path d="M833.05 225L833.05 235" stroke="#006e62" stroke-width="2"/>
+<path d="M948.62 225L948.62 235" stroke="#006e62" stroke-width="2"/>
+<circle cx="885.8" cy="230" r="6" fill="#006e62" stroke="white" stroke-width="1.4"/>
+<text x="1104" y="236" text-anchor="end" fill="#006e62" font-size="17" font-weight="630">+0.155</text>
+<text x="26" y="282" text-anchor="start" fill="#142e43" font-size="16" font-weight="550">Original screen</text>
+<text x="334" y="282" text-anchor="end" fill="#455f76" font-size="16" font-weight="520">290</text>
+<path d="M438.42 276L563.0 276" stroke="#12629b" stroke-width="2.5"/>
+<path d="M438.42 271L438.42 281" stroke="#12629b" stroke-width="2"/>
+<path d="M563.0 271L563.0 281" stroke="#12629b" stroke-width="2"/>
+<circle cx="496.36" cy="276" r="6" fill="#12629b" stroke="white" stroke-width="1.4"/>
+<text x="718" y="282" text-anchor="end" fill="#12629b" font-size="17" font-weight="630">+431.8</text>
+<path d="M834.62 276L948.7 276" stroke="#006e62" stroke-width="2.5"/>
+<path d="M834.62 271L834.62 281" stroke="#006e62" stroke-width="2"/>
+<path d="M948.7 271L948.7 281" stroke="#006e62" stroke-width="2"/>
+<circle cx="885.96" cy="276" r="6" fill="#006e62" stroke="white" stroke-width="1.4"/>
+<text x="1104" y="282" text-anchor="end" fill="#006e62" font-size="17" font-weight="630">+0.156</text>
+<text x="26" y="328" text-anchor="start" fill="#142e43" font-size="16" font-weight="550">Aftershock weighting</text>
+<text x="334" y="328" text-anchor="end" fill="#455f76" font-size="16" font-weight="520">290</text>
+<path d="M434.9 322L558.64 322" stroke="#12629b" stroke-width="2.5"/>
+<path d="M434.9 317L434.9 327" stroke="#12629b" stroke-width="2"/>
+<path d="M558.64 317L558.64 327" stroke="#12629b" stroke-width="2"/>
+<circle cx="490.98" cy="322" r="6" fill="#12629b" stroke="white" stroke-width="1.4"/>
+<text x="718" y="328" text-anchor="end" fill="#12629b" font-size="17" font-weight="630">+383.8</text>
+<path d="M829.78 322L945.07 322" stroke="#006e62" stroke-width="2.5"/>
+<path d="M829.78 317L829.78 327" stroke="#006e62" stroke-width="2"/>
+<path d="M945.07 317L945.07 327" stroke="#006e62" stroke-width="2"/>
+<circle cx="881.49" cy="322" r="6" fill="#006e62" stroke="white" stroke-width="1.4"/>
+<text x="1104" y="328" text-anchor="end" fill="#006e62" font-size="17" font-weight="630">+0.126</text>
+<text x="26" y="374" text-anchor="start" fill="#142e43" font-size="16" font-weight="550">One vote per sequence</text>
+<text x="334" y="374" text-anchor="end" fill="#455f76" font-size="16" font-weight="520">290</text>
+<path d="M438.42 368L562.9 368" stroke="#12629b" stroke-width="2.5"/>
+<path d="M438.42 363L438.42 373" stroke="#12629b" stroke-width="2"/>
+<path d="M562.9 363L562.9 373" stroke="#12629b" stroke-width="2"/>
+<circle cx="496.21" cy="368" r="6" fill="#12629b" stroke="white" stroke-width="1.4"/>
+<text x="718" y="374" text-anchor="end" fill="#12629b" font-size="17" font-weight="630">+430.4</text>
+<path d="M834.32 368L947.78 368" stroke="#006e62" stroke-width="2.5"/>
+<path d="M834.32 363L834.32 373" stroke="#006e62" stroke-width="2"/>
+<path d="M947.78 363L947.78 373" stroke="#006e62" stroke-width="2"/>
+<circle cx="885.42" cy="368" r="6" fill="#006e62" stroke="white" stroke-width="1.4"/>
+<text x="1104" y="374" text-anchor="end" fill="#006e62" font-size="17" font-weight="630">+0.152</text>
+<text x="26" y="420" text-anchor="start" fill="#142e43" font-size="16" font-weight="550">Exclude close neighbors</text>
+<text x="334" y="420" text-anchor="end" fill="#455f76" font-size="16" font-weight="520">287</text>
+<path d="M437.23 414L561.16 414" stroke="#12629b" stroke-width="2.5"/>
+<path d="M437.23 409L437.23 419" stroke="#12629b" stroke-width="2"/>
+<path d="M561.16 409L561.16 419" stroke="#12629b" stroke-width="2"/>
+<circle cx="493.32" cy="414" r="6" fill="#12629b" stroke="white" stroke-width="1.4"/>
+<text x="718" y="420" text-anchor="end" fill="#12629b" font-size="17" font-weight="630">+404.7</text>
+<path d="M832.58 414L946.14 414" stroke="#006e62" stroke-width="2.5"/>
+<path d="M832.58 409L832.58 419" stroke="#006e62" stroke-width="2"/>
+<path d="M946.14 409L946.14 419" stroke="#006e62" stroke-width="2"/>
+<circle cx="882.19" cy="414" r="6" fill="#006e62" stroke="white" stroke-width="1.4"/>
+<text x="1104" y="420" text-anchor="end" fill="#006e62" font-size="17" font-weight="630">+0.131</text>
+<text x="26" y="466" text-anchor="start" fill="#142e43" font-size="16" font-weight="550">Stricter screen</text>
+<text x="334" y="466" text-anchor="end" fill="#455f76" font-size="16" font-weight="520">258</text>
+<path d="M423.01 460L558.47 460" stroke="#12629b" stroke-width="2.5"/>
+<path d="M423.01 455L423.01 465" stroke="#12629b" stroke-width="2"/>
+<path d="M558.47 455L558.47 465" stroke="#12629b" stroke-width="2"/>
+<circle cx="486.16" cy="460" r="6" fill="#12629b" stroke="white" stroke-width="1.4"/>
+<text x="718" y="466" text-anchor="end" fill="#12629b" font-size="17" font-weight="630">+340.7</text>
+<path d="M806.64 460L930.37 460" stroke="#006e62" stroke-width="2.5"/>
+<path d="M806.64 455L806.64 465" stroke="#006e62" stroke-width="2"/>
+<path d="M930.37 455L930.37 465" stroke="#006e62" stroke-width="2"/>
+<circle cx="861.38" cy="460" r="6" fill="#006e62" stroke="white" stroke-width="1.4"/>
+<text x="1104" y="466" text-anchor="end" fill="#006e62" font-size="17" font-weight="630">−0.009</text>
+<path d="M26 502L1104 502" stroke="#dce5ec" stroke-width="1"/>
+<text x="26" y="534" text-anchor="start" fill="#455f76" font-size="16" font-weight="400">Dots show the estimates. The lines span the middle 95% of results after resampling whole years.</text>
+<text x="26" y="578" text-anchor="start" fill="#142e43" font-size="23" font-weight="640">Estimated fraction of aftershocks in each group</text>
+<text x="26" y="613" text-anchor="start" fill="#455f76" font-size="15" font-weight="580">Neighbor group</text>
+<text x="334" y="613" text-anchor="end" fill="#455f76" font-size="15" font-weight="580">Events</text>
+<text x="392" y="613" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">0%</text>
+<path d="M392 624L392 803" stroke="#dce5ec" stroke-width="1"/>
+<text x="547" y="613" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">25%</text>
+<path d="M547 624L547 803" stroke="#dce5ec" stroke-width="1"/>
+<text x="702" y="613" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">50%</text>
+<path d="M702 624L702 803" stroke="#dce5ec" stroke-width="1"/>
+<text x="857" y="613" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">75%</text>
+<path d="M857 624L857 803" stroke="#dce5ec" stroke-width="1"/>
+<text x="1012" y="613" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">100%</text>
+<path d="M1012 624L1012 803" stroke="#dce5ec" stroke-width="1"/>
+<text x="26" y="655" text-anchor="start" fill="#142e43" font-size="16" font-weight="550">Kept by both screens</text>
+<text x="334" y="655" text-anchor="end" fill="#455f76" font-size="16" font-weight="520">258</text>
+<path d="M392 649L407.7 649" stroke="#7941a8" stroke-width="8"/>
+<circle cx="407.7" cy="649" r="6" fill="#7941a8" stroke="white" stroke-width="1.4"/>
+<text x="1104" y="655" text-anchor="end" fill="#7941a8" font-size="17" font-weight="630">2.5%</text>
+<text x="26" y="699" text-anchor="start" fill="#142e43" font-size="16" font-weight="550">Extra exclusions, close</text>
+<text x="334" y="699" text-anchor="end" fill="#455f76" font-size="16" font-weight="520">3</text>
+<path d="M392 693L618.23 693" stroke="#7941a8" stroke-width="8"/>
+<circle cx="618.23" cy="693" r="6" fill="#7941a8" stroke="white" stroke-width="1.4"/>
+<text x="1104" y="699" text-anchor="end" fill="#7941a8" font-size="17" font-weight="630">36.5%</text>
+<text x="26" y="743" text-anchor="start" fill="#142e43" font-size="16" font-weight="550">Extra exclusions, farther</text>
+<text x="334" y="743" text-anchor="end" fill="#455f76" font-size="16" font-weight="520">29</text>
+<path d="M392 737L410.53 737" stroke="#7941a8" stroke-width="8"/>
+<circle cx="410.53" cy="737" r="6" fill="#7941a8" stroke="white" stroke-width="1.4"/>
+<text x="1104" y="743" text-anchor="end" fill="#7941a8" font-size="17" font-weight="630">3.0%</text>
+<text x="26" y="787" text-anchor="start" fill="#142e43" font-size="16" font-weight="550">Excluded by both</text>
+<text x="334" y="787" text-anchor="end" fill="#455f76" font-size="16" font-weight="520">20</text>
+<path d="M392 781L520.79 781" stroke="#7941a8" stroke-width="8"/>
+<circle cx="520.79" cy="781" r="6" fill="#7941a8" stroke="white" stroke-width="1.4"/>
+<text x="1104" y="787" text-anchor="end" fill="#7941a8" font-size="17" font-weight="630">20.8%</text>
+<path d="M26 818L1104 818" stroke="#dce5ec" stroke-width="1"/>
+<text x="26" y="848" text-anchor="start" fill="#455f76" font-size="15" font-weight="400">The phase cosine gives each earthquake unit amplitude. It equals +1 at the local M2 stress peak and −1 at the trough.</text>
+<text x="26" y="877" text-anchor="start" fill="#455f76" font-size="15" font-weight="400">Ocean stresses and aftershock fractions are modeled. These exploratory results use previously studied locations and years.</text>
+</g></svg>

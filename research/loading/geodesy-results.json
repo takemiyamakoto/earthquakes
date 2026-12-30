@@ -1,0 +1,2931 @@
+{
+  "300": {
+    "all": {
+      "cells": 0,
+      "change_pa": null,
+      "eras": [
+        0,
+        1,
+        2
+      ],
+      "gaps_pa": null,
+      "lagged": false,
+      "minimum_years": 2,
+      "offset_screen": true,
+      "original_weight": 0.0,
+      "prediction": null,
+      "regions": 0,
+      "selected": []
+    },
+    "all_one_year": {
+      "cells": 0,
+      "change_pa": null,
+      "eras": [
+        0,
+        1,
+        2
+      ],
+      "gaps_pa": null,
+      "lagged": false,
+      "minimum_years": 1,
+      "offset_screen": true,
+      "original_weight": 0.0,
+      "prediction": null,
+      "regions": 0,
+      "selected": []
+    },
+    "all_prior": {
+      "cells": 0,
+      "change_pa": null,
+      "eras": [
+        0,
+        1,
+        2
+      ],
+      "gaps_pa": null,
+      "lagged": true,
+      "minimum_years": 2,
+      "offset_screen": true,
+      "original_weight": 0.0,
+      "prediction": null,
+      "regions": 0,
+      "selected": []
+    },
+    "all_raw": {
+      "cells": 0,
+      "change_pa": null,
+      "eras": [
+        0,
+        1,
+        2
+      ],
+      "gaps_pa": null,
+      "lagged": false,
+      "minimum_years": 2,
+      "offset_screen": false,
+      "original_weight": 0.0,
+      "prediction": null,
+      "regions": 0,
+      "selected": []
+    },
+    "endpoints": {
+      "cells": 0,
+      "change_pa": null,
+      "eras": [
+        0,
+        2
+      ],
+      "gaps_pa": null,
+      "lagged": false,
+      "minimum_years": 2,
+      "offset_screen": true,
+      "original_weight": 0.0,
+      "prediction": null,
+      "regions": 0,
+      "selected": []
+    },
+    "endpoints_one_year": {
+      "cells": 0,
+      "change_pa": null,
+      "eras": [
+        0,
+        2
+      ],
+      "gaps_pa": null,
+      "lagged": false,
+      "minimum_years": 1,
+      "offset_screen": true,
+      "original_weight": 0.0,
+      "prediction": null,
+      "regions": 0,
+      "selected": []
+    },
+    "endpoints_prior": {
+      "cells": 0,
+      "change_pa": null,
+      "eras": [
+        0,
+        2
+      ],
+      "gaps_pa": null,
+      "lagged": true,
+      "minimum_years": 2,
+      "offset_screen": true,
+      "original_weight": 0.0,
+      "prediction": null,
+      "regions": 0,
+      "selected": []
+    },
+    "endpoints_raw": {
+      "cells": 0,
+      "change_pa": null,
+      "eras": [
+        0,
+        2
+      ],
+      "gaps_pa": null,
+      "lagged": false,
+      "minimum_years": 2,
+      "offset_screen": false,
+      "original_weight": 0.0,
+      "prediction": null,
+      "regions": 0,
+      "selected": []
+    },
+    "later": {
+      "cells": 0,
+      "change_pa": null,
+      "eras": [
+        1,
+        2
+      ],
+      "gaps_pa": null,
+      "lagged": false,
+      "minimum_years": 2,
+      "offset_screen": true,
+      "original_weight": 0.0,
+      "prediction": null,
+      "regions": 0,
+      "selected": []
+    },
+    "later_one_year": {
+      "cells": 0,
+      "change_pa": null,
+      "eras": [
+        1,
+        2
+      ],
+      "gaps_pa": null,
+      "lagged": false,
+      "minimum_years": 1,
+      "offset_screen": true,
+      "original_weight": 0.0,
+      "prediction": null,
+      "regions": 0,
+      "selected": []
+    },
+    "later_prior": {
+      "cells": 0,
+      "change_pa": null,
+      "eras": [
+        1,
+        2
+      ],
+      "gaps_pa": null,
+      "lagged": true,
+      "minimum_years": 2,
+      "offset_screen": true,
+      "original_weight": 0.0,
+      "prediction": null,
+      "regions": 0,
+      "selected": []
+    },
+    "later_raw": {
+      "cells": 0,
+      "change_pa": null,
+      "eras": [
+        1,
+        2
+      ],
+      "gaps_pa": null,
+      "lagged": false,
+      "minimum_years": 2,
+      "offset_screen": false,
+      "original_weight": 0.0,
+      "prediction": null,
+      "regions": 0,
+      "selected": []
+    }
+  },
+  "500": {
+    "all": {
+      "cells": 1,
+      "change_pa": 705.348947554833,
+      "eras": [
+        0,
+        1,
+        2
+      ],
+      "gaps_pa": [
+        -608.4201735977135,
+        995.3544642491242,
+        96.92877395711949
+      ],
+      "lagged": false,
+      "minimum_years": 2,
+      "offset_screen": true,
+      "original_weight": 0.04953742349610895,
+      "prediction": null,
+      "regions": 1,
+      "selected": [
+        {
+          "cell": 4,
+          "events": [
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "gaps_pa": [
+            -608.4201735977135,
+            995.3544642491242,
+            96.92877395711949
+          ],
+          "length_km": 312.08986,
+          "pair": "KOUC-LPIL",
+          "rate_years": [
+            [
+              1997,
+              1998,
+              1999
+            ],
+            [
+              2001,
+              2002,
+              2003,
+              2004,
+              2007,
+              2008,
+              2009,
+              2011,
+              2012,
+              2013
+            ],
+            [
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020
+            ]
+          ],
+          "region": 0,
+          "shortening_mm_yr": [
+            -0.259,
+            -0.68825,
+            -1.12555
+          ],
+          "shortening_nstrain_yr": [
+            -0.8298891864029162,
+            -2.205294334138251,
+            -3.6064933349644877
+          ]
+        }
+      ]
+    },
+    "all_one_year": {
+      "cells": 1,
+      "change_pa": 705.348947554833,
+      "eras": [
+        0,
+        1,
+        2
+      ],
+      "gaps_pa": [
+        -608.4201735977135,
+        995.3544642491242,
+        96.92877395711949
+      ],
+      "lagged": false,
+      "minimum_years": 1,
+      "offset_screen": true,
+      "original_weight": 0.04953742349610895,
+      "prediction": null,
+      "regions": 1,
+      "selected": [
+        {
+          "cell": 4,
+          "events": [
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "gaps_pa": [
+            -608.4201735977135,
+            995.3544642491242,
+            96.92877395711949
+          ],
+          "length_km": 312.08986,
+          "pair": "KOUC-LPIL",
+          "rate_years": [
+            [
+              1997,
+              1998,
+              1999
+            ],
+            [
+              2001,
+              2002,
+              2003,
+              2004,
+              2007,
+              2008,
+              2009,
+              2011,
+              2012,
+              2013
+            ],
+            [
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020
+            ]
+          ],
+          "region": 0,
+          "shortening_mm_yr": [
+            -0.259,
+            -0.68825,
+            -1.12555
+          ],
+          "shortening_nstrain_yr": [
+            -0.8298891864029162,
+            -2.205294334138251,
+            -3.6064933349644877
+          ]
+        }
+      ]
+    },
+    "all_prior": {
+      "cells": 0,
+      "change_pa": null,
+      "eras": [
+        0,
+        1,
+        2
+      ],
+      "gaps_pa": null,
+      "lagged": true,
+      "minimum_years": 2,
+      "offset_screen": true,
+      "original_weight": 0.0,
+      "prediction": null,
+      "regions": 0,
+      "selected": []
+    },
+    "all_raw": {
+      "cells": 1,
+      "change_pa": 705.348947554833,
+      "eras": [
+        0,
+        1,
+        2
+      ],
+      "gaps_pa": [
+        -608.4201735977135,
+        995.3544642491242,
+        96.92877395711949
+      ],
+      "lagged": false,
+      "minimum_years": 2,
+      "offset_screen": false,
+      "original_weight": 0.04953742349610895,
+      "prediction": null,
+      "regions": 1,
+      "selected": [
+        {
+          "cell": 4,
+          "events": [
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "gaps_pa": [
+            -608.4201735977135,
+            995.3544642491242,
+            96.92877395711949
+          ],
+          "length_km": 312.08986,
+          "pair": "KOUC-LPIL",
+          "rate_years": [
+            [
+              1997,
+              1998,
+              1999
+            ],
+            [
+              2001,
+              2002,
+              2003,
+              2004,
+              2007,
+              2008,
+              2009,
+              2010,
+              2011,
+              2012,
+              2013
+            ],
+            [
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020
+            ]
+          ],
+          "region": 0,
+          "shortening_mm_yr": [
+            -0.259,
+            -0.4343,
+            -1.12555
+          ],
+          "shortening_nstrain_yr": [
+            -0.8298891864029162,
+            -1.3915863847675154,
+            -3.6064933349644877
+          ]
+        }
+      ]
+    },
+    "endpoints": {
+      "cells": 1,
+      "change_pa": 705.348947554833,
+      "eras": [
+        0,
+        2
+      ],
+      "gaps_pa": [
+        -608.4201735977135,
+        96.92877395711949
+      ],
+      "lagged": false,
+      "minimum_years": 2,
+      "offset_screen": true,
+      "original_weight": 0.04953742349610895,
+      "prediction": null,
+      "regions": 1,
+      "selected": [
+        {
+          "cell": 4,
+          "events": [
+            [
+              5,
+              3
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "gaps_pa": [
+            -608.4201735977135,
+            96.92877395711949
+          ],
+          "length_km": 312.08986,
+          "pair": "KOUC-LPIL",
+          "rate_years": [
+            [
+              1997,
+              1998,
+              1999
+            ],
+            [
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020
+            ]
+          ],
+          "region": 0,
+          "shortening_mm_yr": [
+            -0.259,
+            -1.12555
+          ],
+          "shortening_nstrain_yr": [
+            -0.8298891864029162,
+            -3.6064933349644877
+          ]
+        }
+      ]
+    },
+    "endpoints_one_year": {
+      "cells": 1,
+      "change_pa": 705.348947554833,
+      "eras": [
+        0,
+        2
+      ],
+      "gaps_pa": [
+        -608.4201735977135,
+        96.92877395711949
+      ],
+      "lagged": false,
+      "minimum_years": 1,
+      "offset_screen": true,
+      "original_weight": 0.04953742349610895,
+      "prediction": null,
+      "regions": 1,
+      "selected": [
+        {
+          "cell": 4,
+          "events": [
+            [
+              5,
+              3
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "gaps_pa": [
+            -608.4201735977135,
+            96.92877395711949
+          ],
+          "length_km": 312.08986,
+          "pair": "KOUC-LPIL",
+          "rate_years": [
+            [
+              1997,
+              1998,
+              1999
+            ],
+            [
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020
+            ]
+          ],
+          "region": 0,
+          "shortening_mm_yr": [
+            -0.259,
+            -1.12555
+          ],
+          "shortening_nstrain_yr": [
+            -0.8298891864029162,
+            -3.6064933349644877
+          ]
+        }
+      ]
+    },
+    "endpoints_prior": {
+      "cells": 0,
+      "change_pa": null,
+      "eras": [
+        0,
+        2
+      ],
+      "gaps_pa": null,
+      "lagged": true,
+      "minimum_years": 2,
+      "offset_screen": true,
+      "original_weight": 0.0,
+      "prediction": null,
+      "regions": 0,
+      "selected": []
+    },
+    "endpoints_raw": {
+      "cells": 1,
+      "change_pa": 705.348947554833,
+      "eras": [
+        0,
+        2
+      ],
+      "gaps_pa": [
+        -608.4201735977135,
+        96.92877395711949
+      ],
+      "lagged": false,
+      "minimum_years": 2,
+      "offset_screen": false,
+      "original_weight": 0.04953742349610895,
+      "prediction": null,
+      "regions": 1,
+      "selected": [
+        {
+          "cell": 4,
+          "events": [
+            [
+              5,
+              3
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "gaps_pa": [
+            -608.4201735977135,
+            96.92877395711949
+          ],
+          "length_km": 312.08986,
+          "pair": "KOUC-LPIL",
+          "rate_years": [
+            [
+              1997,
+              1998,
+              1999
+            ],
+            [
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020
+            ]
+          ],
+          "region": 0,
+          "shortening_mm_yr": [
+            -0.259,
+            -1.12555
+          ],
+          "shortening_nstrain_yr": [
+            -0.8298891864029162,
+            -3.6064933349644877
+          ]
+        }
+      ]
+    },
+    "later": {
+      "cells": 6,
+      "change_pa": -591.2674750614891,
+      "eras": [
+        1,
+        2
+      ],
+      "gaps_pa": [
+        2.7383398761744964,
+        -588.5291351853145
+      ],
+      "lagged": false,
+      "minimum_years": 2,
+      "offset_screen": true,
+      "original_weight": 0.30205285469131693,
+      "prediction": {
+        "constant": {
+          "change_pa": -536.4123686274074,
+          "rmse_pa": 1003.6895861597524
+        },
+        "strain": {
+          "change_pa": 341.5270162269281,
+          "delta_vs_constant": {
+            "rmse_pa": 315.87734769940937,
+            "spatial_95": [
+              -175.55346505483192,
+              741.3373981192286
+            ]
+          },
+          "delta_vs_zero": {
+            "rmse_pa": 276.92739941424406,
+            "spatial_95": [
+              64.48559845050795,
+              682.2133858426807
+            ]
+          },
+          "rmse_pa": 1319.5669338591617
+        },
+        "zero": {
+          "change_pa": 0.0,
+          "rmse_pa": 1042.6395344449177
+        }
+      },
+      "regions": 4,
+      "selected": [
+        {
+          "cell": 3,
+          "events": [
+            [
+              10,
+              1
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "gaps_pa": [
+            -693.1601508202771,
+            -587.0007013132793
+          ],
+          "length_km": 141.94603,
+          "pair": "LPIL-YATE",
+          "rate_years": [
+            [
+              2009,
+              2012,
+              2013
+            ],
+            [
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020
+            ]
+          ],
+          "region": 0,
+          "shortening_mm_yr": [
+            -1.3185,
+            -0.3899
+          ],
+          "shortening_nstrain_yr": [
+            -9.288741643566924,
+            -2.74681863240557
+          ]
+        },
+        {
+          "cell": 4,
+          "events": [
+            [
+              5,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "gaps_pa": [
+            995.3544642491242,
+            96.92877395711949
+          ],
+          "length_km": 141.94603,
+          "pair": "LPIL-YATE",
+          "rate_years": [
+            [
+              2009,
+              2012,
+              2013
+            ],
+            [
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020
+            ]
+          ],
+          "region": 0,
+          "shortening_mm_yr": [
+            -1.3185,
+            -0.3899
+          ],
+          "shortening_nstrain_yr": [
+            -9.288741643566924,
+            -2.74681863240557
+          ]
+        },
+        {
+          "cell": 6,
+          "events": [
+            [
+              9,
+              10
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "gaps_pa": [
+            99.68959231624845,
+            -1772.4403913941378
+          ],
+          "length_km": 148.28546,
+          "pair": "ASPA-FALE",
+          "rate_years": [
+            [
+              2002,
+              2003,
+              2005,
+              2006,
+              2007
+            ],
+            [
+              2016,
+              2017
+            ]
+          ],
+          "region": 2,
+          "shortening_mm_yr": [
+            0.3615,
+            0.0406
+          ],
+          "shortening_nstrain_yr": [
+            2.437865452216286,
+            0.2737962305946921
+          ]
+        },
+        {
+          "cell": 7,
+          "events": [
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "gaps_pa": [
+            -655.1687879763527,
+            -722.4669434603377
+          ],
+          "length_km": 148.28546,
+          "pair": "ASPA-FALE",
+          "rate_years": [
+            [
+              2002,
+              2003,
+              2005,
+              2006,
+              2007
+            ],
+            [
+              2016,
+              2017
+            ]
+          ],
+          "region": 2,
+          "shortening_mm_yr": [
+            0.3615,
+            0.0406
+          ],
+          "shortening_nstrain_yr": [
+            2.437865452216286,
+            0.2737962305946921
+          ]
+        },
+        {
+          "cell": 11,
+          "events": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "gaps_pa": [
+            -199.91404141240182,
+            350.46320919893685
+          ],
+          "length_km": 516.54359,
+          "pair": "LAE1-PNGM",
+          "rate_years": [
+            [
+              2003,
+              2004
+            ],
+            [
+              2016,
+              2017,
+              2019,
+              2020
+            ]
+          ],
+          "region": 4,
+          "shortening_mm_yr": [
+            37.2167,
+            34.78655
+          ],
+          "shortening_nstrain_yr": [
+            72.04948569780917,
+            67.344848863578
+          ]
+        },
+        {
+          "cell": 16,
+          "events": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "gaps_pa": [
+            670.9414897547845,
+            -418.0475548069877
+          ],
+          "length_km": 223.98248,
+          "pair": "CNMR-GUUG",
+          "rate_years": [
+            [
+              2004,
+              2005,
+              2009,
+              2010,
+              2013
+            ],
+            [
+              2016,
+              2017,
+              2018
+            ]
+          ],
+          "region": 5,
+          "shortening_mm_yr": [
+            -2.4286,
+            -3.1204
+          ],
+          "shortening_nstrain_yr": [
+            -10.84281234853726,
+            -13.931446781016087
+          ]
+        }
+      ]
+    },
+    "later_one_year": {
+      "cells": 6,
+      "change_pa": -591.2674750614891,
+      "eras": [
+        1,
+        2
+      ],
+      "gaps_pa": [
+        2.7383398761744964,
+        -588.5291351853145
+      ],
+      "lagged": false,
+      "minimum_years": 1,
+      "offset_screen": true,
+      "original_weight": 0.30205285469131693,
+      "prediction": {
+        "constant": {
+          "change_pa": -536.4123686274074,
+          "rmse_pa": 1003.6895861597524
+        },
+        "strain": {
+          "change_pa": 341.5270162269281,
+          "delta_vs_constant": {
+            "rmse_pa": 315.87734769940937,
+            "spatial_95": [
+              -175.55346505483192,
+              741.3373981192286
+            ]
+          },
+          "delta_vs_zero": {
+            "rmse_pa": 276.92739941424406,
+            "spatial_95": [
+              64.48559845050795,
+              682.2133858426807
+            ]
+          },
+          "rmse_pa": 1319.5669338591617
+        },
+        "zero": {
+          "change_pa": 0.0,
+          "rmse_pa": 1042.6395344449177
+        }
+      },
+      "regions": 4,
+      "selected": [
+        {
+          "cell": 3,
+          "events": [
+            [
+              10,
+              1
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "gaps_pa": [
+            -693.1601508202771,
+            -587.0007013132793
+          ],
+          "length_km": 141.94603,
+          "pair": "LPIL-YATE",
+          "rate_years": [
+            [
+              2009,
+              2012,
+              2013
+            ],
+            [
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020
+            ]
+          ],
+          "region": 0,
+          "shortening_mm_yr": [
+            -1.3185,
+            -0.3899
+          ],
+          "shortening_nstrain_yr": [
+            -9.288741643566924,
+            -2.74681863240557
+          ]
+        },
+        {
+          "cell": 4,
+          "events": [
+            [
+              5,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "gaps_pa": [
+            995.3544642491242,
+            96.92877395711949
+          ],
+          "length_km": 141.94603,
+          "pair": "LPIL-YATE",
+          "rate_years": [
+            [
+              2009,
+              2012,
+              2013
+            ],
+            [
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020
+            ]
+          ],
+          "region": 0,
+          "shortening_mm_yr": [
+            -1.3185,
+            -0.3899
+          ],
+          "shortening_nstrain_yr": [
+            -9.288741643566924,
+            -2.74681863240557
+          ]
+        },
+        {
+          "cell": 6,
+          "events": [
+            [
+              9,
+              10
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "gaps_pa": [
+            99.68959231624845,
+            -1772.4403913941378
+          ],
+          "length_km": 148.28546,
+          "pair": "ASPA-FALE",
+          "rate_years": [
+            [
+              2002,
+              2003,
+              2005,
+              2006,
+              2007
+            ],
+            [
+              2016,
+              2017
+            ]
+          ],
+          "region": 2,
+          "shortening_mm_yr": [
+            0.3615,
+            0.0406
+          ],
+          "shortening_nstrain_yr": [
+            2.437865452216286,
+            0.2737962305946921
+          ]
+        },
+        {
+          "cell": 7,
+          "events": [
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "gaps_pa": [
+            -655.1687879763527,
+            -722.4669434603377
+          ],
+          "length_km": 148.28546,
+          "pair": "ASPA-FALE",
+          "rate_years": [
+            [
+              2002,
+              2003,
+              2005,
+              2006,
+              2007
+            ],
+            [
+              2016,
+              2017
+            ]
+          ],
+          "region": 2,
+          "shortening_mm_yr": [
+            0.3615,
+            0.0406
+          ],
+          "shortening_nstrain_yr": [
+            2.437865452216286,
+            0.2737962305946921
+          ]
+        },
+        {
+          "cell": 11,
+          "events": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "gaps_pa": [
+            -199.91404141240182,
+            350.46320919893685
+          ],
+          "length_km": 516.54359,
+          "pair": "LAE1-PNGM",
+          "rate_years": [
+            [
+              2003,
+              2004
+            ],
+            [
+              2016,
+              2017,
+              2019,
+              2020
+            ]
+          ],
+          "region": 4,
+          "shortening_mm_yr": [
+            37.2167,
+            34.78655
+          ],
+          "shortening_nstrain_yr": [
+            72.04948569780917,
+            67.344848863578
+          ]
+        },
+        {
+          "cell": 16,
+          "events": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "gaps_pa": [
+            670.9414897547845,
+            -418.0475548069877
+          ],
+          "length_km": 223.98248,
+          "pair": "CNMR-GUUG",
+          "rate_years": [
+            [
+              2004,
+              2005,
+              2009,
+              2010,
+              2013
+            ],
+            [
+              2016,
+              2017,
+              2018
+            ]
+          ],
+          "region": 5,
+          "shortening_mm_yr": [
+            -2.4286,
+            -3.1204
+          ],
+          "shortening_nstrain_yr": [
+            -10.84281234853726,
+            -13.931446781016087
+          ]
+        }
+      ]
+    },
+    "later_prior": {
+      "cells": 1,
+      "change_pa": -2067.60011183666,
+      "eras": [
+        1,
+        2
+      ],
+      "gaps_pa": [
+        2695.2273325112906,
+        627.6272206746306
+      ],
+      "lagged": true,
+      "minimum_years": 2,
+      "offset_screen": true,
+      "original_weight": 0.04953742349610895,
+      "prediction": null,
+      "regions": 1,
+      "selected": [
+        {
+          "cell": 4,
+          "events": [
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "gaps_pa": [
+            2695.2273325112906,
+            627.6272206746306
+          ],
+          "length_km": 312.08986,
+          "pair": "KOUC-LPIL",
+          "rate_years": [
+            [
+              2001,
+              2002,
+              2003,
+              2004,
+              2007,
+              2008,
+              2009,
+              2011,
+              2012,
+              2013
+            ],
+            [
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020
+            ]
+          ],
+          "region": 0,
+          "shortening_mm_yr": [
+            -4.0489999999999995,
+            -0.0629
+          ],
+          "shortening_nstrain_yr": [
+            -12.97382747392049,
+            -0.20154451669785106
+          ]
+        }
+      ]
+    },
+    "later_raw": {
+      "cells": 6,
+      "change_pa": -591.2674750614891,
+      "eras": [
+        1,
+        2
+      ],
+      "gaps_pa": [
+        2.7383398761744964,
+        -588.5291351853145
+      ],
+      "lagged": false,
+      "minimum_years": 2,
+      "offset_screen": false,
+      "original_weight": 0.30205285469131693,
+      "prediction": {
+        "constant": {
+          "change_pa": -536.4123686274074,
+          "rmse_pa": 1003.6895861597524
+        },
+        "strain": {
+          "change_pa": 115.7738419222758,
+          "delta_vs_constant": {
+            "rmse_pa": 143.21060415040768,
+            "spatial_95": [
+              -556.7245116160152,
+              418.6476465131027
+            ]
+          },
+          "delta_vs_zero": {
+            "rmse_pa": 104.26065586524237,
+            "spatial_95": [
+              -41.05466843629438,
+              190.49246846161418
+            ]
+          },
+          "rmse_pa": 1146.90019031016
+        },
+        "zero": {
+          "change_pa": 0.0,
+          "rmse_pa": 1042.6395344449177
+        }
+      },
+      "regions": 4,
+      "selected": [
+        {
+          "cell": 3,
+          "events": [
+            [
+              10,
+              1
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "gaps_pa": [
+            -693.1601508202771,
+            -587.0007013132793
+          ],
+          "length_km": 141.94603,
+          "pair": "LPIL-YATE",
+          "rate_years": [
+            [
+              2009,
+              2010,
+              2011,
+              2012,
+              2013
+            ],
+            [
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020
+            ]
+          ],
+          "region": 0,
+          "shortening_mm_yr": [
+            -1.3185,
+            -0.4083
+          ],
+          "shortening_nstrain_yr": [
+            -9.288741643566924,
+            -2.876445364481134
+          ]
+        },
+        {
+          "cell": 4,
+          "events": [
+            [
+              5,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "gaps_pa": [
+            995.3544642491242,
+            96.92877395711949
+          ],
+          "length_km": 141.94603,
+          "pair": "LPIL-YATE",
+          "rate_years": [
+            [
+              2009,
+              2010,
+              2011,
+              2012,
+              2013
+            ],
+            [
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020
+            ]
+          ],
+          "region": 0,
+          "shortening_mm_yr": [
+            -1.3185,
+            -0.4083
+          ],
+          "shortening_nstrain_yr": [
+            -9.288741643566924,
+            -2.876445364481134
+          ]
+        },
+        {
+          "cell": 6,
+          "events": [
+            [
+              9,
+              10
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "gaps_pa": [
+            99.68959231624845,
+            -1772.4403913941378
+          ],
+          "length_km": 148.28546,
+          "pair": "ASPA-FALE",
+          "rate_years": [
+            [
+              2002,
+              2003,
+              2005,
+              2006,
+              2007,
+              2010,
+              2011,
+              2012,
+              2013
+            ],
+            [
+              2016,
+              2017
+            ]
+          ],
+          "region": 2,
+          "shortening_mm_yr": [
+            0.3876,
+            -0.029900000000000003
+          ],
+          "shortening_nstrain_yr": [
+            2.6138773147414454,
+            -0.20163811070889892
+          ]
+        },
+        {
+          "cell": 7,
+          "events": [
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "gaps_pa": [
+            -655.1687879763527,
+            -722.4669434603377
+          ],
+          "length_km": 148.28546,
+          "pair": "ASPA-FALE",
+          "rate_years": [
+            [
+              2002,
+              2003,
+              2005,
+              2006,
+              2007,
+              2010,
+              2011,
+              2012,
+              2013
+            ],
+            [
+              2016,
+              2017
+            ]
+          ],
+          "region": 2,
+          "shortening_mm_yr": [
+            0.3876,
+            -0.029900000000000003
+          ],
+          "shortening_nstrain_yr": [
+            2.6138773147414454,
+            -0.20163811070889892
+          ]
+        },
+        {
+          "cell": 11,
+          "events": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "gaps_pa": [
+            -199.91404141240182,
+            350.46320919893685
+          ],
+          "length_km": 516.54359,
+          "pair": "LAE1-PNGM",
+          "rate_years": [
+            [
+              2003,
+              2004
+            ],
+            [
+              2016,
+              2017,
+              2019,
+              2020
+            ]
+          ],
+          "region": 4,
+          "shortening_mm_yr": [
+            37.2167,
+            34.78655
+          ],
+          "shortening_nstrain_yr": [
+            72.04948569780917,
+            67.344848863578
+          ]
+        },
+        {
+          "cell": 16,
+          "events": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "gaps_pa": [
+            670.9414897547845,
+            -418.0475548069877
+          ],
+          "length_km": 223.98248,
+          "pair": "CNMR-GUUG",
+          "rate_years": [
+            [
+              2004,
+              2005,
+              2007,
+              2009,
+              2010,
+              2011,
+              2012,
+              2013
+            ],
+            [
+              2015,
+              2016,
+              2017,
+              2018,
+              2020,
+              2021
+            ]
+          ],
+          "region": 5,
+          "shortening_mm_yr": [
+            -2.6837999999999997,
+            -1.3973499999999999
+          ],
+          "shortening_nstrain_yr": [
+            -11.982187178211436,
+            -6.238657595004751
+          ]
+        }
+      ]
+    }
+  },
+  "accepted_station_days": 243782,
+  "cells": [
+    {
+      "300": {
+        "stations": [],
+        "supported_pairs_by_era": [
+          0,
+          0,
+          0
+        ]
+      },
+      "500": {
+        "stations": [],
+        "supported_pairs_by_era": [
+          0,
+          0,
+          0
+        ]
+      },
+      "center": [
+        -56,
+        -27
+      ],
+      "events": [
+        2,
+        3,
+        4,
+        10,
+        4,
+        16
+      ],
+      "gaps_pa": [
+        696.2820585884117,
+        74.67522180811055,
+        495.6250552273985
+      ],
+      "id": 0,
+      "patch_models": [],
+      "slip_deficit_change_mm": [
+        null,
+        null,
+        null
+      ],
+      "slow": {
+        "inferred_only": null,
+        "nearest_positive_slab_point_km": 4200.12,
+        "nearest_record_km": 4992.7,
+        "nearest_source": "South_America/jara2023.txt",
+        "positive_slab_points": 0,
+        "records": 0,
+        "slab_points": 28
+      },
+      "weight": 0.10155861752962726
+    },
+    {
+      "300": {
+        "stations": [
+          "RAUL"
+        ],
+        "supported_pairs_by_era": [
+          0,
+          0,
+          0
+        ]
+      },
+      "500": {
+        "stations": [
+          "RAUL"
+        ],
+        "supported_pairs_by_era": [
+          0,
+          0,
+          0
+        ]
+      },
+      "center": [
+        -30,
+        -178
+      ],
+      "events": [
+        3,
+        2,
+        4,
+        1,
+        1,
+        1
+      ],
+      "gaps_pa": [
+        674.4059556240425,
+        949.2086195721229,
+        -2600.5178444151943
+      ],
+      "id": 1,
+      "patch_models": [
+        {
+          "mm_yr": [
+            15,
+            75
+          ],
+          "source": "power",
+          "statistic": "approximate_mapped_patch_spatial_range"
+        }
+      ],
+      "slip_deficit_change_mm": [
+        null,
+        null,
+        null
+      ],
+      "slow": {
+        "inferred_only": null,
+        "nearest_positive_slab_point_km": 979.12,
+        "nearest_record_km": 904.22,
+        "nearest_source": "New_Zealand/v005_sf_nm_test018_m1_catalog.txt",
+        "positive_slab_points": 0,
+        "records": 0,
+        "slab_points": 17
+      },
+      "weight": 0.03720361601340427
+    },
+    {
+      "300": {
+        "stations": [],
+        "supported_pairs_by_era": [
+          0,
+          0,
+          0
+        ]
+      },
+      "500": {
+        "stations": [
+          "TNGA",
+          "TOGT",
+          "TONG"
+        ],
+        "supported_pairs_by_era": [
+          0,
+          0,
+          0
+        ]
+      },
+      "center": [
+        -24,
+        -176
+      ],
+      "events": [
+        3,
+        1,
+        1,
+        1,
+        2,
+        4
+      ],
+      "gaps_pa": [
+        602.4433883392294,
+        2285.5232028208,
+        446.6012401660803
+      ],
+      "id": 2,
+      "patch_models": [],
+      "slip_deficit_change_mm": [
+        null,
+        null,
+        null
+      ],
+      "slow": {
+        "inferred_only": null,
+        "nearest_positive_slab_point_km": 1674.82,
+        "nearest_record_km": 1600.11,
+        "nearest_source": "New_Zealand/v005_sf_nm_test018_m1_catalog.txt",
+        "positive_slab_points": 0,
+        "records": 0,
+        "slab_points": 15
+      },
+      "weight": 0.03720361601340427
+    },
+    {
+      "300": {
+        "stations": [
+          "MRTG"
+        ],
+        "supported_pairs_by_era": [
+          0,
+          0,
+          0
+        ]
+      },
+      "500": {
+        "stations": [
+          "GORO",
+          "HLOB",
+          "HLOU",
+          "IAAI",
+          "LCAP",
+          "LFOA",
+          "LPI1",
+          "LPIL",
+          "MRTG",
+          "NBTG",
+          "NMEA",
+          "NOUM",
+          "NRMD",
+          "NRMG",
+          "PDMA",
+          "PDME",
+          "THIO",
+          "TTTA",
+          "YATE"
+        ],
+        "supported_pairs_by_era": [
+          0,
+          48,
+          105
+        ]
+      },
+      "center": [
+        -22,
+        170
+      ],
+      "events": [
+        5,
+        3,
+        10,
+        1,
+        6,
+        1
+      ],
+      "gaps_pa": [
+        -626.7858374033857,
+        -693.1601508202771,
+        -587.0007013132793
+      ],
+      "id": 3,
+      "patch_models": [],
+      "slip_deficit_change_mm": [
+        null,
+        null,
+        null
+      ],
+      "slow": {
+        "inferred_only": null,
+        "nearest_positive_slab_point_km": 1909.93,
+        "nearest_record_km": 1913.41,
+        "nearest_source": "New_Zealand/v005_sf_nm_test018_m1_catalog.txt",
+        "positive_slab_points": 0,
+        "records": 0,
+        "slab_points": 5
+      },
+      "weight": 0.05425527335288123
+    },
+    {
+      "300": {
+        "stations": [
+          "IAAI",
+          "LPI1",
+          "LPIL",
+          "MRTG",
+          "PTVL",
+          "PVVU",
+          "VANU"
+        ],
+        "supported_pairs_by_era": [
+          0,
+          1,
+          3
+        ]
+      },
+      "500": {
+        "stations": [
+          "ESP2",
+          "GORO",
+          "HGHN",
+          "HLOB",
+          "HLOU",
+          "IAAI",
+          "KOUC",
+          "LCAP",
+          "LFOA",
+          "LPI1",
+          "LPIL",
+          "MRTG",
+          "NBTG",
+          "NMEA",
+          "NOUM",
+          "NRMD",
+          "NRMG",
+          "PDMA",
+          "PDME",
+          "PEBO",
+          "PMBT",
+          "PTVL",
+          "PVVU",
+          "THIO",
+          "TTTA",
+          "UACO",
+          "VANU",
+          "YATE"
+        ],
+        "supported_pairs_by_era": [
+          1,
+          86,
+          211
+        ]
+      },
+      "center": [
+        -20,
+        169
+      ],
+      "events": [
+        5,
+        3,
+        5,
+        1,
+        1,
+        3
+      ],
+      "gaps_pa": [
+        -608.4201735977135,
+        995.3544642491242,
+        96.92877395711949
+      ],
+      "id": 4,
+      "patch_models": [],
+      "slip_deficit_change_mm": [
+        null,
+        null,
+        null
+      ],
+      "slow": {
+        "inferred_only": null,
+        "nearest_positive_slab_point_km": 2154.44,
+        "nearest_record_km": 2158.31,
+        "nearest_source": "New_Zealand/v005_sf_nm_test018_m1_catalog.txt",
+        "positive_slab_points": 0,
+        "records": 0,
+        "slab_points": 10
+      },
+      "weight": 0.04953742349610895
+    },
+    {
+      "300": {
+        "stations": [
+          "AVUN",
+          "ESP2",
+          "PTVL",
+          "PVVU",
+          "SSAN",
+          "VANU"
+        ],
+        "supported_pairs_by_era": [
+          0,
+          0,
+          0
+        ]
+      },
+      "500": {
+        "stations": [
+          "AVUN",
+          "ESP2",
+          "PTVL",
+          "PVVU",
+          "SSAN",
+          "VANU"
+        ],
+        "supported_pairs_by_era": [
+          0,
+          0,
+          0
+        ]
+      },
+      "center": [
+        -16,
+        167
+      ],
+      "events": [
+        6,
+        1,
+        1,
+        2,
+        3,
+        2
+      ],
+      "gaps_pa": [
+        -851.0292026647428,
+        171.71396669669736,
+        581.353021972194
+      ],
+      "id": 5,
+      "patch_models": [
+        {
+          "mm_yr": [
+            54,
+            54
+          ],
+          "source": "bergeot",
+          "statistic": "modeled_rate_on_assumed_locked_patch"
+        }
+      ],
+      "slip_deficit_change_mm": [
+        null,
+        null,
+        null
+      ],
+      "slow": {
+        "inferred_only": null,
+        "nearest_positive_slab_point_km": 2645.02,
+        "nearest_record_km": 2649.58,
+        "nearest_source": "New_Zealand/v005_sf_nm_test018_m1_catalog.txt",
+        "positive_slab_points": 0,
+        "records": 0,
+        "slab_points": 15
+      },
+      "weight": 0.04340421868230498
+    },
+    {
+      "300": {
+        "stations": [
+          "FALE",
+          "SAMO"
+        ],
+        "supported_pairs_by_era": [
+          0,
+          0,
+          0
+        ]
+      },
+      "500": {
+        "stations": [
+          "ASPA",
+          "FALE",
+          "MUTG",
+          "NIUC",
+          "NIUM",
+          "NIUT",
+          "NUE1",
+          "SAMO",
+          "TAU1",
+          "TAU2",
+          "VAVS"
+        ],
+        "supported_pairs_by_era": [
+          0,
+          7,
+          6
+        ]
+      },
+      "center": [
+        -16,
+        -173
+      ],
+      "events": [
+        10,
+        2,
+        9,
+        10,
+        2,
+        1
+      ],
+      "gaps_pa": [
+        -1215.1395072852897,
+        99.68959231624842,
+        -1772.4403913941378
+      ],
+      "id": 6,
+      "patch_models": [],
+      "slip_deficit_change_mm": [
+        null,
+        null,
+        null
+      ],
+      "slow": {
+        "inferred_only": null,
+        "nearest_positive_slab_point_km": 2617.18,
+        "nearest_record_km": 2542.11,
+        "nearest_source": "New_Zealand/v005_sf_nm_test018_m1_catalog.txt",
+        "positive_slab_points": 0,
+        "records": 0,
+        "slab_points": 7
+      },
+      "weight": 0.06573235040829842
+    },
+    {
+      "300": {
+        "stations": [
+          "FALE",
+          "SAMO"
+        ],
+        "supported_pairs_by_era": [
+          0,
+          0,
+          0
+        ]
+      },
+      "500": {
+        "stations": [
+          "ASPA",
+          "FALE",
+          "FTNA",
+          "FTTG",
+          "MUTG",
+          "SAMO",
+          "TAU1",
+          "VAVS"
+        ],
+        "supported_pairs_by_era": [
+          0,
+          5,
+          4
+        ]
+      },
+      "center": [
+        -15,
+        -174
+      ],
+      "events": [
+        4,
+        2,
+        2,
+        2,
+        3,
+        1
+      ],
+      "gaps_pa": [
+        -77.87831335986846,
+        -655.1687879763527,
+        -722.4669434603377
+      ],
+      "id": 7,
+      "patch_models": [],
+      "slip_deficit_change_mm": [
+        null,
+        null,
+        null
+      ],
+      "slow": {
+        "inferred_only": null,
+        "nearest_positive_slab_point_km": 2692.04,
+        "nearest_record_km": 2620.68,
+        "nearest_source": "New_Zealand/v005_sf_nm_test018_m1_catalog.txt",
+        "positive_slab_points": 0,
+        "records": 0,
+        "slab_points": 5
+      },
+      "weight": 0.04926965363937322
+    },
+    {
+      "300": {
+        "stations": [],
+        "supported_pairs_by_era": [
+          0,
+          0,
+          0
+        ]
+      },
+      "500": {
+        "stations": [
+          "AVUN",
+          "ESP2",
+          "SSAN"
+        ],
+        "supported_pairs_by_era": [
+          0,
+          0,
+          0
+        ]
+      },
+      "center": [
+        -12,
+        166
+      ],
+      "events": [
+        2,
+        2,
+        5,
+        1,
+        2,
+        3
+      ],
+      "gaps_pa": [
+        624.8215996201695,
+        -3355.631456615487,
+        -1267.4606200365529
+      ],
+      "id": 8,
+      "patch_models": [],
+      "slip_deficit_change_mm": [
+        null,
+        null,
+        null
+      ],
+      "slow": {
+        "inferred_only": "santa_cruz_2013",
+        "nearest_positive_slab_point_km": 3099.92,
+        "nearest_record_km": 3103.67,
+        "nearest_source": "New_Zealand/v005_sf_nm_test018_m1_catalog.txt",
+        "positive_slab_points": 0,
+        "records": 0,
+        "slab_points": 10
+      },
+      "weight": 0.05008179078727497
+    },
+    {
+      "300": {
+        "stations": [
+          "BANI"
+        ],
+        "supported_pairs_by_era": [
+          0,
+          0,
+          0
+        ]
+      },
+      "500": {
+        "stations": [
+          "AMBN",
+          "BANI"
+        ],
+        "supported_pairs_by_era": [
+          0,
+          0,
+          0
+        ]
+      },
+      "center": [
+        -7,
+        129
+      ],
+      "events": [
+        1,
+        1,
+        2,
+        2,
+        1,
+        4
+      ],
+      "gaps_pa": [
+        -348.9465609754171,
+        -731.3207898609375,
+        1276.5344689919962
+      ],
+      "id": 9,
+      "patch_models": [],
+      "slip_deficit_change_mm": [
+        null,
+        null,
+        null
+      ],
+      "slow": {
+        "inferred_only": null,
+        "nearest_positive_slab_point_km": 3405.42,
+        "nearest_record_km": 3534.49,
+        "nearest_source": "Taiwan/Chen2018.csv",
+        "positive_slab_points": 0,
+        "records": 0,
+        "slab_points": 0
+      },
+      "weight": 0.03574465067954528
+    },
+    {
+      "300": {
+        "stations": [
+          "BANI"
+        ],
+        "supported_pairs_by_era": [
+          0,
+          0,
+          0
+        ]
+      },
+      "500": {
+        "stations": [
+          "AMBN",
+          "BANI"
+        ],
+        "supported_pairs_by_era": [
+          0,
+          0,
+          0
+        ]
+      },
+      "center": [
+        -6,
+        130
+      ],
+      "events": [
+        2,
+        2,
+        2,
+        4,
+        1,
+        1
+      ],
+      "gaps_pa": [
+        1082.7926815739731,
+        -835.3612450247215,
+        -3205.6167849808135
+      ],
+      "id": 10,
+      "patch_models": [],
+      "slip_deficit_change_mm": [
+        null,
+        null,
+        null
+      ],
+      "slow": {
+        "inferred_only": null,
+        "nearest_positive_slab_point_km": 3308.16,
+        "nearest_record_km": 3452.37,
+        "nearest_source": "Taiwan/Chen2018.csv",
+        "positive_slab_points": 0,
+        "records": 0,
+        "slab_points": 0
+      },
+      "weight": 0.04051060410348465
+    },
+    {
+      "300": {
+        "stations": [
+          "LAE1"
+        ],
+        "supported_pairs_by_era": [
+          0,
+          0,
+          0
+        ]
+      },
+      "500": {
+        "stations": [
+          "HIDE",
+          "LAE1",
+          "MORE",
+          "NMB2",
+          "PNGM",
+          "PORG",
+          "SA42",
+          "WAIG"
+        ],
+        "supported_pairs_by_era": [
+          0,
+          1,
+          2
+        ]
+      },
+      "center": [
+        -6,
+        147
+      ],
+      "events": [
+        7,
+        4,
+        1,
+        3,
+        1,
+        2
+      ],
+      "gaps_pa": [
+        -40.508344950841256,
+        -199.91404141240182,
+        350.46320919893685
+      ],
+      "id": 11,
+      "patch_models": [
+        {
+          "mm_yr": [
+            57,
+            57
+          ],
+          "source": "wallace",
+          "statistic": "modeled_local_peak"
+        }
+      ],
+      "slip_deficit_change_mm": [
+        null,
+        null,
+        null
+      ],
+      "slow": {
+        "inferred_only": null,
+        "nearest_positive_slab_point_km": 4006.09,
+        "nearest_record_km": 4312.14,
+        "nearest_source": "Taiwan/Chen2018.csv",
+        "positive_slab_points": 0,
+        "records": 0,
+        "slab_points": 5
+      },
+      "weight": 0.04708797155940097
+    },
+    {
+      "300": {
+        "stations": [],
+        "supported_pairs_by_era": [
+          0,
+          0,
+          0
+        ]
+      },
+      "500": {
+        "stations": [
+          "LAE1",
+          "MORE",
+          "NMB2",
+          "RVO_",
+          "WAIG"
+        ],
+        "supported_pairs_by_era": [
+          0,
+          0,
+          0
+        ]
+      },
+      "center": [
+        -6,
+        150
+      ],
+      "events": [
+        6,
+        3,
+        2,
+        3,
+        1,
+        1
+      ],
+      "gaps_pa": [
+        48.26354074461861,
+        335.71619742639837,
+        -621.8085826080359
+      ],
+      "id": 12,
+      "patch_models": [],
+      "slip_deficit_change_mm": [
+        null,
+        null,
+        null
+      ],
+      "slow": {
+        "inferred_only": null,
+        "nearest_positive_slab_point_km": 4201.22,
+        "nearest_record_km": 4518.34,
+        "nearest_source": "New_Zealand/v005_sf_nm_test018_m1_catalog.txt",
+        "positive_slab_points": 0,
+        "records": 0,
+        "slab_points": 10
+      },
+      "weight": 0.045574429616420234
+    },
+    {
+      "300": {
+        "stations": [
+          "BTNG"
+        ],
+        "supported_pairs_by_era": [
+          0,
+          0,
+          0
+        ]
+      },
+      "500": {
+        "stations": [
+          "BTNG",
+          "PGEN",
+          "PMIN"
+        ],
+        "supported_pairs_by_era": [
+          0,
+          0,
+          0
+        ]
+      },
+      "center": [
+        2,
+        127
+      ],
+      "events": [
+        8,
+        8,
+        5,
+        5,
+        6,
+        4
+      ],
+      "gaps_pa": [
+        479.5087484946748,
+        -932.8079650660032,
+        -753.1789760051693
+      ],
+      "id": 13,
+      "patch_models": [],
+      "slip_deficit_change_mm": [
+        null,
+        null,
+        null
+      ],
+      "slow": {
+        "inferred_only": null,
+        "nearest_positive_slab_point_km": 2390.18,
+        "nearest_record_km": 2509.42,
+        "nearest_source": "Taiwan/Chen2018.csv",
+        "positive_slab_points": 0,
+        "records": 0,
+        "slab_points": 0
+      },
+      "weight": 0.14242009255131322
+    },
+    {
+      "300": {
+        "stations": [],
+        "supported_pairs_by_era": [
+          0,
+          0,
+          0
+        ]
+      },
+      "500": {
+        "stations": [
+          "BTNG",
+          "PGEN",
+          "PMIN"
+        ],
+        "supported_pairs_by_era": [
+          0,
+          0,
+          0
+        ]
+      },
+      "center": [
+        3,
+        128
+      ],
+      "events": [
+        6,
+        2,
+        3,
+        5,
+        2,
+        6
+      ],
+      "gaps_pa": [
+        841.4982425728874,
+        150.2021048194773,
+        -82.70405544514188
+      ],
+      "id": 14,
+      "patch_models": [],
+      "slip_deficit_change_mm": [
+        null,
+        null,
+        null
+      ],
+      "slow": {
+        "inferred_only": null,
+        "nearest_positive_slab_point_km": 2287.95,
+        "nearest_record_km": 2428.19,
+        "nearest_source": "Taiwan/Chen2018.csv",
+        "positive_slab_points": 0,
+        "records": 0,
+        "slab_points": 0
+      },
+      "weight": 0.08138291002932184
+    },
+    {
+      "300": {
+        "stations": [
+          "DVAO",
+          "PDAV",
+          "PGEN",
+          "PMIN"
+        ],
+        "supported_pairs_by_era": [
+          0,
+          0,
+          0
+        ]
+      },
+      "500": {
+        "stations": [
+          "DVAO",
+          "PCOT",
+          "PDAV",
+          "PDIP",
+          "PGEN",
+          "PMIN",
+          "PSUR",
+          "PTGO"
+        ],
+        "supported_pairs_by_era": [
+          0,
+          0,
+          0
+        ]
+      },
+      "center": [
+        6,
+        127
+      ],
+      "events": [
+        3,
+        4,
+        3,
+        3,
+        3,
+        4
+      ],
+      "gaps_pa": [
+        1989.5110410852587,
+        -1298.1386397019965,
+        592.7395612336221
+      ],
+      "id": 15,
+      "patch_models": [],
+      "slip_deficit_change_mm": [
+        null,
+        null,
+        null
+      ],
+      "slow": {
+        "inferred_only": null,
+        "nearest_positive_slab_point_km": 1946.19,
+        "nearest_record_km": 2077.22,
+        "nearest_source": "Taiwan/Chen2018.csv",
+        "positive_slab_points": 0,
+        "records": 0,
+        "slab_points": 5
+      },
+      "weight": 0.08286259930258225
+    },
+    {
+      "300": {
+        "stations": [
+          "GUAM",
+          "GUGO",
+          "GUUG",
+          "OGU2",
+          "WAP1"
+        ],
+        "supported_pairs_by_era": [
+          0,
+          0,
+          0
+        ]
+      },
+      "500": {
+        "stations": [
+          "AMME",
+          "CNMI",
+          "CNMR",
+          "GUAM",
+          "GUGO",
+          "GUUG",
+          "OGU2",
+          "WAP1"
+        ],
+        "supported_pairs_by_era": [
+          0,
+          3,
+          3
+        ]
+      },
+      "center": [
+        12,
+        143
+      ],
+      "events": [
+        5,
+        1,
+        2,
+        1,
+        2,
+        1
+      ],
+      "gaps_pa": [
+        -248.7175684993144,
+        670.9414897547845,
+        -418.0475548069877
+      ],
+      "id": 16,
+      "patch_models": [],
+      "slip_deficit_change_mm": [
+        null,
+        null,
+        null
+      ],
+      "slow": {
+        "inferred_only": null,
+        "nearest_positive_slab_point_km": 2143.96,
+        "nearest_record_km": 2516.91,
+        "nearest_source": "Japan/Lou2023.csv",
+        "positive_slab_points": 0,
+        "records": 0,
+        "slab_points": 10
+      },
+      "weight": 0.03617018223525415
+    }
+  ],
+  "displacement_audit": {
+    "post_inspection": true,
+    "regional_pairs": {
+      "ASPA-FALE": [],
+      "CNMR-GUUG": [
+        {
+          "days": 365,
+          "from": 2013,
+          "matches": 294,
+          "shortening_mm": -2.9583,
+          "shortening_nstrain": -13.20772946169718,
+          "to": 2014
+        }
+      ],
+      "KOUC-LPIL": [
+        {
+          "days": 365,
+          "from": 1999,
+          "matches": 328,
+          "shortening_mm": 0.2036,
+          "shortening_nstrain": 0.6523762098518676,
+          "to": 2000
+        },
+        {
+          "days": 1095,
+          "from": 1998,
+          "matches": 317,
+          "shortening_mm": -1.3559,
+          "shortening_nstrain": -4.344582038006618,
+          "to": 2001
+        },
+        {
+          "days": 1825,
+          "from": 1997,
+          "matches": 287,
+          "shortening_mm": 1.4859,
+          "shortening_nstrain": 4.761128733884529,
+          "to": 2002
+        },
+        {
+          "days": 2555,
+          "from": 1996,
+          "matches": 176,
+          "shortening_mm": 1.848,
+          "shortening_nstrain": 5.921371492172159,
+          "to": 2003
+        }
+      ],
+      "LAE1-PNGM": [],
+      "LPIL-YATE": []
+    }
+  },
+  "eras": [
+    [
+      1986,
+      1999
+    ],
+    [
+      2000,
+      2013
+    ],
+    [
+      2014,
+      2025
+    ]
+  ],
+  "joint_cells": 0,
+  "original": {
+    "areas": 14,
+    "cells": 17,
+    "change": -712.2949184548328,
+    "effective_cells": 13.905389453676003,
+    "events": [
+      78,
+      44,
+      61,
+      55,
+      41,
+      55
+    ],
+    "gaps": [
+      289.03265763647335,
+      -304.72374062774384,
+      -423.26226081835944
+    ],
+    "means": [
+      -57.64998262015026,
+      231.38267501632308,
+      199.2115036710165,
+      -105.51223695672726,
+      -8.085865915200031,
+      -431.3481267335594
+    ],
+    "spatial_95": [
+      -1146.3891274741563,
+      -217.2972107961447
+    ]
+  },
+  "pairs": 305,
+  "plan_sha256": "1332ab6b1e169f2fb80f60c798246c6ec3a460a09dd4ac7eebf524c5a7a8561c",
+  "slow": {
+    "catalog_doi": "10.5281/zenodo.11095805",
+    "excluded_regional_evidence": {
+      "santa_cruz_2013": "Hayes et al. infer possible adjacent aseismic slip from seismic data.",
+      "tonga_2009_2013": "Mitsui et al. observed a GNSS transient with multiple possible causes (10.1038/s41598-020-80728-w)."
+    },
+    "footprint_doi": "10.5281/zenodo.19592080",
+    "footprint_years": [
+      1994,
+      2023
+    ],
+    "positive_slab_points": 92,
+    "records": 295,
+    "revision": "c9fe8dee7b49b003e2482c4ff464a3e3eee8fc6f",
+    "scope": "Raw geolocated reports may overlap. Slab points aggregate detections without dates.",
+    "slab_points": 800,
+    "tables": 10,
+    "years": [
+      1998,
+      2022
+    ]
+  },
+  "stations": 75,
+  "support_audit": {
+    "post_inspection": true,
+    "with_later_pair": {
+      "cells": 6,
+      "change_pa": -62.92366162287143,
+      "contribution_pa": -19.00627162081878,
+      "gaps_pa": [
+        -525.6054735624433,
+        2.738339876174492,
+        -588.5291351853148
+      ],
+      "weight": 0.30205285469131693
+    },
+    "without_later_pair": {
+      "cells": 11,
+      "change_pa": -993.3254279984066,
+      "contribution_pa": -693.2886468340139,
+      "gaps_pa": [
+        641.5862495853377,
+        -437.7851045859933,
+        -351.739178413069
+      ],
+      "weight": 0.6979471453086833
+    }
+  },
+  "tonga_check": {
+    "change_without_nearest_cell_pa": -733.7969260853922,
+    "distance_km": 328.48651663316525,
+    "east_motion": {
+      "after": {
+        "daily_pairs": 454,
+        "east_mm_yr": 85.711,
+        "end_exclusive": "2018-01-01",
+        "start": "2014-01-01"
+      },
+      "before": {
+        "daily_pairs": 606,
+        "east_mm_yr": 88.617,
+        "end_exclusive": "2006-05-01",
+        "start": "2002-03-01"
+      },
+      "during": {
+        "daily_pairs": 392,
+        "east_mm_yr": 94.144,
+        "end_exclusive": "2013-01-01",
+        "start": "2009-10-01"
+      }
+    },
+    "events": [
+      0,
+      1
+    ],
+    "nearest_cell": 2,
+    "post_inspection": true,
+    "site": "TONG",
+    "years": [
+      2010,
+      2012
+    ]
+  }
+}

@@ -1,0 +1,720 @@
+{
+  "scope": "Selected published horizontal GPS velocity pairs near the eleven locations lacking later matched station pairs. These are historical estimates of average surface motion. The review is regional and incomplete. No pair resolves separate rates across eras or accrual at a fault. Never splice station codes from different solutions, fill an entire era, or combine these with a compiled velocity map as independent observations.",
+  "cells": [
+    [
+      -56,
+      -27
+    ],
+    [
+      -30,
+      -178
+    ],
+    [
+      -24,
+      -176
+    ],
+    [
+      -16,
+      167
+    ],
+    [
+      -12,
+      166
+    ],
+    [
+      -7,
+      129
+    ],
+    [
+      -6,
+      130
+    ],
+    [
+      -6,
+      150
+    ],
+    [
+      2,
+      127
+    ],
+    [
+      3,
+      128
+    ],
+    [
+      6,
+      127
+    ]
+  ],
+  "methods": {
+    "coordinates": "[latitude, longitude] in degrees north and east. Station keys include the source, because four-letter site codes can be reused.",
+    "pairs": "Selected regional baselines with reported rate or contemporaneous survey windows in one solution. The common_campaign_years flag means shared first and last years, not identical days. Sources and station windows supply finer resolution where available. Maximum distance of the two endpoints from each cell center follows cells in order. All distances use a sphere of radius 6371 km.",
+    "rate": "For tabulated speeds use east = speed times sine of azimuth and north = speed times cosine of azimuth, bearing clockwise from north. Sum the dot products of each east/north velocity with its inward tangent from scripts/loading_gps.py. For JACQ–WITU use the sign-reversed published length rate. Positive denotes shortening. Multiply by 1000 and divide by separation in km to obtain nanostrain per year. Extra decimals facilitate numerical checks and do not represent accuracy.",
+    "uncertainty": "diagonal_error_mm_yr propagates only reported marginal errors assuming independent stations and independent components or speed and angle. For a projection f = v (e sin a + n cos a), sum the squared terms (f σv / v) and (v (e cos a − n sin a) σa) with angles in radians. Formal errors omit common processing, monument, transient and reference uncertainties. Missing site errors stay null. The published 95% baseline interval is kept separately."
+  },
+  "sources": {
+    "bock": {
+      "citation": "Bock et al. (2003), Tables 1–2, sections 3.2–3.3",
+      "doi": "10.1029/2001JB000324",
+      "url": "https://robmccaffrey.github.io/pubs/bock_indo_jgr_2003.pdf#page=7",
+      "sha256": "2c88d6bada58fe0ff9e4bd6a5fc0c8632b4e1505f21f9e24d4211900074d81f0",
+      "frame": "ITRF2000",
+      "epochs": [
+        1992,
+        1994
+      ],
+      "note": "Observed horizontal velocities in the first pair of columns in Table 2. Signs checked against the printed figures. Columns headed residual are excluded. The accompanying standard errors assume white noise. Occupation days in each year come from Table 1."
+    },
+    "rangin": {
+      "citation": "Rangin et al. (1999), pp. 297–298 and Table 1",
+      "doi": "10.1046/j.1365-246x.1999.00969.x",
+      "url": "https://earthjay.com/earthquakes/20170110_philippines/Rangin%26al-1999.pdf#page=4",
+      "sha256": "d9b53b1c3552483688f2119affc24d2d98429484a446edd636883e51127a2d97",
+      "frame": "Sundaland",
+      "epochs": [
+        "1994-12",
+        "1996-04"
+      ],
+      "formal_horizontal_error_mm_yr": [
+        2,
+        3
+      ],
+      "note": "GEODYSSEA two-epoch vector solution. Formal error range for the network only. Site covariance unavailable here. This uses Table 1 before the authors’ subsequent tectonic corrections. MANA and TERN differ geographically from Bock et al. despite identical short codes."
+    },
+    "calmant": {
+      "citation": "Calmant et al. (2003), Table 3",
+      "doi": "10.1029/2001JB000644",
+      "url": "https://earthjay.com/earthquakes/20180829_new_caledonia/Calmant_etal_2003_GPS_tectonics_new_hebrides.pdf#page=7",
+      "sha256": "78735b486b9ac22b65d2294f7458da0cdb6de5d4ed77b7b9e46128e1ff2a0740",
+      "frame": "Australia",
+      "note": "Use the Australian velocity column with published speed and azimuth errors. Each speed is fitted across all listed occupations. A split window records a coseismic step handled by the authors. WLRN and AMBR have one multi-era solution including such a step."
+    },
+    "tregoning": {
+      "citation": "Tregoning et al. (1999), section 2 and Tables 1–2",
+      "doi": "10.1029/1999GL010840",
+      "url": "https://rses.anu.edu.au/geodynamics/tregoning/10.pdf#page=3",
+      "frame": "ITRF97",
+      "note": "The authors report a direct baseline length rate of +2.0 ± 5.4 mm/yr at 95% confidence. Reverse its sign for shortening. Input stations had staggered observations during 1990–96, with an additional WITU occupation in September 1998. The bounding years identify the survey interval. No continuous coverage or common endpoint occupations are inferred. The earlier Tregoning et al. (1998) solution overlaps this one."
+    }
+  },
+  "stations": {
+    "bock.BAPI": {
+      "source": "bock",
+      "code": "BAPI",
+      "position": [
+        -4.4895,
+        129.7754
+      ],
+      "east_north_mm_yr": [
+        35.5,
+        33.0
+      ],
+      "sigma_east_north_mm_yr": [
+        4.0,
+        1.7
+      ],
+      "occupation_days": [
+        3,
+        2
+      ]
+    },
+    "bock.SAUM": {
+      "source": "bock",
+      "code": "SAUM",
+      "position": [
+        -7.9361,
+        131.3069
+      ],
+      "east_north_mm_yr": [
+        45.0,
+        46.4
+      ],
+      "sigma_east_north_mm_yr": [
+        3.1,
+        0.8
+      ],
+      "occupation_days": [
+        15,
+        7
+      ]
+    },
+    "bock.WETA": {
+      "source": "bock",
+      "code": "WETA",
+      "position": [
+        -7.8823,
+        126.4286
+      ],
+      "east_north_mm_yr": [
+        39.4,
+        47.9
+      ],
+      "sigma_east_north_mm_yr": [
+        2.8,
+        0.9
+      ],
+      "occupation_days": [
+        9,
+        2
+      ]
+    },
+    "bock.MANA": {
+      "source": "bock",
+      "code": "MANA",
+      "position": [
+        1.5365,
+        124.9247
+      ],
+      "east_north_mm_yr": [
+        25.0,
+        -14.1
+      ],
+      "sigma_east_north_mm_yr": [
+        4.2,
+        2.0
+      ],
+      "occupation_days": [
+        12,
+        13
+      ]
+    },
+    "bock.TERN": {
+      "source": "bock",
+      "code": "TERN",
+      "position": [
+        0.8253,
+        127.3799
+      ],
+      "east_north_mm_yr": [
+        -60.0,
+        -5.6
+      ],
+      "sigma_east_north_mm_yr": [
+        5.9,
+        3.2
+      ],
+      "occupation_days": [
+        4,
+        8
+      ]
+    },
+    "rangin.DAVA": {
+      "source": "rangin",
+      "code": "DAVA",
+      "position": [
+        7.08,
+        125.51
+      ],
+      "speed_mm_yr": 66.4,
+      "azimuth_deg": 281.46,
+      "speed_azimuth_error": null
+    },
+    "rangin.SURI": {
+      "source": "rangin",
+      "code": "SURI",
+      "position": [
+        9.65,
+        125.58
+      ],
+      "speed_mm_yr": 69.24,
+      "azimuth_deg": 300.16,
+      "speed_azimuth_error": null
+    },
+    "rangin.MANA": {
+      "source": "rangin",
+      "code": "MANA",
+      "position": [
+        1.33,
+        125.06
+      ],
+      "speed_mm_yr": 19.35,
+      "azimuth_deg": 309.78,
+      "speed_azimuth_error": null
+    },
+    "rangin.TERN": {
+      "source": "rangin",
+      "code": "TERN",
+      "position": [
+        0.86,
+        127.34
+      ],
+      "speed_mm_yr": 98.95,
+      "azimuth_deg": 289.5,
+      "speed_azimuth_error": null
+    },
+    "rangin.AMBO": {
+      "source": "rangin",
+      "code": "AMBO",
+      "position": [
+        -3.78,
+        128.12
+      ],
+      "speed_mm_yr": 50.98,
+      "azimuth_deg": 335.77,
+      "speed_azimuth_error": null
+    },
+    "rangin.LIRA": {
+      "source": "rangin",
+      "code": "LIRA",
+      "position": [
+        -8.06,
+        125.74
+      ],
+      "speed_mm_yr": 58.6,
+      "azimuth_deg": 6.4,
+      "speed_azimuth_error": null
+    },
+    "calmant.MOTA": {
+      "source": "calmant",
+      "code": "MOTA",
+      "position": [
+        -13.67,
+        167.72
+      ],
+      "speed_mm_yr": 76.3,
+      "azimuth_deg": 266,
+      "speed_azimuth_error": [
+        3.6,
+        2
+      ],
+      "campaign_count": 5,
+      "windows": [
+        [
+          1997,
+          1999
+        ]
+      ]
+    },
+    "calmant.TORS": {
+      "source": "calmant",
+      "code": "TORS",
+      "position": [
+        -13.33,
+        166.64
+      ],
+      "speed_mm_yr": 64.8,
+      "azimuth_deg": 254,
+      "speed_azimuth_error": [
+        4.8,
+        3
+      ],
+      "campaign_count": 4,
+      "windows": [
+        [
+          1997,
+          1999
+        ]
+      ]
+    },
+    "calmant.WLRN": {
+      "source": "calmant",
+      "code": "WLRN",
+      "position": [
+        -15.99,
+        167.37
+      ],
+      "speed_mm_yr": 29.1,
+      "azimuth_deg": 258,
+      "speed_azimuth_error": [
+        1.2,
+        4
+      ],
+      "campaign_count": 11,
+      "windows": [
+        [
+          1996,
+          1999
+        ],
+        [
+          1999,
+          2001
+        ]
+      ]
+    },
+    "calmant.AMBR": {
+      "source": "calmant",
+      "code": "AMBR",
+      "position": [
+        -16.26,
+        167.92
+      ],
+      "speed_mm_yr": 32.4,
+      "azimuth_deg": 239,
+      "speed_azimuth_error": [
+        5.3,
+        7
+      ],
+      "campaign_count": 9,
+      "windows": [
+        [
+          1996,
+          1999
+        ],
+        [
+          1999,
+          2001
+        ]
+      ]
+    },
+    "tregoning.JACQ": {
+      "source": "tregoning",
+      "code": "JACQ",
+      "position": [
+        -5.645,
+        151.505
+      ],
+      "east_north_mm_yr": [
+        19.5,
+        -53.2
+      ],
+      "sigma_east_north_mm_yr": [
+        3.0,
+        1.2
+      ]
+    },
+    "tregoning.WITU": {
+      "source": "tregoning",
+      "code": "WITU",
+      "position": [
+        -4.6883333333333335,
+        149.435
+      ],
+      "east_north_mm_yr": [
+        30.4,
+        -24.4
+      ],
+      "sigma_east_north_mm_yr": [
+        2.0,
+        0.8
+      ]
+    }
+  },
+  "pairs": [
+    {
+      "source": "bock",
+      "sites": [
+        "bock.BAPI",
+        "bock.SAUM"
+      ],
+      "start_year": 1992,
+      "end_year": 1994,
+      "timing": "common_campaign_years",
+      "length_km": 418.960707,
+      "shortening_mm_yr": 8.264555,
+      "shortening_nstrain_yr": 19.72633,
+      "diagonal_error_mm_yr": 2.671,
+      "max_station_km_by_cell": [
+        12962.831,
+        6158.914,
+        6187.846,
+        4260.05,
+        4068.514,
+        292.037,
+        259.138,
+        2245.583,
+        1203.676,
+        1270.157,
+        1621.569
+      ]
+    },
+    {
+      "source": "bock",
+      "sites": [
+        "bock.BAPI",
+        "bock.WETA"
+      ],
+      "start_year": 1992,
+      "end_year": 1994,
+      "timing": "common_campaign_years",
+      "length_km": 528.365713,
+      "shortening_mm_yr": 13.357003,
+      "shortening_nstrain_yr": 25.27984,
+      "diagonal_error_mm_yr": 3.682,
+      "max_station_km_by_cell": [
+        12962.831,
+        6269.986,
+        6365.429,
+        4496.853,
+        4354.492,
+        300.01,
+        446.312,
+        2609.821,
+        1100.688,
+        1222.547,
+        1544.942
+      ]
+    },
+    {
+      "source": "bock",
+      "sites": [
+        "bock.SAUM",
+        "bock.WETA"
+      ],
+      "start_year": 1992,
+      "end_year": 1994,
+      "timing": "common_campaign_years",
+      "length_km": 537.312372,
+      "shortening_mm_yr": -6.174447,
+      "shortening_nstrain_yr": -11.49135,
+      "diagonal_error_mm_yr": 4.177,
+      "max_station_km_by_cell": [
+        12630.352,
+        6269.986,
+        6365.429,
+        4496.853,
+        4354.492,
+        300.01,
+        446.312,
+        2609.821,
+        1203.676,
+        1270.157,
+        1621.569
+      ]
+    },
+    {
+      "source": "bock",
+      "sites": [
+        "bock.MANA",
+        "bock.TERN"
+      ],
+      "start_year": 1992,
+      "end_year": 1994,
+      "timing": "common_campaign_years",
+      "length_km": 284.171559,
+      "shortening_mm_yr": 83.995755,
+      "shortening_nstrain_yr": 295.58114,
+      "diagonal_error_mm_yr": 7.035,
+      "max_station_km_by_cell": [
+        13462.5,
+        6982.739,
+        6973.666,
+        5014.966,
+        4779.704,
+        1051.432,
+        1009.863,
+        2907.461,
+        236.34,
+        378.454,
+        576.942
+      ]
+    },
+    {
+      "source": "rangin",
+      "sites": [
+        "rangin.DAVA",
+        "rangin.SURI"
+      ],
+      "start_year": 1994,
+      "end_year": 1996,
+      "timing": "common_campaign_years",
+      "length_km": 285.874684,
+      "shortening_mm_yr": -21.716003,
+      "shortening_nstrain_yr": -75.96336,
+      "diagonal_error_mm_yr": null,
+      "max_station_km_by_cell": [
+        14335.928,
+        7466.137,
+        7361.678,
+        5377.57,
+        5073.849,
+        1889.758,
+        1807.789,
+        3216.809,
+        865.001,
+        786.275,
+        434.953
+      ]
+    },
+    {
+      "source": "rangin",
+      "sites": [
+        "rangin.MANA",
+        "rangin.TERN"
+      ],
+      "start_year": 1994,
+      "end_year": 1996,
+      "timing": "common_campaign_years",
+      "length_km": 258.80896,
+      "shortening_mm_yr": 80.96684,
+      "shortening_nstrain_yr": 312.84404,
+      "diagonal_error_mm_yr": null,
+      "max_station_km_by_cell": [
+        13464.948,
+        6957.22,
+        6949.581,
+        4991.753,
+        4757.884,
+        1024.244,
+        982.416,
+        2886.423,
+        228.133,
+        375.759,
+        572.786
+      ]
+    },
+    {
+      "source": "rangin",
+      "sites": [
+        "rangin.AMBO",
+        "rangin.LIRA"
+      ],
+      "start_year": 1994,
+      "end_year": 1996,
+      "timing": "common_campaign_years",
+      "length_km": 543.831233,
+      "shortening_mm_yr": 23.433614,
+      "shortening_nstrain_yr": 43.08986,
+      "diagonal_error_mm_yr": null,
+      "max_station_km_by_cell": [
+        12992.271,
+        6355.443,
+        6427.144,
+        4564.78,
+        4426.176,
+        378.199,
+        522.938,
+        2686.635,
+        1127.314,
+        1255.101,
+        1569.633
+      ]
+    },
+    {
+      "source": "calmant",
+      "sites": [
+        "calmant.MOTA",
+        "calmant.TORS"
+      ],
+      "start_year": 1997,
+      "end_year": 1999,
+      "timing": "common_campaign_years",
+      "length_km": 122.73973,
+      "shortening_mm_yr": 17.15667,
+      "shortening_nstrain_yr": 139.7809,
+      "diagonal_error_mm_yr": 5.619,
+      "max_station_km_by_cell": [
+        12201.762,
+        2434.553,
+        2176.37,
+        299.405,
+        263.16,
+        4294.768,
+        4214.167,
+        2118.831,
+        4815.035,
+        4756.654,
+        4998.425
+      ]
+    },
+    {
+      "source": "calmant",
+      "sites": [
+        "calmant.WLRN",
+        "calmant.AMBR"
+      ],
+      "start_year": 1996,
+      "end_year": 2001,
+      "timing": "spans_era_boundary",
+      "length_km": 65.977631,
+      "shortening_mm_yr": -5.395238,
+      "shortening_nstrain_yr": -81.77375,
+      "diagonal_error_mm_yr": 4.655,
+      "max_station_km_by_cell": [
+        11897.809,
+        2156.45,
+        1950.267,
+        102.436,
+        516.935,
+        4353.648,
+        4282.781,
+        2260.866,
+        4930.547,
+        4880.995,
+        5137.064
+      ]
+    },
+    {
+      "source": "tregoning",
+      "sites": [
+        "tregoning.JACQ",
+        "tregoning.WITU"
+      ],
+      "start_year": 1990,
+      "end_year": 1998,
+      "timing": "staggered_solution",
+      "length_km": 252.714965,
+      "shortening_mm_yr": -2.0,
+      "shortening_nstrain_yr": -7.91405,
+      "diagonal_error_mm_yr": null,
+      "max_station_km_by_cell": [
+        13258.975,
+        4425.436,
+        4276.819,
+        2293.393,
+        1994.245,
+        2491.524,
+        2379.088,
+        171.1,
+        2851.079,
+        2781.807,
+        3012.583
+      ],
+      "projected_from_rounded_stations_mm_yr": -2.1537,
+      "published_shortening_95_mm_yr": [
+        -7.4,
+        3.4
+      ]
+    }
+  ],
+  "other_evidence": [
+    {
+      "cells": [
+        [
+          6,
+          127
+        ]
+      ],
+      "citation": "Ohkura et al. (2015), section 2 and p. 65",
+      "doi": "10.20965/jdr.2015.p0059",
+      "url": "https://www.jstage.jst.go.jp/article/jdr/10/1/10_59/_pdf/-char/en",
+      "sha256": "62da48372f0865400034020b021759d5b0ce9ebd6fdcc0c914a8f05ac9d31955",
+      "epochs": [
+        "2010-03",
+        "2013-03"
+      ],
+      "note": "Annual GPS campaigns in eastern Mindanao. The reported SMMM–SMCP fault-parallel difference of about 5 mm/yr measures a different component on different monuments from the 1990s DAVA–SURI baseline. Section 2 also reports a 5.2 mm/yr difference between DAVA and nearby SMDT, which has a different position. Neither is a measured change in baseline length."
+    },
+    {
+      "cells": [
+        [
+          -30,
+          -178
+        ]
+      ],
+      "citation": "Power et al., section 2.1.1 and figure 5",
+      "url": "https://www.naturalhazards.govt.nz/assets/Publications-Resources/1603-tsunami-hazard-kermadec-new-hebrides.pdf#page=49",
+      "epochs": [
+        1996,
+        1997,
+        2000,
+        2004,
+        2007,
+        2009
+      ],
+      "note": "Only one site on Raoul Island. Its combined velocity informs the coupling model already recorded in coupling.json. No second local campaign site was identified in that study."
+    },
+    {
+      "cells": [
+        [
+          -56,
+          -27
+        ],
+        [
+          -24,
+          -176
+        ]
+      ],
+      "note": "No identified qualifying contemporaneous campaign pair in the surveyed sources. A single station or measurements on an unrelated island cannot constrain local shortening."
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 938" role="img" aria-labelledby="title desc">
+<title id="title">Earthquake magnitude and the M2 reversal during opposing tides</title>
+<desc id="desc">Extra decline in deep lunar M2 stress and mean phase cosine during opposition after adjusting for the earthquake distribution. The second panel compares regional timing models with and without a magnitude dependence in the response to effective normal stress.</desc>
+<rect width="1080" height="938" fill="white"/>
+<g font-family="system-ui,sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="26" y="41" text-anchor="start" fill="#142e43" font-size="27" font-weight="650">Earthquake magnitude and the M2 reversal during opposing tides</text>
+<text x="26" y="75" text-anchor="start" fill="#455f76" font-size="17" font-weight="400">We compared 290 deep earthquakes at eleven locations from 1986 through 2025.</text>
+<text x="26" y="101" text-anchor="start" fill="#455f76" font-size="16" font-weight="400">Positive values show a larger decline from 1986–99 to 2014–25 during opposition than during reinforcement.</text>
+<text x="26" y="151" text-anchor="start" fill="#142e43" font-size="19" font-weight="620">At earthquake times</text>
+<text x="431" y="151" text-anchor="middle" fill="#12629b" font-size="17" font-weight="640">Extra M2 decline (Pa)</text>
+<text x="832" y="151" text-anchor="middle" fill="#006e62" font-size="17" font-weight="640">Extra decline in mean cos(phase)</text>
+<text x="26" y="190" text-anchor="start" fill="#455f76" font-size="15" font-weight="560">Distribution controls</text>
+<path d="M312.0 206L312.0 424" stroke="#7b92a6" stroke-width="1.8"/>
+<text x="312.0" y="196" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">0</text>
+<path d="M371.5 206L371.5 424" stroke="#dce5ec" stroke-width="1"/>
+<path d="M431.0 206L431.0 424" stroke="#dce5ec" stroke-width="1"/>
+<path d="M490.5 206L490.5 424" stroke="#dce5ec" stroke-width="1"/>
+<path d="M550.0 206L550.0 424" stroke="#dce5ec" stroke-width="1"/>
+<text x="550.0" y="196" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">+800</text>
+<path d="M710.0 206L710.0 424" stroke="#7b92a6" stroke-width="1.8"/>
+<text x="710.0" y="196" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">0</text>
+<path d="M791.33 206L791.33 424" stroke="#dce5ec" stroke-width="1"/>
+<path d="M872.67 206L872.67 424" stroke="#dce5ec" stroke-width="1"/>
+<path d="M954.0 206L954.0 424" stroke="#dce5ec" stroke-width="1"/>
+<text x="954.0" y="196" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">+0.3</text>
+<text x="26" y="238" text-anchor="start" fill="#142e43" font-size="16" font-weight="550">All 11 locations</text>
+<path d="M312.0 232L440.45 232" stroke="#12629b" stroke-width="7"/>
+<circle cx="440.45" cy="232" r="5" fill="#12629b" stroke="white"/>
+<text x="646" y="238" text-anchor="end" fill="#12629b" font-size="17" font-weight="600">+431.8</text>
+<path d="M710.0 232L836.88 232" stroke="#006e62" stroke-width="7"/>
+<circle cx="836.88" cy="232" r="5" fill="#006e62" stroke="white"/>
+<text x="1054" y="238" text-anchor="end" fill="#006e62" font-size="17" font-weight="600">+0.156</text>
+<text x="26" y="280" text-anchor="start" fill="#142e43" font-size="16" font-weight="550">Same 7 locations</text>
+<path d="M312.0 274L490.79 274" stroke="#12629b" stroke-width="7"/>
+<circle cx="490.79" cy="274" r="5" fill="#12629b" stroke="white"/>
+<text x="646" y="280" text-anchor="end" fill="#12629b" font-size="17" font-weight="600">+601.0</text>
+<path d="M710.0 274L893.64 274" stroke="#006e62" stroke-width="7"/>
+<circle cx="893.64" cy="274" r="5" fill="#006e62" stroke="white"/>
+<text x="1054" y="280" text-anchor="end" fill="#006e62" font-size="17" font-weight="600">+0.226</text>
+<text x="26" y="322" text-anchor="start" fill="#142e43" font-size="16" font-weight="550">+ Position and depth</text>
+<path d="M312.0 316L504.28 316" stroke="#12629b" stroke-width="7"/>
+<circle cx="504.28" cy="316" r="5" fill="#12629b" stroke="white"/>
+<text x="646" y="322" text-anchor="end" fill="#12629b" font-size="17" font-weight="600">+646.3</text>
+<path d="M710.0 316L921.67 316" stroke="#006e62" stroke-width="7"/>
+<circle cx="921.67" cy="316" r="5" fill="#006e62" stroke="white"/>
+<text x="1054" y="322" text-anchor="end" fill="#006e62" font-size="17" font-weight="600">+0.260</text>
+<text x="26" y="364" text-anchor="start" fill="#142e43" font-size="16" font-weight="550">+ Fault orientation</text>
+<path d="M312.0 358L499.74 358" stroke="#12629b" stroke-width="7"/>
+<circle cx="499.74" cy="358" r="5" fill="#12629b" stroke="white"/>
+<text x="646" y="364" text-anchor="end" fill="#12629b" font-size="17" font-weight="600">+631.1</text>
+<path d="M710.0 358L904.48 358" stroke="#006e62" stroke-width="7"/>
+<circle cx="904.48" cy="358" r="5" fill="#006e62" stroke="white"/>
+<text x="1054" y="364" text-anchor="end" fill="#006e62" font-size="17" font-weight="600">+0.239</text>
+<text x="26" y="406" text-anchor="start" fill="#142e43" font-size="16" font-weight="550">+ Magnitude</text>
+<path d="M312.0 400L501.29 400" stroke="#12629b" stroke-width="7"/>
+<circle cx="501.29" cy="400" r="5" fill="#12629b" stroke="white"/>
+<text x="646" y="406" text-anchor="end" fill="#12629b" font-size="17" font-weight="600">+636.3</text>
+<path d="M710.0 400L909.55 400" stroke="#006e62" stroke-width="7"/>
+<circle cx="909.55" cy="400" r="5" fill="#006e62" stroke="white"/>
+<text x="1054" y="406" text-anchor="end" fill="#006e62" font-size="17" font-weight="600">+0.245</text>
+<path d="M26 444L1054 444" stroke="#dce5ec" stroke-width="1"/>
+<text x="26" y="486" text-anchor="start" fill="#142e43" font-size="23" font-weight="640">Does sensitivity to effective normal stress vary with magnitude?</text>
+<text x="26" y="518" text-anchor="start" fill="#455f76" font-size="16" font-weight="400">For each region, we fitted both timing models on the other regions. Only the second adds this dependence.</text>
+<text x="26" y="562" text-anchor="start" fill="#142e43" font-size="17" font-weight="620">Regional timing fit</text>
+<text x="410" y="562" text-anchor="middle" fill="#142e43" font-size="17" font-weight="620">Extra M2 decline (Pa)</text>
+<text x="606" y="562" text-anchor="end" fill="#12629b" font-size="16" font-weight="650">Without</text>
+<text x="714" y="562" text-anchor="end" fill="#7941a8" font-size="16" font-weight="650">With</text>
+<text x="906" y="562" text-anchor="middle" fill="#006e62" font-size="17" font-weight="640">Timing gain (nats/event)</text>
+<path d="M312.0 603L312.0 823" stroke="#dce5ec" stroke-width="1"/>
+<text x="312.0" y="593" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">−200</text>
+<path d="M377.33 603L377.33 823" stroke="#7b92a6" stroke-width="1.8"/>
+<text x="377.33" y="593" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">0</text>
+<path d="M442.67 603L442.67 823" stroke="#dce5ec" stroke-width="1"/>
+<path d="M508.0 603L508.0 823" stroke="#dce5ec" stroke-width="1"/>
+<text x="508.0" y="593" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">+400</text>
+<path d="M774.0 603L774.0 823" stroke="#dce5ec" stroke-width="1"/>
+<text x="774.0" y="593" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">−0.006</text>
+<path d="M834.0 603L834.0 823" stroke="#dce5ec" stroke-width="1"/>
+<path d="M894.0 603L894.0 823" stroke="#dce5ec" stroke-width="1"/>
+<path d="M954.0 603L954.0 823" stroke="#7b92a6" stroke-width="1.8"/>
+<text x="954.0" y="593" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">0</text>
+<text x="26" y="641" text-anchor="start" fill="#142e43" font-size="16" font-weight="550">Steady response</text>
+<path d="M377.33 628L388.51 628" stroke="#12629b" stroke-width="7"/>
+<circle cx="388.51" cy="628" r="5" fill="#12629b" stroke="white"/>
+<text x="606" y="641" text-anchor="end" fill="#12629b" font-size="16" font-weight="600">+34.2</text>
+<path d="M377.33 642L388.54 642" stroke="#7941a8" stroke-width="7"/>
+<circle cx="388.54" cy="642" r="5" fill="#7941a8" stroke="white"/>
+<text x="714" y="641" text-anchor="end" fill="#7941a8" font-size="16" font-weight="600">+34.3</text>
+<path d="M954.0 635L913.95 635" stroke="#006e62" stroke-width="7"/>
+<circle cx="913.95" cy="635" r="5" fill="#006e62" stroke="white"/>
+<text x="1054" y="641" text-anchor="end" fill="#006e62" font-size="16" font-weight="600">−0.0013</text>
+<path d="M26 662L1054 662" stroke="#dce5ec" stroke-width="1"/>
+<text x="26" y="695" text-anchor="start" fill="#142e43" font-size="16" font-weight="550">Response by era</text>
+<path d="M377.33 682L326.0 682" stroke="#12629b" stroke-width="7"/>
+<circle cx="326.0" cy="682" r="5" fill="#12629b" stroke="white"/>
+<text x="606" y="695" text-anchor="end" fill="#12629b" font-size="16" font-weight="600">−157.1</text>
+<path d="M377.33 696L327.21 696" stroke="#7941a8" stroke-width="7"/>
+<circle cx="327.21" cy="696" r="5" fill="#7941a8" stroke="white"/>
+<text x="714" y="695" text-anchor="end" fill="#7941a8" font-size="16" font-weight="600">−153.4</text>
+<path d="M954.0 689L899.11 689" stroke="#006e62" stroke-width="7"/>
+<circle cx="899.11" cy="689" r="5" fill="#006e62" stroke="white"/>
+<text x="1054" y="695" text-anchor="end" fill="#006e62" font-size="16" font-weight="600">−0.0018</text>
+<path d="M26 716L1054 716" stroke="#dce5ec" stroke-width="1"/>
+<text x="26" y="749" text-anchor="start" fill="#142e43" font-size="16" font-weight="550">By tidal half</text>
+<path d="M377.33 736L390.28 736" stroke="#12629b" stroke-width="7"/>
+<circle cx="390.28" cy="736" r="5" fill="#12629b" stroke="white"/>
+<text x="606" y="749" text-anchor="end" fill="#12629b" font-size="16" font-weight="600">+39.6</text>
+<path d="M377.33 750L389.09 750" stroke="#7941a8" stroke-width="7"/>
+<circle cx="389.09" cy="750" r="5" fill="#7941a8" stroke="white"/>
+<text x="714" y="749" text-anchor="end" fill="#7941a8" font-size="16" font-weight="600">+36.0</text>
+<path d="M954.0 743L830.9 743" stroke="#006e62" stroke-width="7"/>
+<circle cx="830.9" cy="743" r="5" fill="#006e62" stroke="white"/>
+<text x="1054" y="749" text-anchor="end" fill="#006e62" font-size="16" font-weight="600">−0.0041</text>
+<path d="M26 770L1054 770" stroke="#dce5ec" stroke-width="1"/>
+<text x="26" y="803" text-anchor="start" fill="#142e43" font-size="16" font-weight="550">By tidal half and era</text>
+<path d="M377.33 790L458.35 790" stroke="#12629b" stroke-width="7"/>
+<circle cx="458.35" cy="790" r="5" fill="#12629b" stroke="white"/>
+<text x="606" y="803" text-anchor="end" fill="#12629b" font-size="16" font-weight="600">+248.0</text>
+<path d="M377.33 804L458.3 804" stroke="#7941a8" stroke-width="7"/>
+<circle cx="458.3" cy="804" r="5" fill="#7941a8" stroke="white"/>
+<text x="714" y="803" text-anchor="end" fill="#7941a8" font-size="16" font-weight="600">+247.8</text>
+<path d="M954.0 797L784.28 797" stroke="#006e62" stroke-width="7"/>
+<circle cx="784.28" cy="797" r="5" fill="#006e62" stroke="white"/>
+<text x="1054" y="803" text-anchor="end" fill="#006e62" font-size="16" font-weight="600">−0.0057</text>
+<path d="M26 833L1054 833" stroke="#dce5ec" stroke-width="1"/>
+<text x="26" y="865" text-anchor="start" fill="#455f76" font-size="15" font-weight="400">Positive timing gains mean that adding magnitude sensitivity raised the log probability of the earthquake times.</text>
+<text x="26" y="890" text-anchor="start" fill="#455f76" font-size="15" font-weight="400">The phase cosine gives each event unit amplitude. It equals +1 at peak M2 stress and −1 at the trough.</text>
+<text x="26" y="915" text-anchor="start" fill="#455f76" font-size="15" font-weight="400">All stresses are modeled. These exploratory comparisons use previously studied locations and years.</text>
+</g></svg>

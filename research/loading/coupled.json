@@ -1,0 +1,699 @@
+{
+  "all": {
+    "combined": {
+      "block_95": [
+        0.006698852915662223,
+        0.07802930435077755
+      ],
+      "blocks": 14,
+      "events": 4009,
+      "matched_rms": 1.0207110709459328,
+      "mean_excess": 0.04252979473291211,
+      "shift_p": 0.0161,
+      "unit": "kPa"
+    },
+    "descriptive_kpa": {
+      "combined": {
+        "events": 4009,
+        "leave_one_block_out": [
+          0.03407075583373803,
+          0.05080485641878928
+        ],
+        "mean_excess": 0.04252979473291211
+      },
+      "ocean": {
+        "events": 4009,
+        "leave_one_block_out": [
+          0.026287253451511443,
+          0.04381620468196722
+        ],
+        "mean_excess": 0.03634434617239655
+      }
+    },
+    "tides_times_air_and_rock": {
+      "block_95": [
+        -0.0007184806390821433,
+        0.00023721815560150304
+      ],
+      "blocks": 14,
+      "events": 4009,
+      "matched_rms": 0.023123897414216894,
+      "mean_excess": -0.00024245203953827648,
+      "shift_p": 0.4907,
+      "unit": "kPa²"
+    }
+  },
+  "design": "Retrospective matched-year stress contrasts, see docs/coupled.md",
+  "draws": 9999,
+  "friction": 0.6,
+  "land": {
+    "diagnostics": {
+      "B_one": {
+        "block_95": [
+          -0.05091690108275743,
+          0.06524083512473157
+        ],
+        "blocks": 14,
+        "events": 298,
+        "matched_rms": 0.5264719994344773,
+        "mean_excess": 0.009327599120863044,
+        "shift_p": 0.7544,
+        "unit": "kPa"
+      },
+      "air": {
+        "block_95": [
+          -0.008376120505501568,
+          0.015012549527747053
+        ],
+        "blocks": 14,
+        "events": 298,
+        "matched_rms": 0.10710459726056086,
+        "mean_excess": 0.0031838209768637136,
+        "shift_p": 0.6018,
+        "unit": "kPa"
+      },
+      "body": {
+        "block_95": [
+          -0.005000944343200729,
+          0.05730864264190651
+        ],
+        "blocks": 14,
+        "events": 298,
+        "matched_rms": 0.4050186399783529,
+        "mean_excess": 0.024956786498840273,
+        "shift_p": 0.2799,
+        "unit": "kPa"
+      },
+      "drained": {
+        "block_95": [
+          -0.09785844974269836,
+          0.13029758343200895
+        ],
+        "blocks": 14,
+        "events": 298,
+        "matched_rms": 0.979894094035778,
+        "mean_excess": 0.020590947140145137,
+        "shift_p": 0.6895,
+        "unit": "kPa"
+      },
+      "drained_air_and_rock": {
+        "block_95": [
+          -0.07003034506423622,
+          0.0960473659899238
+        ],
+        "blocks": 14,
+        "events": 298,
+        "matched_rms": 0.7049762339178027,
+        "mean_excess": 0.015248525443035153,
+        "shift_p": 0.6906,
+        "unit": "kPa"
+      },
+      "ocean": {
+        "block_95": [
+          -0.08207626785525657,
+          0.04864725765139038
+        ],
+        "blocks": 14,
+        "events": 298,
+        "matched_rms": 0.5390969901644731,
+        "mean_excess": -0.013162747318418272,
+        "shift_p": 0.6734,
+        "unit": "kPa"
+      },
+      "pressure": {
+        "block_95": [
+          -0.0788026771160093,
+          0.06169542863947065
+        ],
+        "blocks": 14,
+        "events": 298,
+        "matched_rms": 0.6436507497425787,
+        "mean_excess": -0.009386123349401716,
+        "shift_p": 0.7868,
+        "unit": "kPa"
+      },
+      "rock": {
+        "block_95": [
+          -0.0009261030569237703,
+          0.0011636184240223517
+        ],
+        "blocks": 14,
+        "events": 298,
+        "matched_rms": 0.011329956607679211,
+        "mean_excess": -0.00001858702678162895,
+        "shift_p": 0.9751,
+        "unit": "kPa"
+      },
+      "shallow_plane": {
+        "block_95": [
+          -0.08437026280173145,
+          0.10178955531121449
+        ],
+        "blocks": 14,
+        "events": 298,
+        "matched_rms": 0.7507943373624862,
+        "mean_excess": 0.013945787234452712,
+        "shift_p": 0.747,
+        "unit": "kPa"
+      },
+      "steep_plane": {
+        "block_95": [
+          -0.05730279182700553,
+          0.08889895450765632
+        ],
+        "blocks": 14,
+        "events": 298,
+        "matched_rms": 0.6709538449107697,
+        "mean_excess": 0.015972759026555452,
+        "shift_p": 0.6583,
+        "unit": "kPa"
+      },
+      "without_air": {
+        "block_95": [
+          -0.06932124005083382,
+          0.08599293314492218
+        ],
+        "blocks": 14,
+        "events": 298,
+        "matched_rms": 0.6772947938975762,
+        "mean_excess": 0.011775452153640372,
+        "shift_p": 0.7563,
+        "unit": "kPa"
+      },
+      "without_body": {
+        "block_95": [
+          -0.08000226343613207,
+          0.05499289769760166
+        ],
+        "blocks": 14,
+        "events": 298,
+        "matched_rms": 0.5493359067762553,
+        "mean_excess": -0.009997513368336193,
+        "shift_p": 0.7552,
+        "unit": "kPa"
+      },
+      "without_ocean": {
+        "block_95": [
+          -0.0056372723419192364,
+          0.06320690656943376
+        ],
+        "blocks": 14,
+        "events": 298,
+        "matched_rms": 0.4188907450506864,
+        "mean_excess": 0.028122020448922355,
+        "shift_p": 0.2375,
+        "unit": "kPa"
+      },
+      "without_rock": {
+        "block_95": [
+          -0.06873923697527855,
+          0.0931355007578856
+        ],
+        "blocks": 14,
+        "events": 298,
+        "matched_rms": 0.6851108437419045,
+        "mean_excess": 0.014977860157285718,
+        "shift_p": 0.6903,
+        "unit": "kPa"
+      }
+    },
+    "fraction_reversed_by_ocean": 0.054404692702002856,
+    "fraction_reversed_by_pore_response": 0.12159805527664747,
+    "mean_terms_kpa": {
+      "air": {
+        "friction_times_normal": 0.002275602489056874,
+        "friction_times_pressure": -0.0005511513924786475,
+        "shear": 0.0014593698802855938
+      },
+      "body": {
+        "friction_times_normal": 0.011434948776547669,
+        "friction_times_pressure": -0.0022972166490753897,
+        "shear": 0.015819054371367998
+      },
+      "ocean": {
+        "friction_times_normal": 0.008257925635674793,
+        "friction_times_pressure": -0.003045205048034569,
+        "shear": -0.0183754679060585
+      },
+      "rock": {
+        "friction_times_normal": -0.00032589725176551215,
+        "friction_times_pressure": 0.0002618990799473865,
+        "shear": 0.00004541114503649697
+      }
+    },
+    "pair_variance_kpa2": {
+      "air_rock": 0.00002074172056858549,
+      "body_air": -0.00020297326951073836,
+      "body_ocean": 0.003920646934300962,
+      "body_rock": 0.000011826437066120485,
+      "ocean_air": -0.0004778637407037675,
+      "ocean_rock": 1.7330183516155047e-6
+    },
+    "timing": {
+      "combined": {
+        "block_95": [
+          -0.06806254339657317,
+          0.092733126044667
+        ],
+        "blocks": 14,
+        "events": 298,
+        "matched_rms": 0.6852295508115952,
+        "mean_excess": 0.014959273130504084,
+        "shift_p": 0.6914,
+        "unit": "kPa"
+      },
+      "descriptive_kpa": {
+        "combined": {
+          "events": 298,
+          "leave_one_block_out": [
+            -0.003555308718623503,
+            0.03354865323926473
+          ],
+          "mean_excess": 0.014959273130504084
+        },
+        "ocean": {
+          "events": 298,
+          "leave_one_block_out": [
+            -0.028123486677637616,
+            0.004533623703995658
+          ],
+          "mean_excess": -0.013162747318418272
+        }
+      },
+      "tides_times_air_and_rock": {
+        "block_95": [
+          -0.006174838692318151,
+          0.003941652617164967
+        ],
+        "blocks": 14,
+        "events": 298,
+        "matched_rms": 0.06263341014753274,
+        "mean_excess": -0.0008821366724588326,
+        "shift_p": 0.7973,
+        "unit": "kPa²"
+      }
+    },
+    "variance_without_cross_terms_kpa2": 0.46626542620539163
+  },
+  "quiet": {
+    "diagnostics": {
+      "B_one": {
+        "block_95": [
+          -0.00815090857150303,
+          0.025809936570523676
+        ],
+        "blocks": 14,
+        "events": 2964,
+        "matched_rms": 0.5214965089608888,
+        "mean_excess": 0.008264758826314353,
+        "shift_p": 0.3721,
+        "unit": "kPa"
+      },
+      "air": {
+        "block_95": [
+          -0.000869237152367439,
+          0.0012457039512669727
+        ],
+        "blocks": 14,
+        "events": 2964,
+        "matched_rms": 0.037477400593606235,
+        "mean_excess": 0.0001897981401304736,
+        "shift_p": 0.7743,
+        "unit": "kPa"
+      },
+      "body": {
+        "block_95": [
+          -0.013980744629571893,
+          0.006243103028747934
+        ],
+        "blocks": 14,
+        "events": 2964,
+        "matched_rms": 0.3929002039546765,
+        "mean_excess": -0.004456108791059525,
+        "shift_p": 0.5415,
+        "unit": "kPa"
+      },
+      "drained": {
+        "block_95": [
+          -0.006602952504192201,
+          0.1492470105267338
+        ],
+        "blocks": 14,
+        "events": 2964,
+        "matched_rms": 1.7779458402482773,
+        "mean_excess": 0.07378559026904133,
+        "shift_p": 0.0214,
+        "unit": "kPa"
+      },
+      "drained_air_and_rock": {
+        "block_95": [
+          -0.003235761972088576,
+          0.0822297483507706
+        ],
+        "blocks": 14,
+        "events": 2964,
+        "matched_rms": 1.021580182575239,
+        "mean_excess": 0.04120831818486851,
+        "shift_p": 0.023,
+        "unit": "kPa"
+      },
+      "ocean": {
+        "block_95": [
+          0.0031266753862687906,
+          0.08430838948795731
+        ],
+        "blocks": 14,
+        "events": 2964,
+        "matched_rms": 0.950259342995644,
+        "mean_excess": 0.045267454826308964,
+        "shift_p": 0.0083,
+        "unit": "kPa"
+      },
+      "pressure": {
+        "block_95": [
+          -0.11456744457738997,
+          0.008681154870696482
+        ],
+        "blocks": 14,
+        "events": 2964,
+        "matched_rms": 1.3705496487925226,
+        "mean_excess": -0.054600692868939156,
+        "shift_p": 0.0318,
+        "unit": "kPa"
+      },
+      "rock": {
+        "block_95": [
+          -0.00022736535228863676,
+          0.0002683510066968791
+        ],
+        "blocks": 14,
+        "events": 2964,
+        "matched_rms": 0.0072808863683691185,
+        "mean_excess": 0.000024030372297956643,
+        "shift_p": 0.8509,
+        "unit": "kPa"
+      },
+      "shallow_plane": {
+        "block_95": [
+          0.005480135046010431,
+          0.09275064667158804
+        ],
+        "blocks": 14,
+        "events": 2964,
+        "matched_rms": 1.105008813027948,
+        "mean_excess": 0.050304136335681406,
+        "shift_p": 0.0108,
+        "unit": "kPa"
+      },
+      "steep_plane": {
+        "block_95": [
+          -0.012684169848674374,
+          0.07209255623760297
+        ],
+        "blocks": 14,
+        "events": 2964,
+        "matched_rms": 0.9732547868524476,
+        "mean_excess": 0.031746212759674285,
+        "shift_p": 0.0679,
+        "unit": "kPa"
+      },
+      "without_air": {
+        "block_95": [
+          -0.004174956216648943,
+          0.08233845950434077
+        ],
+        "blocks": 14,
+        "events": 2964,
+        "matched_rms": 1.0193044059507763,
+        "mean_excess": 0.04083537640754738,
+        "shift_p": 0.024,
+        "unit": "kPa"
+      },
+      "without_body": {
+        "block_95": [
+          0.0037225860022854222,
+          0.084240287590833
+        ],
+        "blocks": 14,
+        "events": 2964,
+        "matched_rms": 0.9509903629910014,
+        "mean_excess": 0.045481283338737376,
+        "shift_p": 0.0074,
+        "unit": "kPa"
+      },
+      "without_ocean": {
+        "block_95": [
+          -0.013336543174507422,
+          0.005822832887079289
+        ],
+        "blocks": 14,
+        "events": 2964,
+        "matched_rms": 0.3947355217322852,
+        "mean_excess": -0.004242280278631102,
+        "shift_p": 0.562,
+        "unit": "kPa"
+      },
+      "without_rock": {
+        "block_95": [
+          -0.0035456984259213697,
+          0.08202406142631583
+        ],
+        "blocks": 14,
+        "events": 2964,
+        "matched_rms": 1.0199206520728863,
+        "mean_excess": 0.04100114417537992,
+        "shift_p": 0.0232,
+        "unit": "kPa"
+      }
+    },
+    "fraction_reversed_by_ocean": 0.33181112988406813,
+    "fraction_reversed_by_pore_response": 0.07300466490271712,
+    "mean_terms_kpa": {
+      "air": {
+        "friction_times_normal": 0.0005666586381867249,
+        "friction_times_pressure": -0.00023839449071530992,
+        "shear": -0.0001384660073409318
+      },
+      "body": {
+        "friction_times_normal": 0.009844130032649182,
+        "friction_times_pressure": -0.0057620861428768514,
+        "shear": -0.00853815268083185
+      },
+      "ocean": {
+        "friction_times_normal": 0.059576704813651106,
+        "friction_times_pressure": -0.0268151859412959,
+        "shear": 0.012505935953953943
+      },
+      "rock": {
+        "friction_times_normal": -0.00010641884942251432,
+        "friction_times_pressure": 0.00005525085352463126,
+        "shear": 0.00007519836819583943
+      }
+    },
+    "pair_variance_kpa2": {
+      "air_rock": 4.814070081662374e-6,
+      "body_air": -0.00002032419943457337,
+      "body_ocean": -0.018437694160019284,
+      "body_rock": 3.5051174234885854e-6,
+      "ocean_air": -0.00007178988919877626,
+      "ocean_rock": -7.39491196351465e-7
+    },
+    "timing": {
+      "combined": {
+        "block_95": [
+          -0.003591397523730235,
+          0.08205689354768338
+        ],
+        "blocks": 14,
+        "events": 2964,
+        "matched_rms": 1.019950355422926,
+        "mean_excess": 0.04102517454767786,
+        "shift_p": 0.0231,
+        "unit": "kPa"
+      },
+      "descriptive_kpa": {
+        "combined": {
+          "events": 2964,
+          "leave_one_block_out": [
+            0.03258360933433948,
+            0.054328990754157064
+          ],
+          "mean_excess": 0.04102517454767786
+        },
+        "ocean": {
+          "events": 2964,
+          "leave_one_block_out": [
+            0.03646177625768379,
+            0.05685660006915259
+          ],
+          "mean_excess": 0.045267454826308964
+        }
+      },
+      "tides_times_air_and_rock": {
+        "block_95": [
+          -0.0007220658480241346,
+          0.0003032201354118315
+        ],
+        "blocks": 14,
+        "events": 2964,
+        "matched_rms": 0.024381609919308624,
+        "mean_excess": -0.00023108083190372567,
+        "shift_p": 0.5946,
+        "unit": "kPa²"
+      }
+    },
+    "variance_without_cross_terms_kpa2": 1.0588209560796826
+  },
+  "quiet_1000_km": {
+    "combined": {
+      "block_95": [
+        -0.005107280301843063,
+        0.07968470661576965
+      ],
+      "blocks": 14,
+      "events": 2964,
+      "matched_rms": 1.024098551738641,
+      "mean_excess": 0.03900746524194052,
+      "shift_p": 0.0303,
+      "unit": "kPa"
+    },
+    "descriptive_kpa": {
+      "combined": {
+        "events": 2964,
+        "leave_one_block_out": [
+          0.030670111589487965,
+          0.05219700120089276
+        ],
+        "mean_excess": 0.03900746524194052
+      },
+      "ocean": {
+        "events": 2964,
+        "leave_one_block_out": [
+          0.03473157787442386,
+          0.054866088742127485
+        ],
+        "mean_excess": 0.04343129632126626
+      }
+    },
+    "tides_times_air_and_rock": {
+      "block_95": [
+        -0.0008371832861139739,
+        0.0002881451438717144
+      ],
+      "blocks": 14,
+      "events": 2964,
+      "matched_rms": 0.0254215731088788,
+      "mean_excess": -0.0002784175892397126,
+      "shift_p": 0.538,
+      "unit": "kPa²"
+    }
+  },
+  "quiet_free_depth": {
+    "combined": {
+      "block_95": [
+        -0.017089452346733796,
+        0.0745847303278162
+      ],
+      "blocks": 14,
+      "events": 1463,
+      "matched_rms": 1.0616041871255983,
+      "mean_excess": 0.0323341238932788,
+      "shift_p": 0.1598,
+      "unit": "kPa"
+    },
+    "descriptive_kpa": {
+      "combined": {
+        "events": 1463,
+        "leave_one_block_out": [
+          0.024378153879589554,
+          0.05369826126871009
+        ],
+        "mean_excess": 0.0323341238932788
+      },
+      "ocean": {
+        "events": 1463,
+        "leave_one_block_out": [
+          0.021681366645340865,
+          0.04980010809315922
+        ],
+        "mean_excess": 0.03145504007206694
+      }
+    },
+    "tides_times_air_and_rock": {
+      "block_95": [
+        -0.0008679040854693153,
+        0.000155925724601165
+      ],
+      "blocks": 14,
+      "events": 1463,
+      "matched_rms": 0.02360047211603552,
+      "mean_excess": -0.0003774648533534117,
+      "shift_p": 0.5236,
+      "unit": "kPa²"
+    }
+  },
+  "ringing_by_load": {
+    "0S0": {
+      "block_95": [
+        -0.052105784908154824,
+        0.06733332680515225
+      ],
+      "blocks": 46,
+      "events": 197,
+      "matched_rms": 0.6401936503590885,
+      "mean_excess": 0.017253676742459933,
+      "shift_p": 0.6934,
+      "unit": "relative × kPa"
+    },
+    "0S2": {
+      "block_95": [
+        -0.0018205199042086737,
+        0.05620098775896159
+      ],
+      "blocks": 46,
+      "events": 197,
+      "matched_rms": 0.20780398613478418,
+      "mean_excess": 0.01887511551154897,
+      "shift_p": 0.2654,
+      "unit": "relative × kPa"
+    }
+  },
+  "ringing_by_load_without_largest": {
+    "0S0": {
+      "block_95": [
+        -0.06710964708673409,
+        0.06449369108259205
+      ],
+      "blocks": 46,
+      "events": 197,
+      "matched_rms": 0.514462870020837,
+      "mean_excess": 0.010714963887757317,
+      "shift_p": 0.6763,
+      "unit": "relative × kPa"
+    },
+    "0S2": {
+      "block_95": [
+        -0.001619057807961938,
+        0.056962031012788926
+      ],
+      "blocks": 46,
+      "events": 197,
+      "matched_rms": 0.13720079786298153,
+      "mean_excess": 0.01846846613411041,
+      "shift_p": 0.225,
+      "unit": "relative × kPa"
+    }
+  },
+  "skempton": 0.5,
+  "steps": 127,
+  "surface_check": {
+    "baseline_rms_kpa": 1.0359292960938031,
+    "events": 149,
+    "extended_and_refined_relative_rms_difference": 0.07820851249250595,
+    "refined_relative_rms_difference": 0.0013473653887299062
+  },
+  "years": [
+    2000,
+    2013
+  ]
+}

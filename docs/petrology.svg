@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 690" role="img" aria-labelledby="t d">
+<title id="t">Slab temperature samples and ocean timing at eleven locations</title>
+<desc id="d">Temperature varies as different earthquakes sample different parts of a slab. The primary model misses every positive to negative switch.</desc>
+<rect width="1040" height="690" fill="white"/>
+<g font-family="system-ui,sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="25" y="39" font-size="26" font-weight="650" fill="#142e43" text-anchor="start">Earthquakes sample different parts of each slab</text>
+<text x="25" y="71" font-size="17" font-weight="400" fill="#455f76" text-anchor="start">Every row is a 1° cell. The gap is the deep minus shallow ocean timing excess, in pascals.</text>
+<text x="25" y="122" font-size="16" font-weight="600" fill="#455f76" text-anchor="start">Cell center</text>
+<text x="273" y="122" font-size="16" font-weight="600" fill="#455f76" text-anchor="middle">Mantle samples</text>
+<text x="550" y="122" font-size="16" font-weight="600" fill="#455f76" text-anchor="middle">Mean modeled temperature</text>
+<text x="874" y="122" font-size="16" font-weight="600" fill="#455f76" text-anchor="middle">Gap change from first to last</text>
+<text x="197" y="150" font-size="13" font-weight="500" fill="#455f76" text-anchor="middle">1986–99</text>
+<text x="452" y="150" font-size="13" font-weight="500" fill="#455f76" text-anchor="middle">1986–99</text>
+<text x="273" y="150" font-size="13" font-weight="500" fill="#455f76" text-anchor="middle">2000–13</text>
+<text x="550" y="150" font-size="13" font-weight="500" fill="#455f76" text-anchor="middle">2000–13</text>
+<text x="349" y="150" font-size="13" font-weight="500" fill="#455f76" text-anchor="middle">2014–25</text>
+<text x="648" y="150" font-size="13" font-weight="500" fill="#455f76" text-anchor="middle">2014–25</text>
+<text x="847" y="150" font-size="14" font-weight="500" fill="#455f76" text-anchor="end">Catalog times</text>
+<text x="989" y="150" font-size="14" font-weight="500" fill="#455f76" text-anchor="end">Model</text>
+<rect x="14" y="158" width="1010" height="36" rx="4" fill="#f3f6f9"/>
+<text x="25" y="181" font-size="15" font-weight="550" fill="#142e43" text-anchor="start">56°S  27°W</text>
+<text x="197" y="181" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">2 / 3</text>
+<rect x="405" y="159" width="94" height="34" rx="4" fill="#f9b795"/>
+<text x="452" y="181" font-size="15" font-weight="500" fill="#142e43" text-anchor="middle">704 °C</text>
+<text x="273" y="181" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">8 / 10</text>
+<rect x="503" y="159" width="94" height="34" rx="4" fill="#ffdab8"/>
+<text x="550" y="181" font-size="15" font-weight="500" fill="#142e43" text-anchor="middle">665 °C</text>
+<text x="349" y="181" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">15 / 16</text>
+<rect x="601" y="159" width="94" height="34" rx="4" fill="#ffdab8"/>
+<text x="648" y="181" font-size="15" font-weight="500" fill="#142e43" text-anchor="middle">605 °C</text>
+<text x="847" y="181" font-size="16" font-weight="550" fill="#142e43" text-anchor="end">−201</text>
+<text x="989" y="181" font-size="16" font-weight="550" fill="#142e43" text-anchor="end">−1.03</text>
+<text x="25" y="220" font-size="15" font-weight="550" fill="#142e43" text-anchor="start">30°S  178°W</text>
+<text x="197" y="220" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">1 / 2</text>
+<rect x="405" y="198" width="94" height="34" rx="4" fill="#e1f0f6"/>
+<text x="452" y="220" font-size="15" font-weight="500" fill="#142e43" text-anchor="middle">429 °C</text>
+<text x="273" y="220" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">1 / 1</text>
+<rect x="503" y="198" width="94" height="34" rx="4" fill="#d0e7f8"/>
+<text x="550" y="220" font-size="15" font-weight="500" fill="#142e43" text-anchor="middle">337 °C</text>
+<text x="349" y="220" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">1 / 1</text>
+<rect x="601" y="198" width="94" height="34" rx="4" fill="#d0e7f8"/>
+<text x="648" y="220" font-size="15" font-weight="500" fill="#142e43" text-anchor="middle">385 °C</text>
+<text x="847" y="220" font-size="16" font-weight="550" fill="#142e43" text-anchor="end">−3,275</text>
+<text x="989" y="220" font-size="16" font-weight="550" fill="#142e43" text-anchor="end">+4.87</text>
+<rect x="14" y="236" width="1010" height="36" rx="4" fill="#f3f6f9"/>
+<text x="25" y="259" font-size="15" font-weight="550" fill="#142e43" text-anchor="start">24°S  176°W</text>
+<text x="197" y="259" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">0 / 1</text>
+<text x="452" y="259" font-size="17" font-weight="400" fill="#455f76" text-anchor="middle">—</text>
+<text x="273" y="259" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">1 / 1</text>
+<rect x="503" y="237" width="94" height="34" rx="4" fill="#faebcf"/>
+<text x="550" y="259" font-size="15" font-weight="500" fill="#142e43" text-anchor="middle">503 °C</text>
+<text x="349" y="259" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">3 / 4</text>
+<rect x="601" y="237" width="94" height="34" rx="4" fill="#ffdab8"/>
+<text x="648" y="259" font-size="15" font-weight="500" fill="#142e43" text-anchor="middle">609 °C</text>
+<text x="847" y="259" font-size="16" font-weight="550" fill="#142e43" text-anchor="end">−156</text>
+<text x="989" y="259" font-size="16" font-weight="550" fill="#142e43" text-anchor="end">−4.16</text>
+<text x="25" y="298" font-size="15" font-weight="550" fill="#142e43" text-anchor="start">16°S  167°E</text>
+<text x="197" y="298" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">0 / 1</text>
+<text x="452" y="298" font-size="17" font-weight="400" fill="#455f76" text-anchor="middle">—</text>
+<text x="273" y="298" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">1 / 2</text>
+<rect x="503" y="276" width="94" height="34" rx="4" fill="#f9b795"/>
+<text x="550" y="298" font-size="15" font-weight="500" fill="#142e43" text-anchor="middle">712 °C</text>
+<text x="349" y="298" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">0 / 2</text>
+<text x="648" y="298" font-size="17" font-weight="400" fill="#455f76" text-anchor="middle">—</text>
+<text x="847" y="298" font-size="16" font-weight="550" fill="#142e43" text-anchor="end">+1,432</text>
+<text x="989" y="298" font-size="16" font-weight="550" fill="#142e43" text-anchor="end">+2.91</text>
+<rect x="14" y="314" width="1010" height="36" rx="4" fill="#f3f6f9"/>
+<text x="25" y="337" font-size="15" font-weight="550" fill="#142e43" text-anchor="start">12°S  166°E</text>
+<text x="197" y="337" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">1 / 2</text>
+<rect x="405" y="315" width="94" height="34" rx="4" fill="#f9b795"/>
+<text x="452" y="337" font-size="15" font-weight="500" fill="#142e43" text-anchor="middle">850 °C</text>
+<text x="273" y="337" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">1 / 1</text>
+<rect x="503" y="315" width="94" height="34" rx="4" fill="#f9b795"/>
+<text x="550" y="337" font-size="15" font-weight="500" fill="#142e43" text-anchor="middle">829 °C</text>
+<text x="349" y="337" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">0 / 3</text>
+<text x="648" y="337" font-size="17" font-weight="400" fill="#455f76" text-anchor="middle">—</text>
+<text x="847" y="337" font-size="16" font-weight="550" fill="#142e43" text-anchor="end">−1,892</text>
+<text x="989" y="337" font-size="16" font-weight="550" fill="#142e43" text-anchor="end">+12.82</text>
+<text x="25" y="376" font-size="15" font-weight="550" fill="#142e43" text-anchor="start">7°S  129°E</text>
+<text x="197" y="376" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">1 / 1</text>
+<rect x="405" y="354" width="94" height="34" rx="4" fill="#d0e7f8"/>
+<text x="452" y="376" font-size="15" font-weight="500" fill="#142e43" text-anchor="middle">372 °C</text>
+<text x="273" y="376" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">2 / 2</text>
+<rect x="503" y="354" width="94" height="34" rx="4" fill="#e1f0f6"/>
+<text x="550" y="376" font-size="15" font-weight="500" fill="#142e43" text-anchor="middle">455 °C</text>
+<text x="349" y="376" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">4 / 4</text>
+<rect x="601" y="354" width="94" height="34" rx="4" fill="#e1f0f6"/>
+<text x="648" y="376" font-size="15" font-weight="500" fill="#142e43" text-anchor="middle">481 °C</text>
+<text x="847" y="376" font-size="16" font-weight="550" fill="#142e43" text-anchor="end">+1,625</text>
+<text x="989" y="376" font-size="16" font-weight="550" fill="#142e43" text-anchor="end">−5.89</text>
+<rect x="14" y="392" width="1010" height="36" rx="4" fill="#f3f6f9"/>
+<text x="25" y="415" font-size="15" font-weight="550" fill="#142e43" text-anchor="start">6°S  130°E</text>
+<text x="197" y="415" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">2 / 2</text>
+<rect x="405" y="393" width="94" height="34" rx="4" fill="#e1f0f6"/>
+<text x="452" y="415" font-size="15" font-weight="500" fill="#142e43" text-anchor="middle">464 °C</text>
+<text x="273" y="415" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">4 / 4</text>
+<rect x="503" y="393" width="94" height="34" rx="4" fill="#e1f0f6"/>
+<text x="550" y="415" font-size="15" font-weight="500" fill="#142e43" text-anchor="middle">475 °C</text>
+<text x="349" y="415" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">1 / 1</text>
+<rect x="601" y="393" width="94" height="34" rx="4" fill="#faebcf"/>
+<text x="648" y="415" font-size="15" font-weight="500" fill="#142e43" text-anchor="middle">543 °C</text>
+<text x="847" y="415" font-size="16" font-weight="550" fill="#142e43" text-anchor="end">−4,288</text>
+<text x="989" y="415" font-size="16" font-weight="550" fill="#142e43" text-anchor="end">−7.49</text>
+<text x="25" y="454" font-size="15" font-weight="550" fill="#142e43" text-anchor="start">6°S  150°E</text>
+<text x="197" y="454" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">3 / 3</text>
+<rect x="405" y="432" width="94" height="34" rx="4" fill="#f9b795"/>
+<text x="452" y="454" font-size="15" font-weight="500" fill="#142e43" text-anchor="middle">815 °C</text>
+<text x="273" y="454" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">3 / 3</text>
+<rect x="503" y="432" width="94" height="34" rx="4" fill="#f9b795"/>
+<text x="550" y="454" font-size="15" font-weight="500" fill="#142e43" text-anchor="middle">720 °C</text>
+<text x="349" y="454" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">1 / 1</text>
+<rect x="601" y="432" width="94" height="34" rx="4" fill="#f9b795"/>
+<text x="648" y="454" font-size="15" font-weight="500" fill="#142e43" text-anchor="middle">851 °C</text>
+<text x="847" y="454" font-size="16" font-weight="550" fill="#142e43" text-anchor="end">−670</text>
+<text x="989" y="454" font-size="16" font-weight="550" fill="#142e43" text-anchor="end">−3.48</text>
+<rect x="14" y="470" width="1010" height="36" rx="4" fill="#f3f6f9"/>
+<text x="25" y="493" font-size="15" font-weight="550" fill="#142e43" text-anchor="start">2°N  127°E</text>
+<text x="197" y="493" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">0 / 8</text>
+<text x="452" y="493" font-size="17" font-weight="400" fill="#455f76" text-anchor="middle">—</text>
+<text x="273" y="493" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">0 / 5</text>
+<text x="550" y="493" font-size="17" font-weight="400" fill="#455f76" text-anchor="middle">—</text>
+<text x="349" y="493" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">0 / 4</text>
+<text x="648" y="493" font-size="17" font-weight="400" fill="#455f76" text-anchor="middle">—</text>
+<text x="847" y="493" font-size="16" font-weight="550" fill="#142e43" text-anchor="end">−1,233</text>
+<text x="989" y="493" font-size="16" font-weight="550" fill="#142e43" text-anchor="end">−9.91</text>
+<text x="25" y="532" font-size="15" font-weight="550" fill="#142e43" text-anchor="start">3°N  128°E</text>
+<text x="197" y="532" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">0 / 2</text>
+<text x="452" y="532" font-size="17" font-weight="400" fill="#455f76" text-anchor="middle">—</text>
+<text x="273" y="532" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">0 / 5</text>
+<text x="550" y="532" font-size="17" font-weight="400" fill="#455f76" text-anchor="middle">—</text>
+<text x="349" y="532" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">0 / 6</text>
+<text x="648" y="532" font-size="17" font-weight="400" fill="#455f76" text-anchor="middle">—</text>
+<text x="847" y="532" font-size="16" font-weight="550" fill="#142e43" text-anchor="end">−924</text>
+<text x="989" y="532" font-size="16" font-weight="550" fill="#142e43" text-anchor="end">+7.75</text>
+<rect x="14" y="548" width="1010" height="36" rx="4" fill="#f3f6f9"/>
+<text x="25" y="571" font-size="15" font-weight="550" fill="#142e43" text-anchor="start">6°N  127°E</text>
+<text x="197" y="571" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">3 / 4</text>
+<rect x="405" y="549" width="94" height="34" rx="4" fill="#e1f0f6"/>
+<text x="452" y="571" font-size="15" font-weight="500" fill="#142e43" text-anchor="middle">465 °C</text>
+<text x="273" y="571" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">2 / 3</text>
+<rect x="503" y="549" width="94" height="34" rx="4" fill="#faebcf"/>
+<text x="550" y="571" font-size="15" font-weight="500" fill="#142e43" text-anchor="middle">565 °C</text>
+<text x="349" y="571" font-size="15" font-weight="400" fill="#455f76" text-anchor="middle">2 / 4</text>
+<rect x="601" y="549" width="94" height="34" rx="4" fill="#faebcf"/>
+<text x="648" y="571" font-size="15" font-weight="500" fill="#142e43" text-anchor="middle">559 °C</text>
+<text x="847" y="571" font-size="16" font-weight="550" fill="#142e43" text-anchor="end">−1,397</text>
+<text x="989" y="571" font-size="16" font-weight="550" fill="#142e43" text-anchor="end">−8.92</text>
+<text x="25" y="622" font-size="16" font-weight="400" fill="#455f76" text-anchor="start">Fractions show how many deep events qualified. A dash means none qualified in that era.</text>
+<text x="25" y="650" font-size="16" font-weight="400" fill="#455f76" text-anchor="start">The gaps use all events. Unmatched receivers keep the earlier fault model. Temperatures come from</text>
+<text x="25" y="673" font-size="16" font-weight="400" fill="#455f76" text-anchor="start">fixed regional sections by van Keken and Wilson. Differences across columns reflect where events occurred.</text>
+</g></svg>

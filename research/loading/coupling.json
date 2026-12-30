@@ -1,0 +1,93 @@
+{
+  "scope": "Published local geodetic constraints overlapping the fixed one-degree cells. Each result covers part of the shallow plate boundary. No result describes an entire cell, an individual catalog fault, or its deep earthquakes.",
+  "time_basis": "Start and end years bound GPS campaigns in the cited analyses. Each source fits one static spatial model across its observations. Do not convert overlapping calendar years to repeated observations, interpolate among models, or accumulate these rates across earthquakes.",
+  "range_basis": "Identical endpoints encode a single modeled value. Unequal endpoints describe approximate spatial variation. Neither represents a confidence interval. A null field is unsupported.",
+  "sources": {
+    "power": {
+      "citation": "Power, Wallace, Wang and Reyners, Kermadec and southern New Hebrides block models, sections 2.1.1 and 3.1, figure 5, p. 49",
+      "url": "https://www.naturalhazards.govt.nz/assets/Publications-Resources/1603-tsunami-hazard-kermadec-new-hebrides.pdf#page=49",
+      "sha256": "85f06d8a6efbc0bf76a1b88d26fced6a6688b19fa0c6e1ee7a406c25d8956c47",
+      "measurement": "The GPS and earthquake slip-vector inversion in figure 5 is separate from the hypothetical coupling scenarios in the appendix.",
+      "digitization": {
+        "extract": "pdfimages -f 49 -l 49 kt.pdf kt49",
+        "ppm": "kt49-000.ppm",
+        "ppm_sha256": "17970d0f46fb52c3d1f8b52761b936fed61397c9a3db9112d058974ddee56181",
+        "map": "965 x 1189 RGB pixels with origin at top left, zero-based indices. 180 and 185 degrees east at columns 497 and 879. 30 and 35 degrees south at rows 329 and 779. Approximately one degree centered on 30 S, 182 E uses columns 612 through 687 and rows 286 through 373 inclusive.",
+        "mask": "Keep pixels with maximum channel at least 240, minimum channel below 250 and absolute red minus blue above 5. This masks white background and most linework. It also omits near-white midscale values. 4139 pixels retained.",
+        "read": "Match red minus blue to its nearest value on color bar row 1111, columns 572 through 651 inclusive, taking the lowest column on ties. Convert column x to 1.2 times (x minus 570) mm/yr from the 0 and 84 ticks. Take zero-based sorted indices floor(0.1 n) and floor(0.9 n), then round to nearest 5 mm/yr. Approximate map readings include raster and georeferencing error.",
+        "before_rounding_mm_year": [13.2, 73.2]
+      }
+    },
+    "bergeot": {
+      "citation": "Bergeot et al. (2009), paragraphs 9–10, 43–47, table 3, figures 11–12 and conclusion",
+      "url": "https://doi.org/10.1029/2007JB005249",
+      "measurement": "Horizontal and vertical campaign and continuous GPS velocities used to fit an elastic locked zone and convergence. The patch is locked by construction. The coefficient of one encodes that assumption."
+    },
+    "wallace": {
+      "citation": "Wallace et al. (2004), paragraph 16 and figure 6, p. 9",
+      "url": "https://doi.org/10.1029/2003JB002481",
+      "pdf": "https://robmccaffrey.github.io/pubs/wallace_png_jgr_2004.pdf#page=9",
+      "sha256": "0454a294963e71651ae7c62473412176b7a746575e75669054b273b0efda42e7",
+      "measurement": "GPS and earthquake slip-vector block inversion. Alternative geometry in Koulali et al. (2015) changes the inferred active boundary near Lae.",
+      "alternative": "https://doi.org/10.1093/gji/ggv200"
+    }
+  },
+  "constraints": [
+    {
+      "cell": [-30, -178],
+      "source": "power",
+      "region": "Kermadec near Raoul Island",
+      "start_year": 1996,
+      "end_year": 2009,
+      "campaign_years": [1996, 1997, 2000, 2004, 2007, 2009],
+      "statistic": "approximate_mapped_patch_spatial_range",
+      "slip_deficit_mm_year": [15, 75],
+      "coupling_fraction": null,
+      "convergence_mm_year": null,
+      "note": "Approximate 10th and 90th percentiles of readable shaded map pixels within the cell. The model infers strong local locking down to about 30 km near Raoul from one island. The neighboring trench convergence arrows cannot be paired pointwise with the map."
+    },
+    {
+      "cell": [-16, 167],
+      "source": "bergeot",
+      "region": "Central Vanuatu, western Malekula",
+      "start_year": 1992,
+      "end_year": 2006,
+      "statistic": "modeled_rate_on_assumed_locked_patch",
+      "slip_deficit_mm_year": [54, 54],
+      "coupling_fraction": [1, 1],
+      "convergence_mm_year": [54, 54],
+      "note": "The A–A′ profile includes TNMR at 16.01 S, 167.17 E and LVMP at 16.16 S, 167.24 E. The model fits 54 mm/yr convergence with a 50 km wide locked zone extending to 20 km depth. The implied deficit applies to that assumed locked segment alone."
+    },
+    {
+      "cell": [-6, 147],
+      "source": "wallace",
+      "region": "Central Huon Peninsula, Ramu–Markham fault",
+      "start_year": 1993,
+      "end_year": 2002,
+      "statistic": "modeled_local_peak",
+      "slip_deficit_mm_year": [57, 57],
+      "coupling_fraction": null,
+      "convergence_mm_year": null,
+      "note": "The caption identifies a peak beneath 6–6.5 S, 147–147.5 E, only the southeastern part of the cell. Seven GPS campaigns underpin the regional model. The peak depends on fault geometry."
+    }
+  ],
+  "screened_out": [
+    {
+      "url": "https://doi.org/10.1029/97GL02962",
+      "note": "Calmant et al. (1997) used historical seismicity to set 25 mm/yr at the Malekula source. The GPS solution reuses that assumption and cannot independently establish it."
+    },
+    {
+      "url": "https://www.naturalhazards.govt.nz/assets/Publications-Resources/1603-tsunami-hazard-kermadec-new-hebrides.pdf#page=56",
+      "note": "Power et al. explicitly describe insufficient GPS constraints on southern New Hebrides coupling in section 4.1. A low modeled rate there cannot establish weak locking."
+    },
+    {
+      "url": "https://www.fujipress.jp/jdr/dr/dsstr001000010059/",
+      "note": "Mindanao GPS campaigns during 2010–2014 tested full coupling but could not determine its actual magnitude. The explained fraction of station velocity is not a locking fraction."
+    },
+    {
+      "url": "https://couplingcloud.ucsd.edu/api/rich_json_models",
+      "sha256": "00a970263babf5a54731a47fd76eda71add400616eaeaacd226bf579184777f7",
+      "note": "The screened Coupling Cloud inventory (Oryan et al., 2026, doi:10.26443/seismica.v5i1.2314) includes Manila, Java, Sumatra and Hikurangi. Those segments do not cover these cells."
+    }
+  ]
+}

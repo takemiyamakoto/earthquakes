@@ -1,0 +1,256 @@
+{
+  "scope": "Targeted search of published regional studies, GNSS-acoustic archives and pressure-gauge experiments for the eleven fixed centers. This is an evidence inventory, not a global census. A null here means no usable record identified in the sources checked. It never means zero displacement. Coordinates are latitude and east longitude in degrees.",
+  "cells": [[-56,-27],[-30,-178],[-24,-176],[-16,167],[-12,166],[-7,129],[-6,130],[-6,150],[2,127],[3,128],[6,127]],
+  "matching": "Each regional measurement is listed once for its relevant center. Both ends of a baseline must be within 300 km to count as local. Sites 300–500 km away are regional checks only. No response-based site selection. No tsunami amplitude, plate motion model or bathymetry interpreted as measured seafloor motion. Coseismic offsets check event displacements only. A long-term strain history cannot be inferred by extrapolating them.",
+  "units": "Positive vertical means up. For pressure measurements this reverses the sign of the change in water depth after accounting for sea-level variations. GNSS vectors are east, north, up in millimeters. Dates for earthquakes are UTC. gcmt identifiers and centroid coordinates are from the project's pinned NDK files. mw is the magnitude cited by the observational study.",
+  "vertical": [
+    {
+      "cell": [-16,167],
+      "site": "Wusi Bank",
+      "reference": "Sabine Bank",
+      "position": [-15.3702,166.5680666667],
+      "reference_position": [-15.9466666667,166.1362],
+      "start": "1999-11-19",
+      "end_approx": "2010-06-01",
+      "end_window": ["2010-05-22","2010-06-06"],
+      "rate_mm_yr": -11,
+      "uncertainty_mm_yr": 4,
+      "step_month": "2000-10",
+      "day": "2000-10-04",
+      "gcmt": "C100400G",
+      "centroid": [-15.51,166.77],
+      "mw": 6.9,
+      "step_mm": 57,
+      "step_uncertainty_mm": 3,
+      "positive": "Wusi up relative to Sabine",
+      "sources": ["sabine","geodeva","ballu","ballu_hdr"],
+      "note": "Sea-Bird pressure gauges on the overriding and descending plates, respectively. Installation means were 15°22.212′ S 166°34.084′ E and 15°56.800′ S 166°08.172′ E, both shallower than 15 m. Sabine installed 18 November, Wusi 19 November. The endpoint is approximate, bounded by the GEODEVA 4 cruise in Figure 1-25. A tide-filtered differential water-depth series separates a linear trend and an October 2000 Santo step. The step magnitude is reported in the text. The sign comes from the decrease in Wusi minus Sabine depth in Figure 1-25. The trend and step estimates are correlated. The article reports ±4 mm/yr without specifying a confidence level in its abstract. The author's later drift sensitivity reaches 6 mm/yr under conservative calibration assumptions. Do not treat the small formal fit error as full uncertainty. Differential vertical motion measures a surface slope change, which can include tilt, and does not identify the strain tensor at depth.",
+      "alternative": "An altimetry combination in the same paper places absolute Wusi subsidence roughly between 3 and 11 mm/yr and Sabine near stable. These are dependent estimates."
+    }
+  ],
+  "offsets": [
+    {
+      "cell": [-30,-178], "site": "RAUL", "position": [-29.2447,-177.929],
+      "gcmt": "C202103041741A", "centroid": [-29.58,-177.01], "day": "2021-03-04", "mw": 7.4,
+      "east_north_up_mm": [78.4,-26.7,-24.2], "source": "ye",
+      "note": "Foreshock, measured from 30-second GNSS solutions bracketing the event."
+    },
+    {
+      "cell": [-30,-178], "site": "RAUL", "position": [-29.2447,-177.929],
+      "gcmt": "C202103041928A", "centroid": [-29.11,-176.73], "day": "2021-03-04", "mw": 8.1,
+      "east_north_up_mm": [358.9,4.1,-50.1], "source": "ye",
+      "note": "Mainshock estimate after subtracting the foreshock from 4–11 March daily offset. The station failed for a week. The estimate includes unresolved postseismic motion and shares uncertainty with the foreshock."
+    },
+    {
+      "cell": [-24,-176], "site": "TONG", "position": [-21.144,-175.179],
+      "gcmt": "C200605031527A", "centroid": [-20.39,-173.47], "day": "2006-05-03", "mw": 8.0,
+      "east_north_up_mm": [67,25,-10], "uncertainty_95_mm": [3,3,6], "source": "meng", "mode": "continuous"
+    },
+    {
+      "cell": [-24,-176], "site": "HAKM", "position": [-21.164,-175.049],
+      "gcmt": "C200605031527A", "centroid": [-20.39,-173.47], "day": "2006-05-03", "mw": 8.0,
+      "east_north_up_mm": [57,32,-16], "uncertainty_95_mm": [5,5,12], "source": "meng", "mode": "campaign",
+      "occupations": [["2004-12-07","2004-12-10"],["2006-05-20","2006-05-28"]]
+    },
+    {
+      "cell": [-24,-176], "site": "LFKA", "position": [-19.824,-174.377],
+      "gcmt": "C200605031527A", "centroid": [-20.39,-173.47], "day": "2006-05-03", "mw": 8.0,
+      "east_north_up_mm": [373,-221,-201], "uncertainty_95_mm": [6,6,13], "source": "meng", "mode": "campaign",
+      "occupations": [["2004-12-07","2004-12-10"],["2006-05-21","2006-05-22"]]
+    },
+    {
+      "cell": [-24,-176], "site": "PAST", "position": [-19.805,-174.351],
+      "gcmt": "C200605031527A", "centroid": [-20.39,-173.47], "day": "2006-05-03", "mw": 8.0,
+      "east_north_up_mm": [336,-259,-206], "uncertainty_95_mm": [21,15,30], "source": "meng", "mode": "campaign",
+      "occupations": [["2003-01-24","2003-01-24"],["2006-05-25","2006-05-25"]]
+    }
+  ],
+  "east_only": [
+    {
+      "cell": [-30,-178], "site": "RAUL", "position": [-29.2447,-177.929],
+      "gcmt": "C201107061903A", "centroid": [-29.22,-175.83], "day": "2011-07-06", "mw": 7.6,
+      "east_mm_approx": -20, "source": "todd"
+    },
+    {
+      "cell": [-30,-178], "site": "RAUL", "position": [-29.2447,-177.929],
+      "gcmt": "C201110211757A", "centroid": [-28.83,-175.72], "day": "2011-10-21", "mw": 7.4,
+      "east_mm_approx": 5, "source": "todd", "note": "Small offset close to background noise."
+    }
+  ],
+  "campaign_pairs": [
+    {
+      "cell": [-12,166], "source": "calmant", "frame": "Australian plate fixed",
+      "windows": [[1997,1999]], "azimuth": "degrees clockwise from north",
+      "sites": [
+        {"site":"TORS","position":[-13.33,166.64],"occupations":4,"speed_mm_yr":64.8,"speed_error":4.8,"azimuth_deg":254,"azimuth_error":3},
+        {"site":"MOTA","position":[-13.67,167.72],"occupations":5,"speed_mm_yr":76.3,"speed_error":3.6,"azimuth_deg":266,"azimuth_error":2}
+      ],
+      "note": "These stations in northern Vanuatu lie 163 and 263 km from the Santa Cruz center. Both are south of the target. The fitted rates cover one short window after the April 1997 earthquake."
+    },
+    {
+      "cell": [-16,167], "source": "calmant", "frame": "Australian plate fixed",
+      "windows": [[1997,1999],[1999,2000],[2000,2001]], "azimuth": "degrees clockwise from north",
+      "sites": [
+        {"site":"WUSI","position":[-15.36,166.66],"occupations":6,"speed_mm_yr":29.5,"speed_error":1.3,"azimuth_deg":253,"azimuth_error":3},
+        {"site":"MALO","position":[-15.72,167.25],"occupations":5,"speed_mm_yr":34.6,"speed_error":5.4,"azimuth_deg":246,"azimuth_error":7}
+      ],
+      "note": "The two sites share several windows, but the table reports one combined velocity per site. WUSI on land and the offshore Wusi gauge have different coordinates. The windows overlap the era boundary and cannot be split into repeated estimates."
+    }
+  ],
+  "regional_vertical_gps": [
+    {
+      "cell": [-12,166], "region": "Torres Islands, northern Vanuatu", "years": [1997,2009],
+      "up_mm": -117, "uncertainty_mm": 30, "source": "torres",
+      "note": "Intervening vertical GPS motion excludes the abrupt changes at the two ends of the interval. It does not measure slip beneath Santa Cruz. Its observations overlap the period of the TORS campaign solution."
+    }
+  ],
+  "regional_screen": [
+    {
+      "cell": [-56,-27], "region": "South Sandwich", "seafloor_pair": null,
+      "sources": ["smalley","jia"],
+      "summary": "The geodetic study used land GPS at Candlemas Island. The 2021 rupture history is a seismic inversion. Neither yields a repeated local seafloor displacement record."
+    },
+    {
+      "cell": [-30,-178], "region": "Kermadec", "seafloor_pair": null,
+      "sources": ["power","todd","ye","gns_dart","pulse"],
+      "summary": "Raoul campaigns in 1996, 1997, 2000, 2004, 2007 and 2009 supplied a single island velocity. RAUL supplies earthquake offsets. DART recorded tsunami waves. PULSE covers the distant Hikurangi margin."
+    },
+    {
+      "cell": [-24,-176], "region": "Southern Tonga", "seafloor_pair": null,
+      "sources": ["meng","gns_dart","pulse"],
+      "summary": "Four land GPS offsets from a single 2006 rupture fall within 500 km. All are over 300 km away. The pressure observations reviewed describe water waves."
+    },
+    {
+      "cell": [-16,167], "region": "Central Vanuatu", "seafloor_pair": ["Wusi Bank","Sabine Bank"],
+      "sources": ["sabine","geodeva","ballu","ballu_hdr","calmant","bergeot"],
+      "summary": "The offshore pair west of Santo constrains one relative vertical rate and a coseismic step. Land campaign GPS also spans the first era boundary. Neither supplies independent rates in all three eras."
+    },
+    {
+      "cell": [-12,166], "region": "Santa Cruz", "seafloor_pair": null,
+      "sources": ["calmant","bergeot","torres","santa_cruz"],
+      "summary": "Nearby land GPS includes TORS and MOTA in 1997–1999 and VNKR in 2003 and 2005. The published pairing and measurement windows change. The 2013 tsunami records cannot be treated as permanent seabed displacements."
+    },
+    {
+      "cell": [-7,129], "region": "Banda Sea", "seafloor_pair": null,
+      "sources": ["ina","jcg","earthscope"],
+      "summary": "No local calibrated bottom-displacement series identified. The Indonesian tsunami instrumentation describes water-column sensing."
+    },
+    {
+      "cell": [-6,130], "region": "Banda Sea", "seafloor_pair": null,
+      "sources": ["ina","jcg","earthscope"],
+      "summary": "No local repeated seafloor positions identified. Nearby pressure data alone would require sea-level and sensor-drift corrections."
+    },
+    {
+      "cell": [-6,150], "region": "New Britain", "seafloor_pair": null,
+      "sources": ["wallace","earthscope","jcg","pulse"],
+      "summary": "The regional GPS model uses land data. No coincident time series of offshore geodetic positions found in the reviewed archives."
+    },
+    {
+      "cell": [2,127], "region": "Molucca Sea", "seafloor_pair": null,
+      "sources": ["ina","jcg","earthscope"],
+      "summary": "No calibrated repeat seabed positions identified in the reviewed archives."
+    },
+    {
+      "cell": [3,128], "region": "North of Halmahera", "seafloor_pair": null,
+      "sources": ["ina","jcg","earthscope"],
+      "summary": "No calibrated repeat seabed positions identified in the reviewed archives."
+    },
+    {
+      "cell": [6,127], "region": "Eastern Mindanao", "seafloor_pair": null,
+      "sources": ["jcg","earthscope","philippine"],
+      "summary": "The Japan Coast Guard network is too far north. The Philippine Sea plate extends much farther than the observed seafloor array."
+    }
+  ],
+  "sources": {
+    "sabine": {
+      "url": "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/doc34-05/010023806.pdf#page=6",
+      "evidence": "IRD SABINE 1 mission log, 18–19 November 1999. Mean gauge coordinates at installation."
+    },
+    "geodeva": {
+      "url": "https://imago.ird.fr/content/download/87718/669973/version/1/file/Rapport%2Bd%27activit%C3%A9%2B2010%2Bde%2Bla%2Bflotte.pdf#page=30",
+      "evidence": "IRD fleet report for 2010, GEODEVA 4 cruise dates on printed p. 29."
+    },
+    "ballu": {
+      "url": "https://doi.org/10.1016/j.asr.2012.06.009",
+      "evidence": "Ballu et al., Advances in Space Research. Abstract reproduced on p. 135 of ballu_hdr, sign and reported uncertainty for the relative rate and separate altimetry estimates."
+    },
+    "ballu_hdr": {
+      "url": "https://lienss.univ-larochelle.fr/IMG/pdf/2018_manuscript_hdr_ballu.pdf#page=35",
+      "sha256": "bbafaa6a8950132555d5f22d1333eb014343f7b39b0875f4d79c5d469f48fdfb",
+      "evidence": "V. Ballu (2018), pp. 33–36, figures 1-22 to 1-25. Pressure treatment, time coverage, signed step from the plot and calibration sensitivity. The regressed slope after the step is 11.01 mm/yr in water depth. The pressure measurements themselves are not redistributed."
+    },
+    "calmant": {
+      "url": "https://doi.org/10.1029/2001JB000644",
+      "pdf": "https://earthjay.com/earthquakes/20180829_new_caledonia/Calmant_etal_2003_GPS_tectonics_new_hebrides.pdf#page=7",
+      "sha256": "78735b486b9ac22b65d2294f7458da0cdb6de5d4ed77b7b9e46128e1ff2a0740",
+      "evidence": "Calmant et al. (2003), Table 3. First velocity column relative to Australia. One speed and direction per site over all listed windows. Errors transcribed as reported, without intersite covariances."
+    },
+    "bergeot": {
+      "url": "https://doi.org/10.1029/2007JB005249",
+      "evidence": "Bergeot et al. (2009), Table 3 and paragraph 26. VNKR at 11.69° S, 166.84° E occupied in 2003 and 2005. The analysis reuses the early Banks and Torres campaigns, so the publication date does not identify an independent later epoch."
+    },
+    "torres": {
+      "url": "https://doi.org/10.1073/pnas.1102842108",
+      "evidence": "Ballu et al. (2011), abstract reproduced on p. 133 of ballu_hdr. GPS vertical change of the Torres Islands in the interval between major events."
+    },
+    "smalley": {
+      "url": "https://doi.org/10.1029/2007GL031699",
+      "evidence": "Smalley et al. (2007), paragraph 15. Candlemas Island GPS in a block inversion."
+    },
+    "jia": {
+      "url": "https://doi.org/10.1029/2021GL097104",
+      "evidence": "Jia et al. (2022), complex South Sandwich rupture inferred from seismic observations."
+    },
+    "power": {
+      "url": "https://www.naturalhazards.govt.nz/assets/Publications-Resources/1603-tsunami-hazard-kermadec-new-hebrides.pdf#page=5",
+      "evidence": "Power et al., section 2.1.1. Six Raoul campaign visits and linear fit in ITRF2000."
+    },
+    "todd": {
+      "url": "https://doi.org/10.1029/2012JB009711",
+      "evidence": "Todd and Lay (2013), Figure 4 and text. Approximate east offsets at RAUL. Station location from the existing NGL inventory in gps.json."
+    },
+    "ye": {
+      "url": "https://doi.org/10.1029/2024JB030926",
+      "pdf": "https://ess.sustech.edu.cn/attached/file/20250415/20250415145752_30966.pdf#page=5",
+      "sha256": "d7061f1ae68fcff833a7f9ca79b000883471b6488f8099919b30f7e8deaad707",
+      "evidence": "Ye et al. (2025), Figure 3 caption. RAUL east, north, up offsets converted from cm to mm. Station location from the existing NGL inventory in gps.json."
+    },
+    "meng": {
+      "url": "https://doi.org/10.1002/2015JB012242",
+      "pdf": "https://ess.sustech.edu.cn/attached/file/20250415/20250415143720_54725.pdf#page=7",
+      "evidence": "Meng et al. (2015), Table 3, p. 6303. North and east reordered here. ITRF2005 and 95% uncertainty. Campaign horizontals projected to just before and after the earthquake with a Tonga plate model. These are displacement estimates, not raw fixes. FOA5, FOA7, VAVS and NIUM fall outside 500 km."
+    },
+    "gns_dart": {
+      "url": "https://www.gns.cri.nz/news/tsunami-dart-observations-and-simulation-of-the-2021-raoul-island-mw-8-1-earthquake/",
+      "evidence": "GNS, tsunami waveforms in the southwest Pacific DART records. They describe sea-level transients."
+    },
+    "santa_cruz": {
+      "url": "https://www.ncei.noaa.gov/products/natural-hazards/tsunamis-earthquakes-volcanoes/tsunamis/recent-significant-events/solomon-islands-feb-2013-dart-summary",
+      "evidence": "NOAA NCEI event archive, 6 February 2013 Solomon Islands tsunami."
+    },
+    "earthscope": {
+      "url": "https://data.earthscope.org/archive/seafloor/",
+      "evidence": "EarthScope directory screen. Named regional directories for Alaska and Cascadia. No inference about unlisted or private deployments."
+    },
+    "jcg": {
+      "url": "https://www1.kaiho.mlit.go.jp/chikaku/kaitei/sgs/gnss-a_timeseries_e.html",
+      "evidence": "Japan Coast Guard GNSS-A station map and 27-site list. No time series copied or used."
+    },
+    "pulse": {
+      "url": "https://www.gns.cri.nz/research-projects/pulse/",
+      "evidence": "GNS PULSE marine deployment on the Hikurangi margin off New Zealand's North Island."
+    },
+    "wallace": {
+      "url": "https://doi.org/10.1029/2003JB002481",
+      "evidence": "Wallace et al. (2004), Papua New Guinea block inversion from GPS and seismic slip vectors."
+    },
+    "philippine": {
+      "url": "https://doi.org/10.1029/2023GC010990",
+      "evidence": "Regional seismotectonic study of the Philippine and Taiwan systems, reviewed for geodetic constraints."
+    },
+    "ina": {
+      "url": "https://www.brin.go.id/reviews/111370/mengenal-teknologi-deteksi-gempa-dan-tsunami-berbasis-bouy",
+      "evidence": "BRIN's description of Indonesian offshore tsunami monitoring. A tsunami sensor alone supplies no vertical crustal trend."
+    }
+  }
+}

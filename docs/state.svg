@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 665" role="img" aria-labelledby="title desc">
+<title id="title">Ocean timing change at eleven locations</title>
+<desc id="desc">On a common scale, estimated changes stay close to zero. The weighted change is a decline of over 990 pascals at catalog times.</desc>
+<rect width="1010" height="665" fill="#fff"/>
+<g font-family="system-ui, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="26" y="40" text-anchor="start" font-weight="650" font-size="26" fill="#192e40">The model misses the size of the change</text>
+<text x="26" y="70" text-anchor="start" font-weight="400" font-size="16" fill="#485e70">Ocean timing gap in 2014–25 minus 1986–99, in pascals. The gap compares deep and shallow events.</text>
+<text x="26" y="112" text-anchor="start" font-weight="600" font-size="15" fill="#485e70">Cell center</text>
+<text x="149" y="112" text-anchor="end" font-weight="600" font-size="15" fill="#485e70">Events</text>
+<text x="880" y="112" text-anchor="end" font-weight="650" font-size="15" fill="#087666">Catalog</text>
+<text x="978" y="112" text-anchor="end" font-weight="650" font-size="15" fill="#7240b6">Model</text>
+<rect x="12" y="550" width="986" height="51" rx="5" fill="#edf2f6"/>
+<path d="M240.0 125L240.0 601" stroke="#dfe5e9" stroke-width="1"/>
+<text x="240.0" y="112" text-anchor="middle" font-weight="500" font-size="14" fill="#485e70">−4,000</text>
+<path d="M331.0 125L331.0 601" stroke="#dfe5e9" stroke-width="1"/>
+<text x="331.0" y="112" text-anchor="middle" font-weight="500" font-size="14" fill="#485e70">−3,000</text>
+<path d="M422.0 125L422.0 601" stroke="#dfe5e9" stroke-width="1"/>
+<text x="422.0" y="112" text-anchor="middle" font-weight="500" font-size="14" fill="#485e70">−2,000</text>
+<path d="M513.0 125L513.0 601" stroke="#dfe5e9" stroke-width="1"/>
+<text x="513.0" y="112" text-anchor="middle" font-weight="500" font-size="14" fill="#485e70">−1,000</text>
+<path d="M604.0 125L604.0 601" stroke="#7d8e9c" stroke-width="1.5"/>
+<text x="604.0" y="112" text-anchor="middle" font-weight="500" font-size="14" fill="#485e70">0</text>
+<path d="M695.0 125L695.0 601" stroke="#dfe5e9" stroke-width="1"/>
+<text x="695.0" y="112" text-anchor="middle" font-weight="500" font-size="14" fill="#485e70">+1,000</text>
+<path d="M786.0 125L786.0 601" stroke="#dfe5e9" stroke-width="1"/>
+<text x="786.0" y="112" text-anchor="middle" font-weight="500" font-size="14" fill="#485e70">+2,000</text>
+<text x="26" y="149" text-anchor="start" font-weight="450" font-size="15" fill="#192e40">56°S  27°W</text>
+<text x="149" y="149" text-anchor="end" font-weight="450" font-size="15" fill="#192e40">39</text>
+<path d="M585.74 144L603.91 144" stroke="#a6b4bf" stroke-width="2"/>
+<circle cx="585.74" cy="144" r="5" fill="#087666"/>
+<path d="M603.91 138l6 6 -6 6 -6 -6Z" fill="#7240b6" stroke="white"/>
+<text x="880" y="149" text-anchor="end" font-weight="450" font-size="16" fill="#087666">−201</text>
+<text x="978" y="149" text-anchor="end" font-weight="450" font-size="16" fill="#7240b6">−1.0</text>
+<text x="26" y="187" text-anchor="start" font-weight="450" font-size="15" fill="#192e40">30°S  178°W</text>
+<text x="149" y="187" text-anchor="end" font-weight="450" font-size="15" fill="#192e40">12</text>
+<path d="M305.98 182L604.44 182" stroke="#a6b4bf" stroke-width="2"/>
+<circle cx="305.98" cy="182" r="5" fill="#087666"/>
+<path d="M604.44 176l6 6 -6 6 -6 -6Z" fill="#7240b6" stroke="white"/>
+<text x="880" y="187" text-anchor="end" font-weight="450" font-size="16" fill="#087666">−3,275</text>
+<text x="978" y="187" text-anchor="end" font-weight="450" font-size="16" fill="#7240b6">+4.9</text>
+<text x="26" y="225" text-anchor="start" font-weight="450" font-size="15" fill="#192e40">24°S  176°W</text>
+<text x="149" y="225" text-anchor="end" font-weight="450" font-size="15" fill="#192e40">12</text>
+<path d="M589.82 220L603.62 220" stroke="#a6b4bf" stroke-width="2"/>
+<circle cx="589.82" cy="220" r="5" fill="#087666"/>
+<path d="M603.62 214l6 6 -6 6 -6 -6Z" fill="#7240b6" stroke="white"/>
+<text x="880" y="225" text-anchor="end" font-weight="450" font-size="16" fill="#087666">−156</text>
+<text x="978" y="225" text-anchor="end" font-weight="450" font-size="16" fill="#7240b6">−4.2</text>
+<text x="26" y="263" text-anchor="start" font-weight="450" font-size="15" fill="#192e40">16°S  167°E</text>
+<text x="149" y="263" text-anchor="end" font-weight="450" font-size="15" fill="#192e40">15</text>
+<path d="M734.35 258L604.26 258" stroke="#a6b4bf" stroke-width="2"/>
+<circle cx="734.35" cy="258" r="5" fill="#087666"/>
+<path d="M604.26 252l6 6 -6 6 -6 -6Z" fill="#7240b6" stroke="white"/>
+<text x="880" y="263" text-anchor="end" font-weight="450" font-size="16" fill="#087666">+1,432</text>
+<text x="978" y="263" text-anchor="end" font-weight="450" font-size="16" fill="#7240b6">+2.9</text>
+<text x="26" y="301" text-anchor="start" font-weight="450" font-size="15" fill="#192e40">12°S  166°E</text>
+<text x="149" y="301" text-anchor="end" font-weight="450" font-size="15" fill="#192e40">15</text>
+<path d="M431.8 296L605.17 296" stroke="#a6b4bf" stroke-width="2"/>
+<circle cx="431.8" cy="296" r="5" fill="#087666"/>
+<path d="M605.17 290l6 6 -6 6 -6 -6Z" fill="#7240b6" stroke="white"/>
+<text x="880" y="301" text-anchor="end" font-weight="450" font-size="16" fill="#087666">−1,892</text>
+<text x="978" y="301" text-anchor="end" font-weight="450" font-size="16" fill="#7240b6">+12.8</text>
+<text x="26" y="339" text-anchor="start" font-weight="450" font-size="15" fill="#192e40">7°S  129°E</text>
+<text x="149" y="339" text-anchor="end" font-weight="450" font-size="15" fill="#192e40">11</text>
+<path d="M751.92 334L603.46 334" stroke="#a6b4bf" stroke-width="2"/>
+<circle cx="751.92" cy="334" r="5" fill="#087666"/>
+<path d="M603.46 328l6 6 -6 6 -6 -6Z" fill="#7240b6" stroke="white"/>
+<text x="880" y="339" text-anchor="end" font-weight="450" font-size="16" fill="#087666">+1,625</text>
+<text x="978" y="339" text-anchor="end" font-weight="450" font-size="16" fill="#7240b6">−5.9</text>
+<text x="26" y="377" text-anchor="start" font-weight="450" font-size="15" fill="#192e40">6°S  130°E</text>
+<text x="149" y="377" text-anchor="end" font-weight="450" font-size="15" fill="#192e40">12</text>
+<path d="M213.75 372L603.32 372" stroke="#a6b4bf" stroke-width="2"/>
+<circle cx="213.75" cy="372" r="5" fill="#087666"/>
+<path d="M603.32 366l6 6 -6 6 -6 -6Z" fill="#7240b6" stroke="white"/>
+<text x="880" y="377" text-anchor="end" font-weight="450" font-size="16" fill="#087666">−4,288</text>
+<text x="978" y="377" text-anchor="end" font-weight="450" font-size="16" fill="#7240b6">−7.5</text>
+<text x="26" y="415" text-anchor="start" font-weight="450" font-size="15" fill="#192e40">6°S  150°E</text>
+<text x="149" y="415" text-anchor="end" font-weight="450" font-size="15" fill="#192e40">16</text>
+<path d="M543.02 410L603.68 410" stroke="#a6b4bf" stroke-width="2"/>
+<circle cx="543.02" cy="410" r="5" fill="#087666"/>
+<path d="M603.68 404l6 6 -6 6 -6 -6Z" fill="#7240b6" stroke="white"/>
+<text x="880" y="415" text-anchor="end" font-weight="450" font-size="16" fill="#087666">−670</text>
+<text x="978" y="415" text-anchor="end" font-weight="450" font-size="16" fill="#7240b6">−3.5</text>
+<text x="26" y="453" text-anchor="start" font-weight="450" font-size="15" fill="#192e40">2°N  127°E</text>
+<text x="149" y="453" text-anchor="end" font-weight="450" font-size="15" fill="#192e40">36</text>
+<path d="M491.83 448L603.1 448" stroke="#a6b4bf" stroke-width="2"/>
+<circle cx="491.83" cy="448" r="5" fill="#087666"/>
+<path d="M603.1 442l6 6 -6 6 -6 -6Z" fill="#7240b6" stroke="white"/>
+<text x="880" y="453" text-anchor="end" font-weight="450" font-size="16" fill="#087666">−1,233</text>
+<text x="978" y="453" text-anchor="end" font-weight="450" font-size="16" fill="#7240b6">−9.9</text>
+<text x="26" y="491" text-anchor="start" font-weight="450" font-size="15" fill="#192e40">3°N  128°E</text>
+<text x="149" y="491" text-anchor="end" font-weight="450" font-size="15" fill="#192e40">24</text>
+<path d="M519.9 486L604.71 486" stroke="#a6b4bf" stroke-width="2"/>
+<circle cx="519.9" cy="486" r="5" fill="#087666"/>
+<path d="M604.71 480l6 6 -6 6 -6 -6Z" fill="#7240b6" stroke="white"/>
+<text x="880" y="491" text-anchor="end" font-weight="450" font-size="16" fill="#087666">−924</text>
+<text x="978" y="491" text-anchor="end" font-weight="450" font-size="16" fill="#7240b6">+7.8</text>
+<text x="26" y="529" text-anchor="start" font-weight="450" font-size="15" fill="#192e40">6°N  127°E</text>
+<text x="149" y="529" text-anchor="end" font-weight="450" font-size="15" fill="#192e40">20</text>
+<path d="M476.89 524L603.19 524" stroke="#a6b4bf" stroke-width="2"/>
+<circle cx="476.89" cy="524" r="5" fill="#087666"/>
+<path d="M603.19 518l6 6 -6 6 -6 -6Z" fill="#7240b6" stroke="white"/>
+<text x="880" y="529" text-anchor="end" font-weight="450" font-size="16" fill="#087666">−1,397</text>
+<text x="978" y="529" text-anchor="end" font-weight="450" font-size="16" fill="#7240b6">−8.9</text>
+<text x="26" y="581" text-anchor="start" font-weight="650" font-size="15" fill="#192e40">Weighted</text>
+<text x="149" y="581" text-anchor="end" font-weight="650" font-size="15" fill="#192e40">212</text>
+<path d="M513.61 576L603.8 576" stroke="#a6b4bf" stroke-width="2"/>
+<circle cx="513.61" cy="576" r="5" fill="#087666"/>
+<path d="M603.8 570l6 6 -6 6 -6 -6Z" fill="#7240b6" stroke="white"/>
+<text x="880" y="581" text-anchor="end" font-weight="650" font-size="16" fill="#087666">−993</text>
+<text x="978" y="581" text-anchor="end" font-weight="650" font-size="16" fill="#7240b6">−2.2</text>
+<text x="26" y="633" text-anchor="start" font-weight="400" font-size="15" fill="#485e70">Circles show modeled ocean stress at catalog times. Diamonds show the rate-and-state expectation.</text>
+</g></svg>

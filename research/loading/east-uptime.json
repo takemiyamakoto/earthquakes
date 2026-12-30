@@ -1,0 +1,33 @@
+{
+  "retrieved_utc": "2026-12-27",
+  "period": "2014–2018 UTC",
+  "notes": "Availability and channel metadata only. No waveforms or event records. Different archives may backfill, reorder or revise data.",
+  "sources": [
+    "https://geofon.gfz.de/fdsnws/availability/1/",
+    "https://service.earthscope.org/mustang/metrics/docs/1/desc/percent_availability/",
+    "https://geofon.gfz.de/fdsnws/station/1/",
+    "https://service.earthscope.org/fdsnws/station/1/"
+  ],
+  "files": {
+    "ge-spans.txt": {
+      "url": "https://geofon.gfz.de/fdsnws/availability/1/query?net=GE&sta=TNTI&cha=BHZ&start=2014-01-01&end=2018-12-31T23:59:59.999999&format=text",
+      "bytes": 198707,
+      "sha256": "334a93a90e940959585b164d13fb5ecba0d263c8836f2014d1e85436be6efd95"
+    },
+    "iu-mustang.txt": {
+      "url": "https://service.earthscope.org/mustang/measurements/1/query?metric=percent_availability&target=IU.DAV.*.BHZ.*&start=2014-01-01&end=2018-12-31T23:59:59&format=text",
+      "bytes": 343106,
+      "sha256": "3bd04fad19eff5d1bfe7d22bef33b6f8aecb59395305c498c9c736af8564cf3a"
+    },
+    "iu-channels.txt": {
+      "url": "https://service.earthscope.org/fdsnws/station/1/query?network=IU&station=DAV&channel=BHZ&starttime=2014-01-01&endtime=2018-12-31T23:59:59&level=channel&format=text",
+      "bytes": 597,
+      "sha256": "2187a35b5731ee4f623fa9aaa1cb79978fbe7ab613f53175a382886351840cae"
+    },
+    "ge-channels.txt": {
+      "url": "https://geofon.gfz.de/fdsnws/station/1/query?network=GE&station=TNTI&channel=BHZ&starttime=2014-01-01&endtime=2018-12-31T23:59:59&level=channel&format=text",
+      "bytes": 295,
+      "sha256": "45cec5dd7bc0e2c26e436a007dbc396856ee7d5f9d556647ebca08c22af32fd7"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "source": "CRUST1.0, Scripps Institution of Oceanography, University of California San Diego",
+  "reference": "https://igppweb.ucsd.edu/~gabi/crust1.html",
+  "citation": "Laske, G., Masters, G., Ma, Z. and Pasyanos, M. (2013). Update on CRUST1.0 - A 1-degree Global Model of Earth's Crust. Geophysical Research Abstracts 15, EGU2013-2658.",
+  "terms": "The authors request attribution. The source archive and derived grid are for local analysis and are not redistributed.",
+  "retrieved_utc": "2026-12-26",
+  "inputs": {
+    "crust1.0.tar.gz": {
+      "url": "https://igppweb.ucsd.edu/~gabi/crust1/crust1.0.tar.gz",
+      "members": ["crust1.bnds", "crust1.vp", "crust1.vs", "crust1.rho"],
+      "bytes": 1155392,
+      "sha256": "0b41b46fc3e1a76debbbcb66ab407febaeee4dc3033db7a0a24d2bb7c7adfe3e"
+    }
+  },
+  "grid": {
+    "rows": 180,
+    "columns": 360,
+    "first_cell_center": [89.5, -179.5],
+    "step_degrees": [-1, 1]
+  },
+  "method": "Use each 1-degree cell as a local column. Form six solid thicknesses from successive interface elevations from the base of the ice to the Moho. Exclude water and ice. Ignore zero-thickness strata. Represent the upper mantle as a half-space.",
+  "limitations": "Regional average layers. These isotropic elastic constants are inferred from seismic speeds. The original model does not resolve detailed coastal structure, slab geometry or the static response at tidal periods.",
+  "outputs": {
+    "crust.bin": {
+      "description": "North-to-south rows, longitude varying fastest. Each cell contains upper, middle and lower sediments, upper, middle and lower crystalline crust, then upper mantle. Each layer stores four little-endian unsigned 16-bit integers for thickness in 0.01 km (zero for mantle), Vp and Vs in 0.01 km/s and density in 0.01 g/cm^3.",
+      "bytes": 3628800,
+      "sha256": "4311cb771456d6ccbfa9c0dcabba1867afdee19f477ed1716d617885570a6a1d"
+    }
+  }
+}
