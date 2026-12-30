@@ -10,6 +10,15 @@ import { stableDetail, stableScores, stableSummary, stableTraining } from '../sr
 
 const read = (path) => readFileSync(new URL('../' + path, import.meta.url))
 const data = (name) => read('public/data/' + name)
+/** Exact except for decimals, whose last digits can differ between processors. */
+function same(a, b, at = 'changes') {
+  if (a && b && typeof a === 'object' && typeof b === 'object') {
+    assert.deepEqual(Object.keys(a).sort(), Object.keys(b).sort(), at)
+    for (const key in a) same(a[key], b[key], at + '.' + key)
+  } else if (typeof a === 'number' && typeof b === 'number' && !(Number.isInteger(a) && Number.isInteger(b)))
+    assert.ok(Math.abs(a - b) < 1e-12, `${at}: ${a} vs ${b}`)
+  else assert.equal(a, b, at)
+}
 const pairs = {
   stable: ['starting', 'starting'],
   'stable-residual': ['residual', 'residual'],
@@ -156,7 +165,7 @@ test('Stable reports distinguish validation and replay, with working comparison 
 
 test('all changes against Combined match ranked cells, event links and both projection orders', () => {
   const { changes, scores } = trial.stable
-  assert.deepEqual(diagnoseResidual('stable'), changes)
+  same(diagnoseResidual('stable'), changes)
   const { stable, stableMuted, starting } = trial.maps
   const html = residualChanges(trial, 'stable')
   const changed = trial.events.filter((e) => stable.layer.outcomes.get(e) !== starting.layer.outcomes.get(e))
