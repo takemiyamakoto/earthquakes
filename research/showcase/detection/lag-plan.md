@@ -1,0 +1,5 @@
+# Filling an unsupported detection stratum • 2026-12-29 UTC
+
+After the main detection run, the planned days 2–7 after an M5.5+ stratum had zero waveform trials. This additional measurement is exploratory and conditional on inspecting that lack of support. It does not change the first sample, detector, physical scale, thresholds, masks or tests. Stop after one added time offset and report failures.
+
+Request identical 35-minute BHZ windows 72 hours after each original ComCat anchor with reported magnitude at least 5.5 (1995, A, C). This matches the solar hour within each sequence. For each, evaluate amplitudes and station masks as before at seven pre-center offsets plus zero for the same 2° N and 6° N positions and 80/130 km. Use the same empirical scale frozen from the five small origins and a fresh seed 914120. Assign lag using the existing M≥5.5 within 200 km rule, counting any intervening event. Report paired full and reduced-network recovery with no-signal controls, keeping the three sequences separate from the main sample. No historical event search or forecast use. If the archive limits a station set, retain that fact.

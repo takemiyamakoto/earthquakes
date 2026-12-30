@@ -238,7 +238,7 @@ export async function antarctica(host: HTMLElement) {
         ctx.stroke()
       }
     ctx.setLineDash([])
-    ctx.font = '500 12px Geist'
+    ctx.font = '500 12px Sora, system-ui, sans-serif'
     ctx.textAlign = 'left'
     ctx.lineWidth = 3
     for (const [name, [lat, lon]] of Object.entries(places)) {

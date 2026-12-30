@@ -1,0 +1,806 @@
+[
+  {
+    "active": {
+      "bearing": 0,
+      "clustered": 0,
+      "distance": 0,
+      "following": {
+        "block": 0.0,
+        "changed": 0,
+        "coverage": 0.0,
+        "eligible": false,
+        "hitChange": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "logGain": 0.0,
+        "month": 0.0,
+        "peakBlock": 0.0,
+        "peakMonth": 0.0,
+        "positiveWindows": 0,
+        "stableCoverage": 0.0,
+        "weightedGain": 0.0,
+        "windows": [
+          [
+            0.0,
+            [
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              },
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              },
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              },
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              },
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              }
+            ]
+          ]
+        ]
+      },
+      "joint": 0,
+      "local": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "original": 0,
+      "parent": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "selected": 0,
+      "training": {
+        "block": 0.0,
+        "changed": 0,
+        "coverage": 0.0,
+        "eligible": true,
+        "hitChange": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "logGain": 0.0,
+        "month": 0.0,
+        "peakBlock": 0.0,
+        "peakMonth": 0.0,
+        "positiveWindows": 0,
+        "stableCoverage": 0.0,
+        "weightedGain": 0.0
+      }
+    },
+    "first": 2010,
+    "static": {
+      "bearing": 0,
+      "clustered": 20,
+      "distance": 0,
+      "following": {
+        "block": 0.0,
+        "changed": 0,
+        "coverage": 0.0,
+        "eligible": false,
+        "hitChange": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "logGain": 0.0,
+        "month": 0.0,
+        "peakBlock": 0.0,
+        "peakMonth": 0.0,
+        "positiveWindows": 0,
+        "stableCoverage": 0.0,
+        "weightedGain": 0.0,
+        "windows": [
+          [
+            0.0,
+            [
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              },
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              },
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              },
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              },
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              }
+            ]
+          ]
+        ]
+      },
+      "joint": 0,
+      "local": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "original": 20,
+      "parent": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "selected": 0,
+      "training": {
+        "block": 0.0,
+        "changed": 0,
+        "coverage": 0.0,
+        "eligible": true,
+        "hitChange": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "logGain": 0.0,
+        "month": 0.0,
+        "peakBlock": 0.0,
+        "peakMonth": 0.0,
+        "positiveWindows": 0,
+        "stableCoverage": 0.0,
+        "weightedGain": 0.0
+      }
+    },
+    "through": 2017
+  },
+  {
+    "active": {
+      "bearing": 0,
+      "clustered": 5,
+      "distance": 5,
+      "following": {
+        "block": 0.0,
+        "changed": 0,
+        "coverage": 0.0,
+        "eligible": false,
+        "hitChange": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "logGain": 0.0,
+        "month": 0.0,
+        "peakBlock": 0.0,
+        "peakMonth": 0.0,
+        "positiveWindows": 0,
+        "stableCoverage": 0.0,
+        "weightedGain": 0.0,
+        "windows": [
+          [
+            0.0,
+            [
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              },
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              },
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              },
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              },
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              }
+            ]
+          ]
+        ]
+      },
+      "joint": 5,
+      "local": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "original": 15,
+      "parent": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "selected": 0,
+      "training": {
+        "block": 0.0,
+        "changed": 0,
+        "coverage": 0.0,
+        "eligible": true,
+        "hitChange": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "logGain": 0.0,
+        "month": 0.0,
+        "peakBlock": 0.0,
+        "peakMonth": 0.0,
+        "positiveWindows": 0,
+        "stableCoverage": 0.0,
+        "weightedGain": 0.0
+      }
+    },
+    "first": 2012,
+    "static": {
+      "bearing": 0,
+      "clustered": 0,
+      "distance": 5,
+      "following": {
+        "block": 0.0,
+        "changed": 0,
+        "coverage": 0.0,
+        "eligible": false,
+        "hitChange": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "logGain": 0.008893102305959624,
+        "month": 0.0,
+        "peakBlock": 0.0,
+        "peakMonth": 0.0,
+        "positiveWindows": 1,
+        "stableCoverage": 0.0,
+        "weightedGain": 0.04822921777157277,
+        "windows": [
+          [
+            0.008893102305959624,
+            [
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              },
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              },
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              },
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              },
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              }
+            ]
+          ]
+        ]
+      },
+      "joint": 5,
+      "local": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "original": 0,
+      "parent": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.006691082554398713,
+        0.0015739029178079484,
+        0.0,
+        0.06246203290664752
+      ],
+      "selected": 5,
+      "training": {
+        "block": 0.0,
+        "changed": 0,
+        "coverage": 0.026277640946321113,
+        "eligible": true,
+        "hitChange": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "logGain": 0.13425628644599177,
+        "month": 0.0,
+        "peakBlock": 0.0,
+        "peakMonth": 0.0,
+        "positiveWindows": 3,
+        "stableCoverage": 0.03436478976285888,
+        "weightedGain": 0.06693492449575764
+      }
+    },
+    "through": 2019
+  },
+  {
+    "active": {
+      "bearing": 0,
+      "clustered": 16,
+      "distance": 10,
+      "following": {
+        "block": 0.0,
+        "changed": 0,
+        "coverage": 0.0,
+        "eligible": false,
+        "hitChange": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "logGain": 0.0,
+        "month": 0.0,
+        "peakBlock": 0.0,
+        "peakMonth": 0.0,
+        "positiveWindows": 0,
+        "stableCoverage": 0.0,
+        "weightedGain": 0.0,
+        "windows": [
+          [
+            0.0,
+            [
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              },
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              },
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              },
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              },
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              }
+            ]
+          ]
+        ]
+      },
+      "joint": 16,
+      "local": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "original": 20,
+      "parent": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "selected": 0,
+      "training": {
+        "block": 0.0,
+        "changed": 0,
+        "coverage": 0.0,
+        "eligible": true,
+        "hitChange": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "logGain": 0.0,
+        "month": 0.0,
+        "peakBlock": 0.0,
+        "peakMonth": 0.0,
+        "positiveWindows": 0,
+        "stableCoverage": 0.0,
+        "weightedGain": 0.0
+      }
+    },
+    "first": 2014,
+    "static": {
+      "bearing": 0,
+      "clustered": 0,
+      "distance": 0,
+      "following": {
+        "block": 0.0,
+        "changed": 0,
+        "coverage": 0.0,
+        "eligible": false,
+        "hitChange": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "logGain": 0.0,
+        "month": 0.0,
+        "peakBlock": 0.0,
+        "peakMonth": 0.0,
+        "positiveWindows": 0,
+        "stableCoverage": 0.0,
+        "weightedGain": 0.0,
+        "windows": [
+          [
+            0.0,
+            [
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              },
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              },
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              },
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              },
+              {
+                "block": 0.0,
+                "changed": 0,
+                "month": 0.0,
+                "raw": 0,
+                "worstBlock": 0.0,
+                "worstMonth": 0.0
+              }
+            ]
+          ]
+        ]
+      },
+      "joint": 0,
+      "local": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "original": 0,
+      "parent": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "selected": 0,
+      "training": {
+        "block": 0.0,
+        "changed": 0,
+        "coverage": 0.0,
+        "eligible": true,
+        "hitChange": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "logGain": 0.0,
+        "month": 0.0,
+        "peakBlock": 0.0,
+        "peakMonth": 0.0,
+        "positiveWindows": 0,
+        "stableCoverage": 0.0,
+        "weightedGain": 0.0
+      }
+    },
+    "through": 2021
+  },
+  {
+    "active": {
+      "bearing": 0,
+      "clustered": 21,
+      "distance": 0,
+      "following": null,
+      "joint": 21,
+      "local": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "original": 10,
+      "parent": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "selected": 0,
+      "training": {
+        "block": 0.0,
+        "changed": 0,
+        "coverage": 0.0,
+        "eligible": true,
+        "hitChange": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "logGain": 0.0,
+        "month": 0.0,
+        "peakBlock": 0.0,
+        "peakMonth": 0.0,
+        "positiveWindows": 0,
+        "stableCoverage": 0.0,
+        "weightedGain": 0.0
+      }
+    },
+    "first": 2016,
+    "static": {
+      "bearing": 0,
+      "clustered": 0,
+      "distance": 0,
+      "following": null,
+      "joint": 0,
+      "local": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "original": 0,
+      "parent": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "selected": 0,
+      "training": {
+        "block": 0.0,
+        "changed": 0,
+        "coverage": 0.0,
+        "eligible": true,
+        "hitChange": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "logGain": 0.0,
+        "month": 0.0,
+        "peakBlock": 0.0,
+        "peakMonth": 0.0,
+        "positiveWindows": 0,
+        "stableCoverage": 0.0,
+        "weightedGain": 0.0
+      }
+    },
+    "through": 2023
+  }
+]

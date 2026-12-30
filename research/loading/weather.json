@@ -1,0 +1,192 @@
+{
+  "source": "NCEP/NCAR Reanalysis 1, NOAA Physical Sciences Laboratory, Boulder, Colorado, USA",
+  "reference": "https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.html",
+  "citation": "Kalnay et al. (1996), The NCEP/NCAR 40-Year Reanalysis Project, doi:10.1175/1520-0477(1996)077<0437:TNYRP>2.0.CO;2",
+  "retrieved_utc": "2026-12-26",
+  "first_day_utc": "1999-01-01",
+  "last_day_utc": "2013-12-31",
+  "days": 5479,
+  "grid": {
+    "rows": 73,
+    "latitude_start": 90,
+    "latitude_step": -2.5,
+    "columns": 144,
+    "longitude_start": 0,
+    "longitude_step": 2.5
+  },
+  "encoding": "Little-endian IEEE float32, row major in order (day, latitude, longitude). One slice for land.",
+  "inputs": {
+    "land.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis/surface/land.nc",
+      "bytes": 28001,
+      "sha256": "ae490b5215ecaf1f2b56b7d9c8a700e8bb21aea32ef1073c304ad8a45efb58f9"
+    },
+    "pres.sfc.1999.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/pres.sfc.1999.nc",
+      "bytes": 6150319,
+      "sha256": "c6856ae636d149f9d509a5473ad4b2bf327e13add3368e8a8112be3a115cd5fc"
+    },
+    "pres.sfc.2000.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/pres.sfc.2000.nc",
+      "bytes": 6165014,
+      "sha256": "29750e14f74cf93eeb49308326e9fdf2016b143b1cc2cef342f301909cb49e28"
+    },
+    "pres.sfc.2001.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/pres.sfc.2001.nc",
+      "bytes": 6151035,
+      "sha256": "4fd4601ce742aa4f3b616832655a93a9888887ad531e34c11bed7d08890670ec"
+    },
+    "pres.sfc.2002.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/pres.sfc.2002.nc",
+      "bytes": 6148366,
+      "sha256": "16fc6a99124421ad19e363683679eb260f72fb93a59fe30823d91a8c3e7bd969"
+    },
+    "pres.sfc.2003.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/pres.sfc.2003.nc",
+      "bytes": 6147339,
+      "sha256": "b934028cc250b2523d0dade01ff413c9730eac024fb3a3087ba22532eac199ff"
+    },
+    "pres.sfc.2004.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/pres.sfc.2004.nc",
+      "bytes": 6166950,
+      "sha256": "062f15445f14f08588923010dab28d938b744079eadd98a13abdaf0c21939447"
+    },
+    "pres.sfc.2005.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/pres.sfc.2005.nc",
+      "bytes": 6149940,
+      "sha256": "8ffcbb5d1bf910ae88dfa9f3b1df39ac551e77fe4f79f843f19e1617558a111d"
+    },
+    "pres.sfc.2006.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/pres.sfc.2006.nc",
+      "bytes": 6151229,
+      "sha256": "3d91c5d4b95a7a31792a0fb364190032d25cf58bbddd4fed5101dd729f77ca15"
+    },
+    "pres.sfc.2007.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/pres.sfc.2007.nc",
+      "bytes": 6152461,
+      "sha256": "82d39436461ba093ceae0d03393fb10b0d6beab7f9f386025b4ef05ac19116e3"
+    },
+    "pres.sfc.2008.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/pres.sfc.2008.nc",
+      "bytes": 6170211,
+      "sha256": "19c418f226c579388d23396ff03c95162107ed5dbc0c5f9abb6153f4a1528fcb"
+    },
+    "pres.sfc.2009.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/pres.sfc.2009.nc",
+      "bytes": 6152721,
+      "sha256": "92025d5d46a9d7112b27fb97018736904e590907ecea9aa713e4a7e8e827b5a1"
+    },
+    "pres.sfc.2010.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/pres.sfc.2010.nc",
+      "bytes": 6154316,
+      "sha256": "709eb0fdeb43a0f78e47693586b4b224e6ec81024e7c339876a934d362a363d7"
+    },
+    "pres.sfc.2011.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/pres.sfc.2011.nc",
+      "bytes": 6152134,
+      "sha256": "317845c0117787fb5c3bfe32b81559cfe08ff0d4348cb043474dced05908c643"
+    },
+    "pres.sfc.2012.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/pres.sfc.2012.nc",
+      "bytes": 6168830,
+      "sha256": "4d8f4334dc796f5cd504e52ed48667e55c0d44fa12d64526a19a6fac5d3a4217"
+    },
+    "pres.sfc.2013.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/pres.sfc.2013.nc",
+      "bytes": 6150416,
+      "sha256": "64ccefc61215bc1b4fc6f84319892c2a069db4317a0af507640d30b52574a365"
+    },
+    "air.sig995.1999.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/air.sig995.1999.nc",
+      "bytes": 7480145,
+      "sha256": "fc16119c1da8177ab0b49acd2358c469a695610b58fa40e43dd905491634ea3a"
+    },
+    "air.sig995.2000.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/air.sig995.2000.nc",
+      "bytes": 7500734,
+      "sha256": "4f52ecdb5d61a94749b30e7703e9cfabb1c80be480b9258e5f6b9d5127b34d78"
+    },
+    "air.sig995.2001.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/air.sig995.2001.nc",
+      "bytes": 7478176,
+      "sha256": "563113b5d12319c240aef09017d4ad30ccff7738e1d8c246a41953c963607c63"
+    },
+    "air.sig995.2002.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/air.sig995.2002.nc",
+      "bytes": 7497033,
+      "sha256": "81c3e61c11136f724e07150db551f9575ecdb7a1e85993fa210269a3c5f0b00c"
+    },
+    "air.sig995.2003.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/air.sig995.2003.nc",
+      "bytes": 7471391,
+      "sha256": "b4a012a4aae1e4a83764bafa3dc79f7cc9200d3b520c984a2b224d5cdd5844b7"
+    },
+    "air.sig995.2004.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/air.sig995.2004.nc",
+      "bytes": 7480333,
+      "sha256": "140c0d5565f4d4d73e7234801aeef751d270a5c51daef369d79feea7a26a5545"
+    },
+    "air.sig995.2005.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/air.sig995.2005.nc",
+      "bytes": 7444430,
+      "sha256": "04bb91e8db02d0a37984c7663b6ac389d97079d32b4ce9638e447932c214b63b"
+    },
+    "air.sig995.2006.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/air.sig995.2006.nc",
+      "bytes": 7433918,
+      "sha256": "4a35127296b5853bb800a4d616b6062a0f16bb317a6283800d9d73cbb806f48d"
+    },
+    "air.sig995.2007.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/air.sig995.2007.nc",
+      "bytes": 7432066,
+      "sha256": "fc010344895af659da9c5c225d7a5075669c7af027044d4067ed691a261d41bb"
+    },
+    "air.sig995.2008.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/air.sig995.2008.nc",
+      "bytes": 7545286,
+      "sha256": "310cfbc37b4943a75a68caf61794300a800f82b6e3be324c59006a0ab0361299"
+    },
+    "air.sig995.2009.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/air.sig995.2009.nc",
+      "bytes": 7451106,
+      "sha256": "084676e2c48dddaca74ee9b2ef9eaf2aebe25772c2c3cb1bee615c04e353f0d8"
+    },
+    "air.sig995.2010.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/air.sig995.2010.nc",
+      "bytes": 7468106,
+      "sha256": "08cbd3280ac8f24fa27a268c400a904f96a767e69c8814fadc1b47ad95d39671"
+    },
+    "air.sig995.2011.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/air.sig995.2011.nc",
+      "bytes": 7471079,
+      "sha256": "a11f55081b50a19f1e096872f81cb0183d0c86ec40d7cb1b93678c04bc4d45ce"
+    },
+    "air.sig995.2012.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/air.sig995.2012.nc",
+      "bytes": 7515684,
+      "sha256": "bc497a071d045ffdb9856a7618afbceb765ea134453ed8972f9cb88cb83e78fd"
+    },
+    "air.sig995.2013.nc": {
+      "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/air.sig995.2013.nc",
+      "bytes": 7422151,
+      "sha256": "cb53d75a6c0c3b22cea94171c91f65abc7ef7c13d9f100cd2036fb46e12c81e2"
+    }
+  },
+  "outputs": {
+    "land.bin": {
+      "description": "Land mask, one for land and zero for sea",
+      "bytes": 42048,
+      "sha256": "abed4efcd48176848cfe62c918e3230ac04542e2f2f5f87c30e7033c0c8495c1"
+    },
+    "pressure.bin": {
+      "description": "Mean daily surface pressure in Pa",
+      "bytes": 230380992,
+      "sha256": "137ac44fdd484761d4a4ed4cde114191abe6e57fa1c6ee594f214fb048e203f3"
+    },
+    "temperature.bin": {
+      "description": "Mean daily air temperature at 0.995 sigma in K",
+      "bytes": 230380992,
+      "sha256": "ef4aed21f3f95b73945b715a000adeaad42559f2eebac6ff5348c0cd4b93dea2"
+    }
+  }
+}

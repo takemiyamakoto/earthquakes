@@ -193,6 +193,23 @@ independent earthquakes and aftershocks are not, so the chance that counts is ho
 Nothing stands out. For new and full moon the usual test gives a chance of one in a hundred
 million. A quarter of the false skies do as well, which shows how far clustering misleads it.
 
+**The Moon's timing has little left to give.** The same skies show how large a rhythm could be
+and still have measured so little. The most is the effect that would have come out this weak
+in only 5% of cases. Its worth is what a forecast would gain that knew it exactly.
+
+| Rhythm, all earthquakes | Measured | Most | Worth at most, in nats |
+| --- | ---: | ---: | ---: |
+| Solid-Earth tide at the epicentre | 2.7% | 4.5% | +0.0005 |
+| New and full moon | 5.4% | 9.8% | +0.0024 |
+| The same for an evenly moving Moon | 3.5% | 7.3% | +0.0013 |
+| Closest approach of the Moon | 2.0% | 5.4% | +0.0007 |
+
+The [first-week design](soon.md) gained +0.095 at 24 hours, about forty times the largest of
+these. For M6 and above the largest is +0.0057, also for new and full moon. This was worked out on
+2026-12-30, after the scores. It holds for one rhythm at a time that peaks at the same phase
+everywhere. A rhythm that favours one phase in some places and the opposite phase in others
+would cancel here.
+
 ### What this could have seen
 
 Earthquakes were thinned at random to plant an effect of known size, 20 times for each
@@ -475,6 +492,7 @@ research/sky/target/release/sky check 1              # repeats the finished desi
 research/sky/target/release/sky dev 1                # every idea on 2000-2013
 research/sky/target/release/sky rule                 # verdicts, after dev 1, 7 and 30
 research/sky/target/release/sky phase
+python3 research/sky/ceiling.py                      # the most a lunar rhythm could add
 research/sky/target/release/sky planted
 research/sky/target/release/sky final 1 orbit:tilt   # the held-back years
 research/sky/target/release/sky moons 2024           # to look at the positions
@@ -493,8 +511,9 @@ Replace 1 by 7 or 30 for the other time windows. Scores are in
 
 ## What to try next
 
-1. One tidal signal alone, registered before scoring, with a tilt that counts each sequence
-   once. That is where this study had power, and its rule did not use it.
+1. Nothing more on the Moon's timing worldwide. Even known exactly it is worth
+   [at most +0.0024](#the-tide-at-the-moment-of-rupture), so one tidal signal alone, registered
+   before scoring, would not change the forecast.
 2. Tides with the ocean's load, on shallow thrust faults and ocean ridges only, where
    published work finds the effect. Fault directions come from mechanisms, which this
    project has so far kept for comparison.

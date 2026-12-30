@@ -1,0 +1,735 @@
+{
+  "cell": 58440,
+  "selected": 3667,
+  "lat": 36.371887541,
+  "lon": 25.647668394,
+  "issue": 2024,
+  "through": 2025,
+  "minimum": 4.8,
+  "maps": {
+    "trained": {
+      "rank": 3894,
+      "probability": 0.000041606672312,
+      "cutoff": 0.000046870452934,
+      "ratio": 0.88769511937,
+      "selected": false
+    },
+    "fixed": {
+      "rank": 3619,
+      "probability": 0.000047880839702,
+      "cutoff": 0.000046691860916,
+      "ratio": 1.0254643692,
+      "selected": true
+    },
+    "activity": {
+      "rank": 3609,
+      "probability": 0.000048605477787,
+      "cutoff": 0.000047356548748,
+      "ratio": 1.0263728897,
+      "selected": true
+    },
+    "history": {
+      "rank": 5589,
+      "probability": 0.000022635820642,
+      "cutoff": 0.000050359161833,
+      "ratio": 0.44948763677,
+      "selected": false
+    },
+    "depthOnly": {
+      "rank": 3888,
+      "probability": 0.000042106828914,
+      "cutoff": 0.000047555284254,
+      "ratio": 0.88542902381,
+      "selected": false
+    }
+  },
+  "before": {
+    "from": 1973,
+    "through": 2023,
+    "events": 55,
+    "large": 2,
+    "months": 49,
+    "years": 31,
+    "largeMonths": 2,
+    "largeYears": 2,
+    "largeEvents": [
+      {
+        "id": "usp000gyn4",
+        "time": "2009-06-26T20:37:38.100Z",
+        "mag": 4.9,
+        "depth": 9.7
+      },
+      {
+        "id": "us1000hx8s",
+        "time": "2018-11-27T23:16:11.000Z",
+        "mag": 4.9,
+        "depth": 10
+      }
+    ],
+    "eligible": 38,
+    "deep": 18,
+    "rangeKm": [
+      0.1,
+      176.1
+    ]
+  },
+  "support": {
+    "all": 54.925966124,
+    "eligible": 38.098652959,
+    "big": 2.4432273351,
+    "two": 3.0316427318,
+    "beyond": [
+      23.589485115,
+      16.260257831,
+      0.0077289675799
+    ],
+    "share": 0.65771286192,
+    "meanKm": 72.189621754,
+    "spreadKm": 57.666968347
+  },
+  "terms": [
+    {
+      "name": "direct log ratio",
+      "group": "projection",
+      "x": 0.036034903017,
+      "y": -0.074312438433,
+      "trained": -0.00015392800507,
+      "fixed": -0.0063424100945,
+      "depthOnly": 0,
+      "delta": 0.0061884820894,
+      "inputs": 0.0044732747203,
+      "coefficients": 0.0017152073692
+    },
+    {
+      "name": "shape change",
+      "group": "projection",
+      "x": -0.028085594222,
+      "y": -0.13294604572,
+      "trained": -0.0098435717685,
+      "fixed": -0.016561575021,
+      "depthOnly": 0,
+      "delta": 0.0067180032529,
+      "inputs": 0.024907418184,
+      "coefficients": -0.018189414931
+    },
+    {
+      "name": "log length",
+      "group": "shape",
+      "x": -0.045615214854,
+      "y": -0.32641509175,
+      "trained": -0.0068801233271,
+      "fixed": -0.041619529409,
+      "depthOnly": 0,
+      "delta": 0.034739406081,
+      "inputs": 0.039078145203,
+      "coefficients": -0.0043387391212
+    },
+    {
+      "name": "log width",
+      "group": "shape",
+      "x": 0.30675780773,
+      "y": 0.026182528585,
+      "trained": -0.015939859993,
+      "fixed": -0.0035823599126,
+      "depthOnly": 0,
+      "delta": -0.012357500081,
+      "inputs": -0.026484187356,
+      "coefficients": 0.014126687275
+    },
+    {
+      "name": "log thickness",
+      "group": "shape",
+      "x": 0.55592465401,
+      "y": -1.066496253,
+      "trained": -0.04404432573,
+      "fixed": 0.1563757322,
+      "depthOnly": 0,
+      "delta": -0.20042005793,
+      "inputs": -0.18321417167,
+      "coefficients": -0.017205886253
+    },
+    {
+      "name": "deep components",
+      "group": "shape",
+      "x": 0.16684359312,
+      "y": 0,
+      "trained": -0.017127703479,
+      "fixed": 0,
+      "depthOnly": 0,
+      "delta": -0.017127703479,
+      "inputs": -0.0088223142539,
+      "coefficients": -0.0083053892248
+    },
+    {
+      "name": "dip",
+      "group": "shape",
+      "x": 0.22227354348,
+      "y": -0.44035595655,
+      "trained": 0.034153878854,
+      "fixed": -0.013684405515,
+      "depthOnly": 0,
+      "delta": 0.047838284369,
+      "inputs": 0.061204684885,
+      "coefficients": -0.013366400515
+    },
+    {
+      "name": "bend",
+      "group": "shape",
+      "x": 0.52108472586,
+      "y": 0.00007316396659,
+      "trained": -0.022081266697,
+      "fixed": 0.000001212797317,
+      "depthOnly": 0,
+      "delta": -0.022082479495,
+      "inputs": -0.0067208275148,
+      "coefficients": -0.01536165198
+    },
+    {
+      "name": "component persistence",
+      "group": "activity",
+      "x": 0.65461885929,
+      "y": 0.4256362915,
+      "trained": -0.17939981766,
+      "fixed": -0.19314957835,
+      "depthOnly": 0,
+      "delta": 0.013749760691,
+      "inputs": -0.083331624821,
+      "coefficients": 0.097081385512
+    },
+    {
+      "name": "component concentration",
+      "group": "activity",
+      "x": -0.4169010818,
+      "y": -0.39060896635,
+      "trained": 0.1744070238,
+      "fixed": 0.091067829708,
+      "depthOnly": 0,
+      "delta": 0.083339194094,
+      "inputs": 0.0085644556495,
+      "coefficients": 0.074774738444
+    },
+    {
+      "name": "recent share",
+      "group": "activity",
+      "x": -0.37268576026,
+      "y": -0.38289797306,
+      "trained": 0.0051498715634,
+      "fixed": 0.054929477978,
+      "depthOnly": 0,
+      "delta": -0.049779606415,
+      "inputs": -0.00080306536343,
+      "coefficients": -0.048976541051
+    },
+    {
+      "name": "dominance",
+      "group": "activity",
+      "x": 0.52313667536,
+      "y": 0.6281837821,
+      "trained": 0.091934510707,
+      "fixed": 0.14154686331,
+      "depthOnly": 0,
+      "delta": -0.049612352599,
+      "inputs": -0.021065318551,
+      "coefficients": -0.028547034047
+    },
+    {
+      "name": "ratio × support",
+      "group": "projection",
+      "x": 0.023700619193,
+      "y": -0.048876246558,
+      "trained": 0.0025058775935,
+      "fixed": 0.001269683912,
+      "depthOnly": 0,
+      "delta": 0.0012361936815,
+      "inputs": 0.0028941093748,
+      "coefficients": -0.0016579156934
+    },
+    {
+      "name": "ratio × deep",
+      "group": "projection",
+      "x": 0.013595246573,
+      "y": 0,
+      "trained": 0.0034680100293,
+      "fixed": 0,
+      "depthOnly": 0,
+      "delta": 0.0034680100293,
+      "inputs": 0.0017340050147,
+      "coefficients": 0.0017340050147
+    },
+    {
+      "name": "ratio × recurrence",
+      "group": "projection",
+      "x": -0.0046347147362,
+      "y": 0.0095578709708,
+      "trained": 0.00023080680697,
+      "fixed": -0.0015811962876,
+      "depthOnly": 0,
+      "delta": 0.0018120030945,
+      "inputs": 0.001527360054,
+      "coefficients": 0.00028464304057
+    },
+    {
+      "name": "ratio × history",
+      "group": "projection",
+      "x": -0.043710326285,
+      "y": 0.090140964981,
+      "trained": -0.0033488165059,
+      "fixed": 0.031913115093,
+      "depthOnly": 0,
+      "delta": -0.035261931599,
+      "inputs": -0.028821495993,
+      "coefficients": -0.0064404356057
+    },
+    {
+      "name": "eligible share",
+      "group": "depth",
+      "x": 0.65771286192,
+      "y": 0.65771286192,
+      "trained": 0.23995670709,
+      "fixed": -0.1566541609,
+      "depthOnly": 0.17302735187,
+      "delta": 0.39661086799,
+      "inputs": 0,
+      "coefficients": 0.39661086799
+    },
+    {
+      "name": "fraction below 35 km",
+      "group": "depth",
+      "x": 0.54733694665,
+      "y": 0,
+      "trained": -0.028345150418,
+      "fixed": 0,
+      "depthOnly": 0.0085713798609,
+      "delta": -0.028345150418,
+      "inputs": -0.014172575209,
+      "coefficients": -0.014172575209
+    },
+    {
+      "name": "fraction below 70 km",
+      "group": "depth",
+      "x": 0.37727995457,
+      "y": 0,
+      "trained": -0.18497240777,
+      "fixed": 0,
+      "depthOnly": -0.21269953598,
+      "delta": -0.18497240777,
+      "inputs": -0.092486203883,
+      "coefficients": -0.092486203883
+    },
+    {
+      "name": "fraction below 180 km",
+      "group": "depth",
+      "x": 0.00017933199878,
+      "y": 0,
+      "trained": -0.000027161003046,
+      "fixed": 0,
+      "depthOnly": -0.000029263144474,
+      "delta": -0.000027161003046,
+      "inputs": -0.000013580501523,
+      "coefficients": -0.000013580501523
+    },
+    {
+      "name": "mean depth",
+      "group": "depth",
+      "x": 0.63814693908,
+      "y": 0.26519612802,
+      "trained": 0.0030688119745,
+      "fixed": 0.056384799167,
+      "depthOnly": 0.0002856457583,
+      "delta": -0.053315987193,
+      "inputs": 0.04054430534,
+      "coefficients": -0.093860292533
+    },
+    {
+      "name": "depth spread",
+      "group": "depth",
+      "x": 0.84961426224,
+      "y": 0,
+      "trained": 0.0082211787118,
+      "fixed": 0,
+      "depthOnly": 0.01077679615,
+      "delta": 0.0082211787118,
+      "inputs": 0.0041105893559,
+      "coefficients": 0.0041105893559
+    },
+    {
+      "name": "deep × persistence",
+      "group": "depth",
+      "x": 0.22932703121,
+      "y": 0,
+      "trained": 0.0069594573422,
+      "fixed": 0,
+      "depthOnly": 0.0054622146013,
+      "delta": 0.0069594573422,
+      "inputs": 0.0034797286711,
+      "coefficients": 0.0034797286711
+    },
+    {
+      "name": "deep × magnitude",
+      "group": "depth",
+      "x": -0.54840594481,
+      "y": 0,
+      "trained": -0.0060232873654,
+      "fixed": 0,
+      "depthOnly": -0.008919620554,
+      "delta": -0.0060232873654,
+      "inputs": -0.0030116436827,
+      "coefficients": -0.0030116436827
+    },
+    {
+      "name": "deep × recent",
+      "group": "depth",
+      "x": 0.092627995592,
+      "y": 0,
+      "trained": -0.011769059482,
+      "fixed": 0,
+      "depthOnly": -0.0093719883925,
+      "delta": -0.011769059482,
+      "inputs": -0.0058845297411,
+      "coefficients": -0.0058845297411
+    },
+    {
+      "name": "deep × history",
+      "group": "depth",
+      "x": -0.45764046895,
+      "y": 0,
+      "trained": -0.13153354642,
+      "fixed": 0,
+      "depthOnly": -0.12766855148,
+      "delta": -0.13153354642,
+      "inputs": -0.065766773212,
+      "coefficients": -0.065766773212
+    },
+    {
+      "name": "deep × clustering",
+      "group": "depth",
+      "x": -0.048524758462,
+      "y": 0,
+      "trained": -0.0017336115245,
+      "fixed": 0,
+      "depthOnly": -0.0023458944776,
+      "delta": -0.0017336115245,
+      "inputs": -0.00086680576223,
+      "coefficients": -0.00086680576223
+    },
+    {
+      "name": "deep × dip",
+      "group": "shape",
+      "x": 0.083859352386,
+      "y": 0,
+      "trained": 0.0044948340933,
+      "fixed": 0,
+      "depthOnly": 0,
+      "delta": 0.0044948340933,
+      "inputs": 0.0022474170467,
+      "coefficients": 0.0022474170467
+    },
+    {
+      "name": "deep × bend",
+      "group": "shape",
+      "x": 0.1965948217,
+      "y": 0,
+      "trained": 0.0035321626072,
+      "fixed": 0,
+      "depthOnly": 0,
+      "delta": 0.0035321626072,
+      "inputs": 0.0017660813036,
+      "coefficients": 0.0017660813036
+    },
+    {
+      "name": "ratio × dip",
+      "group": "projection",
+      "x": 0.0080096055825,
+      "y": 0.03272392491,
+      "trained": 0.0012297641339,
+      "fixed": 0.003730874807,
+      "depthOnly": 0,
+      "delta": -0.0025011106732,
+      "inputs": -0.0033061182938,
+      "coefficients": 0.00080500762062
+    },
+    {
+      "name": "ratio × bend",
+      "group": "projection",
+      "x": 0.01877723756,
+      "y": -0.0000054369927627,
+      "trained": -0.003861380655,
+      "fixed": 3.1343949526e-9,
+      "depthOnly": 0,
+      "delta": -0.0038613837894,
+      "inputs": -0.0019366634151,
+      "coefficients": -0.0019247203743
+    },
+    {
+      "name": "ratio × depth spread",
+      "group": "projection",
+      "x": 0.030615767542,
+      "y": 0,
+      "trained": 0.00016860229264,
+      "fixed": 0,
+      "depthOnly": 0,
+      "delta": 0.00016860229264,
+      "inputs": 0.00008430114632,
+      "coefficients": 0.00008430114632
+    }
+  ],
+  "offsets": {
+    "trained": {
+      "raw": -0.087603520208,
+      "clipping": 0,
+      "normalization": -0.067872169487,
+      "logRatio": -0.1554756897
+    },
+    "fixed": {
+      "raw": 0.1040443766,
+      "clipping": 0,
+      "normalization": -0.11906519465,
+      "logRatio": -0.015020818043
+    },
+    "depthOnly": {
+      "raw": -0.16291146579,
+      "clipping": 0,
+      "normalization": 0.019385164099,
+      "logRatio": -0.14352630169
+    }
+  },
+  "replay": {
+    "events": 27,
+    "first": {
+      "id": "us7000patf",
+      "time": "2025-02-02T12:55:42.204Z",
+      "lat": 36.6529,
+      "lon": 25.6674,
+      "mag": 4.8
+    },
+    "last": {
+      "id": "us7000pyx9",
+      "time": "2025-05-12T23:30:09.599Z",
+      "lat": 36.6305,
+      "lon": 25.589,
+      "mag": 4.9
+    },
+    "exactTen": 23,
+    "february": 26,
+    "februaryHours": 377.20754528,
+    "februaryDiameterKm": 30.440901374,
+    "februaryLast": {
+      "id": "us7000pefy",
+      "time": "2025-02-18T06:08:09.367Z",
+      "lat": 36.6394,
+      "lon": 25.6214,
+      "mag": 4.8
+    },
+    "activeMonths": 2,
+    "daily": {
+      "2025-02-02": 1,
+      "2025-02-03": 5,
+      "2025-02-04": 2,
+      "2025-02-05": 4,
+      "2025-02-07": 1,
+      "2025-02-08": 2,
+      "2025-02-09": 1,
+      "2025-02-10": 2,
+      "2025-02-11": 2,
+      "2025-02-12": 3,
+      "2025-02-17": 1,
+      "2025-02-18": 2,
+      "2025-05-12": 1
+    },
+    "ids": [
+      "us7000patf",
+      "us7000paze",
+      "us7000pazi",
+      "us7000pazp",
+      "us7000pb0e",
+      "us7000pb33",
+      "us7000pb5h",
+      "us7000pb82",
+      "us7000pbig",
+      "us7000pdft",
+      "us7000pbln",
+      "us7000pbmp",
+      "us7000pc23",
+      "us7000pcac",
+      "us7000pcah",
+      "us7000pcih",
+      "us7000pcr3",
+      "us7000pcs7",
+      "us7000pcu8",
+      "us7000pcv7",
+      "us7000pd1i",
+      "us7000pd2t",
+      "us7000pd30",
+      "us7000pe7k",
+      "us7000pefq",
+      "us7000pefy",
+      "us7000pyx9"
+    ],
+    "magnitudes": [
+      4.8,
+      5.3
+    ]
+  },
+  "sensitivity": {
+    "all": {
+      "events": 6382,
+      "vs": {
+        "fixed": {
+          "hits": -29,
+          "gain": 0.002500414272
+        },
+        "activity": {
+          "hits": -32,
+          "gain": 0.010398726693
+        },
+        "depthOnly": {
+          "hits": -1,
+          "gain": -0.0058872786333
+        },
+        "history": {
+          "hits": 67,
+          "gain": 0.095215857968
+        }
+      }
+    },
+    "once": {
+      "events": 6356,
+      "vs": {
+        "fixed": {
+          "hits": -3,
+          "gain": 0.0030851904573
+        },
+        "activity": {
+          "hits": -6,
+          "gain": 0.011077256401
+        },
+        "depthOnly": {
+          "hits": -1,
+          "gain": -0.005862480829
+        },
+        "history": {
+          "hits": 67,
+          "gain": 0.093115277827
+        }
+      }
+    },
+    "omit": {
+      "events": 6355,
+      "vs": {
+        "fixed": {
+          "hits": -2,
+          "gain": 0.0031077774065
+        },
+        "activity": {
+          "hits": -5,
+          "gain": 0.011103464575
+        },
+        "depthOnly": {
+          "hits": -1,
+          "gain": -0.0058615230152
+        },
+        "history": {
+          "hits": 67,
+          "gain": 0.09303414303
+        }
+      }
+    },
+    "perMonth": {
+      "events": 6357,
+      "vs": {
+        "fixed": {
+          "hits": -4,
+          "gain": 0.0030626106143
+        },
+        "activity": {
+          "hits": -7,
+          "gain": 0.011051056472
+        },
+        "depthOnly": {
+          "hits": -1,
+          "gain": -0.0058634383416
+        },
+        "history": {
+          "hits": 67,
+          "gain": 0.093196387098
+        }
+      }
+    }
+  },
+  "intervals": {
+    "fixed": {
+      "draws": 2000,
+      "seed": 2024,
+      "blocks": 20736,
+      "degrees": 5,
+      "months": 3,
+      "interval": [
+        -0.010863886795,
+        0.017526445082
+      ],
+      "hitRateInterval": [
+        -0.014532660242,
+        0.0017418844022
+      ]
+    },
+    "activity": {
+      "draws": 2000,
+      "seed": 2024,
+      "blocks": 20736,
+      "degrees": 5,
+      "months": 3,
+      "interval": [
+        -0.0047650863156,
+        0.025600909724
+      ],
+      "hitRateInterval": [
+        -0.015179968701,
+        0.0015195259079
+      ]
+    },
+    "depthOnly": {
+      "draws": 2000,
+      "seed": 2024,
+      "blocks": 20736,
+      "degrees": 5,
+      "months": 3,
+      "interval": [
+        -0.015110466414,
+        0.0038135114711
+      ],
+      "hitRateInterval": [
+        -0.0024979184013,
+        0.0019196489785
+      ]
+    },
+    "history": {
+      "draws": 2000,
+      "seed": 2024,
+      "blocks": 20736,
+      "degrees": 5,
+      "months": 3,
+      "interval": [
+        0.058407671153,
+        0.13447110465
+      ],
+      "hitRateInterval": [
+        0.004007694774,
+        0.017415642979
+      ]
+    }
+  },
+  "sources": {
+    "modelSha256": "e287d47f83265256d9cc321263e811c9faf388bd6b4a8466bd010ad3a4f60fb0",
+    "mapsSha256": "0b64c0643c8af95e089fd0046cd42a2975352a35fdcdb85ff72f300df55d1338",
+    "historySha256": "b420d85563ab0bf383025fc9f0b58d944d8b7c022754e6a2014f607c647aa354",
+    "catalogSha256": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+    "effectsSha256": "f49e7d79c0f48d0e691fcbc5699f09c009bb374b5c2f6f3770c7aff2888d3148"
+  },
+  "notes": [
+    "The cell was chosen after inspecting 2024–25 errors. The probability is conditional on a recorded M4.8+ event somewhere on Earth.",
+    "Before counts exact-cell events. Support uses adaptive kernel weights from the broader neighborhood. Its share is eligible / (all + 3). Depth is in km.",
+    "For each term x and y are the trained and fixed feature values. Delta subtracts the fixed log contribution from the trained one. Inputs and coefficients split this difference using the mean coefficient and mean input respectively.",
+    "Sensitivity changes only this cell’s contribution to global scores. Intervals refer to the original worldwide replay, resampling regions and quarters. They do not quantify confidence for this one cell.",
+    "Repeated epicenters and fitted thickness do not establish related events, physical causes or a future hazard."
+  ]
+}

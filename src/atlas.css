@@ -196,7 +196,7 @@ header nav:after {
     border-radius: 6px;
     background: #080e17db;
     color: #e0f7ff;
-    font: 11px/1.35 Geist, system-ui, sans-serif;
+    font: 11px/1.35 var(--sans);
     text-align: center;
   }
 }
@@ -205,7 +205,7 @@ header nav:after {
 }
 #center-odds {
   color: #ffb899;
-  font: 12px/1.4 Geist, system-ui, sans-serif;
+  font: 12px/1.4 var(--sans);
   text-align: center;
 }
 @media (max-width: 760px) {
@@ -521,7 +521,7 @@ body:not(.zoomed) #gesture .near-hint {
   right: var(--edge);
   text-align: right;
   max-width: 47%;
-  font: 11px/1.5 Geist;
+  font: 11px/1.5 var(--sans);
   color: #ffb598;
   background: #080e17dc;
   border-radius: 5px;
@@ -571,6 +571,12 @@ body:not(.zoomed) #gesture .near-hint {
   }
   body:has(.side .open, #controls.open, #study:not([hidden])) #odds-stamp {
     display: none;
+  }
+}
+@media (max-width: 370px) {
+  /* Leave the folded forecast card clear of the date on narrow phones. */
+  #odds-stamp {
+    max-width: calc(100% - 2 * var(--edge) - 166px);
   }
 }
 @media (max-height: 650px) and (min-width: 561px) {

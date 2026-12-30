@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One event or twelve? · Seismic Atlas</title>
+<link rel="icon" href="data:,">
+<style>/*CSS*/</style>
+</head>
+<body>
+<header>
+<div class="wrap mast">
+<span class="brand"><svg aria-hidden="true" viewBox="0 0 38 33" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m2 10 17-8 17 8-17 8zM2 16l17 8 17-8M2 22l17 8 17-8"/></svg>Seismic Atlas</span>
+<nav><a href="#replay">Replay</a><a href="#scores">Scores</a><a href="#calibration">Calibration</a></nav>
+</div>
+<div class="wrap hero">
+<div class="intro">
+<div class="label">Makoto Learn &nbsp; / &nbsp; Study 05</div>
+<h1>One event <br>or twelve?</h1>
+<p>In one Pacific cell, ridge and Makoto both gave an M5+ event less than a 0.2% chance. Twelve were recorded. This one cell erased Makoto’s lead over matched ridge in the 2026 monthly replay.</p>
+<a class="jump" href="#replay">Explore the replay <span aria-hidden="true">↓</span></a>
+</div>
+<figure><canvas id="ocean" width="1100" height="940" role="img" aria-label="Fifty recorded M5+ epicenters within 300 km of the selected cell near Vanuatu, from September 28 through October 27, 2026."></canvas>
+<figcaption>Recorded M5+ epicenters within 300 km &nbsp; · &nbsp; 28 Sep – 27 Oct 2026</figcaption></figure>
+</div>
+</header>
+<main class="wrap">
+<div class="note">
+<span>Global M5+ &nbsp; / &nbsp; Historical replay</span>
+<span>Exploratory results only. The live forecast is unchanged.</span>
+</div>
+<section id="replay">
+<div class="row"><div class="label">01 &nbsp; The 30-day reversal</div>
+<div id="report" class="seg" role="group" aria-label="Reports for the entire page"><button data-value="revised">Revised</button><button data-value="delayed">Delayed</button></div></div>
+<h2>Why ridge pulled ahead</h2>
+<p>Compare the previous two-part Makoto model with ridge fitted on the same inputs. Bar height shows the worldwide difference in count score on each of the eleven complete 30-day issues in 2026.</p>
+<div class="row headline"><strong id="monthGain"></strong><small id="monthWins"></small></div>
+<div class="bars" id="months" role="group" aria-label="Monthly gains, use arrow keys"></div>
+<div class="row caption"><small><i></i>Makoto ahead &nbsp; <i class="loss"></i>Ridge ahead</small><small>Full score includes every cell, even empty ones.</small></div>
+<div class="row pick"><div class="seg" id="example" role="group" aria-label="Focus location from revised worldwide gains"><button data-value="worst">Largest loss</button><button data-value="middle">Median</button><button data-value="best">Largest gain</button></div><b id="when"></b></div>
+<div class="row timing"><small>Jan 1</small><input id="date" type="range" min="0" max="10" value="9" aria-label="30-day issue"><small>Oct 28</small></div>
+<p class="result" id="issue" aria-live="polite"></p>
+<div class="maps">
+<div><h3>Matched ridge</h3><div class="grid" id="ridge" role="group" aria-label="Ridge expected counts"></div></div>
+<div><h3>Previous Makoto</h3><div class="grid" id="previous" role="group" aria-label="Makoto expected counts"></div></div>
+</div>
+<div class="row caption"><small>Expected count &nbsp; 0.0001 <span class="ramp"></span> 1 or more</small><small><i class="hit"></i>Recorded M5+ &nbsp; · &nbsp; North up</small></div>
+<small>Choose a cell or use the arrow keys to compare forecasts. Moving the date keeps this neighborhood fixed.</small>
+<div class="row location"><h3 id="where"></h3><strong id="observed"></strong></div>
+<table><thead><tr><th>Forecast</th><th>Expected count</th><th>Chance of any</th></tr></thead><tbody id="cell"></tbody></table>
+<div class="calc">
+<h3>Why one cluster matters</h3>
+<p id="local"></p>
+<label for="hypothesis" class="row"><span>Hypothetical count</span><b id="howMany"></b></label>
+<input id="hypothesis" type="range" min="0" max="30" value="12">
+<div class="row"><span id="difference" aria-live="polite"></span><button id="restore">Use recorded count</button></div>
+<small>Hold both forecasts fixed. The count score adds the log rate ratio once per event and subtracts the change in expected count. This slider leaves the study results unchanged.</small>
+</div>
+<details><summary>How were these cases chosen?</summary><p>The three focus locations come from the worst, middle and best worldwide count gains with revised reports. Each centers on that issue’s largest absolute cell contribution. Delays keep those locations fixed. The maps show 99 neighboring cells out of 130,392. Columns follow latitude rings and have different widths on Earth.</p><p>The September neighborhood contained 51 events when measured by forecast-cell centers within 300 km. The relief map uses the 50 reported epicenters inside the same radius. These examples were chosen after inspecting the outcomes.</p></details>
+<div class="row headline"><h3>Which counts changed the result?</h3><small>2026 · Total nats</small></div>
+<table><thead><tr><th>Recorded events per cell</th><th>Count gain</th><th>Binary log gain</th></tr></thead><tbody id="groups"></tbody></table>
+<p id="why"></p>
+<small>Binary log score measures whether at least one event occurred. A cell with twelve events counts once for that question. These groupings use observed outcomes and are unavailable at issue time.</small>
+<details><summary>Why did the earlier ridge also win?</summary><p id="earlierLoss"></p><p>With just eleven issues, both comparisons with ridge are sensitive to which sequences appear. The paired 95% ranges include zero.</p></details>
+</section>
+<section id="scores">
+<div class="row"><div class="label">02 &nbsp; Two new experiments</div><small id="legend"></small></div>
+<h2>Which gains held up?</h2>
+<p>Both experiments use past forecasts. One learns when to move expected counts within regions. The other learns different corrections for ordinary and elevated activity, then calculates the chance of any event separately.</p>
+<div class="row filters">
+<select id="model" aria-label="Forecast experiment"><option value="adaptive">Regional allocation</option><option value="state">Activity and first events</option></select>
+<div class="seg" id="days" role="group" aria-label="Horizon"><button data-value="1">1 day</button><button data-value="7">7 days</button><button data-value="30">30 days</button></div>
+</div>
+<div class="row filters"><label for="control">Compare Makoto with</label><select id="control"></select></div>
+<p id="studyText"></p>
+<div class="row headline"><strong id="total"></strong><small id="n"></small></div>
+<div id="years" class="bars" role="group" aria-label="Annual gains, use arrow keys"></div>
+<div class="row caption"><small><i></i>Makoto ahead &nbsp; <i class="loss"></i>Reference ahead</small><small>2026 is partial and scored separately.</small></div>
+<p class="result" id="selectedYear" aria-live="polite"></p>
+<p id="uncertainty"></p>
+<table><thead><tr><th>Count gain over Soon</th><th>2014–25</th><th>2026</th></tr></thead><tbody id="ledger"></tbody></table>
+<small id="limit"></small>
+<div class="calc" id="sensitivity">
+<h3>Can one month reverse the ranking?</h3>
+<p>The activity model led all three ridge forecasts over the eleven 30-day issues in partial 2026. Compare that lead with what remains if you set one issue aside.</p>
+<div class="row filters"><label for="omit">Leave out the issue starting</label><select id="omit"></select></div>
+<table><thead><tr><th>Against ridge</th><th>All 11</th><th>Other 10</th></tr></thead><tbody id="remaining"></tbody></table>
+<p id="swing" aria-live="polite"></p>
+<small>Table values are gains in nats per recorded event. This check was added after seeing the results. All eleven issues count toward the study verdict.</small>
+</div>
+<details><summary>Selection and controls</summary><p>All scores use the same recorded M5+ events and all forecast cells. Earlier controls are the original ridge and CART corrections. Two-part controls are from the preceding spatial experiment. Matched controls share the selected method’s inputs and fitting dates. Gains are nats per recorded event.</p><p>The regional experiment selected local conservation in development. Its unrestricted alternative remains exploratory. A duplicate name originally obscured that alternative. Correcting it left the chosen policy unchanged. The activity model selected the smaller count adjustment.</p></details>
+</section>
+<section id="calibration">
+<div class="row"><div class="label">03 &nbsp; First events</div><small id="assumption"></small></div>
+<h2>How often was a cell occupied?</h2>
+<p>One first event per occupied cell lets Makoto learn about clustering. The model estimates the proportion of events that are firsts. It converts expected counts into chances without changing those counts.</p>
+<div class="row filters"><div class="seg" id="period" role="group" aria-label="Period"><button data-value="replay">2014–25</button><button data-value="extension">2026</button></div>
+<div class="seg" id="span" role="group" aria-label="Calibration horizon"><button data-value="1">1 day</button><button data-value="7">7 days</button><button data-value="30">30 days</button></div></div>
+<div class="row filters"><label for="conversion">Probability model</label><select id="conversion"></select></div>
+<div class="row headline"><strong id="occupied"></strong><small id="actual"></small></div>
+<div class="row caption"><small><i class="loss"></i>Fewer occupied than estimated</small><small><i></i>More occupied than estimated</small></div>
+<div id="plot" role="img" aria-label="Occupancy differences across forecast probability bands"></div>
+<small id="plotKey"></small>
+<details><summary>See all ten probability bands</summary>
+<table><thead><tr><th>Chance (%)</th><th>Cases</th><th>Mean</th><th>Recorded</th></tr></thead><tbody id="bands"></tbody></table></details>
+<table><thead><tr><th>Probability model</th><th>Brier × 10⁶</th><th>Binary log score</th></tr></thead><tbody id="compare"></tbody></table>
+<small>Lower Brier loss and higher binary log score are better. The three first-event models and the Poisson conversion share the same count forecast.</small>
+<p id="calibrationText"></p>
+<p id="spline"></p>
+<details><summary>Why did the 30-day probability scores reverse?</summary>
+<p>Keep the same cells in each comparison. These are the cases where previous Makoto gave at least a 50% chance of an event. The table compares expected and actual numbers of occupied cells.</p>
+<table><thead><tr><th>Period</th><th>Previous</th><th>New</th><th>Actual</th></tr></thead><tbody id="upper"></tbody></table>
+<p id="transfer"></p>
+</details>
+<details id="worked"><summary>Trace the September forecast near Vanuatu</summary>
+<p id="trace"></p><p>The same cell held twelve events. Only one counted as a first event. The other eleven affect the count score, but they cannot add eleven more successes to a binary forecast.</p></details>
+</section>
+<footer>
+<h3>About the evidence</h3>
+<p>All years have been examined before. Simulated delays change recent reports for the added correction while earlier forecasts and revised catalog records stay fixed. Forecasts stop at the last complete interval through December 21, 2026. No result establishes a physical cause or the time of a future earthquake.</p>
+<p>USGS ComCat · Relief from NOAA NCEI, ETOPO 2022, DOI 10.25921/fd45-gt74. Terrain is for geographic context only. The map uses the Atlas elevation grid.</p>
+<p>In the full study folder, open the <a href="./README.md">report</a>, <a href="./results/summary.md">score tables</a> or <a href="./settings.md">model equations</a>.</p>
+</footer>
+</main>
+<script>const record=/*DATA*/;</script><script>/*JS*/</script>
+</body>
+</html>

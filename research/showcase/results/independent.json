@@ -1,0 +1,105 @@
+{
+  "names": [
+    "history",
+    "ridge-history",
+    "boost-history"
+  ],
+  "checks": [
+    {
+      "days": 1,
+      "phase": "warmup",
+      "issues": 1461,
+      "eligible": 1418526,
+      "events": 2112,
+      "largestIssueDifference": 0
+    },
+    {
+      "days": 1,
+      "phase": "dev",
+      "issues": 3653,
+      "eligible": 4375483,
+      "events": 9111,
+      "largestIssueDifference": 2.5963009520069136e-11
+    },
+    {
+      "days": 1,
+      "phase": "replay",
+      "issues": 4383,
+      "eligible": 6111277,
+      "events": 9946,
+      "largestIssueDifference": 8.252010186282632e-12
+    },
+    {
+      "days": 1,
+      "phase": "extension",
+      "issues": 355,
+      "eligible": 496295,
+      "events": 997,
+      "largestIssueDifference": 3.111688684498404e-11
+    },
+    {
+      "days": 7,
+      "phase": "warmup",
+      "issues": 208,
+      "eligible": 202111,
+      "events": 1733,
+      "largestIssueDifference": 0
+    },
+    {
+      "days": 7,
+      "phase": "dev",
+      "issues": 520,
+      "eligible": 622772,
+      "events": 7534,
+      "largestIssueDifference": 1.93203231191319e-11
+    },
+    {
+      "days": 7,
+      "phase": "replay",
+      "issues": 624,
+      "eligible": 870361,
+      "events": 8652,
+      "largestIssueDifference": 1.0496076230381846e-11
+    },
+    {
+      "days": 7,
+      "phase": "extension",
+      "issues": 50,
+      "eligible": 70410,
+      "events": 840,
+      "largestIssueDifference": 1.0166451014370637e-12
+    },
+    {
+      "days": 30,
+      "phase": "warmup",
+      "issues": 48,
+      "eligible": 46594,
+      "events": 1640,
+      "largestIssueDifference": 0
+    },
+    {
+      "days": 30,
+      "phase": "dev",
+      "issues": 120,
+      "eligible": 145009,
+      "events": 6844,
+      "largestIssueDifference": 1.637234792184472e-11
+    },
+    {
+      "days": 30,
+      "phase": "replay",
+      "issues": 144,
+      "eligible": 200116,
+      "events": 7533,
+      "largestIssueDifference": 1.7919887795869727e-11
+    },
+    {
+      "days": 30,
+      "phase": "extension",
+      "issues": 11,
+      "eligible": 15481,
+      "events": 644,
+      "largestIssueDifference": 2.3086810241323974e-12
+    }
+  ]
+}

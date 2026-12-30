@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+    />
+    <title>Makoto Local · Seismic Atlas</title>
+    <style>
+      @STYLE@
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar wrap">
+        <div class="brand">
+          <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="18" cy="18" r="16" />
+              <path d="M2 18h8l3-6 5 15 5-20 3 11h8" />
+            </g></svg
+          >Seismic Atlas <span>/</span> <strong>Makoto Local</strong>
+        </div>
+        <div class="tools">
+          <a href="#evidence">See evidence ↓</a
+          ><button id="download">Export data ↓</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="switch">
+        <nav id="mode" aria-label="Explore">
+          <button data-id="snap">Snapshot</button
+          ><button data-id="replay">City replay</button
+          ><button data-id="weekly">Weekly counts</button>
+        </nav>
+        <span id="status"></span>
+      </div>
+      <section class="sheet">
+        <div class="readout">
+          <div class="label" id="location">
+            Place <span>150 km radius</span>
+          </div>
+          <select aria-labelledby="location" id="city"></select>
+          <details id="coords">
+            <summary>Enter coordinates</summary>
+            <form id="point">
+              <label
+                >Latitude<input
+                  type="number"
+                  min="-90"
+                  max="90"
+                  required
+                  step="any"
+                  id="lat" /></label
+              ><label
+                >Longitude<input
+                  type="number"
+                  min="-180"
+                  max="180"
+                  required
+                  step="any"
+                  id="lon" /></label
+              ><button>Go</button>
+            </form>
+            <p id="busy" role="status"></p>
+          </details>
+          <div class="tabs" id="days" aria-label="Forecast length">
+            <button data-id="1">1 day</button><button data-id="7">7 days</button
+            ><button data-id="30">30 days</button>
+          </div>
+          <div id="options" hidden>
+            <div class="tabs" id="scenario" aria-label="Report availability">
+              <button data-id="revised">Revised</button
+              ><button data-id="delayed">Simulated delay</button>
+            </div>
+            <label id="pick"
+              >Probability model<select id="model"></select
+            ></label>
+          </div>
+          <div aria-live="polite">
+            <div id="score"></div>
+            <h1 id="target"></h1>
+            <p id="interval"></p>
+          </div>
+          <div id="estimate"></div>
+          <div id="history" hidden>
+            <button id="reveal">Reveal outcome</button>
+            <div id="outcome" aria-live="polite"></div>
+          </div>
+          <div id="warning">
+            Research only. These estimates cannot establish shaking, local
+            safety or the time of an individual earthquake.
+          </div>
+        </div>
+        <div class="geo">
+          <div id="maps">
+            <div class="map">
+              <canvas
+                id="map"
+                aria-label="Relief centered on the selected location"
+              ></canvas
+              ><span id="tag"></span>
+            </div>
+            <div class="map" id="compare" hidden>
+              <canvas
+                id="other"
+                aria-label="Sequence Makoto cell estimates"
+              ></canvas
+              ><span id="tag2"></span>
+            </div>
+            <div id="mapfoot"><span id="pos"></span><span>↑ N</span></div>
+          </div>
+          <div class="caption" id="legend"></div>
+          <div id="cellPanel" hidden>
+            <label>Inspect a cell <select id="cell"></select></label>
+            <span id="cellReadout" aria-live="polite"></span>
+          </div>
+          <div id="timeline" hidden>
+            <div class="label">
+              <span id="chartLabel"></span><span id="step"></span>
+            </div>
+            <canvas id="series" aria-hidden="true"></canvas>
+            <div class="scrub">
+              <button id="back" aria-label="Previous issue">←</button
+              ><input
+                type="range"
+                id="time"
+                min="0"
+                value="0"
+                aria-label="Forecast issue date"
+              /><button id="next" aria-label="Next issue">→</button>
+            </div>
+            <div id="examples">
+              Score vs Soon <button data-id="best">Largest gain</button
+              ><button data-id="typical">Typical</button
+              ><button data-id="worst">Largest loss</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="context" class="split">
+        <div>
+          <h2 id="compareTitle"></h2>
+          <div id="detail"></div>
+        </div>
+        <div>
+          <h2 id="bandTitle"></h2>
+          <div id="band"></div>
+        </div>
+      </section>
+      <section id="evidence">
+        <div class="eyebrow">Worldwide evaluation · All 130,392 cells</div>
+        <h2>What did Makoto Learn add?</h2>
+        <p>
+          Modeling the last 84 days of activity helped weekly counts. In
+          2014–25, the sequence model beat matched ridge and CART under both
+          reporting assumptions. Its advantage over the earlier regional model
+          remains uncertain. The daily and monthly results were mixed.
+        </p>
+        <div class="filters">
+          <div id="span" class="tabs" aria-label="Evidence horizon">
+            <button data-id="1">1 day</button><button data-id="7">7 days</button
+            ><button data-id="30">30 days</button>
+          </div>
+          <div class="tabs" id="report" aria-label="Evidence reporting">
+            <button data-id="revised">Revised</button
+            ><button data-id="delayed">Simulated delay</button>
+          </div>
+          <div class="tabs" id="period" aria-label="Evidence period">
+            <button data-id="replay">2014–25</button
+            ><button data-id="extension">Partial 2026</button>
+          </div>
+        </div>
+        <div id="sample"></div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Comparison</th>
+                <th>Gain vs Soon</th>
+                <th>Sequence lead</th>
+                <th>95% regional range</th>
+                <th>95% time range</th>
+                <th>Years ahead</th>
+              </tr>
+            </thead>
+            <tbody id="table"></tbody>
+          </table>
+        </div>
+        <p id="conclusion"></p>
+        <details>
+          <summary>How to read this evidence</summary>
+          <p>
+            Positive gains are improvements in natural log score per recorded
+            M5+ event. Each cell contributes its recorded count times the log of
+            its expected count minus the expectation. Empty cells also cost
+            points. The last four columns compare sequence Makoto with each row.
+            Ranges resample paired region-quarters or entire two-year periods. A
+            range crossing zero leaves the direction unresolved. A single
+            partial year cannot support the latter comparison.
+          </p>
+          <p>
+            Every sequence fit starts with activity Makoto. The matched learners
+            see the same new predictors. A separate refit omits the trailing
+            history. Inputs include catalog revisions, and the delay exercise
+            holds underlying Soon grids fixed. The same outcomes appear in
+            several rows. These previously studied years provide exploratory
+            evidence. None of the new methods met all acceptance criteria.
+          </p>
+        </details>
+      </section>
+      <footer>
+        <span
+          >USGS ANSS ComCat · NOAA NCEI ETOPO 2022 · DOI
+          10.25921/fd45-gt74</span
+        ><a href="#mode">Back to controls ↑</a>
+      </footer>
+    </main>
+    <noscript>This offline atlas needs JavaScript.</noscript>
+    <script id="data" type="application/json">
+      @DATA@
+    </script>
+    <script>
+      const terrainImage="data:image/png;base64,@RELIEF@";@SCRIPT@
+    </script>
+  </body>
+</html>

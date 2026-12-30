@@ -1,0 +1,456 @@
+{
+  "score": "fc8c8f7c360909c8563e28514033b72ed955f3d2c007553d369178ce4e7f836b",
+  "candidate": "withoutErrors",
+  "note": "Exploratory. This comparison was scored in the locked replay. Its lead was identified after inspection. The selected rule remains warp.",
+  "verdict": {
+    "hits": [
+      "matched.selected",
+      {
+        "hits": 2265,
+        "log": -7.394248467290234
+      }
+    ],
+    "log": [
+      "matched.historical",
+      {
+        "hits": 2265,
+        "log": -7.394201727934538
+      }
+    ],
+    "strict": true
+  },
+  "comparisons": {
+    "off": {
+      "gained": 3,
+      "lost": 2,
+      "hitRate": [
+        -0.0008616975441619991,
+        0.0017391304347826088
+      ],
+      "log": [
+        -0.0003880082468437511,
+        0.0007884165213909542
+      ]
+    },
+    "warp": {
+      "gained": 2,
+      "lost": 1,
+      "hitRate": [
+        -0.000858000858000858,
+        0.0017467248908296944
+      ],
+      "log": [
+        -0.00012704068481649006,
+        0.00023278971129566634
+      ]
+    },
+    "gate": {
+      "gained": 3,
+      "lost": 2,
+      "hitRate": [
+        -0.0008616975441619991,
+        0.0017391304347826088
+      ],
+      "log": [
+        -0.0005920235074571227,
+        0.0006986544425976054
+      ]
+    },
+    "historical": {
+      "gained": 3,
+      "lost": 2,
+      "hitRate": [
+        -0.001276595744680851,
+        0.00218435998252512
+      ],
+      "log": [
+        -0.0003314234094720174,
+        0.0003821528405966471
+      ]
+    },
+    "originalFixed": {
+      "gained": 8,
+      "lost": 4,
+      "hitRate": [
+        0,
+        0.0037942664418212477
+      ],
+      "log": [
+        0.006930870507691219,
+        0.02526923352961887
+      ]
+    }
+  },
+  "switches": {
+    "off": [
+      {
+        "issue": "2024-01-19",
+        "id": "ak024vrx24o",
+        "cell": 69575,
+        "lat": 64.4909,
+        "lon": -146.9641,
+        "mag": 5.3,
+        "change": "gained",
+        "rank": 3658,
+        "otherRank": 3703,
+        "logRatio": -0.01710439156170729
+      },
+      {
+        "issue": "2024-04-17",
+        "id": "us7000mcrx",
+        "cell": 64593,
+        "lat": 50.2005,
+        "lon": -129.9075,
+        "mag": 4.9,
+        "change": "gained",
+        "rank": 3577,
+        "otherRank": 3673,
+        "logRatio": 0.029405249449496296
+      },
+      {
+        "issue": "2024-04-30",
+        "id": "us6000mva0",
+        "cell": 45385,
+        "lat": 13.7994,
+        "lon": -58.4107,
+        "mag": 5.1,
+        "change": "lost",
+        "rank": 3679,
+        "otherRank": 3614,
+        "logRatio": -0.10657316585867349
+      },
+      {
+        "issue": "2025-10-30",
+        "id": "ak025dxe5mlz",
+        "cell": 68202,
+        "lat": 59.6308,
+        "lon": -150.2328,
+        "mag": 5.4,
+        "change": "lost",
+        "rank": 3674,
+        "otherRank": 3628,
+        "logRatio": -0.0852957442654283
+      },
+      {
+        "issue": "2025-11-10",
+        "id": "us6000rmka",
+        "cell": 14083,
+        "lat": -37.595,
+        "lon": -69.999,
+        "mag": 4.9,
+        "change": "gained",
+        "rank": 3660,
+        "otherRank": 3671,
+        "logRatio": -0.04811444488837324
+      }
+    ],
+    "warp": [
+      {
+        "issue": "2024-01-19",
+        "id": "ak024vrx24o",
+        "cell": 69575,
+        "lat": 64.4909,
+        "lon": -146.9641,
+        "mag": 5.3,
+        "change": "gained",
+        "rank": 3658,
+        "otherRank": 3694,
+        "logRatio": 0.014851443755357963
+      },
+      {
+        "issue": "2024-04-30",
+        "id": "us6000mva0",
+        "cell": 45385,
+        "lat": 13.7994,
+        "lon": -58.4107,
+        "mag": 5.1,
+        "change": "lost",
+        "rank": 3679,
+        "otherRank": 3645,
+        "logRatio": -0.037700563427467415
+      },
+      {
+        "issue": "2025-11-10",
+        "id": "us6000rmka",
+        "cell": 14083,
+        "lat": -37.595,
+        "lon": -69.999,
+        "mag": 4.9,
+        "change": "gained",
+        "rank": 3660,
+        "otherRank": 3704,
+        "logRatio": 0.025076687726468094
+      }
+    ],
+    "gate": [
+      {
+        "issue": "2024-01-19",
+        "id": "ak024vrx24o",
+        "cell": 69575,
+        "lat": 64.4909,
+        "lon": -146.9641,
+        "mag": 5.3,
+        "change": "gained",
+        "rank": 3658,
+        "otherRank": 3695,
+        "logRatio": -0.016842247114453812
+      },
+      {
+        "issue": "2024-04-17",
+        "id": "us7000mcrx",
+        "cell": 64593,
+        "lat": 50.2005,
+        "lon": -129.9075,
+        "mag": 4.9,
+        "change": "gained",
+        "rank": 3577,
+        "otherRank": 3741,
+        "logRatio": 0.08749970524031347
+      },
+      {
+        "issue": "2024-04-30",
+        "id": "us6000mva0",
+        "cell": 45385,
+        "lat": 13.7994,
+        "lon": -58.4107,
+        "mag": 5.1,
+        "change": "lost",
+        "rank": 3679,
+        "otherRank": 3655,
+        "logRatio": -0.06687497506618101
+      },
+      {
+        "issue": "2025-10-30",
+        "id": "ak025dxe5mlz",
+        "cell": 68202,
+        "lat": 59.6308,
+        "lon": -150.2328,
+        "mag": 5.4,
+        "change": "lost",
+        "rank": 3674,
+        "otherRank": 3576,
+        "logRatio": -0.11377619087783053
+      },
+      {
+        "issue": "2025-11-10",
+        "id": "us6000rmka",
+        "cell": 14083,
+        "lat": -37.595,
+        "lon": -69.999,
+        "mag": 4.9,
+        "change": "gained",
+        "rank": 3660,
+        "otherRank": 3678,
+        "logRatio": -0.030795610912504046
+      }
+    ],
+    "historical": [
+      {
+        "issue": "2024-01-19",
+        "id": "ak024vrx24o",
+        "cell": 69575,
+        "lat": 64.4909,
+        "lon": -146.9641,
+        "mag": 5.3,
+        "change": "gained",
+        "rank": 3658,
+        "otherRank": 3701,
+        "logRatio": 0.010810834688456339
+      },
+      {
+        "issue": "2024-04-30",
+        "id": "us6000mva0",
+        "cell": 45385,
+        "lat": 13.7994,
+        "lon": -58.4107,
+        "mag": 5.1,
+        "change": "lost",
+        "rank": 3679,
+        "otherRank": 3610,
+        "logRatio": -0.07971829858072432
+      },
+      {
+        "issue": "2024-10-09",
+        "id": "us6000nxlt",
+        "cell": 54076,
+        "lat": 28.0503,
+        "lon": 105.1498,
+        "mag": 4.9,
+        "change": "gained",
+        "rank": 3563,
+        "otherRank": 3672,
+        "logRatio": 0.0722901398420035
+      },
+      {
+        "issue": "2025-10-30",
+        "id": "ak025dxe5mlz",
+        "cell": 68202,
+        "lat": 59.6308,
+        "lon": -150.2328,
+        "mag": 5.4,
+        "change": "lost",
+        "rank": 3674,
+        "otherRank": 3653,
+        "logRatio": -0.03374558970811847
+      },
+      {
+        "issue": "2025-11-10",
+        "id": "us6000rmka",
+        "cell": 14083,
+        "lat": -37.595,
+        "lon": -69.999,
+        "mag": 4.9,
+        "change": "gained",
+        "rank": 3660,
+        "otherRank": 3704,
+        "logRatio": 0.017121921090028636
+      }
+    ],
+    "originalFixed": [
+      {
+        "issue": "2024-01-19",
+        "id": "ak024vrx24o",
+        "cell": 69575,
+        "lat": 64.4909,
+        "lon": -146.9641,
+        "mag": 5.3,
+        "change": "gained",
+        "rank": 3658,
+        "otherRank": 4697,
+        "logRatio": 0.23102058221762967
+      },
+      {
+        "issue": "2024-02-14",
+        "id": "us7000lz5f",
+        "cell": 43767,
+        "lat": 11.0047,
+        "lon": 138.5725,
+        "mag": 6,
+        "change": "lost",
+        "rank": 3955,
+        "otherRank": 2890,
+        "logRatio": -1.061820131709938
+      },
+      {
+        "issue": "2024-04-17",
+        "id": "us7000mcrx",
+        "cell": 64593,
+        "lat": 50.2005,
+        "lon": -129.9075,
+        "mag": 4.9,
+        "change": "gained",
+        "rank": 3577,
+        "otherRank": 4575,
+        "logRatio": 0.22664556989257711
+      },
+      {
+        "issue": "2024-04-30",
+        "id": "us6000mva0",
+        "cell": 45385,
+        "lat": 13.7994,
+        "lon": -58.4107,
+        "mag": 5.1,
+        "change": "lost",
+        "rank": 3679,
+        "otherRank": 3493,
+        "logRatio": -0.4414248918330337
+      },
+      {
+        "issue": "2024-08-22",
+        "id": "us7000n8tu",
+        "cell": 32321,
+        "lat": -6.8657,
+        "lon": 152.426,
+        "mag": 4.9,
+        "change": "lost",
+        "rank": 3868,
+        "otherRank": 3335,
+        "logRatio": -0.6755373037972525
+      },
+      {
+        "issue": "2024-08-26",
+        "id": "pr2024239000",
+        "cell": 47683,
+        "lat": 17.8956,
+        "lon": -68.0616,
+        "mag": 4.8,
+        "change": "gained",
+        "rank": 3296,
+        "otherRank": 4890,
+        "logRatio": 0.5929411652871313
+      },
+      {
+        "issue": "2024-11-03",
+        "id": "us7000npn0",
+        "cell": 15235,
+        "lat": -35.6965,
+        "lon": -69.4927,
+        "mag": 5.4,
+        "change": "gained",
+        "rank": 3351,
+        "otherRank": 4298,
+        "logRatio": 0.2624743759753638
+      },
+      {
+        "issue": "2024-12-24",
+        "id": "us6000pfhr",
+        "cell": 40640,
+        "lat": 6.3181,
+        "lon": -74.8321,
+        "mag": 4.9,
+        "change": "gained",
+        "rank": 3401,
+        "otherRank": 3994,
+        "logRatio": 0.06165558292051898
+      },
+      {
+        "issue": "2025-05-13",
+        "id": "us7000pz23",
+        "cell": 48090,
+        "lat": 18.6822,
+        "lon": -107.2678,
+        "mag": 5.9,
+        "change": "lost",
+        "rank": 4612,
+        "otherRank": 3397,
+        "logRatio": -1.1588978195898285
+      },
+      {
+        "issue": "2025-05-22",
+        "id": "us7000q0r0",
+        "cell": 48552,
+        "lat": 19.0152,
+        "lon": -102.1122,
+        "mag": 4.8,
+        "change": "gained",
+        "rank": 3389,
+        "otherRank": 4050,
+        "logRatio": 0.11390818388940183
+      },
+      {
+        "issue": "2025-05-23",
+        "id": "us7000q10j",
+        "cell": 38723,
+        "lat": 3.3141,
+        "lon": -77.507,
+        "mag": 4.8,
+        "change": "gained",
+        "rank": 3342,
+        "otherRank": 3703,
+        "logRatio": -0.052505944548206784
+      },
+      {
+        "issue": "2025-11-10",
+        "id": "us6000rmka",
+        "cell": 14083,
+        "lat": -37.595,
+        "lon": -69.999,
+        "mag": 4.9,
+        "change": "gained",
+        "rank": 3660,
+        "otherRank": 4621,
+        "logRatio": 0.2696699484471452
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "training": [
+    2004,
+    2023
+  ],
+  "motion": [
+    2016,
+    2023
+  ],
+  "development": [
+    2016,
+    2021
+  ],
+  "validation": [
+    2022,
+    2023
+  ],
+  "replay": [
+    2024,
+    2025
+  ],
+  "target": "First M4.8+ report per UTC month per cell, excluding exactly 10 km after selecting firsts. Midnight issues exclude already occupied cells. No replay depths in the map.",
+  "baseline": "Start from the exact movement-off map of the previous gated study, keeping all reporting, depth and activity weights fixed. No new level terms.",
+  "selection": "Rank by strict validation win on hits and log against previous controls and historical-only movement, then win against previous controls, then mean log plus five times hit fraction. Development includes block calibration introduced after examining 2022-23.",
+  "verdict": "Strictly higher hits at 3667 of 73336 cells and mean natural log probability than every matched earlier method, movement off, historical movement and disabling the two forecast-error directions. Repeatedly inspected 2024-25 replay is exploratory.",
+  "hashes": {
+    "public/data/gate-lock.json": "9ecacb1bc88a9a7ecc44e53086a540677aed064515a3c201f9379017befe26be",
+    "public/data/gate-score.json": "c39e655ee2816d6bd51eaa62328e120913b102e06ebc195fd18dcf53351eee19",
+    "scripts/warp-fit.mjs": "d29399c91216e52bbc64d8a584e16bfc608be458db18c14b0e1f25f3400573c5",
+    "scripts/warp-prefix.mjs": "e2ee1de5a4c3be191bb6640cf88cf779b08d94277ff27bf0f0c2c030d8821be9",
+    "scripts/warp-prior.mjs": "784c15d5d60ef6f1616d46a6a43d282be28bd2e46a8e158fae6d4ccc133197d2",
+    "scripts/warp-design.mjs": "f8b34517e028f1909ebe389af4ec586e5d41a8e907d13d19afe1fb8b17f9798b",
+    "scripts/warp-moments.mjs": "7dbb4f1a4369a3aba63a5e22e65cec22194c907fe178c17753b3bf35a5e14c12",
+    "scripts/train-warp.mjs": "28ba819fa81df13ebdcad186ca22bd4190cdb35abaac93bfcd4e215a43fbf311",
+    "scripts/warp-validate.mjs": "d174e46769eebc9ccb37d29d23a217c8b4ed289209fff2e3f4f9d6855e157d1c",
+    "scripts/score-warp.mjs": "6aae745eba840aa8ad3979e7957484b59142253e4be8c013f1709d364c8f9f10",
+    "scripts/warp-lock.mjs": "eb8175061a10df746eec4b5f6a7812f3175f6387f4a76de80287dd52ebe4cf34",
+    "src/warp-field.ts": "2736983bd511f45b0910a35b64da40a2884b1bfb46c6a86385b5e41020b15c95",
+    "src/warp-maps.ts": "c89a7c228919167f2eb6cdfd978e3591ffcda468758c6d754a8c07450e82e700",
+    "src/warp-replay.ts": "36cc60de283b98ad444e60ce2ca24d349c230391abd9b514da06b6c08b3aed29",
+    "public/data/warp-model.json": "ab00edf55e124e2c31d60fc5cd1adab20de91489823fb2749d1ab9e6adb24cd2",
+    "public/data/warp-prior.bin": "57be734c48408f37821f57c9d0f10fa3a42c52baf90e15ba3492bfb258261420"
+  }
+}

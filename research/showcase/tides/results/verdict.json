@@ -1,0 +1,11 @@
+{
+  "passes": false,
+  "positive_slabs": 2,
+  "supported_slabs": 14,
+  "tests": {
+    "all_lower_bounds_positive": false,
+    "beats_placebos": false,
+    "majority": false,
+    "worthwhile": false
+  }
+}

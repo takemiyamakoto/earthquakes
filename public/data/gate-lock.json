@@ -1,0 +1,44 @@
+{
+  "training": [
+    2004,
+    2023
+  ],
+  "gateTraining": [
+    2016,
+    2023
+  ],
+  "development": [
+    2016,
+    2021
+  ],
+  "validation": [
+    2022,
+    2023
+  ],
+  "replay": [
+    2024,
+    2025
+  ],
+  "target": "First M4.8+ event per cell per UTC month, then exclude depths of exactly 10 km. Earlier occupied cells excluded before normalization and ranking. No replay depths in the forecast.",
+  "selection": "Compare likelihood, cutoff-weighted and blended rules plus two boundary variants developed on validation. Prefer a strict validation win against the previous support variants and all four matched controls, then maximize mean log plus five times hit fraction. Refit through 2023. Also test the selected receiver with all patch weights set to one.",
+  "verdict": "Strictly exceed every matched comparison on both hits in the top 3667 of 73336 cells and mean natural log probability. The previously inspected replay is exploratory.",
+  "hashes": {
+    "public/data/support-lock.json": "fd8a1722f0440af736dec84dd47b7bbab64f5c2095e6900c8e04163bf38cf642",
+    "public/data/support-score.json": "4a5713ff2543e5a91cefd038491d80ea63eb8cb0fb823570d19eea631e738b9f",
+    "data/footprint-history.meta.json": "9224c9079ef8fe78e7bb0003a6ce97cd1d64baa324c85ca4107168d04166ac8e",
+    "scripts/gate-fit.mjs": "52065f80262f31b84e284af00a5fa14ed27ecd0f7e2c88a2c19ad4fc2a1d7f5d",
+    "scripts/gate-data.mjs": "4659e9bd4aea1ee4fd9fbc72ed01a273a13421c4c4f4eae132575a9fa30b2a7d",
+    "scripts/gate-quality.mjs": "8f4ef811eedc3e99071fcb3005469260b815b7b7cb3152e44c2ce82ded0a1a4c",
+    "scripts/gate-lock.mjs": "614b5492ab2d785fefa87629f0885e06c7f76fd2bbab79bc2ad8564a42860b32",
+    "scripts/train-gate.mjs": "548043432714308bdce7ee9607bea1a17500d0f56fbee89ce7f7c8b378cb2f25",
+    "scripts/gate-validate.mjs": "0776f91fa4abef9ba20517f99873138bc3954949efc5d6bdb8babcbd8590aacc",
+    "scripts/score-gate.mjs": "13e7e661268aa17148de36036f059de96a23f1665db6670bb6bbda6f1bb485e9",
+    "src/gate-field.ts": "a4a3a65457161876dd8f7394801ee9a06cf8de1760895e9daa658cdef89ac6fb",
+    "src/gate-features.ts": "264b323cc0a4901d1d70529b8a1bdea60ebdfe5cbff6bda9fc2286a8012f80d0",
+    "src/gate-policy.ts": "b0781dcb71ef934eef05d6618e0275611750074d21adae71da9c32ce1f44e7e0",
+    "src/gate-maps.ts": "9d7af7db41c1cf30d41da0507915fab8cad2f56c03042267ddb5286bcbc2eff6",
+    "src/gate-replay.ts": "c520ce527c69b7762b45edd7448025baa6d170768cae30b80a130ff614642a2f",
+    "public/data/gate-model.json": "17f7d50da8b7ec8f88d2892d6ece61c02b1331198683d9507b087e290b164fc8",
+    "public/data/gate-quality.bin": "2e0bfec2c1e494c139ec0b89ebd20235af8fbd6425f799677d4e2853a4816364"
+  }
+}

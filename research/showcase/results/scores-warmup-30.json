@@ -1,0 +1,1845 @@
+{
+  "blockCount": 7004,
+  "candidate": "history",
+  "cluster": [
+    [
+      2000.0,
+      1.0
+    ],
+    [
+      2002.0,
+      0.7617415152553993
+    ]
+  ],
+  "days": 30,
+  "edges": [
+    0.0,
+    1e-6,
+    0.00001,
+    0.0001,
+    0.001,
+    0.01,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "groups": {
+    "active": {
+      "ETAS": {
+        "expected": 1267.926393665839,
+        "overSoon": -0.20473448682786916,
+        "score": -4120.840755532576
+      },
+      "Next": {
+        "expected": 1217.4200612302398,
+        "overSoon": -0.149348818945493,
+        "score": -4051.054814000782
+      },
+      "Outlook": {
+        "expected": 1025.8747597351394,
+        "overSoon": -0.2308034893356957,
+        "score": -4153.687698692437
+      },
+      "Soon": {
+        "expected": 1204.384719727369,
+        "overSoon": 0.0,
+        "score": -3862.8753021294606
+      },
+      "candidate": {
+        "expected": 1204.384719727369,
+        "overSoon": 0.0,
+        "score": -3862.8753021294606
+      },
+      "cells": 30716,
+      "delayed": {
+        "expected": 1204.384719727369,
+        "overSoon": 0.0,
+        "score": -3862.8753021294606
+      },
+      "events": 1260,
+      "steady": {
+        "expected": 877.0996281005289,
+        "overSoon": -0.7703330718383299,
+        "score": -4833.494972645756
+      }
+    },
+    "changed": {
+      "ETAS": {
+        "expected": 0.0,
+        "overSoon": null,
+        "score": 0.0
+      },
+      "Next": {
+        "expected": 0.0,
+        "overSoon": null,
+        "score": 0.0
+      },
+      "Outlook": {
+        "expected": 0.0,
+        "overSoon": null,
+        "score": 0.0
+      },
+      "Soon": {
+        "expected": 0.0,
+        "overSoon": null,
+        "score": 0.0
+      },
+      "candidate": {
+        "expected": 0.0,
+        "overSoon": null,
+        "score": 0.0
+      },
+      "cells": 0,
+      "delayed": {
+        "expected": 0.0,
+        "overSoon": null,
+        "score": 0.0
+      },
+      "events": 0,
+      "steady": {
+        "expected": 0.0,
+        "overSoon": null,
+        "score": 0.0
+      }
+    },
+    "deep": {
+      "ETAS": {
+        "expected": 1764.1851363803762,
+        "overSoon": -0.15648426097905893,
+        "score": -7940.820298370842
+      },
+      "Next": {
+        "expected": 1715.152438130253,
+        "overSoon": -0.11112534300150015,
+        "score": -7863.392625383149
+      },
+      "Outlook": {
+        "expected": 1426.080485849895,
+        "overSoon": -0.17681476291502712,
+        "score": -7975.524465175539
+      },
+      "Soon": {
+        "expected": 1761.4722445306359,
+        "overSoon": 0.0,
+        "score": -7673.701664879588
+      },
+      "candidate": {
+        "expected": 1761.4722445306359,
+        "overSoon": 0.0,
+        "score": -7673.701664879588
+      },
+      "cells": 199728,
+      "delayed": {
+        "expected": 1761.4722445306359,
+        "overSoon": 0.0,
+        "score": -7673.701664879588
+      },
+      "events": 1707,
+      "steady": {
+        "expected": 2112.6094019013035,
+        "overSoon": -0.305204149628227,
+        "score": -8194.685148294971
+      }
+    },
+    "quiet": {
+      "ETAS": {
+        "expected": 3740.875635458053,
+        "overSoon": -0.15964957086901183,
+        "score": -22683.945464774413
+      },
+      "Next": {
+        "expected": 3901.7429132192,
+        "overSoon": -0.11478106614334446,
+        "score": -22496.93353707783
+      },
+      "Outlook": {
+        "expected": 3330.7016412869743,
+        "overSoon": -0.15408687210344,
+        "score": -22660.76013631951
+      },
+      "Soon": {
+        "expected": 3947.011477520049,
+        "overSoon": 0.0,
+        "score": -22018.526053392372
+      },
+      "candidate": {
+        "expected": 3947.011477520049,
+        "overSoon": 0.0,
+        "score": -22018.526053392372
+      },
+      "cells": 6228100,
+      "delayed": {
+        "expected": 3947.011477520049,
+        "overSoon": 0.0,
+        "score": -22018.526053392372
+      },
+      "events": 4168,
+      "steady": {
+        "expected": 4872.485803413672,
+        "overSoon": -0.2458840089967573,
+        "score": -23043.370602890856
+      }
+    }
+  },
+  "issues": 48,
+  "largestBlock": {
+    "center": [
+      -5.012820025503107,
+      155.0
+    ],
+    "events": 195,
+    "quarter": 123
+  },
+  "longitudeQuadrants": [
+    {
+      "ETAS": {
+        "expected": 976.0499473470718,
+        "overSoon": -0.10584285833216224,
+        "score": -4903.600413414131
+      },
+      "Next": {
+        "expected": 989.5873141909835,
+        "overSoon": -0.06013853547942469,
+        "score": -4856.8905954586335
+      },
+      "Outlook": {
+        "expected": 845.7951514171928,
+        "overSoon": -0.09874463077628443,
+        "score": -4896.346024852024
+      },
+      "Soon": {
+        "expected": 978.7697227877832,
+        "overSoon": 0.0,
+        "score": -4795.429012198661
+      },
+      "candidate": {
+        "expected": 978.7697227877832,
+        "overSoon": 0.0,
+        "score": -4795.429012198661
+      },
+      "cells": 1562976,
+      "delayed": {
+        "expected": 978.7697227877832,
+        "overSoon": 0.0,
+        "score": -4795.429012198661
+      },
+      "events": 1022,
+      "steady": {
+        "expected": 1137.185701349237,
+        "overSoon": -0.2736023404414471,
+        "score": -5075.05060412982
+      }
+    },
+    {
+      "ETAS": {
+        "expected": 759.410662725817,
+        "overSoon": -0.28645286313812046,
+        "score": -4513.446330995302
+      },
+      "Next": {
+        "expected": 786.5662426512331,
+        "overSoon": -0.18998435747006248,
+        "score": -4435.692715426847
+      },
+      "Outlook": {
+        "expected": 669.7506275785086,
+        "overSoon": -0.24706254848523831,
+        "score": -4481.697737385079
+      },
+      "Soon": {
+        "expected": 796.7657216569828,
+        "overSoon": 0.0,
+        "score": -4282.565323305977
+      },
+      "candidate": {
+        "expected": 796.7657216569828,
+        "overSoon": 0.0,
+        "score": -4282.565323305977
+      },
+      "cells": 1562688,
+      "delayed": {
+        "expected": 796.7657216569828,
+        "overSoon": 0.0,
+        "score": -4282.565323305977
+      },
+      "events": 806,
+      "steady": {
+        "expected": 886.8643974836795,
+        "overSoon": -0.6189821481081627,
+        "score": -4781.464934681156
+      }
+    },
+    {
+      "ETAS": {
+        "expected": 501.2450206505582,
+        "overSoon": -0.30288423521744723,
+        "score": -3401.4236192652415
+      },
+      "Next": {
+        "expected": 516.067625287496,
+        "overSoon": -0.19888724762221857,
+        "score": -3349.9451104056034
+      },
+      "Outlook": {
+        "expected": 435.2215551132167,
+        "overSoon": -0.2496558730485545,
+        "score": -3375.0755799916396
+      },
+      "Soon": {
+        "expected": 523.4568011975878,
+        "overSoon": 0.0,
+        "score": -3251.495922832605
+      },
+      "candidate": {
+        "expected": 523.4568011975878,
+        "overSoon": 0.0,
+        "score": -3251.495922832605
+      },
+      "cells": 1566816,
+      "delayed": {
+        "expected": 523.4568011975878,
+        "overSoon": 0.0,
+        "score": -3251.495922832605
+      },
+      "events": 495,
+      "steady": {
+        "expected": 624.9602984273506,
+        "overSoon": -0.5180659831643719,
+        "score": -3507.9385844989692
+      }
+    },
+    {
+      "ETAS": {
+        "expected": 2772.0963984004447,
+        "overSoon": -0.1399049144759273,
+        "score": -13986.315856632313
+      },
+      "Next": {
+        "expected": 2826.9417923196593,
+        "overSoon": -0.11386435832621604,
+        "score": -13905.45992978746
+      },
+      "Outlook": {
+        "expected": 2405.8090669131957,
+        "overSoon": -0.1640635734617218,
+        "score": -14061.328492783205
+      },
+      "Soon": {
+        "expected": 2852.40395160503,
+        "overSoon": 0.0,
+        "score": -13551.911097184558
+      },
+      "candidate": {
+        "expected": 2852.40395160503,
+        "overSoon": 0.0,
+        "score": -13551.911097184558
+      },
+      "cells": 1566336,
+      "delayed": {
+        "expected": 2852.40395160503,
+        "overSoon": 0.0,
+        "score": -13551.911097184558
+      },
+      "events": 3105,
+      "steady": {
+        "expected": 3100.575034254238,
+        "overSoon": -0.3093398889025492,
+        "score": -14512.411452226974
+      }
+    }
+  ],
+  "models": {
+    "ETAS": {
+      "bands": [
+        {
+          "cells": 0,
+          "expected": 0.0,
+          "occupied": 0
+        },
+        {
+          "cells": 0,
+          "expected": 0.0,
+          "occupied": 0
+        },
+        {
+          "cells": 4992007,
+          "expected": 130.4086569105636,
+          "occupied": 65
+        },
+        {
+          "cells": 863637,
+          "expected": 283.6311552399122,
+          "occupied": 359
+        },
+        {
+          "cells": 313507,
+          "expected": 1016.3632157718627,
+          "occupied": 1227
+        },
+        {
+          "cells": 75812,
+          "expected": 1618.1012260447203,
+          "occupied": 1485
+        },
+        {
+          "cells": 10389,
+          "expected": 711.0216208868361,
+          "occupied": 646
+        },
+        {
+          "cells": 3236,
+          "expected": 443.23378298844545,
+          "occupied": 389
+        },
+        {
+          "cells": 197,
+          "expected": 63.65223023097918,
+          "occupied": 54
+        },
+        {
+          "cells": 31,
+          "expected": 21.041037623666895,
+          "occupied": 19
+        }
+      ],
+      "brier": 0.0006531968070773171,
+      "brierPoisson": 0.0006538295914655293,
+      "calibration": 0.14501983592682297,
+      "counts": {
+        "cells": 6258816,
+        "event_log": -21795.984191183063,
+        "events": 5428,
+        "expected": 5008.802029123892,
+        "first_log": -17745.98249030794,
+        "repeat_log": -4050.0017008751292,
+        "repeats": 1184
+      },
+      "hit": 4765,
+      "hitRate": 0.877855563743552,
+      "miss": 663,
+      "occupiedHit": 3681,
+      "occupiedMiss": 563,
+      "poissonBands": [
+        {
+          "cells": 0,
+          "expected": 0.0,
+          "occupied": 0
+        },
+        {
+          "cells": 0,
+          "expected": 0.0,
+          "occupied": 0
+        },
+        {
+          "cells": 4908612,
+          "expected": 140.60162999844312,
+          "occupied": 58
+        },
+        {
+          "cells": 917394,
+          "expected": 300.9232288962944,
+          "occupied": 335
+        },
+        {
+          "cells": 332871,
+          "expected": 1082.2236362105791,
+          "occupied": 1166
+        },
+        {
+          "cells": 82933,
+          "expected": 1785.2010732244937,
+          "occupied": 1443
+        },
+        {
+          "cells": 12283,
+          "expected": 839.4930883132549,
+          "occupied": 672
+        },
+        {
+          "cells": 4427,
+          "expected": 606.5796548970682,
+          "occupied": 482
+        },
+        {
+          "cells": 262,
+          "expected": 84.16502342987584,
+          "occupied": 67
+        },
+        {
+          "cells": 34,
+          "expected": 22.849972626204313,
+          "occupied": 21
+        }
+      ],
+      "score": -26804.786220306953
+    },
+    "Next": {
+      "bands": [
+        {
+          "cells": 0,
+          "expected": 0.0,
+          "occupied": 0
+        },
+        {
+          "cells": 1877135,
+          "expected": 15.106092252613953,
+          "occupied": 7
+        },
+        {
+          "cells": 3281308,
+          "expected": 71.14246777004276,
+          "occupied": 77
+        },
+        {
+          "cells": 654787,
+          "expected": 231.2594558495482,
+          "occupied": 273
+        },
+        {
+          "cells": 351873,
+          "expected": 1168.4552757419406,
+          "occupied": 1215
+        },
+        {
+          "cells": 80361,
+          "expected": 1638.4945461425064,
+          "occupied": 1571
+        },
+        {
+          "cells": 10084,
+          "expected": 690.6069255635628,
+          "occupied": 661
+        },
+        {
+          "cells": 2938,
+          "expected": 402.24438983817174,
+          "occupied": 346
+        },
+        {
+          "cells": 247,
+          "expected": 82.64018675999658,
+          "occupied": 55
+        },
+        {
+          "cells": 83,
+          "expected": 57.568635238024825,
+          "occupied": 39
+        }
+      ],
+      "brier": 0.0006535351333495554,
+      "brierPoisson": 0.0006544287839051568,
+      "calibration": 0.07111300104461468,
+      "counts": {
+        "cells": 6258816,
+        "event_log": -21428.825376629182,
+        "events": 5428,
+        "expected": 5119.162974441071,
+        "first_log": -17497.707573947482,
+        "repeat_log": -3931.11780268168,
+        "repeats": 1184
+      },
+      "hit": 4779,
+      "hitRate": 0.8804347826086957,
+      "miss": 649,
+      "occupiedHit": 3698,
+      "occupiedMiss": 546,
+      "poissonBands": [
+        {
+          "cells": 0,
+          "expected": 0.0,
+          "occupied": 0
+        },
+        {
+          "cells": 158325,
+          "expected": 1.5594566055001708,
+          "occupied": 0
+        },
+        {
+          "cells": 4944662,
+          "expected": 90.75652588387376,
+          "occupied": 73
+        },
+        {
+          "cells": 682402,
+          "expected": 239.23071632272956,
+          "occupied": 253
+        },
+        {
+          "cells": 367764,
+          "expected": 1234.1289335153515,
+          "occupied": 1127
+        },
+        {
+          "cells": 89821,
+          "expected": 1849.7462587816049,
+          "occupied": 1559
+        },
+        {
+          "cells": 11610,
+          "expected": 802.3267860103365,
+          "occupied": 689
+        },
+        {
+          "cells": 3804,
+          "expected": 521.0394119540413,
+          "occupied": 433
+        },
+        {
+          "cells": 334,
+          "expected": 112.13336960334526,
+          "occupied": 69
+        },
+        {
+          "cells": 94,
+          "expected": 65.22066980108195,
+          "occupied": 41
+        }
+      ],
+      "score": -26547.988351070253
+    },
+    "Outlook": {
+      "bands": [
+        {
+          "cells": 0,
+          "expected": 0.0,
+          "occupied": 0
+        },
+        {
+          "cells": 3483801,
+          "expected": 24.248643628699273,
+          "occupied": 18
+        },
+        {
+          "cells": 1649352,
+          "expected": 53.98000826463144,
+          "occupied": 58
+        },
+        {
+          "cells": 730954,
+          "expected": 249.2954296085038,
+          "occupied": 344
+        },
+        {
+          "cells": 312886,
+          "expected": 1031.8494790253108,
+          "occupied": 1286
+        },
+        {
+          "cells": 72397,
+          "expected": 1497.2153850173513,
+          "occupied": 1618
+        },
+        {
+          "cells": 7752,
+          "expected": 520.5493835763803,
+          "occupied": 636
+        },
+        {
+          "cells": 1450,
+          "expected": 198.2807217751689,
+          "occupied": 209
+        },
+        {
+          "cells": 156,
+          "expected": 52.1472972758511,
+          "occupied": 39
+        },
+        {
+          "cells": 68,
+          "expected": 47.18978741645052,
+          "occupied": 36
+        }
+      ],
+      "brier": 0.0006531762699914101,
+      "brierPoisson": 0.0006532015569618945,
+      "calibration": 0.14854272409369804,
+      "counts": {
+        "cells": 6258816,
+        "event_log": -22457.871433989792,
+        "events": 5428,
+        "expected": 4356.576401022114,
+        "first_log": -18278.97411578343,
+        "repeat_log": -4178.897318206377,
+        "repeats": 1184
+      },
+      "hit": 4782,
+      "hitRate": 0.8809874723655121,
+      "miss": 646,
+      "occupiedHit": 3693,
+      "occupiedMiss": 551,
+      "poissonBands": [
+        {
+          "cells": 0,
+          "expected": 0.0,
+          "occupied": 0
+        },
+        {
+          "cells": 3274456,
+          "expected": 25.56272570130522,
+          "occupied": 16
+        },
+        {
+          "cells": 1796149,
+          "expected": 56.73443305205401,
+          "occupied": 49
+        },
+        {
+          "cells": 765432,
+          "expected": 260.9669634384528,
+          "occupied": 325
+        },
+        {
+          "cells": 329750,
+          "expected": 1093.8652211787175,
+          "occupied": 1207
+        },
+        {
+          "cells": 80986,
+          "expected": 1694.3212402316724,
+          "occupied": 1605
+        },
+        {
+          "cells": 9596,
+          "expected": 652.5314839465403,
+          "occupied": 680
+        },
+        {
+          "cells": 2179,
+          "expected": 295.88017903040407,
+          "occupied": 279
+        },
+        {
+          "cells": 190,
+          "expected": 63.55242538951692,
+          "occupied": 46
+        },
+        {
+          "cells": 78,
+          "expected": 53.70659567674216,
+          "occupied": 37
+        }
+      ],
+      "score": -26814.447835011906
+    },
+    "Soon": {
+      "bands": [
+        {
+          "cells": 0,
+          "expected": 0.0,
+          "occupied": 0
+        },
+        {
+          "cells": 1501664,
+          "expected": 13.645386737420687,
+          "occupied": 4
+        },
+        {
+          "cells": 3757479,
+          "expected": 93.30552349487336,
+          "occupied": 63
+        },
+        {
+          "cells": 585140,
+          "expected": 197.98559511574814,
+          "occupied": 238
+        },
+        {
+          "cells": 317707,
+          "expected": 1122.5650367811713,
+          "occupied": 1158
+        },
+        {
+          "cells": 83363,
+          "expected": 1690.757212969867,
+          "occupied": 1644
+        },
+        {
+          "cells": 10048,
+          "expected": 693.2117579039971,
+          "occupied": 661
+        },
+        {
+          "cells": 3096,
+          "expected": 424.70323053684956,
+          "occupied": 372
+        },
+        {
+          "cells": 236,
+          "expected": 78.3136534094154,
+          "occupied": 55
+        },
+        {
+          "cells": 83,
+          "expected": 58.73455726038213,
+          "occupied": 49
+        }
+      ],
+      "brier": 0.0006502162783335414,
+      "brierPoisson": 0.0006508596167824486,
+      "calibration": 0.06600393270873837,
+      "counts": {
+        "cells": 6258816,
+        "event_log": -20730.00515827438,
+        "events": 5428,
+        "expected": 5151.3961972612215,
+        "first_log": -16995.65895916934,
+        "repeat_log": -3734.3461991050863,
+        "repeats": 1184
+      },
+      "hit": 4891,
+      "hitRate": 0.9010685335298453,
+      "miss": 537,
+      "occupiedHit": 3793,
+      "occupiedMiss": 451,
+      "poissonBands": [
+        {
+          "cells": 0,
+          "expected": 0.0,
+          "occupied": 0
+        },
+        {
+          "cells": 0,
+          "expected": 0.0,
+          "occupied": 0
+        },
+        {
+          "cells": 5213447,
+          "expected": 115.45177563017505,
+          "occupied": 59
+        },
+        {
+          "cells": 607919,
+          "expected": 205.78465964098405,
+          "occupied": 221
+        },
+        {
+          "cells": 327736,
+          "expected": 1169.732353545856,
+          "occupied": 1058
+        },
+        {
+          "cells": 93814,
+          "expected": 1923.1674344690969,
+          "occupied": 1652
+        },
+        {
+          "cells": 11264,
+          "expected": 780.7349554851077,
+          "occupied": 667
+        },
+        {
+          "cells": 4211,
+          "expected": 570.8239935900554,
+          "occupied": 457
+        },
+        {
+          "cells": 330,
+          "expected": 106.60350882743752,
+          "occupied": 76
+        },
+        {
+          "cells": 95,
+          "expected": 66.8161754083939,
+          "occupied": 54
+        }
+      ],
+      "score": -25881.4013555356
+    },
+    "candidate": {
+      "bands": [
+        {
+          "cells": 0,
+          "expected": 0.0,
+          "occupied": 0
+        },
+        {
+          "cells": 1501664,
+          "expected": 13.645386737420687,
+          "occupied": 4
+        },
+        {
+          "cells": 3757479,
+          "expected": 93.30552349487336,
+          "occupied": 63
+        },
+        {
+          "cells": 585140,
+          "expected": 197.98559511574814,
+          "occupied": 238
+        },
+        {
+          "cells": 317707,
+          "expected": 1122.5650367811713,
+          "occupied": 1158
+        },
+        {
+          "cells": 83363,
+          "expected": 1690.757212969867,
+          "occupied": 1644
+        },
+        {
+          "cells": 10048,
+          "expected": 693.2117579039971,
+          "occupied": 661
+        },
+        {
+          "cells": 3096,
+          "expected": 424.70323053684956,
+          "occupied": 372
+        },
+        {
+          "cells": 236,
+          "expected": 78.3136534094154,
+          "occupied": 55
+        },
+        {
+          "cells": 83,
+          "expected": 58.73455726038213,
+          "occupied": 49
+        }
+      ],
+      "brier": 0.0006502162783335414,
+      "brierPoisson": 0.0006508596167824486,
+      "calibration": 0.06600393270873837,
+      "counts": {
+        "cells": 6258816,
+        "event_log": -20730.00515827438,
+        "events": 5428,
+        "expected": 5151.3961972612215,
+        "first_log": -16995.65895916934,
+        "repeat_log": -3734.3461991050863,
+        "repeats": 1184
+      },
+      "hit": 4891,
+      "hitRate": 0.9010685335298453,
+      "miss": 537,
+      "occupiedHit": 3793,
+      "occupiedMiss": 451,
+      "poissonBands": [
+        {
+          "cells": 0,
+          "expected": 0.0,
+          "occupied": 0
+        },
+        {
+          "cells": 0,
+          "expected": 0.0,
+          "occupied": 0
+        },
+        {
+          "cells": 5213447,
+          "expected": 115.45177563017505,
+          "occupied": 59
+        },
+        {
+          "cells": 607919,
+          "expected": 205.78465964098405,
+          "occupied": 221
+        },
+        {
+          "cells": 327736,
+          "expected": 1169.732353545856,
+          "occupied": 1058
+        },
+        {
+          "cells": 93814,
+          "expected": 1923.1674344690969,
+          "occupied": 1652
+        },
+        {
+          "cells": 11264,
+          "expected": 780.7349554851077,
+          "occupied": 667
+        },
+        {
+          "cells": 4211,
+          "expected": 570.8239935900554,
+          "occupied": 457
+        },
+        {
+          "cells": 330,
+          "expected": 106.60350882743752,
+          "occupied": 76
+        },
+        {
+          "cells": 95,
+          "expected": 66.8161754083939,
+          "occupied": 54
+        }
+      ],
+      "score": -25881.4013555356
+    },
+    "delayed": {
+      "bands": [
+        {
+          "cells": 0,
+          "expected": 0.0,
+          "occupied": 0
+        },
+        {
+          "cells": 1501664,
+          "expected": 13.645386737420687,
+          "occupied": 4
+        },
+        {
+          "cells": 3757479,
+          "expected": 93.30552349487336,
+          "occupied": 63
+        },
+        {
+          "cells": 585140,
+          "expected": 197.98559511574814,
+          "occupied": 238
+        },
+        {
+          "cells": 317707,
+          "expected": 1122.5650367811713,
+          "occupied": 1158
+        },
+        {
+          "cells": 83363,
+          "expected": 1690.757212969867,
+          "occupied": 1644
+        },
+        {
+          "cells": 10048,
+          "expected": 693.2117579039971,
+          "occupied": 661
+        },
+        {
+          "cells": 3096,
+          "expected": 424.70323053684956,
+          "occupied": 372
+        },
+        {
+          "cells": 236,
+          "expected": 78.3136534094154,
+          "occupied": 55
+        },
+        {
+          "cells": 83,
+          "expected": 58.73455726038213,
+          "occupied": 49
+        }
+      ],
+      "brier": 0.0006502162783335414,
+      "brierPoisson": 0.0006508596167824486,
+      "calibration": 0.06600393270873837,
+      "counts": {
+        "cells": 6258816,
+        "event_log": -20730.00515827438,
+        "events": 5428,
+        "expected": 5151.3961972612215,
+        "first_log": -16995.65895916934,
+        "repeat_log": -3734.3461991050863,
+        "repeats": 1184
+      },
+      "hit": 4891,
+      "hitRate": 0.9010685335298453,
+      "miss": 537,
+      "occupiedHit": 3793,
+      "occupiedMiss": 451,
+      "poissonBands": [
+        {
+          "cells": 0,
+          "expected": 0.0,
+          "occupied": 0
+        },
+        {
+          "cells": 0,
+          "expected": 0.0,
+          "occupied": 0
+        },
+        {
+          "cells": 5213447,
+          "expected": 115.45177563017505,
+          "occupied": 59
+        },
+        {
+          "cells": 607919,
+          "expected": 205.78465964098405,
+          "occupied": 221
+        },
+        {
+          "cells": 327736,
+          "expected": 1169.732353545856,
+          "occupied": 1058
+        },
+        {
+          "cells": 93814,
+          "expected": 1923.1674344690969,
+          "occupied": 1652
+        },
+        {
+          "cells": 11264,
+          "expected": 780.7349554851077,
+          "occupied": 667
+        },
+        {
+          "cells": 4211,
+          "expected": 570.8239935900554,
+          "occupied": 457
+        },
+        {
+          "cells": 330,
+          "expected": 106.60350882743752,
+          "occupied": 76
+        },
+        {
+          "cells": 95,
+          "expected": 66.8161754083939,
+          "occupied": 54
+        }
+      ],
+      "score": -25881.4013555356
+    },
+    "steady": {
+      "bands": [
+        {
+          "cells": 0,
+          "expected": 0.0,
+          "occupied": 0
+        },
+        {
+          "cells": 0,
+          "expected": 0.0,
+          "occupied": 0
+        },
+        {
+          "cells": 4580760,
+          "expected": 204.10991764839076,
+          "occupied": 42
+        },
+        {
+          "cells": 1184064,
+          "expected": 405.528499304715,
+          "occupied": 359
+        },
+        {
+          "cells": 398112,
+          "expected": 1206.097096212818,
+          "occupied": 1272
+        },
+        {
+          "cells": 79392,
+          "expected": 1736.2000914139494,
+          "occupied": 1451
+        },
+        {
+          "cells": 12336,
+          "expected": 838.7711858322496,
+          "occupied": 651
+        },
+        {
+          "cells": 4080,
+          "expected": 550.3723774615439,
+          "occupied": 453
+        },
+        {
+          "cells": 72,
+          "expected": 20.032533133811885,
+          "occupied": 16
+        },
+        {
+          "cells": 0,
+          "expected": 0.0,
+          "occupied": 0
+        }
+      ],
+      "brier": 0.0006590213700575849,
+      "brierPoisson": 0.0006602166855778416,
+      "calibration": 0.20002768816725788,
+      "counts": {
+        "cells": 6258816,
+        "event_log": -22127.280144022385,
+        "events": 5428,
+        "expected": 5749.585431587064,
+        "first_log": -17697.64694724598,
+        "repeat_log": -4429.633196776417,
+        "repeats": 1184
+      },
+      "hit": 4658,
+      "hitRate": 0.8581429624170965,
+      "miss": 770,
+      "occupiedHit": 3591,
+      "occupiedMiss": 653,
+      "poissonBands": [
+        {
+          "cells": 0,
+          "expected": 0.0,
+          "occupied": 0
+        },
+        {
+          "cells": 0,
+          "expected": 0.0,
+          "occupied": 0
+        },
+        {
+          "cells": 4492296,
+          "expected": 222.98668155039016,
+          "occupied": 38
+        },
+        {
+          "cells": 1229568,
+          "expected": 425.4453354746022,
+          "occupied": 306
+        },
+        {
+          "cells": 430224,
+          "expected": 1303.2596868410196,
+          "occupied": 1219
+        },
+        {
+          "cells": 87312,
+          "expected": 1935.3230399089493,
+          "occupied": 1439
+        },
+        {
+          "cells": 14112,
+          "expected": 982.6300835369112,
+          "occupied": 674
+        },
+        {
+          "cells": 5184,
+          "expected": 714.3538875791635,
+          "occupied": 540
+        },
+        {
+          "cells": 120,
+          "expected": 33.561302368147665,
+          "occupied": 28
+        },
+        {
+          "cells": 0,
+          "expected": 0.0,
+          "occupied": 0
+        }
+      ],
+      "score": -27876.86557560945
+    }
+  },
+  "omissions": [
+    {
+      "cell": 203,
+      "events": 195,
+      "gainWithout": 0.0,
+      "quarter": 123
+    },
+    {
+      "cell": 145,
+      "events": 66,
+      "gainWithout": 0.0,
+      "quarter": 125
+    },
+    {
+      "cell": 335,
+      "events": 63,
+      "gainWithout": 0.0,
+      "quarter": 121
+    },
+    {
+      "cell": 198,
+      "events": 61,
+      "gainWithout": 0.0,
+      "quarter": 121
+    },
+    {
+      "cell": 361,
+      "events": 57,
+      "gainWithout": 0.0,
+      "quarter": 134
+    },
+    {
+      "cell": 168,
+      "events": 40,
+      "gainWithout": 0.0,
+      "quarter": 128
+    },
+    {
+      "cell": 236,
+      "events": 34,
+      "gainWithout": 0.0,
+      "quarter": 128
+    },
+    {
+      "cell": 201,
+      "events": 33,
+      "gainWithout": 0.0,
+      "quarter": 130
+    },
+    {
+      "cell": 202,
+      "events": 32,
+      "gainWithout": 0.0,
+      "quarter": 130
+    },
+    {
+      "cell": 335,
+      "events": 31,
+      "gainWithout": 0.0,
+      "quarter": 122
+    }
+  ],
+  "pairs": {
+    "ETAS over steady": {
+      "eventLogFirst": -0.011389147752582344,
+      "eventLogRepeat": 0.3206347093760878,
+      "gain": 0.19750909272337802,
+      "interval": [
+        0.12855450904820928,
+        0.2827756345196495
+      ],
+      "penalty": -740.783402463172,
+      "withoutLargest": 0.19806464217174943
+    },
+    "Next over Outlook": {
+      "eventLogFirst": 0.18408730957491673,
+      "eventLogRepeat": 0.2092732394634267,
+      "gain": 0.04908980912705475,
+      "interval": [
+        0.0259193274376068,
+        0.07970769180644718
+      ],
+      "penalty": 762.5865734189574,
+      "withoutLargest": 0.043888337764815794
+    },
+    "Outlook over ETAS": {
+      "eventLogFirst": -0.1255870936558647,
+      "eventLogRepeat": -0.10886454166490549,
+      "gain": -0.0017799584939118525,
+      "interval": [
+        -0.029026707754829684,
+        0.020261466232371763
+      ],
+      "penalty": -652.225628101778,
+      "withoutLargest": 0.005826846954808775
+    },
+    "Soon over ETAS": {
+      "eventLogFirst": 0.1767963079968421,
+      "eventLogRepeat": 0.2666009305490228,
+      "gain": 0.1701151187861741,
+      "interval": [
+        0.136603794289084,
+        0.2108589533362156
+      ],
+      "penalty": 142.5941681373297,
+      "withoutLargest": 0.17205287301135055
+    },
+    "Soon over Next": {
+      "eventLogFirst": 0.1182960920777901,
+      "eventLogRepeat": 0.16619223275050157,
+      "gain": 0.12280526815303121,
+      "interval": [
+        0.09382263075374517,
+        0.1570126315360109
+      ],
+      "penalty": 32.23322282015033,
+      "withoutLargest": 0.12233768829172599
+    },
+    "Soon over Outlook": {
+      "eventLogFirst": 0.30238340165270683,
+      "eventLogRepeat": 0.3754654722139283,
+      "gain": 0.17189507728008596,
+      "interval": [
+        0.12838798582503302,
+        0.23229261150897143
+      ],
+      "penalty": 794.8197962391077,
+      "withoutLargest": 0.1662260260565418
+    },
+    "candidate over Soon": {
+      "eventLogFirst": 0.0,
+      "eventLogRepeat": 0.0,
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "penalty": 0.0,
+      "withoutLargest": 0.0
+    },
+    "delayed over Soon": {
+      "eventLogFirst": 0.0,
+      "eventLogRepeat": 0.0,
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "penalty": 0.0,
+      "withoutLargest": 0.0
+    }
+  },
+  "period": "warmup",
+  "supportCells": 46594,
+  "supportEvents": 1640,
+  "topCells": 6520,
+  "trials": {
+    "affine": {
+      "brier": 0.0006502162783335414,
+      "candidateOver": 0.0,
+      "candidateOverRange": [
+        0.0,
+        0.0
+      ],
+      "expected": 5151.3961972612215,
+      "firstLog": 0.0,
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "repeatLog": 0.0,
+      "score": -25881.4013555356
+    },
+    "affine-history": {
+      "brier": 0.0006502162783335414,
+      "candidateOver": 0.0,
+      "candidateOverRange": [
+        0.0,
+        0.0
+      ],
+      "expected": 5151.3961972612215,
+      "firstLog": 0.0,
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "repeatLog": 0.0,
+      "score": -25881.4013555356
+    },
+    "boost": {
+      "brier": 0.0006502162783335414,
+      "candidateOver": 0.0,
+      "candidateOverRange": [
+        0.0,
+        0.0
+      ],
+      "expected": 5151.3961972612215,
+      "firstLog": 0.0,
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "repeatLog": 0.0,
+      "score": -25881.4013555356
+    },
+    "boost-history": {
+      "brier": 0.0006502162783335414,
+      "candidateOver": 0.0,
+      "candidateOverRange": [
+        0.0,
+        0.0
+      ],
+      "expected": 5151.3961972612215,
+      "firstLog": 0.0,
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "repeatLog": 0.0,
+      "score": -25881.4013555356
+    },
+    "clock": {
+      "brier": 0.0006502162783335414,
+      "candidateOver": 0.0,
+      "candidateOverRange": [
+        0.0,
+        0.0
+      ],
+      "expected": 5151.3961972612215,
+      "firstLog": 0.0,
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "repeatLog": 0.0,
+      "score": -25881.4013555356
+    },
+    "history": {
+      "brier": 0.0006502162783335414,
+      "candidateOver": 0.0,
+      "candidateOverRange": [
+        0.0,
+        0.0
+      ],
+      "expected": 5151.3961972612215,
+      "firstLog": 0.0,
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "repeatLog": 0.0,
+      "score": -25881.4013555356
+    },
+    "history-1731": {
+      "brier": 0.0006502162783335414,
+      "candidateOver": 0.0,
+      "candidateOverRange": [
+        0.0,
+        0.0
+      ],
+      "expected": 5151.3961972612215,
+      "firstLog": 0.0,
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "repeatLog": 0.0,
+      "score": -25881.4013555356
+    },
+    "history-2731": {
+      "brier": 0.0006502162783335414,
+      "candidateOver": 0.0,
+      "candidateOverRange": [
+        0.0,
+        0.0
+      ],
+      "expected": 5151.3961972612215,
+      "firstLog": 0.0,
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "repeatLog": 0.0,
+      "score": -25881.4013555356
+    },
+    "no-detection": {
+      "brier": 0.0006502162783335414,
+      "candidateOver": 0.0,
+      "candidateOverRange": [
+        0.0,
+        0.0
+      ],
+      "expected": 5151.3961972612215,
+      "firstLog": 0.0,
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "repeatLog": 0.0,
+      "score": -25881.4013555356
+    },
+    "no-ocean": {
+      "brier": 0.0006502162783335414,
+      "candidateOver": 0.0,
+      "candidateOverRange": [
+        0.0,
+        0.0
+      ],
+      "expected": 5151.3961972612215,
+      "firstLog": 0.0,
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "repeatLog": 0.0,
+      "score": -25881.4013555356
+    },
+    "no-transfer": {
+      "brier": 0.0006502162783335414,
+      "candidateOver": 0.0,
+      "candidateOverRange": [
+        0.0,
+        0.0
+      ],
+      "expected": 5151.3961972612215,
+      "firstLog": 0.0,
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "repeatLog": 0.0,
+      "score": -25881.4013555356
+    },
+    "physical": {
+      "brier": 0.0006502162783335414,
+      "candidateOver": 0.0,
+      "candidateOverRange": [
+        0.0,
+        0.0
+      ],
+      "expected": 5151.3961972612215,
+      "firstLog": 0.0,
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "repeatLog": 0.0,
+      "score": -25881.4013555356
+    },
+    "physical-1731": {
+      "brier": 0.0006502162783335414,
+      "candidateOver": 0.0,
+      "candidateOverRange": [
+        0.0,
+        0.0
+      ],
+      "expected": 5151.3961972612215,
+      "firstLog": 0.0,
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "repeatLog": 0.0,
+      "score": -25881.4013555356
+    },
+    "physical-2731": {
+      "brier": 0.0006502162783335414,
+      "candidateOver": 0.0,
+      "candidateOverRange": [
+        0.0,
+        0.0
+      ],
+      "expected": 5151.3961972612215,
+      "firstLog": 0.0,
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "repeatLog": 0.0,
+      "score": -25881.4013555356
+    },
+    "ridge": {
+      "brier": 0.0006502162783335414,
+      "candidateOver": 0.0,
+      "candidateOverRange": [
+        0.0,
+        0.0
+      ],
+      "expected": 5151.3961972612215,
+      "firstLog": 0.0,
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "repeatLog": 0.0,
+      "score": -25881.4013555356
+    },
+    "ridge-history": {
+      "brier": 0.0006502162783335414,
+      "candidateOver": 0.0,
+      "candidateOverRange": [
+        0.0,
+        0.0
+      ],
+      "expected": 5151.3961972612215,
+      "firstLog": 0.0,
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "repeatLog": 0.0,
+      "score": -25881.4013555356
+    },
+    "shuffle-history": {
+      "brier": 0.0006502162783335414,
+      "candidateOver": 0.0,
+      "candidateOverRange": [
+        0.0,
+        0.0
+      ],
+      "expected": 5151.3961972612215,
+      "firstLog": 0.0,
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "repeatLog": 0.0,
+      "score": -25881.4013555356
+    },
+    "shuffle-tides": {
+      "brier": 0.0006502162783335414,
+      "candidateOver": 0.0,
+      "candidateOverRange": [
+        0.0,
+        0.0
+      ],
+      "expected": 5151.3961972612215,
+      "firstLog": 0.0,
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "repeatLog": 0.0,
+      "score": -25881.4013555356
+    }
+  },
+  "years": {
+    "2000": {
+      "ETAS": {
+        "expected": 1339.7996480338225,
+        "overSoon": -0.21212904089260137,
+        "score": -7538.604438371878
+      },
+      "Next": {
+        "expected": 1355.324096825517,
+        "overSoon": -0.15342776912518213,
+        "score": -7444.271494641635
+      },
+      "Outlook": {
+        "expected": 1136.7921776766125,
+        "overSoon": -0.25962409900677885,
+        "score": -7614.928996761361
+      },
+      "Soon": {
+        "expected": 1343.1606379342472,
+        "overSoon": 0.0,
+        "score": -7197.713069657468
+      },
+      "candidate": {
+        "expected": 1343.1606379342472,
+        "overSoon": 0.0,
+        "score": -7197.713069657468
+      },
+      "cells": 1695096,
+      "delayed": {
+        "expected": 1343.1606379342472,
+        "overSoon": 0.0,
+        "score": -7197.713069657468
+      },
+      "events": 1607,
+      "steady": {
+        "expected": 1560.8543263944625,
+        "overSoon": -0.41259826784524617,
+        "score": -7860.758486084778
+      }
+    },
+    "2001": {
+      "ETAS": {
+        "expected": 1147.625870479922,
+        "overSoon": -0.19320464473235946,
+        "score": -6019.526853525359
+      },
+      "Next": {
+        "expected": 1284.6025982337774,
+        "overSoon": -0.12950846990788029,
+        "score": -5942.454481987739
+      },
+      "Outlook": {
+        "expected": 929.904482901271,
+        "overSoon": -0.19172539657266038,
+        "score": -6017.736963252123
+      },
+      "Soon": {
+        "expected": 1293.0722997088005,
+        "overSoon": 0.0,
+        "score": -5785.749233399204
+      },
+      "candidate": {
+        "expected": 1293.0722997088005,
+        "overSoon": 0.0,
+        "score": -5785.749233399204
+      },
+      "cells": 1434312,
+      "delayed": {
+        "expected": 1293.0722997088005,
+        "overSoon": 0.0,
+        "score": -5785.749233399204
+      },
+      "events": 1210,
+      "steady": {
+        "expected": 1320.722891564545,
+        "overSoon": -0.4749907453336269,
+        "score": -6360.488035252893
+      }
+    },
+    "2002": {
+      "ETAS": {
+        "expected": 1365.635218858226,
+        "overSoon": -0.14345335204873474,
+        "score": -7001.3354468390335
+      },
+      "Next": {
+        "expected": 1337.276094606619,
+        "overSoon": -0.12716026974062505,
+        "score": -6978.574010854604
+      },
+      "Outlook": {
+        "expected": 1240.5231098950921,
+        "overSoon": -0.12272280688894373,
+        "score": -6972.374875250805
+      },
+      "Soon": {
+        "expected": 1356.6088127422697,
+        "overSoon": 0.0,
+        "score": -6800.931114026951
+      },
+      "candidate": {
+        "expected": 1356.6088127422697,
+        "overSoon": 0.0,
+        "score": -6800.931114026951
+      },
+      "cells": 1695096,
+      "delayed": {
+        "expected": 1356.6088127422697,
+        "overSoon": 0.0,
+        "score": -6800.931114026951
+      },
+      "events": 1397,
+      "steady": {
+        "expected": 1553.5044490087068,
+        "overSoon": -0.28392513289441645,
+        "score": -7197.574524680451
+      }
+    },
+    "2003": {
+      "ETAS": {
+        "expected": 1155.7412917519214,
+        "overSoon": -0.12216766320607333,
+        "score": -6245.319481570715
+      },
+      "Next": {
+        "expected": 1141.9601847833198,
+        "overSoon": -0.07057695647107207,
+        "score": -6182.688363594423
+      },
+      "Outlook": {
+        "expected": 1049.3566305491381,
+        "overSoon": -0.09258571771755732,
+        "score": -6209.406999747656
+      },
+      "Soon": {
+        "expected": 1158.5544468624305,
+        "overSoon": 0.0,
+        "score": -6097.007938438542
+      },
+      "candidate": {
+        "expected": 1158.5544468624305,
+        "overSoon": 0.0,
+        "score": -6097.007938438542
+      },
+      "cells": 1434312,
+      "delayed": {
+        "expected": 1158.5544468624305,
+        "overSoon": 0.0,
+        "score": -6097.007938438542
+      },
+      "events": 1214,
+      "steady": {
+        "expected": 1314.503764545829,
+        "overSoon": -0.29739422658920306,
+        "score": -6458.044529517834
+      }
+    }
+  }
+}

@@ -1,0 +1,3511 @@
+{
+ "revised": {
+  "capture": {
+   "1": {
+    "Soon": {
+     "events": 90,
+     "occupied": 19
+    },
+    "activity": {
+     "events": 91,
+     "occupied": 20
+    },
+    "sequence": {
+     "events": 91,
+     "occupied": 20
+    }
+   },
+   "10": {
+    "Soon": {
+     "events": 214,
+     "occupied": 94
+    },
+    "activity": {
+     "events": 215,
+     "occupied": 96
+    },
+    "sequence": {
+     "events": 213,
+     "occupied": 94
+    }
+   },
+   "100": {
+    "Soon": {
+     "events": 468,
+     "occupied": 287
+    },
+    "activity": {
+     "events": 466,
+     "occupied": 286
+    },
+    "sequence": {
+     "events": 465,
+     "occupied": 285
+    }
+   },
+   "652": {
+    "Soon": {
+     "events": 926,
+     "occupied": 669
+    },
+    "activity": {
+     "events": 941,
+     "occupied": 676
+    },
+    "sequence": {
+     "events": 942,
+     "occupied": 678
+    }
+   },
+   "1304": {
+    "Soon": {
+     "events": 1227,
+     "occupied": 896
+    },
+    "activity": {
+     "events": 1217,
+     "occupied": 897
+    },
+    "sequence": {
+     "events": 1213,
+     "occupied": 893
+    }
+   },
+   "2608": {
+    "Soon": {
+     "events": 1509,
+     "occupied": 1120
+    },
+    "activity": {
+     "events": 1510,
+     "occupied": 1120
+    },
+    "sequence": {
+     "events": 1508,
+     "occupied": 1118
+    }
+   },
+   "3912": {
+    "Soon": {
+     "events": 1645,
+     "occupied": 1241
+    },
+    "activity": {
+     "events": 1645,
+     "occupied": 1241
+    },
+    "sequence": {
+     "events": 1645,
+     "occupied": 1241
+    }
+   },
+   "6520": {
+    "Soon": {
+     "events": 1794,
+     "occupied": 1368
+    },
+    "activity": {
+     "events": 1818,
+     "occupied": 1373
+    },
+    "sequence": {
+     "events": 1818,
+     "occupied": 1373
+    }
+   },
+   "13039": {
+    "Soon": {
+     "events": 1910,
+     "occupied": 1456
+    },
+    "activity": {
+     "events": 1911,
+     "occupied": 1457
+    },
+    "sequence": {
+     "events": 1911,
+     "occupied": 1457
+    }
+   },
+   "32598": {
+    "Soon": {
+     "events": 1941,
+     "occupied": 1487
+    },
+    "activity": {
+     "events": 1941,
+     "occupied": 1487
+    },
+    "sequence": {
+     "events": 1941,
+     "occupied": 1487
+    }
+   },
+   "65196": {
+    "Soon": {
+     "events": 1947,
+     "occupied": 1492
+    },
+    "activity": {
+     "events": 1946,
+     "occupied": 1491
+    },
+    "sequence": {
+     "events": 1946,
+     "occupied": 1491
+    }
+   },
+   "130392": {
+    "Soon": {
+     "events": 1949,
+     "occupied": 1494
+    },
+    "activity": {
+     "events": 1949,
+     "occupied": 1494
+    },
+    "sequence": {
+     "events": 1949,
+     "occupied": 1494
+    }
+   }
+  },
+  "comparison": {
+   "sequence-activity": {
+    "groups": {
+     "neither": {
+      "cells": 6193148,
+      "dynamic": 13198,
+      "events": 131,
+      "occupied": 121,
+      "baseExpected": 145.47216840559994,
+      "newExpected": 145.23278115630006,
+      "firstLog": 0.01741289040846783,
+      "repeatLog": 0.0,
+      "penalty": 0.23938724929983965,
+      "score": 0.25680013970830745
+     },
+     "exit": {
+      "cells": 452,
+      "dynamic": 452,
+      "events": 0,
+      "occupied": 0,
+      "baseExpected": 0.3447560179155586,
+      "newExpected": 0.3153458088893842,
+      "firstLog": 0.0,
+      "repeatLog": 0.0,
+      "penalty": 0.02941020902617439,
+      "score": 0.02941020902617439
+     },
+     "entrant": {
+      "cells": 452,
+      "dynamic": 22,
+      "events": 0,
+      "occupied": 0,
+      "baseExpected": 0.3297205346656039,
+      "newExpected": 0.33034735415852684,
+      "firstLog": 0.0,
+      "repeatLog": 0.0,
+      "penalty": -0.0006268194929229418,
+      "score": -0.0006268194929229418
+     },
+     "both": {
+      "cells": 325548,
+      "dynamic": 85881,
+      "events": 1818,
+      "occupied": 1373,
+      "baseExpected": 1804.7234444526716,
+      "newExpected": 1793.9685255546426,
+      "firstLog": -12.29626661846601,
+      "repeatLog": 6.630235885417574,
+      "penalty": 10.754918898028603,
+      "score": 5.088888164980176
+     }
+    },
+    "totals": {
+     "cells": 6519600.0,
+     "dynamic": 99553.0,
+     "events": 1949.0,
+     "occupied": 1494.0,
+     "baseExpected": 1950.8700894108526,
+     "newExpected": 1939.8469998739906,
+     "firstLog": -12.278853728057543,
+     "repeatLog": 6.630235885417574,
+     "penalty": 11.023089536861693,
+     "score": 5.374471694221735
+    },
+    "changes": [],
+    "netHits": {
+     "total": 0.0,
+     "perEvent": 0.0,
+     "best": "2026-01-01",
+     "peak": 0,
+     "worst": "2026-01-01",
+     "minimum": 0,
+     "topFive": [
+      "2026-01-01",
+      "2026-01-08",
+      "2026-01-15",
+      "2026-01-22",
+      "2026-01-29"
+     ],
+     "noBest": 0.0,
+     "noFive": 0.0,
+     "busiest": "2026-10-22",
+     "noBusiest": 0.0,
+     "noOne": [
+      0.0,
+      0.0
+     ],
+     "issue95": [
+      0.0,
+      0.0
+     ],
+     "wins": 0,
+     "ties": 50,
+     "losses": 0
+    },
+    "score": {
+     "total": 5.374471694221736,
+     "perEvent": 0.0027575534603497876,
+     "best": "2026-01-22",
+     "peak": 2.8079059078872572,
+     "worst": "2026-04-02",
+     "minimum": -1.2429817954655833,
+     "topFive": [
+      "2026-01-22",
+      "2026-10-22",
+      "2026-06-11",
+      "2026-10-15",
+      "2026-04-23"
+     ],
+     "noBest": 0.0013551033718767046,
+     "noFive": -0.001306741833978219,
+     "busiest": "2026-10-22",
+     "noBusiest": 0.0015770487016853523,
+     "noOne": [
+      0.0013551033718767046,
+      0.0035031516620896343
+     ],
+     "issue95": [
+      -0.001578279459217771,
+      0.007404220774968924
+     ],
+     "wins": 30,
+     "ties": 0,
+     "losses": 20
+    },
+    "issues": [
+     {
+      "day": "2026-01-01",
+      "events": 35,
+      "netHits": 0,
+      "score": 0.19952460732887595,
+      "swaps": 7
+     },
+     {
+      "day": "2026-01-08",
+      "events": 33,
+      "netHits": 0,
+      "score": -0.09974375208680213,
+      "swaps": 13
+     },
+     {
+      "day": "2026-01-15",
+      "events": 45,
+      "netHits": 0,
+      "score": -0.21559060042215641,
+      "swaps": 8
+     },
+     {
+      "day": "2026-01-22",
+      "events": 55,
+      "netHits": 0,
+      "score": 2.8079059078872572,
+      "swaps": 10
+     },
+     {
+      "day": "2026-01-29",
+      "events": 29,
+      "netHits": 0,
+      "score": -0.5660105893218845,
+      "swaps": 10
+     },
+     {
+      "day": "2026-02-05",
+      "events": 25,
+      "netHits": 0,
+      "score": 0.5940872817991837,
+      "swaps": 12
+     },
+     {
+      "day": "2026-02-12",
+      "events": 29,
+      "netHits": 0,
+      "score": -0.015501535284684115,
+      "swaps": 13
+     },
+     {
+      "day": "2026-02-19",
+      "events": 26,
+      "netHits": 0,
+      "score": 0.1746828065686864,
+      "swaps": 13
+     },
+     {
+      "day": "2026-02-26",
+      "events": 35,
+      "netHits": 0,
+      "score": -0.21085944771735832,
+      "swaps": 12
+     },
+     {
+      "day": "2026-03-05",
+      "events": 49,
+      "netHits": 0,
+      "score": -0.26318313784885367,
+      "swaps": 6
+     },
+     {
+      "day": "2026-03-12",
+      "events": 26,
+      "netHits": 0,
+      "score": -0.03895230773760402,
+      "swaps": 14
+     },
+     {
+      "day": "2026-03-19",
+      "events": 39,
+      "netHits": 0,
+      "score": -0.2048579463492998,
+      "swaps": 8
+     },
+     {
+      "day": "2026-03-26",
+      "events": 34,
+      "netHits": 0,
+      "score": 0.12633389225710054,
+      "swaps": 9
+     },
+     {
+      "day": "2026-04-02",
+      "events": 60,
+      "netHits": 0,
+      "score": -1.2429817954655833,
+      "swaps": 9
+     },
+     {
+      "day": "2026-04-09",
+      "events": 20,
+      "netHits": 0,
+      "score": -0.6939190068314307,
+      "swaps": 11
+     },
+     {
+      "day": "2026-04-16",
+      "events": 52,
+      "netHits": 0,
+      "score": 0.600021711888238,
+      "swaps": 10
+     },
+     {
+      "day": "2026-04-23",
+      "events": 27,
+      "netHits": 0,
+      "score": 0.74995227081064,
+      "swaps": 8
+     },
+     {
+      "day": "2026-04-30",
+      "events": 22,
+      "netHits": 0,
+      "score": 0.0793472537312213,
+      "swaps": 10
+     },
+     {
+      "day": "2026-05-07",
+      "events": 26,
+      "netHits": 0,
+      "score": -0.3843988051934551,
+      "swaps": 5
+     },
+     {
+      "day": "2026-05-14",
+      "events": 31,
+      "netHits": 0,
+      "score": 0.1963618462923877,
+      "swaps": 5
+     },
+     {
+      "day": "2026-05-21",
+      "events": 28,
+      "netHits": 0,
+      "score": 0.057013493801273636,
+      "swaps": 11
+     },
+     {
+      "day": "2026-05-28",
+      "events": 21,
+      "netHits": 0,
+      "score": 0.27381943499086914,
+      "swaps": 8
+     },
+     {
+      "day": "2026-06-04",
+      "events": 66,
+      "netHits": 0,
+      "score": -0.6351368592713597,
+      "swaps": 13
+     },
+     {
+      "day": "2026-06-11",
+      "events": 35,
+      "netHits": 0,
+      "score": 0.8469676695947206,
+      "swaps": 8
+     },
+     {
+      "day": "2026-06-18",
+      "events": 37,
+      "netHits": 0,
+      "score": 0.26871341712884456,
+      "swaps": 7
+     },
+     {
+      "day": "2026-06-25",
+      "events": 36,
+      "netHits": 0,
+      "score": 0.11540464030950674,
+      "swaps": 12
+     },
+     {
+      "day": "2026-07-02",
+      "events": 41,
+      "netHits": 0,
+      "score": -0.27903845949728817,
+      "swaps": 7
+     },
+     {
+      "day": "2026-07-09",
+      "events": 35,
+      "netHits": 0,
+      "score": -0.44814603020501576,
+      "swaps": 7
+     },
+     {
+      "day": "2026-07-16",
+      "events": 64,
+      "netHits": 0,
+      "score": -0.514540115575864,
+      "swaps": 10
+     },
+     {
+      "day": "2026-07-23",
+      "events": 65,
+      "netHits": 0,
+      "score": -0.7753851142595913,
+      "swaps": 10
+     },
+     {
+      "day": "2026-07-30",
+      "events": 51,
+      "netHits": 0,
+      "score": 0.017482563499463446,
+      "swaps": 15
+     },
+     {
+      "day": "2026-08-06",
+      "events": 30,
+      "netHits": 0,
+      "score": -0.04769133275252832,
+      "swaps": 9
+     },
+     {
+      "day": "2026-08-13",
+      "events": 67,
+      "netHits": 0,
+      "score": 0.052699075648396515,
+      "swaps": 4
+     },
+     {
+      "day": "2026-08-20",
+      "events": 44,
+      "netHits": 0,
+      "score": -0.47073201993957015,
+      "swaps": 7
+     },
+     {
+      "day": "2026-08-27",
+      "events": 34,
+      "netHits": 0,
+      "score": 0.04212893130127827,
+      "swaps": 6
+     },
+     {
+      "day": "2026-09-03",
+      "events": 41,
+      "netHits": 0,
+      "score": 0.3957447882218072,
+      "swaps": 4
+     },
+     {
+      "day": "2026-09-10",
+      "events": 26,
+      "netHits": 0,
+      "score": 0.1538911280489837,
+      "swaps": 14
+     },
+     {
+      "day": "2026-09-17",
+      "events": 33,
+      "netHits": 0,
+      "score": 0.2809306005177939,
+      "swaps": 7
+     },
+     {
+      "day": "2026-09-24",
+      "events": 46,
+      "netHits": 0,
+      "score": 0.14036735364698835,
+      "swaps": 9
+     },
+     {
+      "day": "2026-10-01",
+      "events": 29,
+      "netHits": 0,
+      "score": 0.05149148465260986,
+      "swaps": 11
+     },
+     {
+      "day": "2026-10-08",
+      "events": 53,
+      "netHits": 0,
+      "score": -0.07857996590928845,
+      "swaps": 12
+     },
+     {
+      "day": "2026-10-15",
+      "events": 43,
+      "netHits": 0,
+      "score": 0.7758999694260825,
+      "swaps": 6
+     },
+     {
+      "day": "2026-10-22",
+      "events": 80,
+      "netHits": 0,
+      "score": 2.426967670771812,
+      "swaps": 8
+     },
+     {
+      "day": "2026-10-29",
+      "events": 34,
+      "netHits": 0,
+      "score": 0.119561608674184,
+      "swaps": 10
+     },
+     {
+      "day": "2026-11-05",
+      "events": 31,
+      "netHits": 0,
+      "score": -0.06268682624016413,
+      "swaps": 6
+     },
+     {
+      "day": "2026-11-12",
+      "events": 36,
+      "netHits": 0,
+      "score": 0.08090750640739998,
+      "swaps": 6
+     },
+     {
+      "day": "2026-11-19",
+      "events": 29,
+      "netHits": 0,
+      "score": 0.2814175227331139,
+      "swaps": 11
+     },
+     {
+      "day": "2026-11-26",
+      "events": 55,
+      "netHits": 0,
+      "score": 0.30595963813598837,
+      "swaps": 7
+     },
+     {
+      "day": "2026-12-03",
+      "events": 28,
+      "netHits": 0,
+      "score": 0.2938971563008639,
+      "swaps": 10
+     },
+     {
+      "day": "2026-12-10",
+      "events": 33,
+      "netHits": 0,
+      "score": 0.11292410975594593,
+      "swaps": 4
+     }
+    ]
+   },
+   "sequence-Soon": {
+    "groups": {
+     "neither": {
+      "cells": 6185982,
+      "dynamic": 12999,
+      "events": 128,
+      "occupied": 118,
+      "baseExpected": 158.28201220821876,
+      "newExpected": 140.46133268570046,
+      "firstLog": -10.73579581480326,
+      "repeatLog": -1.0696206985744994,
+      "penalty": 17.82067952252382,
+      "score": 6.015263009146816
+     },
+     "exit": {
+      "cells": 7618,
+      "dynamic": 651,
+      "events": 3,
+      "occupied": 3,
+      "baseExpected": 6.3988047471303,
+      "newExpected": 5.086794279489158,
+      "firstLog": -0.6054877926931821,
+      "repeatLog": 0.0,
+      "penalty": 1.3120104676411426,
+      "score": 0.7065226749479606
+     },
+     "entrant": {
+      "cells": 7618,
+      "dynamic": 206,
+      "events": 27,
+      "occupied": 8,
+      "baseExpected": 5.433996474691429,
+      "newExpected": 5.986925063122434,
+      "firstLog": 0.5042349698223295,
+      "repeatLog": 1.0820801268689362,
+      "penalty": -0.5529285884310049,
+      "score": 1.0333865082602607
+     },
+     "both": {
+      "cells": 318382,
+      "dynamic": 85697,
+      "events": 1791,
+      "occupied": 1365,
+      "baseExpected": 1795.117429178976,
+      "newExpected": 1788.3119478456786,
+      "firstLog": -9.912640560889782,
+      "repeatLog": 9.72405458063117,
+      "penalty": 6.8054813332964486,
+      "score": 6.616895353037835
+     }
+    },
+    "totals": {
+     "cells": 6519600.0,
+     "dynamic": 99553.0,
+     "events": 1949.0,
+     "occupied": 1494.0,
+     "baseExpected": 1965.2322426090163,
+     "newExpected": 1939.8469998739906,
+     "firstLog": -20.749689198563896,
+     "repeatLog": 9.736514008925607,
+     "penalty": 25.38524273503041,
+     "score": 14.372067545392872
+    },
+    "changes": [
+     {
+      "day": "2026-01-01",
+      "cell": 102928,
+      "events": 2,
+      "before": 6692,
+      "after": 6332
+     },
+     {
+      "day": "2026-02-19",
+      "cell": 41433,
+      "events": 2,
+      "before": 6764,
+      "after": 6506
+     },
+     {
+      "day": "2026-06-04",
+      "cell": 11161,
+      "events": 2,
+      "before": 6806,
+      "after": 5882
+     },
+     {
+      "day": "2026-06-11",
+      "cell": 59620,
+      "events": 1,
+      "before": 6394,
+      "after": 7000
+     },
+     {
+      "day": "2026-06-25",
+      "cell": 84920,
+      "events": 1,
+      "before": 6538,
+      "after": 6464
+     },
+     {
+      "day": "2026-06-25",
+      "cell": 109519,
+      "events": 1,
+      "before": 6370,
+      "after": 6582
+     },
+     {
+      "day": "2026-10-08",
+      "cell": 73667,
+      "events": 10,
+      "before": 6592,
+      "after": 6388
+     },
+     {
+      "day": "2026-10-08",
+      "cell": 73669,
+      "events": 8,
+      "before": 6609,
+      "after": 6141
+     },
+     {
+      "day": "2026-11-12",
+      "cell": 116387,
+      "events": 1,
+      "before": 6806,
+      "after": 6414
+     },
+     {
+      "day": "2026-11-19",
+      "cell": 11858,
+      "events": 1,
+      "before": 6679,
+      "after": 6434
+     },
+     {
+      "day": "2026-12-10",
+      "cell": 117176,
+      "events": 1,
+      "before": 6239,
+      "after": 6710
+     }
+    ],
+    "netHits": {
+     "total": 24.0,
+     "perEvent": 0.012314007183170857,
+     "best": "2026-10-08",
+     "peak": 18,
+     "worst": "2026-06-11",
+     "minimum": -1,
+     "topFive": [
+      "2026-10-08",
+      "2026-01-01",
+      "2026-02-19",
+      "2026-06-04",
+      "2026-11-12"
+     ],
+     "noBest": 0.0031645569620253164,
+     "noFive": -0.0005770340450086555,
+     "busiest": "2026-10-22",
+     "noBusiest": 0.012841091492776886,
+     "noOne": [
+      0.0031645569620253164,
+      0.013061650992685475
+     ],
+     "issue95": [
+      0.0,
+      0.03268694871113764
+     ],
+     "wins": 6,
+     "ties": 42,
+     "losses": 2
+    },
+    "score": {
+     "total": 14.372067545392873,
+     "perEvent": 0.007374072624624358,
+     "best": "2026-10-22",
+     "peak": 2.4186640414320832,
+     "worst": "2026-08-13",
+     "minimum": -5.016957853614204,
+     "topFive": [
+      "2026-10-22",
+      "2026-01-22",
+      "2026-09-03",
+      "2026-11-26",
+      "2026-04-16"
+     ],
+     "noBest": 0.00639561450185168,
+     "noFive": 0.0025497588169392975,
+     "busiest": "2026-10-22",
+     "noBusiest": 0.00639561450185168,
+     "noOne": [
+      0.00639561450185168,
+      0.010302351434116407
+     ],
+     "issue95": [
+      -0.0019048325663024927,
+      0.015870464256883546
+     ],
+     "wins": 35,
+     "ties": 0,
+     "losses": 15
+    },
+    "issues": [
+     {
+      "day": "2026-01-01",
+      "events": 35,
+      "netHits": 2,
+      "score": 0.42884714274557634,
+      "swaps": 148
+     },
+     {
+      "day": "2026-01-08",
+      "events": 33,
+      "netHits": 0,
+      "score": 0.5549964197495951,
+      "swaps": 149
+     },
+     {
+      "day": "2026-01-15",
+      "events": 45,
+      "netHits": 0,
+      "score": 1.1878861401040635,
+      "swaps": 147
+     },
+     {
+      "day": "2026-01-22",
+      "events": 55,
+      "netHits": 0,
+      "score": 2.2426435945200733,
+      "swaps": 151
+     },
+     {
+      "day": "2026-01-29",
+      "events": 29,
+      "netHits": 0,
+      "score": 0.674987558933725,
+      "swaps": 143
+     },
+     {
+      "day": "2026-02-05",
+      "events": 25,
+      "netHits": 0,
+      "score": 0.7376276349110763,
+      "swaps": 155
+     },
+     {
+      "day": "2026-02-12",
+      "events": 29,
+      "netHits": 0,
+      "score": 0.7045739222779791,
+      "swaps": 152
+     },
+     {
+      "day": "2026-02-19",
+      "events": 26,
+      "netHits": 2,
+      "score": -0.01702262144350675,
+      "swaps": 142
+     },
+     {
+      "day": "2026-02-26",
+      "events": 35,
+      "netHits": 0,
+      "score": 0.7153681834779986,
+      "swaps": 144
+     },
+     {
+      "day": "2026-03-05",
+      "events": 49,
+      "netHits": 0,
+      "score": 1.120264841051405,
+      "swaps": 144
+     },
+     {
+      "day": "2026-03-12",
+      "events": 26,
+      "netHits": 0,
+      "score": 0.6647423913408494,
+      "swaps": 159
+     },
+     {
+      "day": "2026-03-19",
+      "events": 39,
+      "netHits": 0,
+      "score": 0.4776127340219023,
+      "swaps": 153
+     },
+     {
+      "day": "2026-03-26",
+      "events": 34,
+      "netHits": 0,
+      "score": 0.34588562878266566,
+      "swaps": 150
+     },
+     {
+      "day": "2026-04-02",
+      "events": 60,
+      "netHits": 0,
+      "score": -2.0050860489485456,
+      "swaps": 144
+     },
+     {
+      "day": "2026-04-09",
+      "events": 20,
+      "netHits": 0,
+      "score": -1.172739768808182,
+      "swaps": 151
+     },
+     {
+      "day": "2026-04-16",
+      "events": 52,
+      "netHits": 0,
+      "score": 1.7000400886847948,
+      "swaps": 142
+     },
+     {
+      "day": "2026-04-23",
+      "events": 27,
+      "netHits": 0,
+      "score": 0.16040402327512177,
+      "swaps": 152
+     },
+     {
+      "day": "2026-04-30",
+      "events": 22,
+      "netHits": 0,
+      "score": 0.5628114528535617,
+      "swaps": 158
+     },
+     {
+      "day": "2026-05-07",
+      "events": 26,
+      "netHits": 0,
+      "score": 0.6005061003709941,
+      "swaps": 149
+     },
+     {
+      "day": "2026-05-14",
+      "events": 31,
+      "netHits": 0,
+      "score": 0.26320195805677055,
+      "swaps": 140
+     },
+     {
+      "day": "2026-05-21",
+      "events": 28,
+      "netHits": 0,
+      "score": 1.2786177709693805,
+      "swaps": 145
+     },
+     {
+      "day": "2026-05-28",
+      "events": 21,
+      "netHits": 0,
+      "score": 0.8963307107152705,
+      "swaps": 147
+     },
+     {
+      "day": "2026-06-04",
+      "events": 66,
+      "netHits": 2,
+      "score": 1.3753090349793624,
+      "swaps": 150
+     },
+     {
+      "day": "2026-06-11",
+      "events": 35,
+      "netHits": -1,
+      "score": 0.3071612061258393,
+      "swaps": 142
+     },
+     {
+      "day": "2026-06-18",
+      "events": 37,
+      "netHits": 0,
+      "score": 1.438185757071055,
+      "swaps": 146
+     },
+     {
+      "day": "2026-06-25",
+      "events": 36,
+      "netHits": 0,
+      "score": 0.7778794050628062,
+      "swaps": 154
+     },
+     {
+      "day": "2026-07-02",
+      "events": 41,
+      "netHits": 0,
+      "score": 0.7159292019634422,
+      "swaps": 144
+     },
+     {
+      "day": "2026-07-09",
+      "events": 35,
+      "netHits": 0,
+      "score": 0.8293044079874747,
+      "swaps": 144
+     },
+     {
+      "day": "2026-07-16",
+      "events": 64,
+      "netHits": 0,
+      "score": -1.5578063828833009,
+      "swaps": 146
+     },
+     {
+      "day": "2026-07-23",
+      "events": 65,
+      "netHits": 0,
+      "score": -1.8024014314460362,
+      "swaps": 147
+     },
+     {
+      "day": "2026-07-30",
+      "events": 51,
+      "netHits": 0,
+      "score": 1.1328538938098682,
+      "swaps": 156
+     },
+     {
+      "day": "2026-08-06",
+      "events": 30,
+      "netHits": 0,
+      "score": -0.3891903197819529,
+      "swaps": 160
+     },
+     {
+      "day": "2026-08-13",
+      "events": 67,
+      "netHits": 0,
+      "score": -5.016957853614204,
+      "swaps": 155
+     },
+     {
+      "day": "2026-08-20",
+      "events": 44,
+      "netHits": 0,
+      "score": -0.8072546484447716,
+      "swaps": 154
+     },
+     {
+      "day": "2026-08-27",
+      "events": 34,
+      "netHits": 0,
+      "score": 0.30919891308199937,
+      "swaps": 153
+     },
+     {
+      "day": "2026-09-03",
+      "events": 41,
+      "netHits": 0,
+      "score": 2.032330265969376,
+      "swaps": 151
+     },
+     {
+      "day": "2026-09-10",
+      "events": 26,
+      "netHits": 0,
+      "score": -0.09888144552813112,
+      "swaps": 161
+     },
+     {
+      "day": "2026-09-17",
+      "events": 33,
+      "netHits": 0,
+      "score": 0.339107513511496,
+      "swaps": 162
+     },
+     {
+      "day": "2026-09-24",
+      "events": 46,
+      "netHits": 0,
+      "score": -1.415905679210836,
+      "swaps": 155
+     },
+     {
+      "day": "2026-10-01",
+      "events": 29,
+      "netHits": 0,
+      "score": -0.05006628838479332,
+      "swaps": 167
+     },
+     {
+      "day": "2026-10-08",
+      "events": 53,
+      "netHits": 18,
+      "score": 1.1923211363974007,
+      "swaps": 164
+     },
+     {
+      "day": "2026-10-15",
+      "events": 43,
+      "netHits": 0,
+      "score": -1.4976340341312302,
+      "swaps": 159
+     },
+     {
+      "day": "2026-10-22",
+      "events": 80,
+      "netHits": 0,
+      "score": 2.4186640414320832,
+      "swaps": 159
+     },
+     {
+      "day": "2026-10-29",
+      "events": 34,
+      "netHits": 0,
+      "score": -0.15520638719368468,
+      "swaps": 155
+     },
+     {
+      "day": "2026-11-05",
+      "events": 31,
+      "netHits": 0,
+      "score": 0.06274832182653178,
+      "swaps": 160
+     },
+     {
+      "day": "2026-11-12",
+      "events": 36,
+      "netHits": 1,
+      "score": -0.11858645833868596,
+      "swaps": 163
+     },
+     {
+      "day": "2026-11-19",
+      "events": 29,
+      "netHits": 1,
+      "score": -0.8383749263765605,
+      "swaps": 165
+     },
+     {
+      "day": "2026-11-26",
+      "events": 55,
+      "netHits": 0,
+      "score": 1.7304913657656775,
+      "swaps": 164
+     },
+     {
+      "day": "2026-12-03",
+      "events": 28,
+      "netHits": 0,
+      "score": 0.8132827485179362,
+      "swaps": 164
+     },
+     {
+      "day": "2026-12-10",
+      "events": 33,
+      "netHits": -1,
+      "score": 0.5230663295821423,
+      "swaps": 153
+     }
+    ]
+   },
+   "activity-Soon": {
+    "groups": {
+     "neither": {
+      "cells": 6186039,
+      "dynamic": 12856,
+      "events": 128,
+      "occupied": 118,
+      "baseExpected": 158.3187510746621,
+      "newExpected": 140.73154325147576,
+      "firstLog": -10.77118174466972,
+      "repeatLog": -1.0696206985744994,
+      "penalty": 17.587207823191815,
+      "score": 5.746405379948318
+     },
+     "exit": {
+      "cells": 7561,
+      "dynamic": 364,
+      "events": 3,
+      "occupied": 3,
+      "baseExpected": 6.345185509745127,
+      "newExpected": 5.070345688789901,
+      "firstLog": -0.5875147532351915,
+      "repeatLog": 0.0,
+      "penalty": 1.2748398209552254,
+      "score": 0.687325067720034
+     },
+     "entrant": {
+      "cells": 7561,
+      "dynamic": 349,
+      "events": 27,
+      "occupied": 8,
+      "baseExpected": 5.397257608248106,
+      "newExpected": 5.952695150786185,
+      "firstLog": 0.5042349698223295,
+      "repeatLog": 1.0820801268689362,
+      "penalty": -0.5554375425380786,
+      "score": 1.030877554153187
+     },
+     "both": {
+      "cells": 318439,
+      "dynamic": 85984,
+      "events": 1791,
+      "occupied": 1365,
+      "baseExpected": 1795.1710484163611,
+      "newExpected": 1799.115505319801,
+      "firstLog": 2.383626057576227,
+      "repeatLog": 3.093818695213602,
+      "penalty": -3.944456903440257,
+      "score": 1.5329878493496012
+     }
+    },
+    "totals": {
+     "cells": 6519600.0,
+     "dynamic": 99553.0,
+     "events": 1949.0,
+     "occupied": 1494.0,
+     "baseExpected": 1965.2322426090166,
+     "newExpected": 1950.8700894108529,
+     "firstLog": -8.470835470506355,
+     "repeatLog": 3.106278123508039,
+     "penalty": 14.362153198168704,
+     "score": 8.997595851171141
+    },
+    "changes": [
+     {
+      "day": "2026-01-01",
+      "cell": 102928,
+      "events": 2,
+      "before": 6692,
+      "after": 6337
+     },
+     {
+      "day": "2026-02-19",
+      "cell": 41433,
+      "events": 2,
+      "before": 6764,
+      "after": 6519
+     },
+     {
+      "day": "2026-06-04",
+      "cell": 11161,
+      "events": 2,
+      "before": 6806,
+      "after": 5896
+     },
+     {
+      "day": "2026-06-11",
+      "cell": 59620,
+      "events": 1,
+      "before": 6394,
+      "after": 7015
+     },
+     {
+      "day": "2026-06-25",
+      "cell": 84920,
+      "events": 1,
+      "before": 6538,
+      "after": 6477
+     },
+     {
+      "day": "2026-06-25",
+      "cell": 109519,
+      "events": 1,
+      "before": 6370,
+      "after": 6546
+     },
+     {
+      "day": "2026-10-08",
+      "cell": 73667,
+      "events": 10,
+      "before": 6592,
+      "after": 6397
+     },
+     {
+      "day": "2026-10-08",
+      "cell": 73669,
+      "events": 8,
+      "before": 6609,
+      "after": 6144
+     },
+     {
+      "day": "2026-11-12",
+      "cell": 116387,
+      "events": 1,
+      "before": 6806,
+      "after": 6420
+     },
+     {
+      "day": "2026-11-19",
+      "cell": 11858,
+      "events": 1,
+      "before": 6679,
+      "after": 6444
+     },
+     {
+      "day": "2026-12-10",
+      "cell": 117176,
+      "events": 1,
+      "before": 6239,
+      "after": 6716
+     }
+    ],
+    "netHits": {
+     "total": 24.0,
+     "perEvent": 0.012314007183170857,
+     "best": "2026-10-08",
+     "peak": 18,
+     "worst": "2026-06-11",
+     "minimum": -1,
+     "topFive": [
+      "2026-10-08",
+      "2026-01-01",
+      "2026-02-19",
+      "2026-06-04",
+      "2026-11-12"
+     ],
+     "noBest": 0.0031645569620253164,
+     "noFive": -0.0005770340450086555,
+     "busiest": "2026-10-22",
+     "noBusiest": 0.012841091492776886,
+     "noOne": [
+      0.0031645569620253164,
+      0.013061650992685475
+     ],
+     "issue95": [
+      0.0,
+      0.03268694871113764
+     ],
+     "wins": 6,
+     "ties": 42,
+     "losses": 2
+    },
+    "score": {
+     "total": 8.99759585117114,
+     "perEvent": 0.004616519164274571,
+     "best": "2026-06-04",
+     "peak": 2.010445894250728,
+     "worst": "2026-08-13",
+     "minimum": -5.0696569292626075,
+     "topFive": [
+      "2026-06-04",
+      "2026-09-03",
+      "2026-11-26",
+      "2026-01-15",
+      "2026-03-05"
+     ],
+     "noBest": 0.003710647879405423,
+     "noFive": 0.0006728340414156347,
+     "busiest": "2026-10-22",
+     "noBusiest": 0.004818565800166326,
+     "noOne": [
+      0.003710647879405423,
+      0.007474629532642799
+     ],
+     "issue95": [
+      -0.0038082522537742423,
+      0.01245738673858883
+     ],
+     "wins": 31,
+     "ties": 0,
+     "losses": 19
+    },
+    "issues": [
+     {
+      "day": "2026-01-01",
+      "events": 35,
+      "netHits": 2,
+      "score": 0.22932253541669856,
+      "swaps": 146
+     },
+     {
+      "day": "2026-01-08",
+      "events": 33,
+      "netHits": 0,
+      "score": 0.6547401718363942,
+      "swaps": 151
+     },
+     {
+      "day": "2026-01-15",
+      "events": 45,
+      "netHits": 0,
+      "score": 1.403476740526221,
+      "swaps": 145
+     },
+     {
+      "day": "2026-01-22",
+      "events": 55,
+      "netHits": 0,
+      "score": -0.5652623133671839,
+      "swaps": 150
+     },
+     {
+      "day": "2026-01-29",
+      "events": 29,
+      "netHits": 0,
+      "score": 1.2409981482556098,
+      "swaps": 142
+     },
+     {
+      "day": "2026-02-05",
+      "events": 25,
+      "netHits": 0,
+      "score": 0.14354035311189212,
+      "swaps": 151
+     },
+     {
+      "day": "2026-02-12",
+      "events": 29,
+      "netHits": 0,
+      "score": 0.7200754575626622,
+      "swaps": 152
+     },
+     {
+      "day": "2026-02-19",
+      "events": 26,
+      "netHits": 2,
+      "score": -0.1917054280121901,
+      "swaps": 141
+     },
+     {
+      "day": "2026-02-26",
+      "events": 35,
+      "netHits": 0,
+      "score": 0.9262276311953587,
+      "swaps": 140
+     },
+     {
+      "day": "2026-03-05",
+      "events": 49,
+      "netHits": 0,
+      "score": 1.3834479789002612,
+      "swaps": 144
+     },
+     {
+      "day": "2026-03-12",
+      "events": 26,
+      "netHits": 0,
+      "score": 0.7036946990784528,
+      "swaps": 155
+     },
+     {
+      "day": "2026-03-19",
+      "events": 39,
+      "netHits": 0,
+      "score": 0.6824706803711983,
+      "swaps": 153
+     },
+     {
+      "day": "2026-03-26",
+      "events": 34,
+      "netHits": 0,
+      "score": 0.2195517365255629,
+      "swaps": 150
+     },
+     {
+      "day": "2026-04-02",
+      "events": 60,
+      "netHits": 0,
+      "score": -0.7621042534829522,
+      "swaps": 145
+     },
+     {
+      "day": "2026-04-09",
+      "events": 20,
+      "netHits": 0,
+      "score": -0.47882076197674656,
+      "swaps": 149
+     },
+     {
+      "day": "2026-04-16",
+      "events": 52,
+      "netHits": 0,
+      "score": 1.1000183767965621,
+      "swaps": 141
+     },
+     {
+      "day": "2026-04-23",
+      "events": 27,
+      "netHits": 0,
+      "score": -0.5895482475355208,
+      "swaps": 147
+     },
+     {
+      "day": "2026-04-30",
+      "events": 22,
+      "netHits": 0,
+      "score": 0.48346419912233807,
+      "swaps": 158
+     },
+     {
+      "day": "2026-05-07",
+      "events": 26,
+      "netHits": 0,
+      "score": 0.9849049055644542,
+      "swaps": 149
+     },
+     {
+      "day": "2026-05-14",
+      "events": 31,
+      "netHits": 0,
+      "score": 0.06684011176438293,
+      "swaps": 140
+     },
+     {
+      "day": "2026-05-21",
+      "events": 28,
+      "netHits": 0,
+      "score": 1.2216042771681093,
+      "swaps": 143
+     },
+     {
+      "day": "2026-05-28",
+      "events": 21,
+      "netHits": 0,
+      "score": 0.6225112757244031,
+      "swaps": 147
+     },
+     {
+      "day": "2026-06-04",
+      "events": 66,
+      "netHits": 2,
+      "score": 2.010445894250728,
+      "swaps": 146
+     },
+     {
+      "day": "2026-06-11",
+      "events": 35,
+      "netHits": -1,
+      "score": -0.5398064634688821,
+      "swaps": 142
+     },
+     {
+      "day": "2026-06-18",
+      "events": 37,
+      "netHits": 0,
+      "score": 1.16947233994221,
+      "swaps": 142
+     },
+     {
+      "day": "2026-06-25",
+      "events": 36,
+      "netHits": 0,
+      "score": 0.6624747647532981,
+      "swaps": 155
+     },
+     {
+      "day": "2026-07-02",
+      "events": 41,
+      "netHits": 0,
+      "score": 0.9949676614607292,
+      "swaps": 144
+     },
+     {
+      "day": "2026-07-09",
+      "events": 35,
+      "netHits": 0,
+      "score": 1.2774504381924883,
+      "swaps": 140
+     },
+     {
+      "day": "2026-07-16",
+      "events": 64,
+      "netHits": 0,
+      "score": -1.0432662673074435,
+      "swaps": 144
+     },
+     {
+      "day": "2026-07-23",
+      "events": 65,
+      "netHits": 0,
+      "score": -1.0270163171864455,
+      "swaps": 147
+     },
+     {
+      "day": "2026-07-30",
+      "events": 51,
+      "netHits": 0,
+      "score": 1.1153713303103963,
+      "swaps": 156
+     },
+     {
+      "day": "2026-08-06",
+      "events": 30,
+      "netHits": 0,
+      "score": -0.34149898702942566,
+      "swaps": 159
+     },
+     {
+      "day": "2026-08-13",
+      "events": 67,
+      "netHits": 0,
+      "score": -5.0696569292626075,
+      "swaps": 153
+     },
+     {
+      "day": "2026-08-20",
+      "events": 44,
+      "netHits": 0,
+      "score": -0.3365226285051943,
+      "swaps": 154
+     },
+     {
+      "day": "2026-08-27",
+      "events": 34,
+      "netHits": 0,
+      "score": 0.26706998178071667,
+      "swaps": 150
+     },
+     {
+      "day": "2026-09-03",
+      "events": 41,
+      "netHits": 0,
+      "score": 1.6365854777475695,
+      "swaps": 154
+     },
+     {
+      "day": "2026-09-10",
+      "events": 26,
+      "netHits": 0,
+      "score": -0.25277257357711513,
+      "swaps": 162
+     },
+     {
+      "day": "2026-09-17",
+      "events": 33,
+      "netHits": 0,
+      "score": 0.05817691299370134,
+      "swaps": 160
+     },
+     {
+      "day": "2026-09-24",
+      "events": 46,
+      "netHits": 0,
+      "score": -1.5562730328578216,
+      "swaps": 152
+     },
+     {
+      "day": "2026-10-01",
+      "events": 29,
+      "netHits": 0,
+      "score": -0.10155777303740253,
+      "swaps": 163
+     },
+     {
+      "day": "2026-10-08",
+      "events": 53,
+      "netHits": 18,
+      "score": 1.270901102306688,
+      "swaps": 164
+     },
+     {
+      "day": "2026-10-15",
+      "events": 43,
+      "netHits": 0,
+      "score": -2.273534003557305,
+      "swaps": 155
+     },
+     {
+      "day": "2026-10-22",
+      "events": 80,
+      "netHits": 0,
+      "score": -0.0083036293397226,
+      "swaps": 157
+     },
+     {
+      "day": "2026-10-29",
+      "events": 34,
+      "netHits": 0,
+      "score": -0.27476799586787265,
+      "swaps": 157
+     },
+     {
+      "day": "2026-11-05",
+      "events": 31,
+      "netHits": 0,
+      "score": 0.1254351480666981,
+      "swaps": 158
+     },
+     {
+      "day": "2026-11-12",
+      "events": 36,
+      "netHits": 1,
+      "score": -0.19949396474608733,
+      "swaps": 161
+     },
+     {
+      "day": "2026-11-19",
+      "events": 29,
+      "netHits": 1,
+      "score": -1.1197924491096736,
+      "swaps": 163
+     },
+     {
+      "day": "2026-11-26",
+      "events": 55,
+      "netHits": 0,
+      "score": 1.4245317276296903,
+      "swaps": 164
+     },
+     {
+      "day": "2026-12-03",
+      "events": 28,
+      "netHits": 0,
+      "score": 0.5193855922170626,
+      "swaps": 168
+     },
+     {
+      "day": "2026-12-10",
+      "events": 33,
+      "netHits": -1,
+      "score": 0.4101422198261943,
+      "swaps": 152
+     }
+    ]
+   }
+  }
+ },
+ "delayed": {
+  "capture": {
+   "1": {
+    "Soon": {
+     "events": 90,
+     "occupied": 19
+    },
+    "activity": {
+     "events": 93,
+     "occupied": 21
+    },
+    "sequence": {
+     "events": 92,
+     "occupied": 21
+    }
+   },
+   "10": {
+    "Soon": {
+     "events": 214,
+     "occupied": 94
+    },
+    "activity": {
+     "events": 215,
+     "occupied": 96
+    },
+    "sequence": {
+     "events": 215,
+     "occupied": 96
+    }
+   },
+   "100": {
+    "Soon": {
+     "events": 468,
+     "occupied": 287
+    },
+    "activity": {
+     "events": 466,
+     "occupied": 286
+    },
+    "sequence": {
+     "events": 466,
+     "occupied": 286
+    }
+   },
+   "652": {
+    "Soon": {
+     "events": 926,
+     "occupied": 669
+    },
+    "activity": {
+     "events": 940,
+     "occupied": 675
+    },
+    "sequence": {
+     "events": 939,
+     "occupied": 675
+    }
+   },
+   "1304": {
+    "Soon": {
+     "events": 1227,
+     "occupied": 896
+    },
+    "activity": {
+     "events": 1217,
+     "occupied": 897
+    },
+    "sequence": {
+     "events": 1214,
+     "occupied": 894
+    }
+   },
+   "2608": {
+    "Soon": {
+     "events": 1509,
+     "occupied": 1120
+    },
+    "activity": {
+     "events": 1510,
+     "occupied": 1120
+    },
+    "sequence": {
+     "events": 1508,
+     "occupied": 1118
+    }
+   },
+   "3912": {
+    "Soon": {
+     "events": 1645,
+     "occupied": 1241
+    },
+    "activity": {
+     "events": 1646,
+     "occupied": 1242
+    },
+    "sequence": {
+     "events": 1645,
+     "occupied": 1241
+    }
+   },
+   "6520": {
+    "Soon": {
+     "events": 1794,
+     "occupied": 1368
+    },
+    "activity": {
+     "events": 1817,
+     "occupied": 1373
+    },
+    "sequence": {
+     "events": 1816,
+     "occupied": 1372
+    }
+   },
+   "13039": {
+    "Soon": {
+     "events": 1910,
+     "occupied": 1456
+    },
+    "activity": {
+     "events": 1911,
+     "occupied": 1457
+    },
+    "sequence": {
+     "events": 1911,
+     "occupied": 1457
+    }
+   },
+   "32598": {
+    "Soon": {
+     "events": 1941,
+     "occupied": 1487
+    },
+    "activity": {
+     "events": 1941,
+     "occupied": 1487
+    },
+    "sequence": {
+     "events": 1941,
+     "occupied": 1487
+    }
+   },
+   "65196": {
+    "Soon": {
+     "events": 1947,
+     "occupied": 1492
+    },
+    "activity": {
+     "events": 1946,
+     "occupied": 1491
+    },
+    "sequence": {
+     "events": 1946,
+     "occupied": 1491
+    }
+   },
+   "130392": {
+    "Soon": {
+     "events": 1949,
+     "occupied": 1494
+    },
+    "activity": {
+     "events": 1949,
+     "occupied": 1494
+    },
+    "sequence": {
+     "events": 1949,
+     "occupied": 1494
+    }
+   }
+  },
+  "comparison": {
+   "sequence-activity": {
+    "groups": {
+     "neither": {
+      "cells": 6193195,
+      "dynamic": 11532,
+      "events": 132,
+      "occupied": 121,
+      "baseExpected": 145.45257609088904,
+      "newExpected": 145.2407258829989,
+      "firstLog": 0.03538592986645845,
+      "repeatLog": 0.0,
+      "penalty": 0.21185020789012027,
+      "score": 0.2472361377565787
+     },
+     "exit": {
+      "cells": 405,
+      "dynamic": 405,
+      "events": 1,
+      "occupied": 1,
+      "baseExpected": 0.3090457927131037,
+      "newExpected": 0.2822805824310898,
+      "firstLog": -0.017973039457990506,
+      "repeatLog": 0.0,
+      "penalty": 0.02676521028201391,
+      "score": 0.008792170824023405
+     },
+     "entrant": {
+      "cells": 405,
+      "dynamic": 14,
+      "events": 0,
+      "occupied": 0,
+      "baseExpected": 0.2952098182930411,
+      "newExpected": 0.295719898789848,
+      "firstLog": 0.0,
+      "repeatLog": 0.0,
+      "penalty": -0.0005100804968068735,
+      "score": -0.0005100804968068735
+     },
+     "both": {
+      "cells": 325595,
+      "dynamic": 82348,
+      "events": 1816,
+      "occupied": 1372,
+      "baseExpected": 1802.8319444696142,
+      "newExpected": 1785.8336278215143,
+      "firstLog": -14.314515622942448,
+      "repeatLog": 3.6363173656718812,
+      "penalty": 16.9983166481002,
+      "score": 6.320118390829637
+     }
+    },
+    "totals": {
+     "cells": 6519600.0,
+     "dynamic": 94299.0,
+     "events": 1949.0,
+     "occupied": 1494.0,
+     "baseExpected": 1948.8887761715093,
+     "newExpected": 1931.652354185734,
+     "firstLog": -14.29710273253398,
+     "repeatLog": 3.6363173656718812,
+     "penalty": 17.23642198577553,
+     "score": 6.575636618913432
+    },
+    "changes": [
+     {
+      "day": "2026-06-25",
+      "cell": 109519,
+      "events": 1,
+      "before": 6485,
+      "after": 6523
+     }
+    ],
+    "netHits": {
+     "total": -1.0,
+     "perEvent": -0.000513083632632119,
+     "best": "2026-01-01",
+     "peak": 0,
+     "worst": "2026-06-25",
+     "minimum": -1,
+     "topFive": [
+      "2026-01-01",
+      "2026-01-08",
+      "2026-01-15",
+      "2026-01-22",
+      "2026-01-29"
+     ],
+     "noBest": -0.0005224660397074191,
+     "noFive": -0.0005707762557077625,
+     "busiest": "2026-10-22",
+     "noBusiest": -0.0005350454788657035,
+     "noOne": [
+      -0.0005350454788657035,
+      0.0
+     ],
+     "issue95": [
+      -0.001609463657536992,
+      0.0
+     ],
+     "wins": 0,
+     "ties": 49,
+     "losses": 1
+    },
+    "score": {
+     "total": 6.575636618913432,
+     "perEvent": 0.0033738515233008885,
+     "best": "2026-01-22",
+     "peak": 2.3326261695444734,
+     "worst": "2026-07-23",
+     "minimum": -0.7892672272361143,
+     "topFive": [
+      "2026-01-22",
+      "2026-10-22",
+      "2026-04-23",
+      "2026-10-15",
+      "2026-06-11"
+     ],
+     "noBest": 0.0022402378296562608,
+     "noFive": -0.0001332802301695243,
+     "busiest": "2026-10-22",
+     "noBusiest": 0.0023653323594615594,
+     "noOne": [
+      0.0022402378296562608,
+      0.003909184631714196
+     ],
+     "issue95": [
+      -0.0004227161006920559,
+      0.00750032246566192
+     ],
+     "wins": 33,
+     "ties": 0,
+     "losses": 17
+    },
+    "issues": [
+     {
+      "day": "2026-01-01",
+      "events": 35,
+      "netHits": 0,
+      "score": 0.13941279364884912,
+      "swaps": 10
+     },
+     {
+      "day": "2026-01-08",
+      "events": 33,
+      "netHits": 0,
+      "score": -0.009612537094263924,
+      "swaps": 11
+     },
+     {
+      "day": "2026-01-15",
+      "events": 45,
+      "netHits": 0,
+      "score": -0.29440903325866175,
+      "swaps": 3
+     },
+     {
+      "day": "2026-01-22",
+      "events": 55,
+      "netHits": 0,
+      "score": 2.3326261695444734,
+      "swaps": 6
+     },
+     {
+      "day": "2026-01-29",
+      "events": 29,
+      "netHits": 0,
+      "score": -0.4358513929009834,
+      "swaps": 7
+     },
+     {
+      "day": "2026-02-05",
+      "events": 25,
+      "netHits": 0,
+      "score": 0.5937110792966619,
+      "swaps": 6
+     },
+     {
+      "day": "2026-02-12",
+      "events": 29,
+      "netHits": 0,
+      "score": -0.01098519215933241,
+      "swaps": 9
+     },
+     {
+      "day": "2026-02-19",
+      "events": 26,
+      "netHits": 0,
+      "score": 0.1865607716963199,
+      "swaps": 7
+     },
+     {
+      "day": "2026-02-26",
+      "events": 35,
+      "netHits": 0,
+      "score": -0.2119302521665405,
+      "swaps": 16
+     },
+     {
+      "day": "2026-03-05",
+      "events": 49,
+      "netHits": 0,
+      "score": -0.2949954731895474,
+      "swaps": 8
+     },
+     {
+      "day": "2026-03-12",
+      "events": 26,
+      "netHits": 0,
+      "score": 0.11525975680706985,
+      "swaps": 11
+     },
+     {
+      "day": "2026-03-19",
+      "events": 39,
+      "netHits": 0,
+      "score": -0.1658983993176538,
+      "swaps": 11
+     },
+     {
+      "day": "2026-03-26",
+      "events": 34,
+      "netHits": 0,
+      "score": 0.23805628491790465,
+      "swaps": 7
+     },
+     {
+      "day": "2026-04-02",
+      "events": 60,
+      "netHits": 0,
+      "score": -0.6858405654714872,
+      "swaps": 9
+     },
+     {
+      "day": "2026-04-09",
+      "events": 20,
+      "netHits": 0,
+      "score": -0.5768249392712704,
+      "swaps": 13
+     },
+     {
+      "day": "2026-04-16",
+      "events": 52,
+      "netHits": 0,
+      "score": 0.5517491520222378,
+      "swaps": 6
+     },
+     {
+      "day": "2026-04-23",
+      "events": 27,
+      "netHits": 0,
+      "score": 0.8426378071241648,
+      "swaps": 8
+     },
+     {
+      "day": "2026-04-30",
+      "events": 22,
+      "netHits": 0,
+      "score": 0.23442986305888958,
+      "swaps": 9
+     },
+     {
+      "day": "2026-05-07",
+      "events": 26,
+      "netHits": 0,
+      "score": -0.4599116728318606,
+      "swaps": 5
+     },
+     {
+      "day": "2026-05-14",
+      "events": 31,
+      "netHits": 0,
+      "score": 0.18579522371303264,
+      "swaps": 7
+     },
+     {
+      "day": "2026-05-21",
+      "events": 28,
+      "netHits": 0,
+      "score": 0.10509105781900004,
+      "swaps": 8
+     },
+     {
+      "day": "2026-05-28",
+      "events": 21,
+      "netHits": 0,
+      "score": 0.3173641544187881,
+      "swaps": 4
+     },
+     {
+      "day": "2026-06-04",
+      "events": 66,
+      "netHits": 0,
+      "score": -0.6203745661807828,
+      "swaps": 8
+     },
+     {
+      "day": "2026-06-11",
+      "events": 35,
+      "netHits": 0,
+      "score": 0.6678560968913846,
+      "swaps": 9
+     },
+     {
+      "day": "2026-06-18",
+      "events": 37,
+      "netHits": 0,
+      "score": 0.1376426931969896,
+      "swaps": 7
+     },
+     {
+      "day": "2026-06-25",
+      "events": 36,
+      "netHits": -1,
+      "score": 0.14008907346557417,
+      "swaps": 15
+     },
+     {
+      "day": "2026-07-02",
+      "events": 41,
+      "netHits": 0,
+      "score": -0.306075421502705,
+      "swaps": 6
+     },
+     {
+      "day": "2026-07-09",
+      "events": 35,
+      "netHits": 0,
+      "score": -0.4132485273424773,
+      "swaps": 7
+     },
+     {
+      "day": "2026-07-16",
+      "events": 64,
+      "netHits": 0,
+      "score": -0.5231302967368482,
+      "swaps": 4
+     },
+     {
+      "day": "2026-07-23",
+      "events": 65,
+      "netHits": 0,
+      "score": -0.7892672272361143,
+      "swaps": 10
+     },
+     {
+      "day": "2026-07-30",
+      "events": 51,
+      "netHits": 0,
+      "score": 0.021913265478687015,
+      "swaps": 13
+     },
+     {
+      "day": "2026-08-06",
+      "events": 30,
+      "netHits": 0,
+      "score": 0.01687719963478993,
+      "swaps": 7
+     },
+     {
+      "day": "2026-08-13",
+      "events": 67,
+      "netHits": 0,
+      "score": 0.09049625026926073,
+      "swaps": 4
+     },
+     {
+      "day": "2026-08-20",
+      "events": 44,
+      "netHits": 0,
+      "score": -0.37164523560133783,
+      "swaps": 8
+     },
+     {
+      "day": "2026-08-27",
+      "events": 34,
+      "netHits": 0,
+      "score": 0.1592528517266791,
+      "swaps": 5
+     },
+     {
+      "day": "2026-09-03",
+      "events": 41,
+      "netHits": 0,
+      "score": 0.47830569699778974,
+      "swaps": 4
+     },
+     {
+      "day": "2026-09-10",
+      "events": 26,
+      "netHits": 0,
+      "score": 0.13575605830229107,
+      "swaps": 12
+     },
+     {
+      "day": "2026-09-17",
+      "events": 33,
+      "netHits": 0,
+      "score": 0.2493607463101222,
+      "swaps": 6
+     },
+     {
+      "day": "2026-09-24",
+      "events": 46,
+      "netHits": 0,
+      "score": 0.18978314154742165,
+      "swaps": 10
+     },
+     {
+      "day": "2026-10-01",
+      "events": 29,
+      "netHits": 0,
+      "score": 0.1938108359465595,
+      "swaps": 7
+     },
+     {
+      "day": "2026-10-08",
+      "events": 53,
+      "netHits": 0,
+      "score": 0.0016257209217421151,
+      "swaps": 11
+     },
+     {
+      "day": "2026-10-15",
+      "events": 43,
+      "netHits": 0,
+      "score": 0.8054620196333483,
+      "swaps": 7
+     },
+     {
+      "day": "2026-10-22",
+      "events": 80,
+      "netHits": 0,
+      "score": 2.1548304390797774,
+      "swaps": 8
+     },
+     {
+      "day": "2026-10-29",
+      "events": 34,
+      "netHits": 0,
+      "score": 0.262202224256624,
+      "swaps": 11
+     },
+     {
+      "day": "2026-11-05",
+      "events": 31,
+      "netHits": 0,
+      "score": -0.04270939681812152,
+      "swaps": 6
+     },
+     {
+      "day": "2026-11-12",
+      "events": 36,
+      "netHits": 0,
+      "score": 0.11947311707647505,
+      "swaps": 9
+     },
+     {
+      "day": "2026-11-19",
+      "events": 29,
+      "netHits": 0,
+      "score": 0.3318274195086589,
+      "swaps": 14
+     },
+     {
+      "day": "2026-11-26",
+      "events": 55,
+      "netHits": 0,
+      "score": 0.28012788900264446,
+      "swaps": 7
+     },
+     {
+      "day": "2026-12-03",
+      "events": 28,
+      "netHits": 0,
+      "score": 0.3312496048531549,
+      "swaps": 9
+     },
+     {
+      "day": "2026-12-10",
+      "events": 33,
+      "netHits": 0,
+      "score": 0.17771028982605416,
+      "swaps": 0
+     }
+    ]
+   },
+   "sequence-Soon": {
+    "groups": {
+     "neither": {
+      "cells": 6185979,
+      "dynamic": 11432,
+      "events": 130,
+      "occupied": 119,
+      "baseExpected": 158.27972237675124,
+      "newExpected": 140.43138747140662,
+      "firstLog": -10.749280181188466,
+      "repeatLog": -1.0461440311773789,
+      "penalty": 17.848334905348178,
+      "score": 6.052910692982491
+     },
+     "exit": {
+      "cells": 7621,
+      "dynamic": 505,
+      "events": 3,
+      "occupied": 3,
+      "baseExpected": 6.4027678010057025,
+      "newExpected": 5.091618994023515,
+      "firstLog": -0.5870874809165573,
+      "repeatLog": 0.0,
+      "penalty": 1.3111488069821875,
+      "score": 0.72406132606563
+     },
+     "entrant": {
+      "cells": 7621,
+      "dynamic": 221,
+      "events": 25,
+      "occupied": 7,
+      "baseExpected": 5.4362863061589675,
+      "newExpected": 5.990445925219727,
+      "firstLog": 0.47589125180338465,
+      "repeatLog": 1.0607841624498175,
+      "penalty": -0.5541596190607588,
+      "score": 0.9825157951924427
+     },
+     "both": {
+      "cells": 318379,
+      "dynamic": 82141,
+      "events": 1791,
+      "occupied": 1365,
+      "baseExpected": 1795.1134661251006,
+      "newExpected": 1780.1389017950844,
+      "firstLog": -9.206769179112264,
+      "repeatLog": 1.6641240305485012,
+      "penalty": 14.974564330016692,
+      "score": 7.431919181452923
+     }
+    },
+    "totals": {
+     "cells": 6519600.0,
+     "dynamic": 94299.0,
+     "events": 1949.0,
+     "occupied": 1494.0,
+     "baseExpected": 1965.2322426090166,
+     "newExpected": 1931.6523541857343,
+     "firstLog": -20.067245589413904,
+     "repeatLog": 1.67876416182094,
+     "penalty": 33.5798884232863,
+     "score": 15.191406995693486
+    },
+    "changes": [
+     {
+      "day": "2026-01-01",
+      "cell": 102928,
+      "events": 2,
+      "before": 6692,
+      "after": 6338
+     },
+     {
+      "day": "2026-06-04",
+      "cell": 11161,
+      "events": 2,
+      "before": 6806,
+      "after": 5888
+     },
+     {
+      "day": "2026-06-11",
+      "cell": 59620,
+      "events": 1,
+      "before": 6394,
+      "after": 7005
+     },
+     {
+      "day": "2026-06-25",
+      "cell": 84920,
+      "events": 1,
+      "before": 6538,
+      "after": 6468
+     },
+     {
+      "day": "2026-06-25",
+      "cell": 109519,
+      "events": 1,
+      "before": 6370,
+      "after": 6523
+     },
+     {
+      "day": "2026-10-08",
+      "cell": 73667,
+      "events": 10,
+      "before": 6592,
+      "after": 6388
+     },
+     {
+      "day": "2026-10-08",
+      "cell": 73669,
+      "events": 8,
+      "before": 6609,
+      "after": 6144
+     },
+     {
+      "day": "2026-11-12",
+      "cell": 116387,
+      "events": 1,
+      "before": 6806,
+      "after": 6408
+     },
+     {
+      "day": "2026-11-19",
+      "cell": 11858,
+      "events": 1,
+      "before": 6679,
+      "after": 6438
+     },
+     {
+      "day": "2026-12-10",
+      "cell": 117176,
+      "events": 1,
+      "before": 6239,
+      "after": 6712
+     }
+    ],
+    "netHits": {
+     "total": 22.0,
+     "perEvent": 0.011287839917906618,
+     "best": "2026-10-08",
+     "peak": 18,
+     "worst": "2026-06-11",
+     "minimum": -1,
+     "topFive": [
+      "2026-10-08",
+      "2026-01-01",
+      "2026-06-04",
+      "2026-11-12",
+      "2026-11-19"
+     ],
+     "noBest": 0.002109704641350211,
+     "noFive": -0.0011560693641618498,
+     "busiest": "2026-10-22",
+     "noBusiest": 0.011771000535045479,
+     "noOne": [
+      0.002109704641350211,
+      0.012016718913270637
+     ],
+     "issue95": [
+      -0.0005099504105568796,
+      0.031738599657474845
+     ],
+     "wins": 5,
+     "ties": 43,
+     "losses": 2
+    },
+    "score": {
+     "total": 15.191406995693486,
+     "perEvent": 0.007794462286143399,
+     "best": "2026-01-22",
+     "peak": 2.2215378247386397,
+     "worst": "2026-08-13",
+     "minimum": -4.815560730637676,
+     "topFive": [
+      "2026-01-22",
+      "2026-04-16",
+      "2026-10-22",
+      "2026-09-03",
+      "2026-06-18"
+     ],
+     "noBest": 0.006847871790366867,
+     "noFive": 0.0033115148680279804,
+     "busiest": "2026-10-22",
+     "noBusiest": 0.00712852778669127,
+     "noOne": [
+      0.006847871790366867,
+      0.010630694859899661
+     ],
+     "issue95": [
+      -0.0013357638311040701,
+      0.01615982347487007
+     ],
+     "wins": 37,
+     "ties": 0,
+     "losses": 13
+    },
+    "issues": [
+     {
+      "day": "2026-01-01",
+      "events": 35,
+      "netHits": 2,
+      "score": -0.34275264320004295,
+      "swaps": 147
+     },
+     {
+      "day": "2026-01-08",
+      "events": 33,
+      "netHits": 0,
+      "score": 0.5515798878773852,
+      "swaps": 152
+     },
+     {
+      "day": "2026-01-15",
+      "events": 45,
+      "netHits": 0,
+      "score": 0.7763175665803338,
+      "swaps": 147
+     },
+     {
+      "day": "2026-01-22",
+      "events": 55,
+      "netHits": 0,
+      "score": 2.2215378247386397,
+      "swaps": 149
+     },
+     {
+      "day": "2026-01-29",
+      "events": 29,
+      "netHits": 0,
+      "score": 0.815124981547102,
+      "swaps": 144
+     },
+     {
+      "day": "2026-02-05",
+      "events": 25,
+      "netHits": 0,
+      "score": 0.7784681746238095,
+      "swaps": 153
+     },
+     {
+      "day": "2026-02-12",
+      "events": 29,
+      "netHits": 0,
+      "score": 0.7655569092966916,
+      "swaps": 152
+     },
+     {
+      "day": "2026-02-19",
+      "events": 26,
+      "netHits": 0,
+      "score": -0.039863085873393656,
+      "swaps": 140
+     },
+     {
+      "day": "2026-02-26",
+      "events": 35,
+      "netHits": 0,
+      "score": 0.7931618054699383,
+      "swaps": 144
+     },
+     {
+      "day": "2026-03-05",
+      "events": 49,
+      "netHits": 0,
+      "score": 1.2761917099896896,
+      "swaps": 144
+     },
+     {
+      "day": "2026-03-12",
+      "events": 26,
+      "netHits": 0,
+      "score": 0.775534567871798,
+      "swaps": 156
+     },
+     {
+      "day": "2026-03-19",
+      "events": 39,
+      "netHits": 0,
+      "score": 0.7079496140920757,
+      "swaps": 154
+     },
+     {
+      "day": "2026-03-26",
+      "events": 34,
+      "netHits": 0,
+      "score": 0.7955463523897232,
+      "swaps": 150
+     },
+     {
+      "day": "2026-04-02",
+      "events": 60,
+      "netHits": 0,
+      "score": -1.7146741311097402,
+      "swaps": 144
+     },
+     {
+      "day": "2026-04-09",
+      "events": 20,
+      "netHits": 0,
+      "score": -0.9766135091237351,
+      "swaps": 151
+     },
+     {
+      "day": "2026-04-16",
+      "events": 52,
+      "netHits": 0,
+      "score": 2.0378831796013124,
+      "swaps": 141
+     },
+     {
+      "day": "2026-04-23",
+      "events": 27,
+      "netHits": 0,
+      "score": 0.276719543064416,
+      "swaps": 150
+     },
+     {
+      "day": "2026-04-30",
+      "events": 22,
+      "netHits": 0,
+      "score": 0.7875533023048156,
+      "swaps": 158
+     },
+     {
+      "day": "2026-05-07",
+      "events": 26,
+      "netHits": 0,
+      "score": 0.5810692515997473,
+      "swaps": 149
+     },
+     {
+      "day": "2026-05-14",
+      "events": 31,
+      "netHits": 0,
+      "score": 0.11770970567217318,
+      "swaps": 142
+     },
+     {
+      "day": "2026-05-21",
+      "events": 28,
+      "netHits": 0,
+      "score": 1.5550686557053053,
+      "swaps": 146
+     },
+     {
+      "day": "2026-05-28",
+      "events": 21,
+      "netHits": 0,
+      "score": 0.969284202158084,
+      "swaps": 147
+     },
+     {
+      "day": "2026-06-04",
+      "events": 66,
+      "netHits": 2,
+      "score": 1.345395504501456,
+      "swaps": 147
+     },
+     {
+      "day": "2026-06-11",
+      "events": 35,
+      "netHits": -1,
+      "score": -0.12440119691972329,
+      "swaps": 141
+     },
+     {
+      "day": "2026-06-18",
+      "events": 37,
+      "netHits": 0,
+      "score": 1.668501533744135,
+      "swaps": 147
+     },
+     {
+      "day": "2026-06-25",
+      "events": 36,
+      "netHits": 0,
+      "score": 0.6743676859009208,
+      "swaps": 156
+     },
+     {
+      "day": "2026-07-02",
+      "events": 41,
+      "netHits": 0,
+      "score": 0.7892424698039956,
+      "swaps": 143
+     },
+     {
+      "day": "2026-07-09",
+      "events": 35,
+      "netHits": 0,
+      "score": 1.1142933437428808,
+      "swaps": 145
+     },
+     {
+      "day": "2026-07-16",
+      "events": 64,
+      "netHits": 0,
+      "score": -2.124878969104742,
+      "swaps": 144
+     },
+     {
+      "day": "2026-07-23",
+      "events": 65,
+      "netHits": 0,
+      "score": -1.2852479899075078,
+      "swaps": 149
+     },
+     {
+      "day": "2026-07-30",
+      "events": 51,
+      "netHits": 0,
+      "score": 1.1542661802616505,
+      "swaps": 156
+     },
+     {
+      "day": "2026-08-06",
+      "events": 30,
+      "netHits": 0,
+      "score": -0.47725357578367994,
+      "swaps": 161
+     },
+     {
+      "day": "2026-08-13",
+      "events": 67,
+      "netHits": 0,
+      "score": -4.815560730637676,
+      "swaps": 156
+     },
+     {
+      "day": "2026-08-20",
+      "events": 44,
+      "netHits": 0,
+      "score": -0.9419558211399461,
+      "swaps": 155
+     },
+     {
+      "day": "2026-08-27",
+      "events": 34,
+      "netHits": 0,
+      "score": 0.01989881065049454,
+      "swaps": 153
+     },
+     {
+      "day": "2026-09-03",
+      "events": 41,
+      "netHits": 0,
+      "score": 1.8187048574827784,
+      "swaps": 153
+     },
+     {
+      "day": "2026-09-10",
+      "events": 26,
+      "netHits": 0,
+      "score": 0.039584616014625,
+      "swaps": 164
+     },
+     {
+      "day": "2026-09-17",
+      "events": 33,
+      "netHits": 0,
+      "score": 0.14454993642356326,
+      "swaps": 162
+     },
+     {
+      "day": "2026-09-24",
+      "events": 46,
+      "netHits": 0,
+      "score": -1.399702570542276,
+      "swaps": 154
+     },
+     {
+      "day": "2026-10-01",
+      "events": 29,
+      "netHits": 0,
+      "score": 0.3488913467454776,
+      "swaps": 165
+     },
+     {
+      "day": "2026-10-08",
+      "events": 53,
+      "netHits": 18,
+      "score": 1.558601774138118,
+      "swaps": 163
+     },
+     {
+      "day": "2026-10-15",
+      "events": 43,
+      "netHits": 0,
+      "score": -1.5256977095034456,
+      "swaps": 159
+     },
+     {
+      "day": "2026-10-22",
+      "events": 80,
+      "netHits": 0,
+      "score": 1.8681885623675016,
+      "swaps": 160
+     },
+     {
+      "day": "2026-10-29",
+      "events": 34,
+      "netHits": 0,
+      "score": 0.16271948510431317,
+      "swaps": 156
+     },
+     {
+      "day": "2026-11-05",
+      "events": 31,
+      "netHits": 0,
+      "score": 0.27936477325801046,
+      "swaps": 159
+     },
+     {
+      "day": "2026-11-12",
+      "events": 36,
+      "netHits": 1,
+      "score": 0.030432468939554518,
+      "swaps": 167
+     },
+     {
+      "day": "2026-11-19",
+      "events": 29,
+      "netHits": 1,
+      "score": -0.8417544479225788,
+      "swaps": 165
+     },
+     {
+      "day": "2026-11-26",
+      "events": 55,
+      "netHits": 0,
+      "score": 0.8597236158522615,
+      "swaps": 165
+     },
+     {
+      "day": "2026-12-03",
+      "events": 28,
+      "netHits": 0,
+      "score": 0.8473434068839218,
+      "swaps": 164
+     },
+     {
+      "day": "2026-12-10",
+      "events": 33,
+      "netHits": -1,
+      "score": 0.4954357700632755,
+      "swaps": 152
+     }
+    ]
+   },
+   "activity-Soon": {
+    "groups": {
+     "neither": {
+      "cells": 6186020,
+      "dynamic": 11288,
+      "events": 130,
+      "occupied": 119,
+      "baseExpected": 158.30493816216503,
+      "newExpected": 140.6661981497914,
+      "firstLog": -10.784666111054923,
+      "repeatLog": -1.0461440311773789,
+      "penalty": 17.638740012377202,
+      "score": 5.807929870145044
+     },
+     "exit": {
+      "cells": 7580,
+      "dynamic": 258,
+      "events": 2,
+      "occupied": 2,
+      "baseExpected": 6.36656591518776,
+      "newExpected": 5.081587759390803,
+      "firstLog": -0.4767946987811942,
+      "repeatLog": 0.0,
+      "penalty": 1.2849781557969564,
+      "score": 0.808183457015762
+     },
+     "entrant": {
+      "cells": 7580,
+      "dynamic": 365,
+      "events": 25,
+      "occupied": 7,
+      "baseExpected": 5.411070520745176,
+      "newExpected": 5.969320489916657,
+      "firstLog": 0.47589125180338465,
+      "repeatLog": 1.0607841624498175,
+      "penalty": -0.5582499691714804,
+      "score": 0.9784254450817214
+     },
+     "both": {
+      "cells": 318420,
+      "dynamic": 82388,
+      "events": 1792,
+      "occupied": 1366,
+      "baseExpected": 1795.1496680109185,
+      "newExpected": 1797.1716697724107,
+      "firstLog": 5.01542670115281,
+      "repeatLog": -1.9721933351233814,
+      "penalty": -2.022001761491894,
+      "score": 1.0212316045375351
+     }
+    },
+    "totals": {
+     "cells": 6519600.0,
+     "dynamic": 94299.0,
+     "events": 1949.0,
+     "occupied": 1494.0,
+     "baseExpected": 1965.2322426090166,
+     "newExpected": 1948.8887761715096,
+     "firstLog": -5.7701428568799225,
+     "repeatLog": -1.9575532038509427,
+     "penalty": 16.343466437510784,
+     "score": 8.615770376780063
+    },
+    "changes": [
+     {
+      "day": "2026-01-01",
+      "cell": 102928,
+      "events": 2,
+      "before": 6692,
+      "after": 6343
+     },
+     {
+      "day": "2026-06-04",
+      "cell": 11161,
+      "events": 2,
+      "before": 6806,
+      "after": 5901
+     },
+     {
+      "day": "2026-06-11",
+      "cell": 59620,
+      "events": 1,
+      "before": 6394,
+      "after": 7015
+     },
+     {
+      "day": "2026-06-25",
+      "cell": 84920,
+      "events": 1,
+      "before": 6538,
+      "after": 6481
+     },
+     {
+      "day": "2026-10-08",
+      "cell": 73667,
+      "events": 10,
+      "before": 6592,
+      "after": 6396
+     },
+     {
+      "day": "2026-10-08",
+      "cell": 73669,
+      "events": 8,
+      "before": 6609,
+      "after": 6148
+     },
+     {
+      "day": "2026-11-12",
+      "cell": 116387,
+      "events": 1,
+      "before": 6806,
+      "after": 6415
+     },
+     {
+      "day": "2026-11-19",
+      "cell": 11858,
+      "events": 1,
+      "before": 6679,
+      "after": 6448
+     },
+     {
+      "day": "2026-12-10",
+      "cell": 117176,
+      "events": 1,
+      "before": 6239,
+      "after": 6719
+     }
+    ],
+    "netHits": {
+     "total": 23.0,
+     "perEvent": 0.011800923550538737,
+     "best": "2026-10-08",
+     "peak": 18,
+     "worst": "2026-06-11",
+     "minimum": -1,
+     "topFive": [
+      "2026-10-08",
+      "2026-01-01",
+      "2026-06-04",
+      "2026-06-25",
+      "2026-11-12"
+     ],
+     "noBest": 0.0026371308016877636,
+     "noFive": -0.0005803830528148578,
+     "busiest": "2026-10-22",
+     "noBusiest": 0.012306046013911182,
+     "noOne": [
+      0.0026371308016877636,
+      0.012539184952978056
+     ],
+     "issue95": [
+      0.0,
+      0.03244534655967649
+     ],
+     "wins": 6,
+     "ties": 42,
+     "losses": 2
+    },
+    "score": {
+     "total": 8.615770376780063,
+     "perEvent": 0.004420610762842516,
+     "best": "2026-06-04",
+     "peak": 1.965770070682238,
+     "worst": "2026-08-13",
+     "minimum": -4.906056980906914,
+     "topFive": [
+      "2026-06-04",
+      "2026-03-05",
+      "2026-10-08",
+      "2026-06-18",
+      "2026-07-09"
+     ],
+     "noBest": 0.0035315986755697425,
+     "noFive": 0.00027117399535969016,
+     "busiest": "2026-10-22",
+     "noBusiest": 0.004763195427229714,
+     "noOne": [
+      0.0035315986755697425,
+      0.007184817937134419
+     ],
+     "issue95": [
+      -0.004294504085426807,
+      0.012516683558471929
+     ],
+     "wins": 28,
+     "ties": 0,
+     "losses": 22
+    },
+    "issues": [
+     {
+      "day": "2026-01-01",
+      "events": 35,
+      "netHits": 2,
+      "score": -0.48216543684889107,
+      "swaps": 146
+     },
+     {
+      "day": "2026-01-08",
+      "events": 33,
+      "netHits": 0,
+      "score": 0.5611924249716544,
+      "swaps": 152
+     },
+     {
+      "day": "2026-01-15",
+      "events": 45,
+      "netHits": 0,
+      "score": 1.070726599838995,
+      "swaps": 146
+     },
+     {
+      "day": "2026-01-22",
+      "events": 55,
+      "netHits": 0,
+      "score": -0.11108834480583325,
+      "swaps": 150
+     },
+     {
+      "day": "2026-01-29",
+      "events": 29,
+      "netHits": 0,
+      "score": 1.2509763744480902,
+      "swaps": 143
+     },
+     {
+      "day": "2026-02-05",
+      "events": 25,
+      "netHits": 0,
+      "score": 0.18475709532714787,
+      "swaps": 154
+     },
+     {
+      "day": "2026-02-12",
+      "events": 29,
+      "netHits": 0,
+      "score": 0.7765421014560264,
+      "swaps": 151
+     },
+     {
+      "day": "2026-02-19",
+      "events": 26,
+      "netHits": 0,
+      "score": -0.22642385756971264,
+      "swaps": 142
+     },
+     {
+      "day": "2026-02-26",
+      "events": 35,
+      "netHits": 0,
+      "score": 1.0050920576364788,
+      "swaps": 138
+     },
+     {
+      "day": "2026-03-05",
+      "events": 49,
+      "netHits": 0,
+      "score": 1.5711871831792352,
+      "swaps": 144
+     },
+     {
+      "day": "2026-03-12",
+      "events": 26,
+      "netHits": 0,
+      "score": 0.6602748110647232,
+      "swaps": 153
+     },
+     {
+      "day": "2026-03-19",
+      "events": 39,
+      "netHits": 0,
+      "score": 0.8738480134097313,
+      "swaps": 154
+     },
+     {
+      "day": "2026-03-26",
+      "events": 34,
+      "netHits": 0,
+      "score": 0.5574900674718182,
+      "swaps": 149
+     },
+     {
+      "day": "2026-04-02",
+      "events": 60,
+      "netHits": 0,
+      "score": -1.0288335656382646,
+      "swaps": 144
+     },
+     {
+      "day": "2026-04-09",
+      "events": 20,
+      "netHits": 0,
+      "score": -0.39978856985245864,
+      "swaps": 149
+     },
+     {
+      "day": "2026-04-16",
+      "events": 52,
+      "netHits": 0,
+      "score": 1.4861340275790718,
+      "swaps": 141
+     },
+     {
+      "day": "2026-04-23",
+      "events": 27,
+      "netHits": 0,
+      "score": -0.5659182640597465,
+      "swaps": 147
+     },
+     {
+      "day": "2026-04-30",
+      "events": 22,
+      "netHits": 0,
+      "score": 0.5531234392459243,
+      "swaps": 161
+     },
+     {
+      "day": "2026-05-07",
+      "events": 26,
+      "netHits": 0,
+      "score": 1.0409809244316093,
+      "swaps": 149
+     },
+     {
+      "day": "2026-05-14",
+      "events": 31,
+      "netHits": 0,
+      "score": -0.06808551804086009,
+      "swaps": 140
+     },
+     {
+      "day": "2026-05-21",
+      "events": 28,
+      "netHits": 0,
+      "score": 1.4499775978863105,
+      "swaps": 143
+     },
+     {
+      "day": "2026-05-28",
+      "events": 21,
+      "netHits": 0,
+      "score": 0.6519200477392942,
+      "swaps": 146
+     },
+     {
+      "day": "2026-06-04",
+      "events": 66,
+      "netHits": 2,
+      "score": 1.965770070682238,
+      "swaps": 145
+     },
+     {
+      "day": "2026-06-11",
+      "events": 35,
+      "netHits": -1,
+      "score": -0.7922572938111065,
+      "swaps": 141
+     },
+     {
+      "day": "2026-06-18",
+      "events": 37,
+      "netHits": 0,
+      "score": 1.5308588405471457,
+      "swaps": 142
+     },
+     {
+      "day": "2026-06-25",
+      "events": 36,
+      "netHits": 1,
+      "score": 0.5342786124353497,
+      "swaps": 159
+     },
+     {
+      "day": "2026-07-02",
+      "events": 41,
+      "netHits": 0,
+      "score": 1.0953178913067017,
+      "swaps": 144
+     },
+     {
+      "day": "2026-07-09",
+      "events": 35,
+      "netHits": 0,
+      "score": 1.5275418710853577,
+      "swaps": 142
+     },
+     {
+      "day": "2026-07-16",
+      "events": 64,
+      "netHits": 0,
+      "score": -1.601748672367895,
+      "swaps": 144
+     },
+     {
+      "day": "2026-07-23",
+      "events": 65,
+      "netHits": 0,
+      "score": -0.49598076267139846,
+      "swaps": 148
+     },
+     {
+      "day": "2026-07-30",
+      "events": 51,
+      "netHits": 0,
+      "score": 1.1323529147829612,
+      "swaps": 155
+     },
+     {
+      "day": "2026-08-06",
+      "events": 30,
+      "netHits": 0,
+      "score": -0.4941307754184694,
+      "swaps": 158
+     },
+     {
+      "day": "2026-08-13",
+      "events": 67,
+      "netHits": 0,
+      "score": -4.906056980906914,
+      "swaps": 155
+     },
+     {
+      "day": "2026-08-20",
+      "events": 44,
+      "netHits": 0,
+      "score": -0.570310585538611,
+      "swaps": 153
+     },
+     {
+      "day": "2026-08-27",
+      "events": 34,
+      "netHits": 0,
+      "score": -0.13935404107619043,
+      "swaps": 150
+     },
+     {
+      "day": "2026-09-03",
+      "events": 41,
+      "netHits": 0,
+      "score": 1.340399160484981,
+      "swaps": 155
+     },
+     {
+      "day": "2026-09-10",
+      "events": 26,
+      "netHits": 0,
+      "score": -0.09617144228766539,
+      "swaps": 163
+     },
+     {
+      "day": "2026-09-17",
+      "events": 33,
+      "netHits": 0,
+      "score": -0.10481080988656084,
+      "swaps": 160
+     },
+     {
+      "day": "2026-09-24",
+      "events": 46,
+      "netHits": 0,
+      "score": -1.5894857120897032,
+      "swaps": 153
+     },
+     {
+      "day": "2026-10-01",
+      "events": 29,
+      "netHits": 0,
+      "score": 0.15508051079891705,
+      "swaps": 165
+     },
+     {
+      "day": "2026-10-08",
+      "events": 53,
+      "netHits": 18,
+      "score": 1.5569760532163754,
+      "swaps": 164
+     },
+     {
+      "day": "2026-10-15",
+      "events": 43,
+      "netHits": 0,
+      "score": -2.331159729136794,
+      "swaps": 154
+     },
+     {
+      "day": "2026-10-22",
+      "events": 80,
+      "netHits": 0,
+      "score": -0.2866418767122721,
+      "swaps": 157
+     },
+     {
+      "day": "2026-10-29",
+      "events": 34,
+      "netHits": 0,
+      "score": -0.09948273915231189,
+      "swaps": 161
+     },
+     {
+      "day": "2026-11-05",
+      "events": 31,
+      "netHits": 0,
+      "score": 0.3220741700761317,
+      "swaps": 159
+     },
+     {
+      "day": "2026-11-12",
+      "events": 36,
+      "netHits": 1,
+      "score": -0.08904064813692245,
+      "swaps": 164
+     },
+     {
+      "day": "2026-11-19",
+      "events": 29,
+      "netHits": 1,
+      "score": -1.1735818674312324,
+      "swaps": 163
+     },
+     {
+      "day": "2026-11-26",
+      "events": 55,
+      "netHits": 0,
+      "score": 0.5795957268496186,
+      "swaps": 164
+     },
+     {
+      "day": "2026-12-03",
+      "events": 28,
+      "netHits": 0,
+      "score": 0.5160938020307658,
+      "swaps": 168
+     },
+     {
+      "day": "2026-12-10",
+      "events": 33,
+      "netHits": -1,
+      "score": 0.31772548023722225,
+      "swaps": 152
+     }
+    ]
+   }
+  }
+ }
+}

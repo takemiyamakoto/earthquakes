@@ -1,0 +1,134 @@
+{
+  "source": "4a5713ff2543e5a91cefd038491d80ea63eb8cb0fb823570d19eea631e738b9f",
+  "results": [
+    {
+      "issue": "2024-01-19",
+      "cell": 60347,
+      "id": "us6000m4sd",
+      "lat": 39.8359,
+      "lon": 48.8025,
+      "mag": 4.8,
+      "rank": 3242,
+      "probability": 0.000019653907655523257,
+      "refitted": 3289,
+      "comparison": {
+        "off": {
+          "rank": 3267,
+          "probability": 0.00001941094549138792,
+          "logProbabilityChange": 0.012439073866193083,
+          "local": -0.0017582053511924608,
+          "threshold": -0.03211909135372067,
+          "marginChange": 0.030360886002528214,
+          "changeCellOnly": 3270,
+          "changePeersOnly": 3241
+        },
+        "staticUpdate": {
+          "rank": 3277,
+          "probability": 0.00001921162903574969,
+          "logProbabilityChange": 0.022760406791601098,
+          "local": 0.027502946282241054,
+          "threshold": -0.0009586298677886404,
+          "marginChange": 0.028461576150029696,
+          "changeCellOnly": 3237,
+          "changePeersOnly": 3271
+        },
+        "unsigned": {
+          "rank": 3254,
+          "probability": 0.00001959540849244796,
+          "logProbabilityChange": 0.002980903217387085,
+          "local": -0.0008810437658151716,
+          "threshold": -0.012758366070912618,
+          "marginChange": 0.011877322305097446,
+          "changeCellOnly": 3254,
+          "changePeersOnly": 3241
+        }
+      }
+    },
+    {
+      "issue": "2024-02-14",
+      "cell": 43767,
+      "id": "us7000lz5f",
+      "lat": 11.0047,
+      "lon": 138.5725,
+      "mag": 6,
+      "rank": 3640,
+      "probability": 0.000014761550741024839,
+      "refitted": 3669,
+      "comparison": {
+        "off": {
+          "rank": 3661,
+          "probability": 0.000014873766487290106,
+          "logProbabilityChange": -0.00757314536042533,
+          "local": -0.021993861167266097,
+          "threshold": -0.036341941757144856,
+          "marginChange": 0.01434808058987876,
+          "changeCellOnly": 3684,
+          "changePeersOnly": 3614
+        },
+        "staticUpdate": {
+          "rank": 3664,
+          "probability": 0.000014547218213275716,
+          "logProbabilityChange": 0.014626090160874442,
+          "local": 0.01878926225962228,
+          "threshold": 0.004249746652094271,
+          "marginChange": 0.014539515607528008,
+          "changeCellOnly": 3642,
+          "changePeersOnly": 3668
+        },
+        "unsigned": {
+          "rank": 3666,
+          "probability": 0.000014583608708593444,
+          "logProbabilityChange": 0.012127670576373577,
+          "local": 0.008349882731341261,
+          "threshold": -0.008874733032918114,
+          "marginChange": 0.017224615764259377,
+          "changeCellOnly": 3663,
+          "changePeersOnly": 3654
+        }
+      }
+    },
+    {
+      "issue": "2025-11-22",
+      "cell": 30892,
+      "id": "us6000rpvh",
+      "lat": -9.3742,
+      "lon": 150.067,
+      "mag": 4.8,
+      "rank": 3662,
+      "probability": 0.000014454672628887143,
+      "refitted": 3666,
+      "comparison": {
+        "off": {
+          "rank": 3667,
+          "probability": 0.000014748778595932415,
+          "logProbabilityChange": -0.020142544693652342,
+          "local": -0.03221673900287064,
+          "threshold": -0.03574724889904953,
+          "marginChange": 0.003530509896178889,
+          "changeCellOnly": 3703,
+          "changePeersOnly": 3625
+        },
+        "staticUpdate": {
+          "rank": 3668,
+          "probability": 0.000014506851107095384,
+          "logProbabilityChange": -0.003603300374664393,
+          "local": 0.003597272501550248,
+          "threshold": -0.00040497385348550063,
+          "marginChange": 0.004002246355035748,
+          "changeCellOnly": 3662,
+          "changePeersOnly": 3667
+        },
+        "unsigned": {
+          "rank": 3659,
+          "probability": 0.000014714099019260637,
+          "logProbabilityChange": -0.01778842347436253,
+          "local": -0.02045934485575866,
+          "threshold": -0.016554357150585796,
+          "marginChange": -0.003904987705172863,
+          "changeCellOnly": 3681,
+          "changePeersOnly": 3642
+        }
+      }
+    }
+  ]
+}

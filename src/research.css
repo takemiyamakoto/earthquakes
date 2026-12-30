@@ -240,7 +240,7 @@ dialog.report {
   margin-top: 4px;
 }
 .report caption {
-  font: 13px Geist;
+  font: 13px var(--sans);
   color: var(--sub);
   margin-bottom: 4px;
   text-align: left;
@@ -432,7 +432,7 @@ select {
   color: #f0f3f7;
   border: 1px solid var(--line);
   border-radius: 7px;
-  font: 12px Geist;
+  font: 12px var(--sans);
   padding: 7px 8px;
   min-width: 0;
   max-width: 142px;

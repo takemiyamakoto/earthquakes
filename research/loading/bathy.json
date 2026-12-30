@@ -1,0 +1,25 @@
+{
+  "source": "NOAA National Centers for Environmental Information (2022). ETOPO 2022 15 Arc-Second Global Relief Model. NOAA National Centers for Environmental Information.",
+  "doi": "https://doi.org/10.25921/fd45-gt74",
+  "reference": "https://oceanwatch.pifsc.noaa.gov/erddap/info/ETOPO_2022_v1_60s/index.html",
+  "retrieved_utc": "2026-12-26",
+  "terms": "NOAA ERDDAP permits free use and redistribution. Data may contain inaccuracies and are provided without warranty. Unsuitable for legal use.",
+  "method": "Read NOAA OceanWatch's 60 arc-second ice surface product at the center of each 5 by 5 block. Preserve the original Float32 samples and verify both coordinate maps. Bilinear interpolation wraps east-west. Interpolate the last half-cell in each hemisphere toward the nearest row's mean at the pole.",
+  "limitations": "Five arcminute point sampling smooths or misses some trenches and steep slopes. Greenland and Antarctica use ice surface elevation, which may differ from bedrock. Elevation is relative to EGM2008. A centroid depth plus elevation approximates the distance below the local surface.",
+  "inputs": {
+    "ETOPO_2022_v1_60s.dods": {
+      "url": "https://oceanwatch.pifsc.noaa.gov/erddap/griddap/ETOPO_2022_v1_60s.dods?z%5B2:5:10797%5D%5B2:5:21597%5D",
+      "bytes": 37376875,
+      "sha256": "bf9a1987c69e19963e6347604320268c58a1baa54f261c07dd02bb35cfae6565"
+    }
+  },
+  "outputs": {
+    "bathy.bin": {
+      "description": "Height in metres, positive up. Big-endian Float32, rows from south to north and columns east from Greenwich. Cell centers at latitude -90 + (i + 0.5)/12 and longitude (j + 0.5)/12 degrees.",
+      "rows": 2160,
+      "columns": 4320,
+      "bytes": 37324800,
+      "sha256": "d23aed5029e96ce48f9ed586b7632c7b0755d6cf37f69973e9b72bbd95220a7e"
+    }
+  }
+}

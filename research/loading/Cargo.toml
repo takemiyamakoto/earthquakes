@@ -1,0 +1,17 @@
+# Separate from the frozen workspaces. Only read modules from sky and patches.
+[workspace]
+
+[package]
+name = "loading"
+description = "Retrospective tests of fault loading and Earth's free oscillations"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+curved-patches = { path = "../patches" }
+serde_json = "1"
+sha2 = "0.10"
+num-complex = "0.4"
+libm = "0.2.16"

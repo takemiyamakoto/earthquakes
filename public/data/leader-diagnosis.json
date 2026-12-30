@@ -1,0 +1,441 @@
+{
+  "issue": 2024,
+  "through": 2025,
+  "minimum": 4.8,
+  "area": 0.05,
+  "selected": 3667,
+  "cells": 73336,
+  "notes": [
+    "Descriptive replay of previously inspected years. The official hit area remains 5%.",
+    "Validation uses the original 2016–23 selection results with training through 2015.",
+    "Depth means Depth stats. Fixed means Network 30 km. Repeats follow the first event per cell and UTC month.",
+    "Depth log gains subtract Incremental depth in nats per event. Log totals are sums in nats.",
+    "Mass totals compare the probability assigned to each entire group. Within totals compare allocations conditional on that group.",
+    "Hit interval is Incremental depth minus Depth stats as a fraction. Log interval is Depth stats minus Incremental depth.",
+    "Examples are selected after scoring. Each place and ID refer to the first event in the cell."
+  ],
+  "validation": {
+    "events": 24665,
+    "incrementalHits": 21920,
+    "depthHits": 22062,
+    "depthLogGain": -0.0014065184237284534,
+    "pairs": [
+      {
+        "issue": 2016,
+        "events": 5726,
+        "incrementalHits": 5048,
+        "depthHits": 5107,
+        "depthLogGain": 0.002060192626325355
+      },
+      {
+        "issue": 2018,
+        "events": 6162,
+        "incrementalHits": 5455,
+        "depthHits": 5507,
+        "depthLogGain": 0.0021721915163930294
+      },
+      {
+        "issue": 2020,
+        "events": 6532,
+        "incrementalHits": 5814,
+        "depthHits": 5837,
+        "depthLogGain": -0.001307437951293719
+      },
+      {
+        "issue": 2022,
+        "events": 6245,
+        "incrementalHits": 5603,
+        "depthHits": 5611,
+        "depthLogGain": -0.00821990381517447
+      }
+    ]
+  },
+  "stages": {
+    "history": {
+      "hits": 5585,
+      "gainOverHistory": 0,
+      "firstPerMonthHits": 3585,
+      "firstPerMonthGainOverHistory": 0
+    },
+    "networkActivity": {
+      "hits": 5699,
+      "gainOverHistory": 0.08565304332696723,
+      "firstPerMonthHits": 3663,
+      "firstPerMonthGainOverHistory": 0.11170675083069002
+    },
+    "fixed": {
+      "hits": 5710,
+      "gainOverHistory": 0.086241253040383,
+      "firstPerMonthHits": 3674,
+      "firstPerMonthGainOverHistory": 0.10847610769541642
+    },
+    "incremental": {
+      "hits": 5713,
+      "gainOverHistory": 0.09034417053673448,
+      "firstPerMonthHits": 3674,
+      "firstPerMonthGainOverHistory": 0.10619052090541824
+    },
+    "densityActivity": {
+      "hits": 5684,
+      "gainOverHistory": 0.08481713127517124,
+      "firstPerMonthHits": 3657,
+      "firstPerMonthGainOverHistory": 0.1161706758543669
+    },
+    "depth": {
+      "hits": 5653,
+      "gainOverHistory": 0.10110313660111155,
+      "firstPerMonthHits": 3643,
+      "firstPerMonthGainOverHistory": 0.10560073750480627
+    },
+    "density": {
+      "hits": 5652,
+      "gainOverHistory": 0.09521585796783827,
+      "firstPerMonthHits": 3644,
+      "firstPerMonthGainOverHistory": 0.10307002744153448
+    }
+  },
+  "score": {
+    "bands": 240,
+    "area": 0.05,
+    "cells": 73336,
+    "selected": 3667,
+    "mass": 0.874209702211374,
+    "historyMass": 0.8847171520610573,
+    "events": 6382,
+    "hits": 5653,
+    "misses": 729,
+    "empty": 1964,
+    "historyHits": 5713,
+    "historyEmpty": 1940,
+    "geometryOnly": 26,
+    "historyOnly": 86,
+    "gain": 0.010758966064375116,
+    "years": {
+      "2024": {
+        "events": 2678,
+        "hits": 2412,
+        "misses": 266,
+        "empty": 2562,
+        "historyHits": 2430,
+        "historyEmpty": 2550,
+        "geometryOnly": 6,
+        "historyOnly": 24,
+        "gain": -0.003115437126417724
+      },
+      "2025": {
+        "events": 3704,
+        "hits": 3241,
+        "misses": 463,
+        "empty": 2542,
+        "historyHits": 3283,
+        "historyEmpty": 2528,
+        "geometryOnly": 20,
+        "historyOnly": 62,
+        "gain": 0.02079018953763188
+      }
+    },
+    "firstPerMonth": {
+      "events": 4175,
+      "hits": 3643,
+      "misses": 532,
+      "empty": 1964,
+      "historyHits": 3674,
+      "historyEmpty": 1940,
+      "geometryOnly": 23,
+      "historyOnly": 54,
+      "gain": -0.0005897834006119263
+    },
+    "withoutTen": {
+      "events": 3406,
+      "hits": 3191,
+      "misses": 215,
+      "empty": 2655,
+      "historyHits": 3224,
+      "historyEmpty": 2629,
+      "geometryOnly": 5,
+      "historyOnly": 38,
+      "gain": 0.00897572673442051
+    },
+    "bootstrap": {
+      "draws": 2000,
+      "seed": 2024,
+      "blocks": 20736,
+      "degrees": 5,
+      "months": 3,
+      "interval": [
+        -0.005565539898092616,
+        0.02782495043785254
+      ],
+      "hitRateInterval": [
+        -0.019686800894854587,
+        -0.0027655767040832926
+      ]
+    },
+    "catalogSha256": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+    "mapSha256": "a038b09c93352243dac0cbd7c4824f0673ef0eca824a56c98d42fa966d7c5e9e"
+  },
+  "samples": {
+    "2024": {
+      "events": 2678,
+      "incrementalHits": 2430,
+      "depthHits": 2412,
+      "depthLogGain": -0.003115437126417724
+    },
+    "2025": {
+      "events": 3704,
+      "incrementalHits": 3283,
+      "depthHits": 3241,
+      "depthLogGain": 0.02079018953763188
+    },
+    "all": {
+      "events": 6382,
+      "incrementalHits": 5713,
+      "depthHits": 5653,
+      "depthLogGain": 0.010758966064375116
+    },
+    "firstPerMonth": {
+      "events": 4175,
+      "incrementalHits": 3674,
+      "depthHits": 3643,
+      "depthLogGain": -0.0005897834006119263
+    },
+    "repeats": {
+      "events": 2207,
+      "incrementalHits": 2039,
+      "depthHits": 2010,
+      "depthLogGain": 0.0322274885004062
+    },
+    "uniqueCells": {
+      "events": 2158,
+      "incrementalHits": 1727,
+      "depthHits": 1703,
+      "depthLogGain": -0.009326493062808501
+    },
+    "independent": {
+      "events": 2873,
+      "incrementalHits": 2445,
+      "depthHits": 2413,
+      "depthLogGain": -0.007432167762522457
+    },
+    "withoutTen": {
+      "events": 3406,
+      "incrementalHits": 3224,
+      "depthHits": 3191,
+      "depthLogGain": 0.00897572673442051
+    }
+  },
+  "intervals": {
+    "draws": 2000,
+    "seed": 2024,
+    "blocks": 20736,
+    "degrees": 5,
+    "months": 3,
+    "incrementalHitRate": [
+      0.0027655767040832926,
+      0.019686800894854587
+    ],
+    "depthLogGain": [
+      -0.005565539898092616,
+      0.02782495043785254
+    ]
+  },
+  "groups": {
+    "neither": {
+      "cells": 69488,
+      "occupied": 410,
+      "events": 643,
+      "incrementalMass": 0.10799049571214425,
+      "depthMass": 0.11840630355908388,
+      "depthLogTotal": 74.95061313415299,
+      "massLogTotal": 59.206629797877525,
+      "withinLogTotal": 15.743983336275463
+    },
+    "both": {
+      "cells": 3486,
+      "occupied": 1682,
+      "events": 5627,
+      "incrementalMass": 0.8746169568985351,
+      "depthMass": 0.864391271607019,
+      "depthLogTotal": 18.258162315693227,
+      "massLogTotal": -66.17633359431719,
+      "withinLogTotal": 84.43449591001041
+    },
+    "depthOnly": {
+      "cells": 181,
+      "occupied": 21,
+      "events": 26,
+      "incrementalMass": 0.00729235205835721,
+      "depthMass": 0.009818430604354944,
+      "depthLogTotal": 6.406820053499295,
+      "massLogTotal": 7.733314097714177,
+      "withinLogTotal": -1.3264940442148818
+    },
+    "incrementalOnly": {
+      "cells": 181,
+      "occupied": 45,
+      "events": 86,
+      "incrementalMass": 0.010100195162522141,
+      "depthMass": 0.007383994112387882,
+      "depthLogTotal": -30.951874080503504,
+      "massLogTotal": -26.938644027340512,
+      "withinLogTotal": -4.013230053162992
+    }
+  },
+  "areaChecks": [
+    {
+      "area": 0.01,
+      "selected": 734,
+      "incrementalHits": 3550,
+      "depthHits": 3632
+    },
+    {
+      "area": 0.02,
+      "selected": 1467,
+      "incrementalHits": 4421,
+      "depthHits": 4538
+    },
+    {
+      "area": 0.03,
+      "selected": 2201,
+      "incrementalHits": 5038,
+      "depthHits": 5081
+    },
+    {
+      "area": 0.04,
+      "selected": 2934,
+      "incrementalHits": 5441,
+      "depthHits": 5451
+    },
+    {
+      "area": 0.05,
+      "selected": 3667,
+      "incrementalHits": 5713,
+      "depthHits": 5653
+    },
+    {
+      "area": 0.06,
+      "selected": 4401,
+      "incrementalHits": 5828,
+      "depthHits": 5859
+    },
+    {
+      "area": 0.1,
+      "selected": 7334,
+      "incrementalHits": 6146,
+      "depthHits": 6150
+    },
+    {
+      "area": 0.2,
+      "selected": 14668,
+      "incrementalHits": 6286,
+      "depthHits": 6288
+    }
+  ],
+  "examples": {
+    "largestIncrementalOnly": {
+      "cell": 58440,
+      "id": "us7000patf",
+      "place": "28 km SW of Amorgós, Greece",
+      "first": "2025-02-02T12:55:42.204Z",
+      "last": "2025-05-12T23:30:09.599Z",
+      "events": 27,
+      "months": 2,
+      "exactTen": 23,
+      "ranks": {
+        "history": 5589,
+        "networkActivity": 3154,
+        "fixed": 3164,
+        "incremental": 3129,
+        "densityActivity": 3609,
+        "depth": 3888,
+        "density": 3894
+      },
+      "depthLogTotal": -10.693881333192492
+    },
+    "largestDepthOnly": {
+      "cell": 64216,
+      "id": "us6000qx7j",
+      "place": "246 km SSE of Severo-Kuril’sk, Russia",
+      "first": "2025-08-01T05:06:51.172Z",
+      "last": "2025-12-18T22:52:09.014Z",
+      "events": 3,
+      "months": 2,
+      "exactTen": 3,
+      "ranks": {
+        "history": 2989,
+        "networkActivity": 3940,
+        "fixed": 3815,
+        "incremental": 3820,
+        "densityActivity": 3621,
+        "depth": 3330,
+        "density": 3104
+      },
+      "depthLogTotal": 0.7892592328968329
+    },
+    "largestIncrementalOverFixed": {
+      "cell": 14804,
+      "id": "us6000qk7h",
+      "place": "southern East Pacific Rise",
+      "first": "2025-06-14T03:10:59.726Z",
+      "last": "2025-06-14T19:16:15.974Z",
+      "events": 4,
+      "months": 1,
+      "exactTen": 4,
+      "ranks": {
+        "history": 5212,
+        "networkActivity": 3580,
+        "fixed": 3671,
+        "incremental": 3665,
+        "densityActivity": 3691,
+        "depth": 3623,
+        "density": 3748
+      },
+      "depthLogTotal": 0.1373725781111774
+    },
+    "largestDepthLogGain": {
+      "cell": 65744,
+      "id": "us6000qxfp",
+      "place": "162 km ESE of Petropavlovsk-Kamchatsky, Russia",
+      "first": "2025-07-20T07:20:07.212Z",
+      "last": "2025-11-07T08:05:33.696Z",
+      "events": 86,
+      "months": 5,
+      "exactTen": 62,
+      "ranks": {
+        "history": 712,
+        "networkActivity": 1518,
+        "fixed": 2142,
+        "incremental": 2089,
+        "densityActivity": 1519,
+        "depth": 1264,
+        "density": 1532
+      },
+      "depthLogTotal": 40.99420821613716
+    },
+    "largestDepthLogLoss": {
+      "cell": 51510,
+      "id": "us7000lul3",
+      "place": "48 km SW of Hualien City, Taiwan",
+      "first": "2024-01-28T18:11:23.160Z",
+      "last": "2025-12-08T11:24:54.434Z",
+      "events": 83,
+      "months": 13,
+      "exactTen": 23,
+      "ranks": {
+        "history": 141,
+        "networkActivity": 45,
+        "fixed": 30,
+        "incremental": 24,
+        "densityActivity": 58,
+        "depth": 40,
+        "density": 30
+      },
+      "depthLogTotal": -11.023377168776358
+    }
+  },
+  "sources": {
+    "catalogSha256": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+    "networkSha256": "bb96eedf3955694326a33acef428db52ff538d47ca5398aa96dc1a249fa07127",
+    "densitySha256": "0b64c0643c8af95e089fd0046cd42a2975352a35fdcdb85ff72f300df55d1338"
+  }
+}

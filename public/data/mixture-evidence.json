@@ -1,0 +1,171 @@
+{
+  "cell": 58440,
+  "chosen": 3667,
+  "weights": [
+    0.3809029758,
+    0.2604154944,
+    0.3586815298
+  ],
+  "order": [
+    "mixture",
+    "fixed",
+    "noGeometry",
+    "density",
+    "activity",
+    "depthOnly"
+  ],
+  "ranks": [
+    3839,
+    3665,
+    3787,
+    3894,
+    3609,
+    3888
+  ],
+  "focal": [
+    {
+      "name": "log activity relative to cutoff",
+      "value": 0.0130155605,
+      "geometryVsActivity": 0.0002412217213,
+      "depthVsActivity": 0.000334933757
+    },
+    {
+      "name": "active years",
+      "value": 1.215686321,
+      "geometryVsActivity": 0.0367137269,
+      "depthVsActivity": -0.09555294485
+    },
+    {
+      "name": "months per event",
+      "value": -0.1286173761,
+      "geometryVsActivity": -0.01922401048,
+      "depthVsActivity": -0.005016077667
+    },
+    {
+      "name": "two-year activity",
+      "value": 0.1227576435,
+      "geometryVsActivity": -0.003535420132,
+      "depthVsActivity": 0.01196477832
+    },
+    {
+      "name": "local vs regional magnitude mix",
+      "value": -0.6406359673,
+      "geometryVsActivity": 0.1570839392,
+      "depthVsActivity": 0.1944970797
+    },
+    {
+      "name": "depth coverage",
+      "value": 0.6577128768,
+      "geometryVsActivity": -0.0717345511,
+      "depthVsActivity": 0.1072510464
+    },
+    {
+      "name": "deep share",
+      "value": 0.3772799671,
+      "geometryVsActivity": -0.03511218894,
+      "depthVsActivity": -0.04024319649
+    },
+    {
+      "name": "depth spread",
+      "value": 0.8496142626,
+      "geometryVsActivity": 0.0774281798,
+      "depthVsActivity": 0.04967411389
+    },
+    {
+      "name": "log thickness",
+      "value": 0.555924654,
+      "geometryVsActivity": 0.08972623916,
+      "depthVsActivity": 0.02060627384
+    },
+    {
+      "name": "dominance",
+      "value": 0.5231366754,
+      "geometryVsActivity": 0.01499658469,
+      "depthVsActivity": 0.05116276685
+    },
+    {
+      "name": "stats vs activity",
+      "value": -0.4305789051,
+      "geometryVsActivity": 0.0681749933,
+      "depthVsActivity": 0.04859800575
+    },
+    {
+      "name": "geometry vs stats",
+      "value": -0.04779755202,
+      "geometryVsActivity": -0.0006850982456,
+      "depthVsActivity": 0.0001688846838
+    },
+    {
+      "name": "previous stats skill",
+      "value": -0.1995093781,
+      "geometryVsActivity": 0.02088198158,
+      "depthVsActivity": -0.004389206319
+    },
+    {
+      "name": "previous geometry skill",
+      "value": 0.7148271112,
+      "geometryVsActivity": -0.03516949387,
+      "depthVsActivity": -0.02239791615
+    },
+    {
+      "name": "past activity error",
+      "value": 1.015738965,
+      "geometryVsActivity": -0.03500913633,
+      "depthVsActivity": -0.04909404998
+    },
+    {
+      "name": "peak year fraction",
+      "value": 0.1754385978,
+      "geometryVsActivity": -0.05952046828,
+      "depthVsActivity": -0.00823391819
+    },
+    {
+      "name": "Intercept",
+      "value": 1,
+      "geometryVsActivity": 0.1750097822,
+      "depthVsActivity": 0.06082587548
+    }
+  ],
+  "leaders": [
+    {
+      "name": "density",
+      "colored": 1427,
+      "events": 1998,
+      "hits": [
+        1786,
+        1812,
+        1785,
+        1787,
+        1805,
+        1784
+      ]
+    },
+    {
+      "name": "activity",
+      "colored": 810,
+      "events": 1813,
+      "hits": [
+        1666,
+        1663,
+        1671,
+        1666,
+        1664,
+        1674
+      ]
+    },
+    {
+      "name": "depthOnly",
+      "colored": 1597,
+      "events": 2571,
+      "hits": [
+        2203,
+        2206,
+        2205,
+        2199,
+        2215,
+        2195
+      ]
+    }
+  ],
+  "note": "Add the terms to obtain the log weight ratios to Activity. Colored counts cover the union of the four top areas. Events include all cells. Rankings and leaders use forecasts alone. The Amorgós inspection is descriptive."
+}

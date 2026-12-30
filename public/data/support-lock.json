@@ -1,0 +1,40 @@
+{
+  "training": [
+    2004,
+    2023
+  ],
+  "development": [
+    2004,
+    2015
+  ],
+  "validation": [
+    2016,
+    2023
+  ],
+  "replay": [
+    2024,
+    2025
+  ],
+  "target": "First M4.8+ origin per cell per UTC month, then exclude depth exactly 10 km. Eligible cells only. Earlier same-month occupied cells excluded before ranking. No test depths in issued maps.",
+  "selection": "Prefer a strict validation win on both metrics over the earlier calibrated forecast and the four matched controls, then maximize mean log plus five times hit fraction. Add the recent reporting correction only if both scores improve against the chosen model on 2022–23. Refitting ends in 2023.",
+  "verdict": "Strictly beat every available matched model on hits at 3667 / 73336 cells AND mean natural log probability on the same events. Previously inspected replay years are exploratory.",
+  "hashes": {
+    "public/data/calibrated-lock.json": "2202e2230f0f654db905628c9e8316fa18d11fc61467e21cf90fc07251ef087d",
+    "public/data/calibrated-score.json": "6e3f4c1fefffc9f6e3032c3e01b177b2c5d4818551200902fda92162ef108b41",
+    "scripts/support-fit.mjs": "e1f3ee79b67cb5db0c01c9064e931b7883b460dd6921ea20e205f77590b7b6b6",
+    "scripts/support-prior.mjs": "04e63b3154ea7bb11a31dfd26607113f5f0f98dce1ae12e4e8b26d7c36d9189c",
+    "scripts/support-sample.mjs": "31ff384ec8ca94971e3c0445a5ee1b8f55e52431333f742662be11f16d924cca",
+    "scripts/train-support.mjs": "3c308fca217b4d7ae2d34b234fcf5562885be9bdbcbe14767f1256a99d49e88e",
+    "scripts/support-validate.mjs": "a67d57bdd6c5bdd2a39cf5cbaff12a790bfd63b1886e941e7849a5a7d61688f9",
+    "scripts/score-support.mjs": "d9e81f4abb71113b5d4e7e50a924e71bab2006137805324edfdfbfefd5fd27b2",
+    "scripts/support-lock.mjs": "195fd3d8b5c81227109848dc7ac4644d081e302abaa93a59e022c5c635643fdf",
+    "src/support.ts": "7e3392c65d420600b88d1d89c1ede73654cb8dce4e34e29cb8f039cfb945b5d6",
+    "src/support-shift.ts": "3f66752b41c3556c48533c8d6695b59c8564fc607fec31c9435bb545ecddee16",
+    "scripts/support-exposure.mjs": "03f2723f0180248d0a67a32feecce90de485f7eeb8f64ff67f325b266d91d631",
+    "scripts/train-shift.mjs": "ee4c2552c281ac47064b00d7bac5544e7ccd21e6588bec7441b9b0c01b64dc8e",
+    "src/support-maps.ts": "d76e8471328eeca4b43ba2b5a9ce215ed8214ae04bed0a4e6de2f4f9281a3245",
+    "src/support-replay.ts": "22afd8e0d0cbf1085adb07ca2965d6dd8317d2c5a56f74e371caf4f24f1267a9",
+    "public/data/support-model.json": "892933bc4e3e25a2d466cad55ffc2baee23060b6cc8ccaa1c876df2bcb644956",
+    "public/data/support-prior.bin": "6edb83290c053827e7a1b69688db8b9b798c1bd6e9d5344b81dd0f1fb2f40b32"
+  }
+}

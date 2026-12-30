@@ -1,0 +1,70 @@
+{
+  "days": 1,
+  "events": 3413,
+  "onStoredFeatures": {
+    "Next": {
+      "above_1e_5": 0,
+      "extra_expected": 4.218389626517578e-15,
+      "gain_per_event": 4.326523320999882e-18,
+      "hit_term": 1.8984813721090174e-14,
+      "max_log": 7.771561172376099e-16,
+      "sum_abs_log": 1.545874539488068e-12,
+      "worst_cell": 18798,
+      "worst_day": 17554
+    },
+    "Soon": {
+      "above_1e_5": 0,
+      "extra_expected": 2.8197828592654164e-15,
+      "gain_per_event": 5.712188671462124e-18,
+      "hit_term": 2.2315482794965643e-14,
+      "max_log": 4.440892098500627e-16,
+      "sum_abs_log": 1.6294743332423423e-12,
+      "worst_cell": 33040,
+      "worst_day": 17566
+    }
+  },
+  "reconstructed": {
+    "ETAS": {
+      "above_1e_5": 896,
+      "extra_expected": -3.699937052224527,
+      "gain_per_event": -0.0004354800428509463,
+      "hit_term": -5.186230438474807,
+      "max_log": 4.144994233060864,
+      "sum_abs_log": 45.38885768573438,
+      "worst_cell": 42140,
+      "worst_day": 17607
+    },
+    "Next": {
+      "above_1e_5": 1265,
+      "extra_expected": -0.00515906846004684,
+      "gain_per_event": -0.00001254780577672758,
+      "hit_term": -0.04798472957601808,
+      "max_log": 0.06201741984590631,
+      "sum_abs_log": 0.14924832341385175,
+      "worst_cell": 74942,
+      "worst_day": 17761
+    },
+    "Outlook": {
+      "above_1e_5": 0,
+      "extra_expected": 6.198109829797801e-7,
+      "gain_per_event": -9.451172267554074e-10,
+      "hit_term": -2.605874111936425e-6,
+      "max_log": 5.90441709636416e-8,
+      "sum_abs_log": 0.0005122680455375155,
+      "worst_cell": 38667,
+      "worst_day": 17922
+    },
+    "Soon": {
+      "above_1e_5": 0,
+      "extra_expected": -1.7593801469853666e-6,
+      "gain_per_event": -9.467157933631775e-11,
+      "hit_term": -2.082494247260219e-6,
+      "max_log": 1.1126115770368609e-7,
+      "sum_abs_log": 0.0006887180347457772,
+      "worst_cell": 44445,
+      "worst_day": 18118
+    }
+  },
+  "rows": 23891,
+  "start": 2018
+}

@@ -1,0 +1,66 @@
+{
+  "experiment": "Matched two-stage spatial forecasts, retrospective 2024–2025 replay",
+  "scope": "M4.8+ epicenter conditional on a catalog event. The evaluation years were inspected in earlier studies. No choice of model, threshold or metric after scoring these maps.",
+  "bands": 240,
+  "areas": [
+    0.02,
+    0.04,
+    0.05,
+    0.06,
+    0.1
+  ],
+  "primary": 0.05,
+  "issue": 2024,
+  "through": 2025,
+  "minimum": 4.8,
+  "trainingThrough": 2015,
+  "validationThrough": 2023,
+  "crossFit": "Each two-year issue uses a history prior trained on earlier pairs only. Fit the first 16 coefficients on completed pairs since 2000. Start the second stage in 2004, using the stored first-stage forecast for each pair. Validate each second-stage candidate with expanding training ending before each of 2016, 2018, 2020, 2022. Refit through 2023 using the chosen schedule.",
+  "baseUpdates": 16,
+  "updates": [
+    3,
+    8,
+    16
+  ],
+  "strengths": [
+    0.5,
+    1.0
+  ],
+  "correction": "Compare each schedule to the shared first stage (zero updates). Every arm gets six sequence descriptors, two cross-fitted map descriptors, eight additional descriptors and identical Makoto searches. History uses only activity. Fixed and shuffled arms refit the same patches as the real arm, changing only the depth treatment of eligible reports.",
+  "sequence": "M4.8+ events with a strictly earlier M4.8+ within 100 km in the preceding 30 days have weight 0.25 in the second-stage training loss. Validation averages raw and sequence-weighted utilities. These labels are proxies, not physical attributions.",
+  "utility": "Mean log probability plus two times the mean hit fraction at the five areas. Optimize smoothed coverage with temperature 0.25 in log probability. Select using exact ranks, pooling paired utility differences over four equally weighted validation periods. Half the selection score is pooled gain and half is the worst gain after omitting one pair or one of six 60-degree sectors. Ties favor the earlier candidate, starting with no correction.",
+  "shuffleSeeds": [
+    701,
+    702,
+    703,
+    704,
+    705,
+    706,
+    707,
+    708,
+    709
+  ],
+  "shuffle": "Shuffle eligible depths within 5-degree latitude by 5-degree longitude by calendar decade using only the past of each issue. Fit and select each shuffled arm independently. The nine controls are descriptive.",
+  "consistentWin": "Versus BOTH matched history and fixed 30 km, require positive mean log gain AND strictly more 5% hits pooled, in each year, for first event per cell and UTC month, excluding exact 10 km reports, and after each 60-degree sector omission. Also require strictly more pooled hits at four or more of the five areas against each. No ties count as wins.",
+  "secondary": "Compare with the prior activity-only benchmark and the nine shuffled fits. Also report results for the sequence screen alone. These do not replace the two primary comparisons.",
+  "makotoPin": "34c6addbe54fd512d2ae5daaf1976ceb3d33be471ddd9072ca2253d37d636da5",
+  "baseObjective": "The common first stage fits undiscounted log probability plus twice the smoothed 5% hit fraction. Each correction uses the five areas, sequence weights and the same learning schedule. Omit sectors by cell-center longitude for both validation and scoring.",
+  "targetSnapshot": "1990–2023 canonical M4.8+, ordered through 2023, restricted at acquisition to 0–700 km. Neither target depth nor measured-depth eligibility enters response construction. Predictor history includes the full prior M4+ archive.",
+  "trainingFiles": {
+    "history.csv": "b420d85563ab0bf383025fc9f0b58d944d8b7c022754e6a2014f607c647aa354",
+    "geometry.csv": "39033b8d11aa3495c49b78e290df4699c3d1e624f42c2e994e773ea14e1bae30",
+    "direct/2000.json": "1c30a4de5a1cccae14b4e3658d6930d20a81d32d8670a225554904cdd8dfa449",
+    "direct/2002.json": "7145ade8f6319079d4c4e32c47455e7ba78d8658d7c24d042618abbb15e23dc1",
+    "direct/2004.json": "49bec3fa91c6e3e001bc30108ace59b578bd3651e58b5d62085ba2446197742a",
+    "direct/2006.json": "8afc0d7f4a1492e6a21ff988528d5a32f1cdf8a2f4082a04ff8dfa770a500c90",
+    "direct/2008.json": "0e033199faa547d84ec6b20c8dbb22bee2c78365050ad60dbc80081b937c2381",
+    "direct/2010.json": "27d0d3ecede07d830986becda82c20be0d7bf3711e6eb97524adade891265518",
+    "direct/2012.json": "a97f259203b456c0e142b1aad6f6b54b0c3d2d18e2aa9a4073fe25a1e17cf264",
+    "direct/2014.json": "709b404e40cd6993a4a0c58ae69f1b0bfcaa8233537903be8018762d8646a316",
+    "direct/2016.json": "8173c45235e5570a946321783d44a56b5b06db218a542777f14697a7ecd12549",
+    "direct/2018.json": "e4c8afa4d5e03ad89f57a8edc5828f8e54a8c12de644c2477d8047c0c462db55",
+    "direct/2020.json": "f2a4149b12603371e2c6bd757ea8de738be764b0d455640392e99b07b94245b9",
+    "direct/2022.json": "2d58d2283d4b8360d45d77c059350e982ffa4b21bf68955804091d6d9b08d97c",
+    "direct/2024.json": "cce34da25d18e0938eeb9102ab3b242c5828e8fcd6bf27317f952a7071044854"
+  }
+}

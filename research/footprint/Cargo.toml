@@ -3,6 +3,7 @@
 
 [package]
 name = "footprint"
+default-run = "footprint"
 description = "Forecast epicenter locations from a time-frozen 3D density"
 version = "0.1.0"
 edition = "2021"

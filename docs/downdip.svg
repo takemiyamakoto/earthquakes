@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 805" role="img" aria-labelledby="title desc">
+<title id="title">The seven-event M2 pattern in other subduction zones</title>
+<desc id="desc">The original seven have negative phase cosines. Three out of seven matched cases elsewhere have negative phase cosines. The whole-year ranges on the other slabs span zero for both the phase and the timing contrasts.</desc>
+<rect width="1100" height="805" fill="white"/>
+<g font-family="system-ui,sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="28" y="42" text-anchor="start" fill="#122e43" font-size="27" font-weight="700">Do the seven earthquakes have counterparts on other slabs?</text>
+<text x="28" y="75" text-anchor="start" fill="#455f73" font-size="17" font-weight="400">M2 phase cosine during opposing tides, 2014–25  ·  −1 at minimum lunar stress, +1 at maximum</text>
+<path d="M28 97L1072 97" fill="none" stroke="#dae4ec" stroke-width="1"/>
+<text x="28" y="137" text-anchor="start" fill="#122e43" font-size="20" font-weight="650">One match per earthquake</text>
+<circle cx="442" cy="131" r="5.5" fill="#105f9a" stroke="#105f9a" stroke-width="2.4"/>
+<text x="458" y="137" text-anchor="start" fill="#122e43" font-size="16" font-weight="400">Original</text>
+<circle cx="571" cy="131" r="5.5" fill="white" stroke="#007164" stroke-width="2.4"/>
+<text x="588" y="137" text-anchor="start" fill="#122e43" font-size="16" font-weight="400">Other slab</text>
+<text x="1070" y="136" text-anchor="end" fill="#455f73" font-size="15" font-weight="500">Phase cosine</text>
+<text x="28" y="178" text-anchor="start" fill="#455f73" font-size="15" font-weight="500">Case</text>
+<text x="147" y="178" text-anchor="end" fill="#105f9a" font-size="15" font-weight="600">Original</text>
+<text x="1070" y="178" text-anchor="end" fill="#007164" font-size="15" font-weight="600">Match</text>
+<path d="M190.0 188L190.0 470" fill="none" stroke="#dae4ec" stroke-width="1"/>
+<text x="190.0" y="178" text-anchor="middle" fill="#455f73" font-size="14" font-weight="500">−1.0</text>
+<path d="M384.0 188L384.0 470" fill="none" stroke="#dae4ec" stroke-width="1"/>
+<text x="384.0" y="178" text-anchor="middle" fill="#455f73" font-size="14" font-weight="500">−0.5</text>
+<path d="M578.0 188L578.0 470" fill="none" stroke="#829aad" stroke-width="1.6"/>
+<text x="578.0" y="178" text-anchor="middle" fill="#455f73" font-size="14" font-weight="500">0.0</text>
+<path d="M772.0 188L772.0 470" fill="none" stroke="#dae4ec" stroke-width="1"/>
+<text x="772.0" y="178" text-anchor="middle" fill="#455f73" font-size="14" font-weight="500">+0.5</text>
+<path d="M966.0 188L966.0 470" fill="none" stroke="#dae4ec" stroke-width="1"/>
+<text x="966.0" y="178" text-anchor="middle" fill="#455f73" font-size="14" font-weight="500">+1.0</text>
+<text x="29" y="213" text-anchor="start" fill="#122e43" font-size="17" font-weight="650">A</text>
+<text x="147" y="213" text-anchor="end" fill="#105f9a" font-size="16" font-weight="550">−0.913</text>
+<text x="1070" y="213" text-anchor="end" fill="#007164" font-size="16" font-weight="550">−0.561</text>
+<path d="M223.59 208L360.35 208" fill="none" stroke="#aec3ce" stroke-width="2.6"/>
+<circle cx="223.59" cy="208" r="5.5" fill="#105f9a" stroke="#105f9a" stroke-width="2.4"/>
+<circle cx="360.35" cy="208" r="5.5" fill="white" stroke="#007164" stroke-width="2.4"/>
+<text x="29" y="253" text-anchor="start" fill="#122e43" font-size="17" font-weight="650">B</text>
+<text x="147" y="253" text-anchor="end" fill="#105f9a" font-size="16" font-weight="550">−0.991</text>
+<text x="1070" y="253" text-anchor="end" fill="#007164" font-size="16" font-weight="550">+0.318</text>
+<path d="M193.34 248L701.52 248" fill="none" stroke="#aec3ce" stroke-width="2.6"/>
+<circle cx="193.34" cy="248" r="5.5" fill="#105f9a" stroke="#105f9a" stroke-width="2.4"/>
+<circle cx="701.52" cy="248" r="5.5" fill="white" stroke="#007164" stroke-width="2.4"/>
+<text x="29" y="293" text-anchor="start" fill="#122e43" font-size="17" font-weight="650">C</text>
+<text x="147" y="293" text-anchor="end" fill="#105f9a" font-size="16" font-weight="550">−0.744</text>
+<text x="1070" y="293" text-anchor="end" fill="#007164" font-size="16" font-weight="550">+0.204</text>
+<path d="M289.15 288L657.1 288" fill="none" stroke="#aec3ce" stroke-width="2.6"/>
+<circle cx="289.15" cy="288" r="5.5" fill="#105f9a" stroke="#105f9a" stroke-width="2.4"/>
+<circle cx="657.1" cy="288" r="5.5" fill="white" stroke="#007164" stroke-width="2.4"/>
+<text x="29" y="333" text-anchor="start" fill="#122e43" font-size="17" font-weight="650">D</text>
+<text x="147" y="333" text-anchor="end" fill="#105f9a" font-size="16" font-weight="550">−0.532</text>
+<text x="1070" y="333" text-anchor="end" fill="#007164" font-size="16" font-weight="550">+0.619</text>
+<path d="M371.61 328L818.31 328" fill="none" stroke="#aec3ce" stroke-width="2.6"/>
+<circle cx="371.61" cy="328" r="5.5" fill="#105f9a" stroke="#105f9a" stroke-width="2.4"/>
+<circle cx="818.31" cy="328" r="5.5" fill="white" stroke="#007164" stroke-width="2.4"/>
+<text x="29" y="373" text-anchor="start" fill="#122e43" font-size="17" font-weight="650">E</text>
+<text x="147" y="373" text-anchor="end" fill="#105f9a" font-size="16" font-weight="550">−0.894</text>
+<text x="1070" y="373" text-anchor="end" fill="#007164" font-size="16" font-weight="550">+0.785</text>
+<path d="M231.08 368L882.74 368" fill="none" stroke="#aec3ce" stroke-width="2.6"/>
+<circle cx="231.08" cy="368" r="5.5" fill="#105f9a" stroke="#105f9a" stroke-width="2.4"/>
+<circle cx="882.74" cy="368" r="5.5" fill="white" stroke="#007164" stroke-width="2.4"/>
+<text x="29" y="413" text-anchor="start" fill="#122e43" font-size="17" font-weight="650">F</text>
+<text x="147" y="413" text-anchor="end" fill="#105f9a" font-size="16" font-weight="550">−0.599</text>
+<text x="1070" y="413" text-anchor="end" fill="#007164" font-size="16" font-weight="550">−0.402</text>
+<path d="M345.61 408L421.92 408" fill="none" stroke="#aec3ce" stroke-width="2.6"/>
+<circle cx="345.61" cy="408" r="5.5" fill="#105f9a" stroke="#105f9a" stroke-width="2.4"/>
+<circle cx="421.92" cy="408" r="5.5" fill="white" stroke="#007164" stroke-width="2.4"/>
+<text x="29" y="453" text-anchor="start" fill="#122e43" font-size="17" font-weight="650">G</text>
+<text x="147" y="453" text-anchor="end" fill="#105f9a" font-size="16" font-weight="550">−1.000</text>
+<text x="1070" y="453" text-anchor="end" fill="#007164" font-size="16" font-weight="550">−0.957</text>
+<path d="M190.11 448L206.83 448" fill="none" stroke="#aec3ce" stroke-width="2.6"/>
+<circle cx="190.11" cy="448" r="5.5" fill="#105f9a" stroke="#105f9a" stroke-width="2.4"/>
+<circle cx="206.83" cy="448" r="5.5" fill="white" stroke="#007164" stroke-width="2.4"/>
+<rect x="22" y="470" width="1056" height="45" rx="4" fill="#ecf4f7"/>
+<text x="29" y="498" text-anchor="start" fill="#122e43" font-size="16" font-weight="700">Avg</text>
+<text x="147" y="498" text-anchor="end" fill="#105f9a" font-size="16" font-weight="700">−0.811</text>
+<text x="1070" y="498" text-anchor="end" fill="#007164" font-size="16" font-weight="700">+0.001</text>
+<path d="M263.5 492L578.39 492" fill="none" stroke="#829aad" stroke-width="3"/>
+<circle cx="263.5" cy="492" r="5.5" fill="#105f9a" stroke="#105f9a" stroke-width="2.4"/>
+<circle cx="578.39" cy="492" r="5.5" fill="white" stroke="#007164" stroke-width="2.4"/>
+<text x="28" y="558" text-anchor="start" fill="#122e43" font-size="20" font-weight="650">All eligible events on the other slabs</text>
+<text x="1070" y="557" text-anchor="end" fill="#455f73" font-size="15" font-weight="500">Central 95% across resampled years</text>
+<path d="M416.0 605L416.0 741" fill="none" stroke="#dae4ec" stroke-width="1"/>
+<text x="416.0" y="595" text-anchor="middle" fill="#455f73" font-size="14" font-weight="500">−1.0</text>
+<path d="M530.5 605L530.5 741" fill="none" stroke="#dae4ec" stroke-width="1"/>
+<text x="530.5" y="595" text-anchor="middle" fill="#455f73" font-size="14" font-weight="500">−0.5</text>
+<path d="M645.0 605L645.0 741" fill="none" stroke="#829aad" stroke-width="1.6"/>
+<text x="645.0" y="595" text-anchor="middle" fill="#455f73" font-size="14" font-weight="500">0.0</text>
+<path d="M759.5 605L759.5 741" fill="none" stroke="#dae4ec" stroke-width="1"/>
+<text x="759.5" y="595" text-anchor="middle" fill="#455f73" font-size="14" font-weight="500">+0.5</text>
+<path d="M874.0 605L874.0 741" fill="none" stroke="#dae4ec" stroke-width="1"/>
+<text x="874.0" y="595" text-anchor="middle" fill="#455f73" font-size="14" font-weight="500">+1.0</text>
+<path d="M570.81 621L724.47 621" fill="none" stroke="#007164" stroke-width="2.5"/>
+<path d="M570.81 616L570.81 626" fill="none" stroke="#007164" stroke-width="1.5"/>
+<path d="M724.47 616L724.47 626" fill="none" stroke="#007164" stroke-width="1.5"/>
+<circle cx="662.08" cy="621" r="5.5" fill="#007164" stroke="#007164" stroke-width="2.4"/>
+<text x="28" y="626" text-anchor="start" fill="#122e43" font-size="16" font-weight="400">Opposing with a small neighbor</text>
+<text x="371" y="626" text-anchor="end" fill="#007164" font-size="16" font-weight="600">+0.075</text>
+<text x="1070" y="626" text-anchor="end" fill="#455f73" font-size="15" font-weight="500">−0.324 to +0.347</text>
+<path d="M579.71 655L742.2 655" fill="none" stroke="#007164" stroke-width="2.5"/>
+<path d="M579.71 650L579.71 660" fill="none" stroke="#007164" stroke-width="1.5"/>
+<path d="M742.2 650L742.2 660" fill="none" stroke="#007164" stroke-width="1.5"/>
+<circle cx="677.99" cy="655" r="5.5" fill="#007164" stroke="#007164" stroke-width="2.4"/>
+<text x="28" y="660" text-anchor="start" fill="#122e43" font-size="16" font-weight="400">Same, T axis closer to down-dip</text>
+<text x="371" y="660" text-anchor="end" fill="#007164" font-size="16" font-weight="600">+0.144</text>
+<text x="1070" y="660" text-anchor="end" fill="#455f73" font-size="15" font-weight="500">−0.285 to +0.424</text>
+<path d="M614.37 689L682.42 689" fill="none" stroke="#7841a0" stroke-width="2.5"/>
+<path d="M614.37 684L614.37 694" fill="none" stroke="#7841a0" stroke-width="1.5"/>
+<path d="M682.42 684L682.42 694" fill="none" stroke="#7841a0" stroke-width="1.5"/>
+<circle cx="646.57" cy="689" r="5.5" fill="#7841a0" stroke="#7841a0" stroke-width="2.4"/>
+<text x="28" y="694" text-anchor="start" fill="#122e43" font-size="16" font-weight="400">Contrast, pooled events</text>
+<text x="371" y="694" text-anchor="end" fill="#7841a0" font-size="16" font-weight="600">+0.007</text>
+<text x="1070" y="694" text-anchor="end" fill="#455f73" font-size="15" font-weight="500">−0.134 to +0.163</text>
+<path d="M600.2 723L744.18 723" fill="none" stroke="#7841a0" stroke-width="2.5"/>
+<path d="M600.2 718L600.2 728" fill="none" stroke="#7841a0" stroke-width="1.5"/>
+<path d="M744.18 718L744.18 728" fill="none" stroke="#7841a0" stroke-width="1.5"/>
+<circle cx="672.7" cy="723" r="5.5" fill="#7841a0" stroke="#7841a0" stroke-width="2.4"/>
+<text x="28" y="728" text-anchor="start" fill="#122e43" font-size="16" font-weight="400">Contrast, equal grid weights</text>
+<text x="371" y="728" text-anchor="end" fill="#7841a0" font-size="16" font-weight="600">+0.121</text>
+<text x="1070" y="728" text-anchor="end" fill="#455f73" font-size="15" font-weight="500">−0.196 to +0.433</text>
+<text x="28" y="780" text-anchor="start" fill="#455f73" font-size="16" font-weight="400">The contrast measures the extra decline during opposition. The comparison is retrospective.</text>
+</g></svg>

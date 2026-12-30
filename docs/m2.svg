@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 848" role="img" aria-labelledby="title desc">
+<title id="title">M2 timing at eleven locations</title>
+<desc id="desc">Clock hands show mean phase relative to peak modeled stress. Separate bars show phase concentration. The curves show the deep minus shallow timing gap when the same tidal cycle is shifted in time.</desc>
+<rect width="1040" height="848" fill="white"/>
+<g font-family="system-ui, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="25" y="40" text-anchor="start" fill="#142e43" font-size="27" font-weight="650">M2 timing at eleven locations</text>
+<text x="25" y="70" text-anchor="start" fill="#455f76" font-size="16" font-weight="400">One turn takes 12.42 hours. Positive offsets run clockwise from peak local M2 Coulomb stress at the top.</text>
+<text x="295" y="111" text-anchor="middle" fill="#047465" font-size="19" font-weight="650">1986–99</text>
+<text x="587" y="111" text-anchor="middle" fill="#7442b4" font-size="19" font-weight="650">2000–13</text>
+<text x="879" y="111" text-anchor="middle" fill="#b35416" font-size="19" font-weight="650">2014–25</text>
+<text x="25" y="200" text-anchor="start" fill="#142e43" font-size="18" font-weight="650">Shallow</text>
+<text x="25" y="223" text-anchor="start" fill="#455f76" font-size="15" font-weight="400">0–40 km</text>
+<circle cx="229" cy="202" r="47" fill="#f7f9fb" stroke="#aec1cf" stroke-width="1.5"/>
+<path d="M229 155v94 M182 202h94" stroke="#dde6ed" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<path d="M229 155v8" stroke="#142e43" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<text x="229" y="147" text-anchor="middle" fill="#455f76" font-size="14" font-weight="550">0</text>
+<text x="229" y="267" text-anchor="middle" fill="#455f76" font-size="14" font-weight="450">±6.21 h</text>
+<path d="M229 202L185.13 198.66" stroke="#047465" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<circle cx="185.13" cy="198.66" r="5" fill="#047465" stroke="white"/>
+<circle cx="229" cy="202" r="3.5" fill="#047465"/>
+<text x="294" y="179" text-anchor="start" fill="#047465" font-size="21" font-weight="650">−2.96 h†</text>
+<text x="294" y="203" text-anchor="start" fill="#455f76" font-size="15" font-weight="400">42 events</text>
+<text x="294" y="232" text-anchor="start" fill="#142e43" font-size="15" font-weight="550">R = 0.10</text>
+<rect x="294" y="240" width="116" height="7" rx="3" fill="#dde6ed"/>
+<rect x="294" y="240" width="11.75" height="7" rx="3" fill="#047465"/>
+<circle cx="521" cy="202" r="47" fill="#f7f9fb" stroke="#aec1cf" stroke-width="1.5"/>
+<path d="M521 155v94 M474 202h94" stroke="#dde6ed" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<path d="M521 155v8" stroke="#142e43" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<text x="521" y="147" text-anchor="middle" fill="#455f76" font-size="14" font-weight="550">0</text>
+<text x="521" y="267" text-anchor="middle" fill="#455f76" font-size="14" font-weight="450">±6.21 h</text>
+<path d="M521 202L540.27 162.44" stroke="#7442b4" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<circle cx="540.27" cy="162.44" r="5" fill="#7442b4" stroke="white"/>
+<circle cx="521" cy="202" r="3.5" fill="#7442b4"/>
+<text x="586" y="179" text-anchor="start" fill="#7442b4" font-size="21" font-weight="650">+0.90 h†</text>
+<text x="586" y="203" text-anchor="start" fill="#455f76" font-size="15" font-weight="400">32 events</text>
+<text x="586" y="232" text-anchor="start" fill="#142e43" font-size="15" font-weight="550">R = 0.31</text>
+<rect x="586" y="240" width="116" height="7" rx="3" fill="#dde6ed"/>
+<rect x="586" y="240" width="35.87" height="7" rx="3" fill="#7442b4"/>
+<circle cx="813" cy="202" r="47" fill="#f7f9fb" stroke="#aec1cf" stroke-width="1.5"/>
+<path d="M813 155v94 M766 202h94" stroke="#dde6ed" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<path d="M813 155v8" stroke="#142e43" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<text x="813" y="147" text-anchor="middle" fill="#455f76" font-size="14" font-weight="550">0</text>
+<text x="813" y="267" text-anchor="middle" fill="#455f76" font-size="14" font-weight="450">±6.21 h</text>
+<path d="M813 202L833.41 163.02" stroke="#b35416" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<circle cx="833.41" cy="163.02" r="5" fill="#b35416" stroke="white"/>
+<circle cx="813" cy="202" r="3.5" fill="#b35416"/>
+<text x="878" y="179" text-anchor="start" fill="#b35416" font-size="21" font-weight="650">+0.95 h†</text>
+<text x="878" y="203" text-anchor="start" fill="#455f76" font-size="15" font-weight="400">26 events</text>
+<text x="878" y="232" text-anchor="start" fill="#142e43" font-size="15" font-weight="550">R = 0.06</text>
+<rect x="878" y="240" width="116" height="7" rx="3" fill="#dde6ed"/>
+<rect x="878" y="240" width="6.69" height="7" rx="3" fill="#b35416"/>
+<text x="25" y="345" text-anchor="start" fill="#142e43" font-size="18" font-weight="650">Deep</text>
+<text x="25" y="368" text-anchor="start" fill="#455f76" font-size="15" font-weight="400">70–150 km</text>
+<circle cx="229" cy="347" r="47" fill="#f7f9fb" stroke="#aec1cf" stroke-width="1.5"/>
+<path d="M229 300v94 M182 347h94" stroke="#dde6ed" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<path d="M229 300v8" stroke="#142e43" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<text x="229" y="292" text-anchor="middle" fill="#455f76" font-size="14" font-weight="550">0</text>
+<text x="229" y="412" text-anchor="middle" fill="#455f76" font-size="14" font-weight="450">±6.21 h</text>
+<path d="M229 347L246.00 306.42" stroke="#047465" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<circle cx="246.00" cy="306.42" r="5" fill="#047465" stroke="white"/>
+<circle cx="229" cy="347" r="3.5" fill="#047465"/>
+<text x="294" y="324" text-anchor="start" fill="#047465" font-size="21" font-weight="650">+0.78 h</text>
+<text x="294" y="348" text-anchor="start" fill="#455f76" font-size="15" font-weight="400">29 events</text>
+<text x="294" y="377" text-anchor="start" fill="#142e43" font-size="15" font-weight="550">R = 0.43</text>
+<rect x="294" y="385" width="116" height="7" rx="3" fill="#dde6ed"/>
+<rect x="294" y="385" width="50.12" height="7" rx="3" fill="#047465"/>
+<circle cx="521" cy="347" r="47" fill="#f7f9fb" stroke="#aec1cf" stroke-width="1.5"/>
+<path d="M521 300v94 M474 347h94" stroke="#dde6ed" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<path d="M521 300v8" stroke="#142e43" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<text x="521" y="292" text-anchor="middle" fill="#455f76" font-size="14" font-weight="550">0</text>
+<text x="521" y="412" text-anchor="middle" fill="#455f76" font-size="14" font-weight="450">±6.21 h</text>
+<path d="M521 347L551.44 315.23" stroke="#7442b4" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<circle cx="551.44" cy="315.23" r="5" fill="#7442b4" stroke="white"/>
+<circle cx="521" cy="347" r="3.5" fill="#7442b4"/>
+<text x="586" y="324" text-anchor="start" fill="#7442b4" font-size="21" font-weight="650">+1.51 h†</text>
+<text x="586" y="348" text-anchor="start" fill="#455f76" font-size="15" font-weight="400">37 events</text>
+<text x="586" y="377" text-anchor="start" fill="#142e43" font-size="15" font-weight="550">R = 0.06</text>
+<rect x="586" y="385" width="116" height="7" rx="3" fill="#dde6ed"/>
+<rect x="586" y="385" width="6.89" height="7" rx="3" fill="#7442b4"/>
+<circle cx="813" cy="347" r="47" fill="#f7f9fb" stroke="#aec1cf" stroke-width="1.5"/>
+<path d="M813 300v94 M766 347h94" stroke="#dde6ed" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<path d="M813 300v8" stroke="#142e43" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<text x="813" y="292" text-anchor="middle" fill="#455f76" font-size="14" font-weight="550">0</text>
+<text x="813" y="412" text-anchor="middle" fill="#455f76" font-size="14" font-weight="450">±6.21 h</text>
+<path d="M813 347L813.47 391.00" stroke="#b35416" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<circle cx="813.47" cy="391.00" r="5" fill="#b35416" stroke="white"/>
+<circle cx="813" cy="347" r="3.5" fill="#b35416"/>
+<text x="878" y="324" text-anchor="start" fill="#b35416" font-size="21" font-weight="650">+6.19 h†</text>
+<text x="878" y="348" text-anchor="start" fill="#455f76" font-size="15" font-weight="400">46 events</text>
+<text x="878" y="377" text-anchor="start" fill="#142e43" font-size="15" font-weight="550">R = 0.23</text>
+<rect x="878" y="385" width="116" height="7" rx="3" fill="#dde6ed"/>
+<rect x="878" y="385" width="27.22" height="7" rx="3" fill="#b35416"/>
+<text x="25" y="449" text-anchor="start" fill="#455f76" font-size="16" font-weight="400">Each hand shows a mean phase. The bar shows concentration R from 0 (phases cancel) to 1 (all align).</text>
+<text x="25" y="473" text-anchor="start" fill="#455f76" font-size="16" font-weight="400">† Resampling whole years gives a 95% region that includes zero. The mean direction is uncertain.</text>
+<path d="M25 493H1015" stroke="#dde6ed" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<text x="25" y="530" text-anchor="start" fill="#142e43" font-size="22" font-weight="650">Deep minus shallow gap over one M2 cycle</text>
+<text x="25" y="557" text-anchor="start" fill="#455f76" font-size="16" font-weight="400">The gap includes the strength of each tide. Lag measures hours before the earthquake centroid time.</text>
+<path d="M109 770.0H765" stroke="#dde6ed" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<text x="97" y="775.0" text-anchor="end" fill="#455f76" font-size="14" font-weight="500">−800 Pa</text>
+<path d="M109 725.0H765" stroke="#dde6ed" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<text x="97" y="730.0" text-anchor="end" fill="#455f76" font-size="14" font-weight="500">−400 Pa</text>
+<path d="M109 680.0H765" stroke="#8da3b2" stroke-width="1.5" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<text x="97" y="685.0" text-anchor="end" fill="#455f76" font-size="14" font-weight="500">0 Pa</text>
+<path d="M109 635.0H765" stroke="#dde6ed" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<text x="97" y="640.0" text-anchor="end" fill="#455f76" font-size="14" font-weight="500">+400 Pa</text>
+<path d="M109 590.0H765" stroke="#dde6ed" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<text x="97" y="595.0" text-anchor="end" fill="#455f76" font-size="14" font-weight="500">+800 Pa</text>
+<path d="M109.0 590v180" stroke="#dde6ed" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<text x="109.0" y="793" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">0 h</text>
+<path d="M214.63 590v180" stroke="#dde6ed" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<text x="214.63" y="793" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">2 h</text>
+<path d="M320.26 590v180" stroke="#dde6ed" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<text x="320.26" y="793" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">4 h</text>
+<path d="M425.89 590v180" stroke="#dde6ed" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<text x="425.89" y="793" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">6 h</text>
+<path d="M531.52 590v180" stroke="#dde6ed" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<text x="531.52" y="793" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">8 h</text>
+<path d="M637.15 590v180" stroke="#dde6ed" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<text x="637.15" y="793" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">10 h</text>
+<path d="M742.79 590v180" stroke="#dde6ed" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<text x="742.79" y="793" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">12 h</text>
+<text x="807" y="603" text-anchor="start" fill="#142e43" font-size="16" font-weight="650">Gap at zero lag</text>
+<path d="M109.00 613.31L112.64 612.45L116.29 611.66L119.93 610.97L123.58 610.35L127.22 609.82L130.87 609.38L134.51 609.02L138.16 608.75L141.80 608.56L145.44 608.46L149.09 608.45L152.73 608.53L156.38 608.69L160.02 608.94L163.67 609.28L167.31 609.70L170.96 610.21L174.60 610.81L178.24 611.48L181.89 612.25L185.53 613.09L189.18 614.02L192.82 615.02L196.47 616.11L200.11 617.27L203.76 618.51L207.40 619.82L211.04 621.21L214.69 622.67L218.33 624.20L221.98 625.80L225.62 627.46L229.27 629.19L232.91 630.98L236.56 632.83L240.20 634.73L243.84 636.69L247.49 638.71L251.13 640.77L254.78 642.88L258.42 645.04L262.07 647.24L265.71 649.48L269.36 651.76L273.00 654.07L276.64 656.41L280.29 658.79L283.93 661.18L287.58 663.60L291.22 666.05L294.87 668.50L298.51 670.97L302.16 673.46L305.80 675.95L309.44 678.44L313.09 680.94L316.73 683.44L320.38 685.93L324.02 688.41L327.67 690.89L331.31 693.35L334.96 695.80L338.60 698.22L342.24 700.63L345.89 703.00L349.53 705.35L353.18 707.67L356.82 709.96L360.47 712.21L364.11 714.42L367.76 716.59L371.40 718.71L375.04 720.79L378.69 722.82L382.33 724.79L385.98 726.71L389.62 728.57L393.27 730.38L396.91 732.12L400.56 733.80L404.20 735.41L407.84 736.96L411.49 738.44L415.13 739.84L418.78 741.17L422.42 742.43L426.07 743.61L429.71 744.72L433.36 745.74L437.00 746.69L440.64 747.55L444.29 748.34L447.93 749.03L451.58 749.65L455.22 750.18L458.87 750.62L462.51 750.98L466.16 751.25L469.80 751.44L473.44 751.54L477.09 751.55L480.73 751.47L484.38 751.31L488.02 751.06L491.67 750.72L495.31 750.30L498.96 749.79L502.60 749.19L506.24 748.52L509.89 747.75L513.53 746.91L517.18 745.98L520.82 744.98L524.47 743.89L528.11 742.73L531.76 741.49L535.40 740.18L539.04 738.79L542.69 737.33L546.33 735.80L549.98 734.20L553.62 732.54L557.27 730.81L560.91 729.02L564.56 727.17L568.20 725.27L571.84 723.31L575.49 721.29L579.13 719.23L582.78 717.12L586.42 714.96L590.07 712.76L593.71 710.52L597.36 708.24L601.00 705.93L604.64 703.59L608.29 701.21L611.93 698.82L615.58 696.40L619.22 693.95L622.87 691.50L626.51 689.03L630.16 686.54L633.80 684.05L637.44 681.56L641.09 679.06L644.73 676.56L648.38 674.07L652.02 671.59L655.67 669.11L659.31 666.65L662.96 664.20L666.60 661.78L670.24 659.37L673.89 657.00L677.53 654.65L681.18 652.33L684.82 650.04L688.47 647.79L692.11 645.58L695.76 643.41L699.40 641.29L703.04 639.21L706.69 637.18L710.33 635.21L713.98 633.29L717.62 631.43L721.27 629.62L724.91 627.88L728.56 626.20L732.20 624.59L735.84 623.04L739.49 621.56L743.13 620.16L746.78 618.83L750.42 617.57L754.07 616.39L757.71 615.28L761.36 614.26L765.00 613.31" stroke="#047465" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<circle cx="109" cy="613.31" r="4.5" fill="#047465" stroke="white"/>
+<path d="M807 637h27" stroke="#047465" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" fill="none"/>
+<text x="844" y="642" text-anchor="start" fill="#455f76" font-size="15" font-weight="500">1986–99</text>
+<text x="1013" y="642" text-anchor="end" fill="#047465" font-size="16" font-weight="650">+593 Pa</text>
+<path d="M109.00 713.55L112.64 715.08L116.29 716.57L119.93 718.02L123.58 719.41L127.22 720.76L130.87 722.06L134.51 723.31L138.16 724.51L141.80 725.65L145.44 726.73L149.09 727.76L152.73 728.73L156.38 729.64L160.02 730.49L163.67 731.28L167.31 732.01L170.96 732.67L174.60 733.27L178.24 733.81L181.89 734.27L185.53 734.68L189.18 735.01L192.82 735.28L196.47 735.48L200.11 735.62L203.76 735.68L207.40 735.68L211.04 735.61L214.69 735.47L218.33 735.27L221.98 735.00L225.62 734.66L229.27 734.25L232.91 733.78L236.56 733.24L240.20 732.64L243.84 731.97L247.49 731.24L251.13 730.45L254.78 729.60L258.42 728.68L262.07 727.71L265.71 726.68L269.36 725.59L273.00 724.45L276.64 723.25L280.29 722.00L283.93 720.70L287.58 719.34L291.22 717.95L294.87 716.50L298.51 715.01L302.16 713.48L305.80 711.90L309.44 710.29L313.09 708.64L316.73 706.96L320.38 705.24L324.02 703.49L327.67 701.72L331.31 699.91L334.96 698.09L338.60 696.24L342.24 694.37L345.89 692.48L349.53 690.58L353.18 688.66L356.82 686.74L360.47 684.81L364.11 682.87L367.76 680.92L371.40 678.98L375.04 677.04L378.69 675.10L382.33 673.16L385.98 671.24L389.62 669.33L393.27 667.43L396.91 665.54L400.56 663.67L404.20 661.82L407.84 660.00L411.49 658.20L415.13 656.42L418.78 654.67L422.42 652.96L426.07 651.28L429.71 649.63L433.36 648.02L437.00 646.45L440.64 644.92L444.29 643.43L447.93 641.98L451.58 640.59L455.22 639.24L458.87 637.94L462.51 636.69L466.16 635.49L469.80 634.35L473.44 633.27L477.09 632.24L480.73 631.27L484.38 630.36L488.02 629.51L491.67 628.72L495.31 627.99L498.96 627.33L502.60 626.73L506.24 626.19L509.89 625.73L513.53 625.32L517.18 624.99L520.82 624.72L524.47 624.52L528.11 624.38L531.76 624.32L535.40 624.32L539.04 624.39L542.69 624.53L546.33 624.73L549.98 625.00L553.62 625.34L557.27 625.75L560.91 626.22L564.56 626.76L568.20 627.36L571.84 628.03L575.49 628.76L579.13 629.55L582.78 630.40L586.42 631.32L590.07 632.29L593.71 633.32L597.36 634.41L601.00 635.55L604.64 636.75L608.29 638.00L611.93 639.30L615.58 640.66L619.22 642.05L622.87 643.50L626.51 644.99L630.16 646.52L633.80 648.10L637.44 649.71L641.09 651.36L644.73 653.04L648.38 654.76L652.02 656.51L655.67 658.28L659.31 660.09L662.96 661.91L666.60 663.76L670.24 665.63L673.89 667.52L677.53 669.42L681.18 671.34L684.82 673.26L688.47 675.19L692.11 677.13L695.76 679.08L699.40 681.02L703.04 682.96L706.69 684.90L710.33 686.84L713.98 688.76L717.62 690.67L721.27 692.57L724.91 694.46L728.56 696.33L732.20 698.18L735.84 700.00L739.49 701.80L743.13 703.58L746.78 705.33L750.42 707.04L754.07 708.72L757.71 710.37L761.36 711.98L765.00 713.55" stroke="#7442b4" stroke-width="3" stroke-dasharray="10 4" stroke-linecap="round" fill="none"/>
+<circle cx="109" cy="713.55" r="4.5" fill="#7442b4" stroke="white"/>
+<path d="M807 683h27" stroke="#7442b4" stroke-width="3" stroke-dasharray="10 4" stroke-linecap="round" fill="none"/>
+<text x="844" y="688" text-anchor="start" fill="#455f76" font-size="15" font-weight="500">2000–13</text>
+<text x="1013" y="688" text-anchor="end" fill="#7442b4" font-size="16" font-weight="650">−298 Pa</text>
+<path d="M109.00 710.10L112.64 710.22L116.29 710.32L119.93 710.37L123.58 710.39L127.22 710.37L130.87 710.32L134.51 710.22L138.16 710.09L141.80 709.93L145.44 709.72L149.09 709.49L152.73 709.21L156.38 708.90L160.02 708.55L163.67 708.17L167.31 707.76L170.96 707.31L174.60 706.83L178.24 706.31L181.89 705.77L185.53 705.19L189.18 704.58L192.82 703.94L196.47 703.27L200.11 702.58L203.76 701.85L207.40 701.10L211.04 700.33L214.69 699.53L218.33 698.70L221.98 697.86L225.62 696.99L229.27 696.10L232.91 695.19L236.56 694.26L240.20 693.31L243.84 692.35L247.49 691.38L251.13 690.39L254.78 689.38L258.42 688.37L262.07 687.34L265.71 686.31L269.36 685.27L273.00 684.22L276.64 683.17L280.29 682.11L283.93 681.05L287.58 679.99L291.22 678.93L294.87 677.87L298.51 676.82L302.16 675.76L305.80 674.71L309.44 673.67L313.09 672.64L316.73 671.62L320.38 670.60L324.02 669.60L327.67 668.61L331.31 667.63L334.96 666.67L338.60 665.73L342.24 664.80L345.89 663.89L349.53 663.00L353.18 662.13L356.82 661.28L360.47 660.46L364.11 659.66L367.76 658.88L371.40 658.13L375.04 657.41L378.69 656.71L382.33 656.05L385.98 655.41L389.62 654.80L393.27 654.22L396.91 653.68L400.56 653.16L404.20 652.68L407.84 652.23L411.49 651.82L415.13 651.44L418.78 651.09L422.42 650.79L426.07 650.51L429.71 650.27L433.36 650.07L437.00 649.90L440.64 649.78L444.29 649.68L447.93 649.63L451.58 649.61L455.22 649.63L458.87 649.68L462.51 649.78L466.16 649.91L469.80 650.07L473.44 650.28L477.09 650.51L480.73 650.79L484.38 651.10L488.02 651.45L491.67 651.83L495.31 652.24L498.96 652.69L502.60 653.17L506.24 653.69L509.89 654.23L513.53 654.81L517.18 655.42L520.82 656.06L524.47 656.73L528.11 657.42L531.76 658.15L535.40 658.90L539.04 659.67L542.69 660.47L546.33 661.30L549.98 662.14L553.62 663.01L557.27 663.90L560.91 664.81L564.56 665.74L568.20 666.69L571.84 667.65L575.49 668.62L579.13 669.61L582.78 670.62L586.42 671.63L590.07 672.66L593.71 673.69L597.36 674.73L601.00 675.78L604.64 676.83L608.29 677.89L611.93 678.95L615.58 680.01L619.22 681.07L622.87 682.13L626.51 683.18L630.16 684.24L633.80 685.29L637.44 686.33L641.09 687.36L644.73 688.38L648.38 689.40L652.02 690.40L655.67 691.39L659.31 692.37L662.96 693.33L666.60 694.27L670.24 695.20L673.89 696.11L677.53 697.00L681.18 697.87L684.82 698.72L688.47 699.54L692.11 700.34L695.76 701.12L699.40 701.87L703.04 702.59L706.69 703.29L710.33 703.95L713.98 704.59L717.62 705.20L721.27 705.78L724.91 706.32L728.56 706.84L732.20 707.32L735.84 707.77L739.49 708.18L743.13 708.56L746.78 708.91L750.42 709.21L754.07 709.49L757.71 709.73L761.36 709.93L765.00 710.10" stroke="#b35416" stroke-width="3" stroke-dasharray="3 5" stroke-linecap="round" fill="none"/>
+<circle cx="109" cy="710.10" r="4.5" fill="#b35416" stroke="white"/>
+<path d="M807 729h27" stroke="#b35416" stroke-width="3" stroke-dasharray="3 5" stroke-linecap="round" fill="none"/>
+<text x="844" y="734" text-anchor="start" fill="#455f76" font-size="15" font-weight="500">2014–25</text>
+<text x="1013" y="734" text-anchor="end" fill="#b35416" font-size="16" font-weight="650">−268 Pa</text>
+<text x="25" y="830" text-anchor="start" fill="#455f76" font-size="16" font-weight="400">Exploratory comparison. The same phase recurs every cycle, so these offsets cannot identify a unique delay.</text>
+</g></svg>

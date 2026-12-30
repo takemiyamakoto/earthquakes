@@ -50,6 +50,9 @@ import './now.css'
 import './notice.css'
 import './atlas.css'
 import './footprint.css'
+import './mixture.css'
+import { dailyPanel, type DailyPanel } from './learning-panel.ts'
+import { inKamchatka } from './trust.ts'
 import {
   loadTrial,
   report,
@@ -70,6 +73,7 @@ import { fill, fills, get, stations, type Fill, type Overlay } from './overlays.
 import type { Live } from './pulses.ts'
 import { card, flash, week, type Place } from './now.ts'
 import { watch } from './realtime.ts'
+import { displayPlace } from './place.ts'
 import { circle, label } from './ahead.ts'
 import { day } from './feed.ts'
 import { named, notice, outlines, type Named, type Past } from './notice.ts'
@@ -131,6 +135,7 @@ async function main() {
   const models = [model.nodes, early.nodes, early.nodes_no_ten].map((nodes) => prepare(nodes))
   let levels = models[0]
   const events = parseCatalog(csv, model.nodes)
+  for (const event of events) event.place = displayPlace(event.place)
   if (events.length !== model.train + model.test) throw new Error('Inconsistent catalog and fitted model')
   const layers: MapLayers = { events: [], plates: true, features: [], bend: false, intersections: false }
   const globe = await makeGlobe(layers, events, select, choose)
@@ -138,8 +143,10 @@ async function main() {
   document.body.classList.add('ready')
   $('daylight-row').hidden = !globe.gpu
   let trial: Trial | undefined
+  let daily: DailyPanel | undefined
   let otherMap = false
-  let question: Question = 'history'
+  let question: Question = 'stable'
+  let localSequence = false
   function activeMap(t: Trial) {
     const pair = t.pairs[question]
     return otherMap ? pair.right : pair.left
@@ -150,9 +157,12 @@ async function main() {
     item?: Feature | Quake,
     atTonga = globe.view.zoom >= closeZoom && nearTonga(globe.view.lat, globe.view.lon),
   ) {
+    if (daily) return daily.hash()
     const suffix = item && 'mag' in item ? '/' + encodeURIComponent(item.id) : ''
     const params = new URLSearchParams()
-    if (question !== 'history') params.set('compare', question)
+    if (question !== 'stable' || checked('test-weight')) params.set('compare', question)
+    if (localSequence) params.set('case', 'kamchatka')
+    if (checked('test-weight')) params.set('weight', 'on')
     if (otherMap) params.set('map', 'other')
     if (!item && atTonga) params.set('cut', 'tonga')
     return '#backtest' + suffix + (params.size ? '?' + params : '')
@@ -160,6 +170,7 @@ async function main() {
   let pending = 0
   function inScope() {
     let list = trial?.events ?? events
+    if (localSequence && trial) list = list.filter(inKamchatka)
     if (trial && checked('test-changes')) {
       const { geometry, history } = comparison(trial, question)
       list = list.filter((e) => geometry.layer.outcomes.get(e) !== history.layer.outcomes.get(e))
@@ -342,9 +353,20 @@ async function main() {
     layers.learned = checked('learned')
     $('structure').classList.toggle('muted', !layers.learned)
     layers.plates = checked('plates')
-    if (trial) {
+    if (daily) {
+      layers.backtest = daily.layer()
+      layers.events = []
+    } else if (trial) {
       const active = trial.maps[activeMap(trial)].layer
-      layers.backtest = checked('test-area') ? active : { ...active, overlay: () => {} }
+      const mixture = activeMap(trial) === 'mixture'
+      const weights = (mixture || activeMap(trial) === 'adaptive') && checked('test-weight')
+      $('weight-key').hidden = $('mini-weight').hidden = !weights
+      $('area-key').hidden = weights
+      layers.backtest = weights
+        ? { ...active, overlay: mixture ? trial.mix.overlay : trial.trust.overlay }
+        : checked('test-area')
+          ? active
+          : { ...active, overlay: () => {} }
       const hits = checked('test-hits'),
         misses = checked('test-misses')
       layers.events = filtered.filter((e) => (active.outcomes.get(e) ? hits : misses))
@@ -383,7 +405,8 @@ async function main() {
     const { overlay, top } = await fill(kind, filtered)
     if (turn !== filling) return
     const { ends, about } = fills[kind]
-    $('fill-key').innerHTML = `<div></div><span>${ends[0]}</span><span>${top || ends[1]}</span><p>${about}</p>`
+    $('fill-key').innerHTML =
+      `<div></div><span>${ends[0]}</span><span>${top || ends[1]}</span><p>${about}</p>`
     layers.fill = overlay
     globe.draw()
   }
@@ -398,6 +421,7 @@ async function main() {
     list.find((b) => dot(xyz(a.lat, a.lon), b.point) > Math.cos(circle / R))
   function remark() {
     layers.marks = ['stations'].flatMap((key) => (checked(key) && marks[key] ? [marks[key]!] : []))
+    if (daily) layers.marks.push(daily.marks)
     // This week's odds say nothing about a replayed day, and a red circle
     // already marks its place.
     if (trial || document.body.classList.contains('replaying') || !checked('raised')) return
@@ -447,8 +471,10 @@ async function main() {
         .querySelectorAll<HTMLButtonElement>('#scales button')
         .forEach((b, i) => (b.onclick = () => changeLevel(i)))
     } else {
-      const profile = trial && ['history', 'depth'].includes(activeMap(trial)) ? undefined : fit
-      showEvent(target, level, profile, checked('slab-lines') ? slabs : undefined)
+      const profile =
+        trial && ['history', 'depth', 'fixed', 'level'].includes(activeMap(trial)) ? undefined : fit
+      const weighted = !!trial && (fit === trial.directVolume || fit === trial.initialVolume)
+      showEvent(target, level, profile, checked('slab-lines') ? slabs : undefined, weighted)
       if (trial) explainOutcome(trial, question, otherMap, target)
       $('event-zoom').onclick = () => zoomToDepth(target.lat, target.lon, 'Selected event', true)
       $('event-section').onclick = () => select(target.branch[level], target.point)
@@ -482,7 +508,8 @@ async function main() {
   }
   function changeLevel(i: number) {
     level = i
-    if (layers.selected && 'plane' in layers.selected && focus) layers.selected = route(focus, levels[0])[level]
+    if (layers.selected && 'plane' in layers.selected && focus)
+      layers.selected = route(focus, levels[0])[level]
     detail()
     sync()
   }
@@ -514,6 +541,7 @@ async function main() {
     } else fly(0)
   }
   function tonga() {
+    setSequence(false)
     zoomToDepth(regions[1][1], regions[1][2], regions[1][0])
   }
   function info(data: boolean) {
@@ -537,7 +565,7 @@ async function main() {
   }
   const { pause, scope, testing, outcomes } = filters(events, (list) => {
     filtered = list
-    if (trial) examples()
+    if (trial && !daily) examples()
     if (layers.selected && !('plane' in layers.selected) && !list.includes(layers.selected))
       layers.selected = undefined
     detail()
@@ -553,6 +581,8 @@ async function main() {
     const active = otherMap ? history : geometry
     const hits = filtered.filter((e) => active.layer.outcomes.get(e)).length
     $('hit-total').textContent = count(hits)
+    $('hit-word').textContent = hits === 1 ? 'hit' : 'hits'
+    $('miss-word').textContent = filtered.length - hits === 1 ? 'miss' : 'misses'
     $('miss-total').textContent = count(filtered.length - hits)
     const pick = $<HTMLSelectElement>('test-pick').value
     const list = filtered
@@ -583,7 +613,7 @@ async function main() {
         $<HTMLInputElement>(hit ? 'test-hits' : 'test-misses').checked = true
         globe.spin(false)
         setRegion('Selected event', e.lat, e.lon)
-        globe.go({ lat: e.lat, lon: e.lon, zoom: Math.max(globe.view.zoom, 2.6) })
+        globe.go({ lat: e.lat, lon: e.lon, zoom: Math.max(globe.view.zoom, localSequence ? 9 : 2.6) })
         select(e)
       }
       host.append(button)
@@ -591,23 +621,84 @@ async function main() {
   }
   function geometryNote() {
     const current = trial && activeMap(trial)
+    const learned = trial && (daily || fit === trial.directVolume || fit === trial.initialVolume)
+    $('density-controls').querySelector('p')!.textContent = learned
+      ? 'Relative density scaled to the training count, per million km³. Depth is true to scale.'
+      : 'Fitted events per million km³ over the training period. Depth is true to scale.'
+    if (daily) {
+      $('geom-note').textContent = daily.geometryNote()
+      return
+    }
     $('geom-note').textContent =
-      current === 'history' || current === 'depth'
-        ? 'The blue volume is shown for comparison only. This map uses no depth variation.'
-        : zoomed
-          ? 'Blue shows fitted density. It can’t establish a cause.'
-          : current === 'trained' && trial
-            ? count(trial.volume.patches.length) +
-              ' components learned from ' +
-              count(trial.volume.fit.events) +
-              ' M4+ earthquake depths.'
-            : 'Zoom in to see the blue fit at depth. It can’t establish a cause.'
+      current === 'stable'
+        ? 'Blue shows the learned 3D volume. Makoto compares depth and spread at two scales. Select an event to inspect its rank.'
+        : current === 'stablePlain' || current === 'stableMuted'
+          ? 'Blue shows the learned 3D fit used by Combined. This control omits the new geometry terms.'
+          : current === 'transportMuted'
+            ? 'Blue shows the earlier Direct 3D fit. The directional terms in Residual 3D are off.'
+            : current === 'residual'
+              ? 'Blue shows the learned 3D volume. Makoto also uses the initial sheet shapes. Select an event to see how geometry changed its cell.'
+              : current === 'muted' || current === 'residualPlain'
+                ? 'Blue shows the learned 3D volume used by Combined. The new correction uses activity and depth summaries only.'
+                : current === 'frontier'
+                  ? 'Blue shows the 3D fit used to model active months and repeats. Select an event to see its cell’s rank.'
+                  : current === 'incremental' || current === 'starting'
+                    ? 'Blue shows the learned 3D fit. Incremental depth uses changes from the 30 km fit to refine its ranking.'
+                    : current === 'mixture'
+                      ? 'Blue shows the Density 3D fit. Select an event to see how Makoto weighted all three maps.'
+                      : current === 'stats' || current === 'without' || current === 'plain'
+                        ? 'Blue shows the fitted volume for comparison. This map uses depth statistics alone with activity.'
+                        : current === 'density'
+                          ? 'Blue shows the fitted volume. Makoto combines its shape with recurring activity and local depths.'
+                          : current === 'stableFixed' ||
+                              current === 'residualFixed' ||
+                              current === 'flatFrontier' ||
+                              current === 'matched' ||
+                              current === 'activity' ||
+                              current === 'constant' ||
+                              current === 'history' ||
+                              current === 'depth' ||
+                              current === 'fixed' ||
+                              current === 'level'
+                            ? 'Blue shows the 3D fit for comparison. This map uses no measured depth variation.'
+                            : current === 'adaptive'
+                              ? 'Blue shows the 3D fit. Geometry weight controls how much it changes each cell’s forecast.'
+                              : current === 'direct' && trial
+                                ? count(trial.directModel.components) +
+                                  ' curved components reshaped by forecast errors. Physical causes remain uncertain.'
+                                : current === 'initial'
+                                  ? 'Initial shapes with the same learned weights as Direct 3D.'
+                                  : current === 'trained' && trial
+                                    ? count(trial.volume.patches.length) +
+                                      ' components learned from ' +
+                                      count(trial.volume.fit.events) +
+                                      ' M4+ earthquake depths.'
+                                    : zoomed
+                                      ? 'Blue shows fitted density. It can’t establish a cause.'
+                                      : 'Zoom in to see the blue fit at depth. It can’t establish a cause.'
   }
   function compare(other: boolean, updateURL = true) {
     if (!trial) return
     otherMap = other
     const active = activeMap(trial)
-    activateFit(active === 'original' || question === 'first' ? undefined : trial.volume)
+    const blend = active === 'mixture'
+    const weightLayer = blend || active === 'adaptive'
+    $('test-weight-row').hidden = !weightLayer
+    $('weight-label').textContent = blend ? 'Largest weight' : 'Geometry weight'
+    $('mini-weight-label').textContent = blend ? 'Largest weight' : '3D weight'
+    $('mix-colors').hidden = !blend
+    $('trust-colors').hidden = blend
+    if (!weightLayer && checked('test-weight')) showWeights(false)
+    const next =
+      active === 'original' || question === 'first'
+        ? undefined
+        : active === 'initial'
+          ? trial.initialVolume
+          : active === 'trained' || trial.pairs[question].left === 'trained'
+            ? trial.volume
+            : trial.directVolume
+    activateFit(next)
+    searchReport(trial, question, other)
     geometryNote()
     const labels = names(trial, question)
     document.querySelectorAll('#test-model button').forEach((b, i) => {
@@ -615,13 +706,20 @@ async function main() {
       b.setAttribute('aria-pressed', String(other === (i === 1)))
     })
     $<HTMLSelectElement>('test-pair').value = question
-    report(trial, question, other)
+    report(trial, question, other, localSequence)
     if (checked('test-changes')) scope(inScope())
     outcomes(trial.maps[active].layer.outcomes)
     if (updateURL && location.hash.startsWith('#backtest'))
       history.replaceState(null, '', trialHash(layers.selected))
   }
-  for (const name of ['test-search', 'test-method']) {
+  for (const name of [
+    'test-search',
+    'test-method',
+    'test-kam',
+    'test-direction',
+    'test-swaps',
+    'test-combined',
+  ]) {
     const section = $<HTMLDetailsElement>(name)
     section.ontoggle = () => {
       if (section.open) section.scrollIntoView({ block: 'start' })
@@ -636,14 +734,17 @@ async function main() {
     $('test-status').hidden = true
     if (!trial) return
     pause()
+    daily?.stop()
+    daily = undefined
     trial = undefined
+    setSequence(false)
     layers.selected = undefined
     activateFit()
     geometryNote()
     collapseTest()
     document.body.classList.remove('testing')
     $('backtest').setAttribute('aria-pressed', 'false')
-    $('backtest').querySelector('span')!.textContent = '2024–25 test'
+    $('backtest').querySelector('span')!.textContent = 'Forecast lab'
     $('test-key').hidden = $('test-layers').hidden = true
     $<HTMLSelectElement>('test-pick').value = 'outside'
     testing(false, inScope())
@@ -656,7 +757,7 @@ async function main() {
     const id = ++pending
     const status = $('test-status')
     status.hidden = false
-    status.textContent = 'Loading the 2024–25 forecast…'
+    status.textContent = 'Loading the forecast maps…'
     try {
       const result = await (loaded ??= loadTrial(events))
       if (id !== pending || trial) return
@@ -669,32 +770,36 @@ async function main() {
       weekly.close()
       globe.spin(false)
       trial = result
-      question = 'history'
+      question = 'stable'
       otherMap = false
-      searchReport(trial)
       document.body.classList.add('testing')
       $('backtest').setAttribute('aria-pressed', 'true')
       $('backtest').querySelector('span')!.textContent = 'Exit test'
       status.hidden = $('flash').hidden = true
       $('test-key').hidden = $('test-layers').hidden = false
+      showWeights(false)
       for (const key of ['test-hits', 'test-misses', 'test-area']) $<HTMLInputElement>(key).checked = true
       $<HTMLInputElement>('test-changes').checked = false
       $('controls').scrollTop = 0
       $('test-panel').scrollTop = 0
-      $<HTMLDetailsElement>('test-method').open = $<HTMLDetailsElement>('test-search').open = false
+      $<HTMLDetailsElement>('test-amorgos').open =
+        $<HTMLDetailsElement>('test-kam').open =
+        $<HTMLDetailsElement>('test-method').open =
+        $<HTMLDetailsElement>('test-search').open =
+          false
       testing(true, inScope())
       compare(false, false)
       globe.resize()
     } catch (error) {
       console.warn(error)
       loaded = undefined
-      if (id === pending) status.textContent = 'Test data unavailable. Press 2024–25 test to retry.'
+      if (id === pending) status.textContent = 'Test data unavailable. Press Forecast lab to retry.'
     }
   }
   $('backtest').onclick = () => {
     if (trial) stopTest()
-    else if (location.hash === '#backtest') startTest()
-    else location.hash = 'backtest'
+    else if (location.hash.startsWith('#backtest')) visit()
+    else location.hash = 'backtest?compare=learning'
   }
   $('test-short').onclick = () => collapseTest(!$('test-panel').classList.contains('open'))
   $('test-pick').onchange = examples
@@ -705,7 +810,35 @@ async function main() {
   document
     .querySelectorAll<HTMLButtonElement>('#test-model button')
     .forEach((b, i) => (b.onclick = () => compare(i === 1)))
-  for (const key of ['test-hits', 'test-misses', 'test-area']) $(key).onchange = () => select()
+  function showWeights(enabled: boolean) {
+    $<HTMLInputElement>('test-weight').checked = enabled
+    $<HTMLInputElement>('test-area').checked = !enabled
+  }
+  $('test-weight').onchange = () => {
+    showWeights(checked('test-weight'))
+    select()
+  }
+  $('test-area').onchange = () => {
+    if (checked('test-area')) showWeights(false)
+    select()
+  }
+  for (const key of ['test-hits', 'test-misses']) $(key).onchange = () => select()
+  function setSequence(active: boolean) {
+    if (localSequence === active) return
+    localSequence = active
+    $('clear-kam').hidden = !active
+    if (trial) {
+      scope(inScope())
+      report(trial, question, otherMap, active)
+    }
+  }
+  $('clear-kam').onclick = () => {
+    setSequence(false)
+    $<HTMLInputElement>('test-changes').checked = false
+    scope(inScope())
+    $('reset').click()
+    fly(0)
+  }
   /** Fly to a recent earthquake and send its waves around Earth. */
   function see(e: Live) {
     interrupt()
@@ -896,6 +1029,7 @@ async function main() {
   $('region').onclick = () => locations(Boolean($('locations').hidden))
   function fly(index: number) {
     const [name, lat, lon, zoom] = regions[index]
+    setSequence(false)
     select()
     mobile(false)
     locations(false)
@@ -1010,7 +1144,46 @@ async function main() {
       if (!trial || location.hash !== hash + (query === undefined ? '' : '?' + query)) return
       const params = new URLSearchParams(query)
       const pairing = params.get('compare')
-      question = pairing === 'depth' || pairing === 'original' || pairing === 'first' ? pairing : 'history'
+      daily?.stop()
+      daily = undefined
+      if (pairing === 'learning') {
+        pause()
+        layers.selected = undefined
+        setSequence(false)
+        showWeights(false)
+        $<HTMLInputElement>('test-changes').checked = false
+        question = 'stable'
+        compare(false, false)
+        daily = dailyPanel(
+          trial, events, recentUrl, params, sync,
+          (lat, lon, depth) => {
+            collapseTest()
+            if (depth) return zoomToDepth(lat, lon, 'Forecast geometry')
+            setRegion('Daily epicenter', lat, lon)
+            globe.spin(false)
+            globe.go({ lat, lon, zoom: 4 })
+          },
+          (volume) => {
+            activateFit(volume)
+            geometryNote()
+          },
+        )
+        geometryNote()
+        detail()
+        sync()
+        return
+      }
+      $('test-panel').scrollTop = 0
+      question =
+        pairing && Object.hasOwn(trial.pairs, pairing)
+          ? (pairing as Question)
+          : params.get('weight') === 'on'
+            ? 'trust'
+            : 'stable'
+      const studyArea = params.get('case') === 'kamchatka'
+      const leaveArea = localSequence && !studyArea
+      setSequence(studyArea)
+      showWeights(params.get('weight') === 'on')
       compare(params.get('map') === 'other', false)
       if (id) {
         const e = trial.events.find((q) => q.id === id)
@@ -1020,14 +1193,29 @@ async function main() {
           scope(inScope())
           $('reset').click()
           setRegion('Selected event', e.lat, e.lon)
-          globe.go({ lat: e.lat, lon: e.lon, zoom: 2.6 })
+          globe.go({ lat: e.lat, lon: e.lon, zoom: localSequence ? 9 : 2.6 })
           select(e)
         }
+      } else if (studyArea) {
+        $<HTMLInputElement>('test-changes').checked = false
+        $<HTMLInputElement>('test-hits').checked = $<HTMLInputElement>('test-misses').checked = true
+        scope(inScope())
+        $('reset').click()
+        select()
+        collapseTest()
+        $<HTMLDetailsElement>('test-amorgos').open = $<HTMLDetailsElement>('test-kam').open = false
+        $('test-panel').scrollTop = 0
+        setRegion('Kamchatka', 51.3, 159.8)
+        globe.go({ lat: 51.3, lon: 159.8, zoom: 8 })
       } else if (params.get('cut') === 'tonga') {
         $<HTMLDetailsElement>('test-search').open = false
         $('test-panel').scrollTop = 0
         collapseTest()
         tonga()
+      } else if (leaveArea) {
+        $('clear-kam').click()
+        $<HTMLDetailsElement>('test-amorgos').open = $<HTMLDetailsElement>('test-kam').open = false
+        $('test-panel').scrollTop = 0
       } else if (layers.selected) select()
       return
     }

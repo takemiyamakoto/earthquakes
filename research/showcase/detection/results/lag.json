@@ -1,0 +1,2617 @@
+{
+  "archive": "8fb015c998a6bd96fe9513906371e10473a92946642ec8dbaf43da01d51cf5c9",
+  "coverage": {
+    "95": {
+      "n_streams": 8,
+      "stations": {
+        "GE.TNTI": {
+          "epochs": [],
+          "series": [],
+          "status": "no response epoch"
+        },
+        "II.ERM": {
+          "epochs": [
+            {
+              "end": "2003-01-07T06:22:59.000000Z",
+              "gain": 3348300000.0,
+              "hz": 20.0,
+              "instrument": "Streckeisen STS-1V/VBB Seismometer",
+              "location": "00",
+              "start": "1995-02-21T00:00:00.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "lat": 42.015,
+          "lon": 143.1572,
+          "noise_nm_s_p10_median_p90": [
+            45.17491,
+            56.35245,
+            69.10526
+          ],
+          "seed": "II.ERM.00.BHZ",
+          "series": [
+            {
+              "duration": 2100.0,
+              "first_s": -1200.651,
+              "hz": 20.0,
+              "last_s": 899.299,
+              "seed": "II.ERM.00.BHZ"
+            }
+          ],
+          "status": "usable"
+        },
+        "II.KAPI": {
+          "epochs": [],
+          "series": [],
+          "status": "no response epoch"
+        },
+        "II.WRAB": {
+          "epochs": [
+            {
+              "end": "1997-03-09T23:59:59.000000Z",
+              "gain": 3108250000.0,
+              "hz": 20.0,
+              "instrument": "Geotech KS-54000 Borehole Seismometer",
+              "location": "00",
+              "start": "1994-03-27T00:00:00.000000Z",
+              "units": "m/s"
+            },
+            {
+              "end": "1995-05-24T23:59:59.000000Z",
+              "gain": 337028000.0,
+              "hz": 100.0,
+              "instrument": "Streckeisen STS-2 Seismometer",
+              "location": "10",
+              "start": "1994-03-27T00:00:00.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "series": [],
+          "status": "missing samples"
+        },
+        "IU.CHTO": {
+          "epochs": [
+            {
+              "end": "1997-10-17T04:15:00.000000Z",
+              "gain": 1006570000.0,
+              "hz": 20.0,
+              "instrument": "Geotech KS-36000-I Borehole Seismometer",
+              "location": "",
+              "start": "1993-08-27T05:00:00.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "lat": 18.8141,
+          "lon": 98.9443,
+          "noise_nm_s_p10_median_p90": [
+            5.33643,
+            6.11026,
+            7.06581
+          ],
+          "seed": "IU.CHTO..BHZ",
+          "series": [
+            {
+              "duration": 2100.0,
+              "first_s": -1200.654,
+              "hz": 20.0,
+              "last_s": 899.296,
+              "seed": "IU.CHTO..BHZ"
+            }
+          ],
+          "status": "usable"
+        },
+        "IU.CTAO": {
+          "epochs": [
+            {
+              "end": "1998-10-06T21:00:00.000000Z",
+              "gain": 972201000.0,
+              "hz": 20.0,
+              "instrument": "Streckeisen STS-1V/VBB Seismometer",
+              "location": "",
+              "start": "1991-06-17T00:00:00.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "lat": -20.0882,
+          "lon": 146.2545,
+          "noise_nm_s_p10_median_p90": [
+            8.11565,
+            9.66993,
+            11.33142
+          ],
+          "seed": "IU.CTAO..BHZ",
+          "series": [
+            {
+              "duration": 2100.0,
+              "first_s": -1200.645,
+              "hz": 20.0,
+              "last_s": 899.305,
+              "seed": "IU.CTAO..BHZ"
+            }
+          ],
+          "status": "usable"
+        },
+        "IU.DAV": {
+          "epochs": [
+            {
+              "end": "1997-11-14T00:00:00.000000Z",
+              "gain": 1050190000.0,
+              "hz": 20.0,
+              "instrument": "Streckeisen STS-1V/VBB Seismometer",
+              "location": "",
+              "start": "1994-12-18T00:00:00.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "lat": 7.0697,
+          "lon": 125.5791,
+          "noise_nm_s_p10_median_p90": [
+            393.72555,
+            494.4309,
+            648.28577
+          ],
+          "seed": "IU.DAV..BHZ",
+          "series": [
+            {
+              "duration": 2100.0,
+              "first_s": -1200.66,
+              "hz": 20.0,
+              "last_s": 899.29,
+              "seed": "IU.DAV..BHZ"
+            }
+          ],
+          "status": "usable"
+        },
+        "IU.GUMO": {
+          "epochs": [
+            {
+              "end": "1997-11-21T00:00:00.000000Z",
+              "gain": 949132000.0,
+              "hz": 20.0,
+              "instrument": "Geotech KS-54000 Borehole Seismometer",
+              "location": "",
+              "start": "1993-01-27T00:00:00.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "lat": 13.5893,
+          "lon": 144.8684,
+          "noise_nm_s_p10_median_p90": [
+            169.29639,
+            209.74852,
+            237.11607
+          ],
+          "seed": "IU.GUMO..BHZ",
+          "series": [
+            {
+              "duration": 2100.0,
+              "first_s": -1200.628,
+              "hz": 20.0,
+              "last_s": 899.322,
+              "seed": "IU.GUMO..BHZ"
+            }
+          ],
+          "status": "usable"
+        },
+        "IU.MAJO": {
+          "epochs": [
+            {
+              "end": "1997-11-19T00:00:00.000000Z",
+              "gain": 1030140000.0,
+              "hz": 20.0,
+              "instrument": "Streckeisen STS-1V/VBB Seismometer",
+              "location": "",
+              "start": "1991-03-16T00:00:00.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "lat": 36.54567,
+          "lon": 138.20406,
+          "noise_nm_s_p10_median_p90": [
+            11.65761,
+            13.55333,
+            16.09619
+          ],
+          "seed": "IU.MAJO..BHZ",
+          "series": [
+            {
+              "duration": 2100.0,
+              "first_s": -1200.662,
+              "hz": 20.0,
+              "last_s": 899.288,
+              "seed": "IU.MAJO..BHZ"
+            }
+          ],
+          "status": "usable"
+        },
+        "IU.PMG": {
+          "epochs": [
+            {
+              "end": "1997-08-19T00:00:00.000000Z",
+              "gain": 1025030000.0,
+              "hz": 20.0,
+              "instrument": "Streckeisen STS-1V/VBB Seismometer",
+              "location": "",
+              "start": "1993-09-10T00:00:00.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "lat": -9.4047,
+          "lon": 147.1597,
+          "noise_nm_s_p10_median_p90": [
+            20.23042,
+            24.67366,
+            28.74738
+          ],
+          "seed": "IU.PMG..BHZ",
+          "series": [
+            {
+              "duration": 2100.0,
+              "first_s": -1200.669,
+              "hz": 20.0,
+              "last_s": 899.281,
+              "seed": "IU.PMG..BHZ"
+            }
+          ],
+          "status": "usable"
+        },
+        "IU.TATO": {
+          "epochs": [
+            {
+              "end": "1996-03-25T00:05:00.000000Z",
+              "gain": 1008210000.0,
+              "hz": 20.0,
+              "instrument": "Geotech KS-36000-I Borehole Seismometer",
+              "location": "",
+              "start": "1993-09-25T03:00:00.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "lat": 24.9735,
+          "lon": 121.4971,
+          "noise_nm_s_p10_median_p90": [
+            92.73819,
+            119.16963,
+            143.37335
+          ],
+          "seed": "IU.TATO..BHZ",
+          "series": [
+            {
+              "duration": 2100.0,
+              "first_s": -1200.654,
+              "hz": 20.0,
+              "last_s": 899.296,
+              "seed": "IU.TATO..BHZ"
+            }
+          ],
+          "status": "usable"
+        }
+      }
+    },
+    "A": {
+      "n_streams": 23,
+      "stations": {
+        "GE.TNTI": {
+          "epochs": [
+            {
+              "end": "2026-08-28T00:00:00.000000Z",
+              "gain": 629145000.0,
+              "hz": 20.0,
+              "instrument": "GFZ:GE1993:STS-2/N/g=1500",
+              "location": "",
+              "start": "2007-01-05T00:00:00.000000Z",
+              "units": "M/S"
+            }
+          ],
+          "lat": 0.7718,
+          "lon": 127.3667,
+          "noise_nm_s_p10_median_p90": [
+            46.11872,
+            52.26587,
+            57.90003
+          ],
+          "seed": "GE.TNTI..BHZ",
+          "series": [
+            {
+              "duration": 2109.6,
+              "first_s": -1203.99,
+              "hz": 20.0,
+              "last_s": 905.56,
+              "seed": "GE.TNTI..BHZ"
+            }
+          ],
+          "status": "usable"
+        },
+        "II.ERM": {
+          "epochs": [
+            {
+              "end": "2016-08-23T23:59:59.000000Z",
+              "gain": 4022640000.0,
+              "hz": 20.0,
+              "instrument": "Metrozet M2166-VBV Seismometer",
+              "location": "00",
+              "start": "2015-08-27T00:00:00.000000Z",
+              "units": "m/s"
+            },
+            {
+              "end": "2016-08-23T23:59:59.000000Z",
+              "gain": 2501130000.0,
+              "hz": 40.0,
+              "instrument": "Streckeisen STS-2.5 Seismometer",
+              "location": "10",
+              "start": "2012-11-05T00:00:00.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "lat": 42.015,
+          "lon": 143.1572,
+          "noise_nm_s_p10_median_p90": [
+            96.21441,
+            113.48614,
+            142.93687
+          ],
+          "seed": "II.ERM.00.BHZ",
+          "series": [
+            {
+              "duration": 2100.0,
+              "first_s": -1200.39,
+              "hz": 20.0,
+              "last_s": 899.56,
+              "seed": "II.ERM.00.BHZ"
+            },
+            {
+              "duration": 2100.0,
+              "first_s": -1200.39,
+              "hz": 40.0,
+              "last_s": 899.585,
+              "seed": "II.ERM.10.BHZ"
+            }
+          ],
+          "status": "usable"
+        },
+        "II.KAPI": {
+          "epochs": [
+            {
+              "end": "2016-08-09T23:59:59.000000Z",
+              "gain": 3568950000.0,
+              "hz": 20.0,
+              "instrument": "Geotech KS-54000 Borehole Seismometer",
+              "location": "00",
+              "start": "2011-11-19T00:00:00.000000Z",
+              "units": "m/s"
+            },
+            {
+              "end": "2016-08-09T23:59:59.000000Z",
+              "gain": 1981380000.0,
+              "hz": 40.0,
+              "instrument": "Nanometrics Trillium 120 (Type A) Posthole BB Seis",
+              "location": "10",
+              "start": "2015-07-21T00:00:00.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "lat": -5.0142,
+          "lon": 119.7517,
+          "noise_nm_s_p10_median_p90": [
+            7.52789,
+            10.05184,
+            14.55816
+          ],
+          "seed": "II.KAPI.00.BHZ",
+          "series": [
+            {
+              "duration": 2100.0,
+              "first_s": -1200.39,
+              "hz": 20.0,
+              "last_s": 899.56,
+              "seed": "II.KAPI.00.BHZ"
+            },
+            {
+              "duration": 2100.0,
+              "first_s": -1200.39,
+              "hz": 40.0,
+              "last_s": 899.585,
+              "seed": "II.KAPI.10.BHZ"
+            }
+          ],
+          "status": "usable"
+        },
+        "II.WRAB": {
+          "epochs": [
+            {
+              "end": "2016-11-15T23:59:59.000000Z",
+              "gain": 3954070000.0,
+              "hz": 20.0,
+              "instrument": "Geotech KS-54000 Borehole Seismometer",
+              "location": "00",
+              "start": "2010-08-23T20:30:00.000000Z",
+              "units": "m/s"
+            },
+            {
+              "end": "2016-11-15T23:59:59.000000Z",
+              "gain": 2077450000.0,
+              "hz": 40.0,
+              "instrument": "Nanometrics Trillium 240 Seismometer",
+              "location": "10",
+              "start": "2013-11-04T21:02:30.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "lat": -19.9335,
+          "lon": 134.3594,
+          "noise_nm_s_p10_median_p90": [
+            2.86619,
+            3.4852,
+            4.05064
+          ],
+          "seed": "II.WRAB.00.BHZ",
+          "series": [
+            {
+              "duration": 2100.0,
+              "first_s": -1200.39,
+              "hz": 20.0,
+              "last_s": 899.56,
+              "seed": "II.WRAB.00.BHZ"
+            },
+            {
+              "duration": 2100.0,
+              "first_s": -1200.39,
+              "hz": 40.0,
+              "last_s": 899.585,
+              "seed": "II.WRAB.10.BHZ"
+            }
+          ],
+          "status": "usable"
+        },
+        "IU.CHTO": {
+          "epochs": [
+            {
+              "end": "2016-10-26T00:00:00.000000Z",
+              "gain": 1983070000.0,
+              "hz": 40.0,
+              "instrument": "Velocity Sensor",
+              "location": "00",
+              "start": "2014-08-24T04:00:00.000000Z",
+              "units": "m/s"
+            },
+            {
+              "end": "2016-09-01T07:00:00.000000Z",
+              "gain": 32628500000.0,
+              "hz": 40.0,
+              "instrument": "Velocity Sensor",
+              "location": "10",
+              "start": "2012-09-27T00:00:00.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "lat": 18.81401,
+          "lon": 98.94447,
+          "noise_nm_s_p10_median_p90": [
+            5.63707,
+            6.58579,
+            8.55045
+          ],
+          "seed": "IU.CHTO.00.BHZ",
+          "series": [
+            {
+              "duration": 2100.0,
+              "first_s": -1200.39,
+              "hz": 40.0,
+              "last_s": 899.585,
+              "seed": "IU.CHTO.00.BHZ"
+            },
+            {
+              "duration": 2100.0,
+              "first_s": -1200.39,
+              "hz": 40.0,
+              "last_s": 899.585,
+              "seed": "IU.CHTO.10.BHZ"
+            }
+          ],
+          "status": "usable"
+        },
+        "IU.CTAO": {
+          "epochs": [
+            {
+              "end": "2019-02-04T00:00:00.000000Z",
+              "gain": 5226160000.0,
+              "hz": 20.0,
+              "instrument": "Velocity Sensor",
+              "location": "00",
+              "start": "2014-02-19T00:00:00.000000Z",
+              "units": "m/s"
+            },
+            {
+              "end": "2019-02-04T00:00:00.000000Z",
+              "gain": 32628500000.0,
+              "hz": 40.0,
+              "instrument": "Velocity Sensor",
+              "location": "10",
+              "start": "2016-02-03T00:00:00.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "lat": -20.0882,
+          "lon": 146.2545,
+          "noise_nm_s_p10_median_p90": [
+            6.57855,
+            7.57174,
+            8.67645
+          ],
+          "seed": "IU.CTAO.00.BHZ",
+          "series": [
+            {
+              "duration": 2100.0,
+              "first_s": -1200.39,
+              "hz": 20.0,
+              "last_s": 899.56,
+              "seed": "IU.CTAO.00.BHZ"
+            },
+            {
+              "duration": 2100.0,
+              "first_s": -1200.39,
+              "hz": 40.0,
+              "last_s": 899.585,
+              "seed": "IU.CTAO.10.BHZ"
+            }
+          ],
+          "status": "usable"
+        },
+        "IU.DAV": {
+          "epochs": [
+            {
+              "end": "None",
+              "gain": 2447800000.0,
+              "hz": 40.0,
+              "instrument": "Streckeisen STS-2 Standard-gain",
+              "location": "00",
+              "start": "2015-09-04T06:00:00.000000Z",
+              "units": "m/s"
+            },
+            {
+              "end": "None",
+              "gain": 1983070000.0,
+              "hz": 40.0,
+              "instrument": "Trillium 240 broad band",
+              "location": "10",
+              "start": "2011-07-27T00:00:00.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "lat": 7.0697,
+          "lon": 125.5791,
+          "noise_nm_s_p10_median_p90": [
+            706.98639,
+            899.87474,
+            1226.7595
+          ],
+          "seed": "IU.DAV.00.BHZ",
+          "series": [
+            {
+              "duration": 2100.0,
+              "first_s": -1200.39,
+              "hz": 40.0,
+              "last_s": 899.585,
+              "seed": "IU.DAV.00.BHZ"
+            },
+            {
+              "duration": 2100.0,
+              "first_s": -1200.39,
+              "hz": 40.0,
+              "last_s": 899.585,
+              "seed": "IU.DAV.10.BHZ"
+            }
+          ],
+          "status": "usable"
+        },
+        "IU.GUMO": {
+          "epochs": [
+            {
+              "end": "2017-01-22T00:00:00.000000Z",
+              "gain": 3244750000.0,
+              "hz": 20.0,
+              "instrument": "Velocity Sensor",
+              "location": "00",
+              "start": "2015-09-29T00:00:00.000000Z",
+              "units": "m/s"
+            },
+            {
+              "end": "None",
+              "gain": 32628500000.0,
+              "hz": 40.0,
+              "instrument": "Velocity Sensor",
+              "location": "10",
+              "start": "2012-12-20T00:00:00.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "lat": 13.5893,
+          "lon": 144.8684,
+          "noise_nm_s_p10_median_p90": [
+            177.05415,
+            214.88292,
+            247.22721
+          ],
+          "seed": "IU.GUMO.00.BHZ",
+          "series": [
+            {
+              "duration": 2100.0,
+              "first_s": -1200.39,
+              "hz": 20.0,
+              "last_s": 899.56,
+              "seed": "IU.GUMO.00.BHZ"
+            },
+            {
+              "duration": 2100.0,
+              "first_s": -1200.39,
+              "hz": 40.0,
+              "last_s": 899.585,
+              "seed": "IU.GUMO.10.BHZ"
+            }
+          ],
+          "status": "usable"
+        },
+        "IU.MAJO": {
+          "epochs": [
+            {
+              "end": "2023-09-22T08:00:00.000000Z",
+              "gain": 6007560000.0,
+              "hz": 20.0,
+              "instrument": "Streckeisen STS-1VBB w/E300",
+              "location": "00",
+              "start": "2014-06-16T17:17:00.000000Z",
+              "units": "m/s"
+            },
+            {
+              "end": "2023-09-22T08:00:00.000000Z",
+              "gain": 32628400000.0,
+              "hz": 40.0,
+              "instrument": "Streckeisen STS-2 High-gain",
+              "location": "10",
+              "start": "2015-07-25T02:30:00.000000Z",
+              "units": "m/s"
+            },
+            {
+              "end": "2023-09-22T08:00:00.000000Z",
+              "gain": 1015880000.0,
+              "hz": 40.0,
+              "instrument": "Metrozet M2166 VBB seismometer",
+              "location": "60",
+              "start": "2015-07-24T07:00:00.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "lat": 36.54567,
+          "lon": 138.20406,
+          "noise_nm_s_p10_median_p90": [
+            12.16752,
+            13.43645,
+            15.39613
+          ],
+          "seed": "IU.MAJO.00.BHZ",
+          "series": [
+            {
+              "duration": 2100.0,
+              "first_s": -1200.39,
+              "hz": 20.0,
+              "last_s": 899.56,
+              "seed": "IU.MAJO.00.BHZ"
+            },
+            {
+              "duration": 2100.0,
+              "first_s": -1200.39,
+              "hz": 40.0,
+              "last_s": 899.585,
+              "seed": "IU.MAJO.10.BHZ"
+            },
+            {
+              "duration": 2100.0,
+              "first_s": -1200.39,
+              "hz": 40.0,
+              "last_s": 899.585,
+              "seed": "IU.MAJO.60.BHZ"
+            }
+          ],
+          "status": "usable"
+        },
+        "IU.PMG": {
+          "epochs": [
+            {
+              "end": "2025-03-19T07:00:00.000000Z",
+              "gain": 4122640000.0,
+              "hz": 20.0,
+              "instrument": "Streckeisen STS-1VBB w/E300",
+              "location": "00",
+              "start": "2011-07-29T18:28:00.000000Z",
+              "units": "m/s"
+            },
+            {
+              "end": "2021-11-19T00:00:00.000000Z",
+              "gain": 33750000000.0,
+              "hz": 40.0,
+              "instrument": "Guralp CMG3-T Seismometer",
+              "location": "10",
+              "start": "2011-07-30T06:11:00.000000Z",
+              "units": "m/s"
+            },
+            {
+              "end": "2025-03-19T07:00:00.000000Z",
+              "gain": 1015880000.0,
+              "hz": 40.0,
+              "instrument": "Metrozet M2166 VBB seismometer",
+              "location": "60",
+              "start": "2015-05-18T00:00:00.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "lat": -9.4047,
+          "lon": 147.1597,
+          "noise_nm_s_p10_median_p90": [
+            21.7359,
+            24.9042,
+            27.62959
+          ],
+          "seed": "IU.PMG.00.BHZ",
+          "series": [
+            {
+              "duration": 2100.0,
+              "first_s": -1200.39,
+              "hz": 20.0,
+              "last_s": 899.56,
+              "seed": "IU.PMG.00.BHZ"
+            },
+            {
+              "duration": 2100.0,
+              "first_s": -1200.39,
+              "hz": 40.0,
+              "last_s": 899.585,
+              "seed": "IU.PMG.10.BHZ"
+            },
+            {
+              "duration": 2100.0,
+              "first_s": -1200.39,
+              "hz": 40.0,
+              "last_s": 899.585,
+              "seed": "IU.PMG.60.BHZ"
+            }
+          ],
+          "status": "usable"
+        },
+        "IU.TATO": {
+          "epochs": [
+            {
+              "end": "2025-08-05T10:00:00.000000Z",
+              "gain": 3362860000.0,
+              "hz": 20.0,
+              "instrument": "Velocity Sensor",
+              "location": "00",
+              "start": "2013-05-08T12:00:00.000000Z",
+              "units": "m/s"
+            },
+            {
+              "end": "2025-08-06T11:00:00.000000Z",
+              "gain": 32628500000.0,
+              "hz": 40.0,
+              "instrument": "Velocity Sensor",
+              "location": "10",
+              "start": "2013-05-09T13:00:00.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "lat": 24.9735,
+          "lon": 121.4971,
+          "noise_nm_s_p10_median_p90": [
+            89.0271,
+            105.83155,
+            119.57628
+          ],
+          "seed": "IU.TATO.00.BHZ",
+          "series": [
+            {
+              "duration": 2100.0,
+              "first_s": -1200.39,
+              "hz": 20.0,
+              "last_s": 899.56,
+              "seed": "IU.TATO.00.BHZ"
+            },
+            {
+              "duration": 2100.0,
+              "first_s": -1200.39,
+              "hz": 40.0,
+              "last_s": 899.585,
+              "seed": "IU.TATO.10.BHZ"
+            }
+          ],
+          "status": "usable"
+        }
+      }
+    },
+    "C": {
+      "n_streams": 22,
+      "stations": {
+        "GE.TNTI": {
+          "epochs": [
+            {
+              "end": "2026-08-28T00:00:00.000000Z",
+              "gain": 629145000.0,
+              "hz": 20.0,
+              "instrument": "GFZ:GE1993:STS-2/N/g=1500",
+              "location": "",
+              "start": "2007-01-05T00:00:00.000000Z",
+              "units": "M/S"
+            }
+          ],
+          "lat": 0.7718,
+          "lon": 127.3667,
+          "noise_nm_s_p10_median_p90": [
+            20.88729,
+            26.08957,
+            34.07729
+          ],
+          "seed": "GE.TNTI..BHZ",
+          "series": [
+            {
+              "duration": 2127.2,
+              "first_s": -1217.87,
+              "hz": 20.0,
+              "last_s": 909.28,
+              "seed": "GE.TNTI..BHZ"
+            }
+          ],
+          "status": "usable"
+        },
+        "II.ERM": {
+          "epochs": [
+            {
+              "end": "2020-10-02T05:59:59.000000Z",
+              "gain": 3990240000.0,
+              "hz": 20.0,
+              "instrument": "Metrozet M2166-VBV Seismometer",
+              "location": "00",
+              "start": "2016-08-24T00:00:00.000000Z",
+              "units": "m/s"
+            },
+            {
+              "end": "2020-10-01T23:29:59.000000Z",
+              "gain": 2469520000.0,
+              "hz": 40.0,
+              "instrument": "Streckeisen STS-2.5 Seismometer",
+              "location": "10",
+              "start": "2016-08-24T00:00:00.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "lat": 42.015,
+          "lon": 143.1572,
+          "noise_nm_s_p10_median_p90": [
+            46.10734,
+            54.82388,
+            62.66639
+          ],
+          "seed": "II.ERM.00.BHZ",
+          "series": [
+            {
+              "duration": 2100.0,
+              "first_s": -1200.67,
+              "hz": 20.0,
+              "last_s": 899.28,
+              "seed": "II.ERM.00.BHZ"
+            },
+            {
+              "duration": 2100.0,
+              "first_s": -1200.67,
+              "hz": 40.0,
+              "last_s": 899.305,
+              "seed": "II.ERM.10.BHZ"
+            }
+          ],
+          "status": "usable"
+        },
+        "II.KAPI": {
+          "epochs": [
+            {
+              "end": "2018-02-03T07:59:59.000000Z",
+              "gain": 3543300000.0,
+              "hz": 20.0,
+              "instrument": "Geotech KS-54000 Borehole Seismometer",
+              "location": "00",
+              "start": "2016-08-10T00:00:00.000000Z",
+              "units": "m/s"
+            },
+            {
+              "end": "2025-09-26T01:59:59.000000Z",
+              "gain": 2001640000.0,
+              "hz": 40.0,
+              "instrument": "Nanometrics Trillium 120 (Type A) Posthole BB Seis",
+              "location": "10",
+              "start": "2016-08-10T00:00:00.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "lat": -5.0142,
+          "lon": 119.7517,
+          "noise_nm_s_p10_median_p90": [
+            17.32905,
+            30.63024,
+            43.81932
+          ],
+          "seed": "II.KAPI.00.BHZ",
+          "series": [
+            {
+              "duration": 2100.0,
+              "first_s": -1200.67,
+              "hz": 20.0,
+              "last_s": 899.28,
+              "seed": "II.KAPI.00.BHZ"
+            },
+            {
+              "duration": 2100.0,
+              "first_s": -1200.67,
+              "hz": 40.0,
+              "last_s": 899.305,
+              "seed": "II.KAPI.10.BHZ"
+            }
+          ],
+          "status": "usable"
+        },
+        "II.WRAB": {
+          "epochs": [
+            {
+              "end": "2016-11-15T23:59:59.000000Z",
+              "gain": 3954070000.0,
+              "hz": 20.0,
+              "instrument": "Geotech KS-54000 Borehole Seismometer",
+              "location": "00",
+              "start": "2010-08-23T20:30:00.000000Z",
+              "units": "m/s"
+            },
+            {
+              "end": "2016-11-15T23:59:59.000000Z",
+              "gain": 2077450000.0,
+              "hz": 40.0,
+              "instrument": "Nanometrics Trillium 240 Seismometer",
+              "location": "10",
+              "start": "2013-11-04T21:02:30.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "lat": -19.9335,
+          "lon": 134.3594,
+          "noise_nm_s_p10_median_p90": [
+            2.96245,
+            3.43348,
+            4.05381
+          ],
+          "seed": "II.WRAB.00.BHZ",
+          "series": [
+            {
+              "duration": 2100.0,
+              "first_s": -1200.67,
+              "hz": 20.0,
+              "last_s": 899.28,
+              "seed": "II.WRAB.00.BHZ"
+            },
+            {
+              "duration": 2100.0,
+              "first_s": -1200.67,
+              "hz": 40.0,
+              "last_s": 899.305,
+              "seed": "II.WRAB.10.BHZ"
+            }
+          ],
+          "status": "usable"
+        },
+        "IU.CHTO": {
+          "epochs": [
+            {
+              "end": "2016-10-26T00:00:00.000000Z",
+              "gain": 1983070000.0,
+              "hz": 40.0,
+              "instrument": "Velocity Sensor",
+              "location": "00",
+              "start": "2014-08-24T04:00:00.000000Z",
+              "units": "m/s"
+            },
+            {
+              "end": "2017-10-27T06:00:00.000000Z",
+              "gain": 1224740000.0,
+              "hz": 40.0,
+              "instrument": "Velocity Sensor",
+              "location": "10",
+              "start": "2016-09-01T07:00:00.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "lat": 18.81401,
+          "lon": 98.94447,
+          "noise_nm_s_p10_median_p90": [
+            2.83849,
+            3.34065,
+            3.66466
+          ],
+          "seed": "IU.CHTO.10.BHZ",
+          "series": [
+            {
+              "duration": 2100.0,
+              "first_s": -1200.67,
+              "hz": 40.0,
+              "last_s": 899.305,
+              "seed": "IU.CHTO.10.BHZ"
+            }
+          ],
+          "status": "usable"
+        },
+        "IU.CTAO": {
+          "epochs": [
+            {
+              "end": "2019-02-04T00:00:00.000000Z",
+              "gain": 5226160000.0,
+              "hz": 20.0,
+              "instrument": "Velocity Sensor",
+              "location": "00",
+              "start": "2014-02-19T00:00:00.000000Z",
+              "units": "m/s"
+            },
+            {
+              "end": "2019-02-04T00:00:00.000000Z",
+              "gain": 32628500000.0,
+              "hz": 40.0,
+              "instrument": "Velocity Sensor",
+              "location": "10",
+              "start": "2016-02-03T00:00:00.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "lat": -20.0882,
+          "lon": 146.2545,
+          "noise_nm_s_p10_median_p90": [
+            4.15191,
+            5.35849,
+            6.40683
+          ],
+          "seed": "IU.CTAO.00.BHZ",
+          "series": [
+            {
+              "duration": 2100.0,
+              "first_s": -1200.67,
+              "hz": 20.0,
+              "last_s": 899.28,
+              "seed": "IU.CTAO.00.BHZ"
+            },
+            {
+              "duration": 2100.0,
+              "first_s": -1200.67,
+              "hz": 40.0,
+              "last_s": 899.305,
+              "seed": "IU.CTAO.10.BHZ"
+            }
+          ],
+          "status": "usable"
+        },
+        "IU.DAV": {
+          "epochs": [
+            {
+              "end": "None",
+              "gain": 2447800000.0,
+              "hz": 40.0,
+              "instrument": "Streckeisen STS-2 Standard-gain",
+              "location": "00",
+              "start": "2015-09-04T06:00:00.000000Z",
+              "units": "m/s"
+            },
+            {
+              "end": "None",
+              "gain": 1983070000.0,
+              "hz": 40.0,
+              "instrument": "Trillium 240 broad band",
+              "location": "10",
+              "start": "2011-07-27T00:00:00.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "lat": 7.0697,
+          "lon": 125.5791,
+          "noise_nm_s_p10_median_p90": [
+            489.94286,
+            637.86362,
+            749.73169
+          ],
+          "seed": "IU.DAV.00.BHZ",
+          "series": [
+            {
+              "duration": 2100.0,
+              "first_s": -1200.67,
+              "hz": 40.0,
+              "last_s": 899.305,
+              "seed": "IU.DAV.00.BHZ"
+            },
+            {
+              "duration": 2100.0,
+              "first_s": -1200.67,
+              "hz": 40.0,
+              "last_s": 899.305,
+              "seed": "IU.DAV.10.BHZ"
+            }
+          ],
+          "status": "usable"
+        },
+        "IU.GUMO": {
+          "epochs": [
+            {
+              "end": "2017-01-22T00:00:00.000000Z",
+              "gain": 3244750000.0,
+              "hz": 20.0,
+              "instrument": "Velocity Sensor",
+              "location": "00",
+              "start": "2015-09-29T00:00:00.000000Z",
+              "units": "m/s"
+            },
+            {
+              "end": "None",
+              "gain": 32628500000.0,
+              "hz": 40.0,
+              "instrument": "Velocity Sensor",
+              "location": "10",
+              "start": "2012-12-20T00:00:00.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "lat": 13.5893,
+          "lon": 144.8684,
+          "noise_nm_s_p10_median_p90": [
+            88.16392,
+            110.12921,
+            124.39103
+          ],
+          "seed": "IU.GUMO.00.BHZ",
+          "series": [
+            {
+              "duration": 2100.0,
+              "first_s": -1200.67,
+              "hz": 20.0,
+              "last_s": 899.28,
+              "seed": "IU.GUMO.00.BHZ"
+            },
+            {
+              "duration": 2100.0,
+              "first_s": -1200.67,
+              "hz": 40.0,
+              "last_s": 899.305,
+              "seed": "IU.GUMO.10.BHZ"
+            }
+          ],
+          "status": "usable"
+        },
+        "IU.MAJO": {
+          "epochs": [
+            {
+              "end": "2023-09-22T08:00:00.000000Z",
+              "gain": 6007560000.0,
+              "hz": 20.0,
+              "instrument": "Streckeisen STS-1VBB w/E300",
+              "location": "00",
+              "start": "2014-06-16T17:17:00.000000Z",
+              "units": "m/s"
+            },
+            {
+              "end": "2023-09-22T08:00:00.000000Z",
+              "gain": 32628400000.0,
+              "hz": 40.0,
+              "instrument": "Streckeisen STS-2 High-gain",
+              "location": "10",
+              "start": "2015-07-25T02:30:00.000000Z",
+              "units": "m/s"
+            },
+            {
+              "end": "2023-09-22T08:00:00.000000Z",
+              "gain": 1015880000.0,
+              "hz": 40.0,
+              "instrument": "Metrozet M2166 VBB seismometer",
+              "location": "60",
+              "start": "2015-07-24T07:00:00.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "lat": 36.54567,
+          "lon": 138.20406,
+          "noise_nm_s_p10_median_p90": [
+            7.45319,
+            8.89393,
+            10.03756
+          ],
+          "seed": "IU.MAJO.00.BHZ",
+          "series": [
+            {
+              "duration": 2100.0,
+              "first_s": -1200.67,
+              "hz": 20.0,
+              "last_s": 899.28,
+              "seed": "IU.MAJO.00.BHZ"
+            },
+            {
+              "duration": 2100.0,
+              "first_s": -1200.67,
+              "hz": 40.0,
+              "last_s": 899.305,
+              "seed": "IU.MAJO.10.BHZ"
+            },
+            {
+              "duration": 2100.0,
+              "first_s": -1200.67,
+              "hz": 40.0,
+              "last_s": 899.305,
+              "seed": "IU.MAJO.60.BHZ"
+            }
+          ],
+          "status": "usable"
+        },
+        "IU.PMG": {
+          "epochs": [
+            {
+              "end": "2025-03-19T07:00:00.000000Z",
+              "gain": 4122640000.0,
+              "hz": 20.0,
+              "instrument": "Streckeisen STS-1VBB w/E300",
+              "location": "00",
+              "start": "2011-07-29T18:28:00.000000Z",
+              "units": "m/s"
+            },
+            {
+              "end": "2021-11-19T00:00:00.000000Z",
+              "gain": 33750000000.0,
+              "hz": 40.0,
+              "instrument": "Guralp CMG3-T Seismometer",
+              "location": "10",
+              "start": "2011-07-30T06:11:00.000000Z",
+              "units": "m/s"
+            },
+            {
+              "end": "2025-03-19T07:00:00.000000Z",
+              "gain": 1015880000.0,
+              "hz": 40.0,
+              "instrument": "Metrozet M2166 VBB seismometer",
+              "location": "60",
+              "start": "2015-05-18T00:00:00.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "lat": -9.4047,
+          "lon": 147.1597,
+          "noise_nm_s_p10_median_p90": [
+            17.10277,
+            19.99594,
+            21.89585
+          ],
+          "seed": "IU.PMG.00.BHZ",
+          "series": [
+            {
+              "duration": 2100.0,
+              "first_s": -1200.67,
+              "hz": 20.0,
+              "last_s": 899.28,
+              "seed": "IU.PMG.00.BHZ"
+            },
+            {
+              "duration": 2100.0,
+              "first_s": -1200.67,
+              "hz": 40.0,
+              "last_s": 899.305,
+              "seed": "IU.PMG.10.BHZ"
+            },
+            {
+              "duration": 2100.0,
+              "first_s": -1200.67,
+              "hz": 40.0,
+              "last_s": 899.305,
+              "seed": "IU.PMG.60.BHZ"
+            }
+          ],
+          "status": "usable"
+        },
+        "IU.TATO": {
+          "epochs": [
+            {
+              "end": "2025-08-05T10:00:00.000000Z",
+              "gain": 3362860000.0,
+              "hz": 20.0,
+              "instrument": "Velocity Sensor",
+              "location": "00",
+              "start": "2013-05-08T12:00:00.000000Z",
+              "units": "m/s"
+            },
+            {
+              "end": "2025-08-06T11:00:00.000000Z",
+              "gain": 32628500000.0,
+              "hz": 40.0,
+              "instrument": "Velocity Sensor",
+              "location": "10",
+              "start": "2013-05-09T13:00:00.000000Z",
+              "units": "m/s"
+            }
+          ],
+          "lat": 24.9735,
+          "lon": 121.4971,
+          "noise_nm_s_p10_median_p90": [
+            104.029,
+            124.34575,
+            141.36004
+          ],
+          "seed": "IU.TATO.00.BHZ",
+          "series": [
+            {
+              "duration": 2100.0,
+              "first_s": -1200.67,
+              "hz": 20.0,
+              "last_s": 899.28,
+              "seed": "IU.TATO.00.BHZ"
+            },
+            {
+              "duration": 2100.0,
+              "first_s": -1200.67,
+              "hz": 40.0,
+              "last_s": 899.305,
+              "seed": "IU.TATO.10.BHZ"
+            }
+          ],
+          "status": "usable"
+        }
+      }
+    }
+  },
+  "day1": {
+    "blocks": 0,
+    "windows": 0
+  },
+  "lag": {
+    "blocks": 3,
+    "networks": {
+      "as_1993": {
+        "block_95": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0625,
+            0.3125
+          ],
+          [
+            0.625,
+            0.9375
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0625,
+            0.3125
+          ],
+          [
+            0.4375,
+            0.625
+          ],
+          [
+            0.9375,
+            1.0
+          ],
+          [
+            0.0625,
+            0.3125
+          ],
+          [
+            0.4375,
+            0.625
+          ],
+          [
+            0.8125,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "block_draws": 1999,
+        "full_minus_mask_95": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.3125
+          ],
+          [
+            0.0,
+            0.8125
+          ],
+          [
+            0.125,
+            0.9375
+          ],
+          [
+            0.0625,
+            0.375
+          ],
+          [
+            0.0,
+            0.8125
+          ],
+          [
+            0.125,
+            0.9375
+          ],
+          [
+            0.1875,
+            0.5625
+          ],
+          [
+            0.0,
+            0.0625
+          ],
+          [
+            0.125,
+            0.9375
+          ],
+          [
+            0.1875,
+            0.5625
+          ],
+          [
+            0.0,
+            0.1875
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "independent_groups": 3,
+        "recovered": [
+          0,
+          0,
+          0,
+          9,
+          36,
+          0,
+          9,
+          27,
+          47,
+          9,
+          27,
+          44,
+          48
+        ],
+        "supported": 48,
+        "unsupported": 0
+      },
+      "as_1995": {
+        "block_95": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.125,
+            0.4375
+          ],
+          [
+            0.875,
+            1.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.125,
+            0.4375
+          ],
+          [
+            0.5625,
+            0.9375
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.125,
+            0.4375
+          ],
+          [
+            0.5625,
+            0.9375
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "block_draws": 1999,
+        "full_minus_mask_95": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.3125
+          ],
+          [
+            0.0,
+            0.8125
+          ],
+          [
+            0.0,
+            0.875
+          ],
+          [
+            0.0,
+            0.125
+          ],
+          [
+            0.0,
+            0.8125
+          ],
+          [
+            0.0,
+            0.875
+          ],
+          [
+            0.0,
+            0.4375
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.875
+          ],
+          [
+            0.0,
+            0.4375
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "independent_groups": 3,
+        "recovered": [
+          0,
+          0,
+          0,
+          14,
+          44,
+          0,
+          14,
+          37,
+          48,
+          14,
+          37,
+          48,
+          48
+        ],
+        "supported": 48,
+        "unsupported": 0
+      },
+      "common": {
+        "block_95": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0625,
+            0.3125
+          ],
+          [
+            0.625,
+            0.9375
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0625,
+            0.3125
+          ],
+          [
+            0.4375,
+            0.625
+          ],
+          [
+            0.875,
+            1.0
+          ],
+          [
+            0.0625,
+            0.3125
+          ],
+          [
+            0.4375,
+            0.625
+          ],
+          [
+            0.75,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "block_draws": 1999,
+        "full_minus_mask_95": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.3125
+          ],
+          [
+            0.0,
+            0.8125
+          ],
+          [
+            0.1875,
+            0.9375
+          ],
+          [
+            0.0625,
+            0.375
+          ],
+          [
+            0.0,
+            0.8125
+          ],
+          [
+            0.1875,
+            0.9375
+          ],
+          [
+            0.1875,
+            0.5625
+          ],
+          [
+            0.0,
+            0.125
+          ],
+          [
+            0.1875,
+            0.9375
+          ],
+          [
+            0.1875,
+            0.5625
+          ],
+          [
+            0.0,
+            0.25
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "independent_groups": 3,
+        "recovered": [
+          0,
+          0,
+          0,
+          8,
+          36,
+          0,
+          8,
+          27,
+          46,
+          8,
+          27,
+          43,
+          48
+        ],
+        "supported": 48,
+        "unsupported": 0
+      },
+      "full": {
+        "block_95": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.3125
+          ],
+          [
+            0.0,
+            0.8125
+          ],
+          [
+            0.3125,
+            1.0
+          ],
+          [
+            0.875,
+            1.0
+          ],
+          [
+            0.0,
+            0.8125
+          ],
+          [
+            0.3125,
+            1.0
+          ],
+          [
+            0.8125,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.3125,
+            1.0
+          ],
+          [
+            0.8125,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "block_draws": 1999,
+        "independent_groups": 3,
+        "recovered": [
+          0,
+          5,
+          25,
+          37,
+          46,
+          25,
+          37,
+          45,
+          48,
+          37,
+          45,
+          48,
+          48
+        ],
+        "supported": 48,
+        "unsupported": 0
+      },
+      "without_local": {
+        "block_95": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.3125,
+            1.0
+          ],
+          [
+            0.8125,
+            1.0
+          ],
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.3125,
+            1.0
+          ],
+          [
+            0.75,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.3125,
+            1.0
+          ],
+          [
+            0.75,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "block_draws": 1999,
+        "full_minus_mask_95": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.3125
+          ],
+          [
+            0.0,
+            0.3125
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0625
+          ],
+          [
+            0.0,
+            0.3125
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0625
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0625
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "independent_groups": 3,
+        "recovered": [
+          0,
+          0,
+          15,
+          37,
+          45,
+          15,
+          37,
+          44,
+          48,
+          37,
+          44,
+          48,
+          48
+        ],
+        "supported": 48,
+        "unsupported": 0
+      }
+    },
+    "windows": 48
+  },
+  "later": {
+    "blocks": 3,
+    "networks": {
+      "as_1993": {
+        "block_95": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0625
+          ],
+          [
+            0.0625,
+            0.1875
+          ],
+          [
+            0.5625,
+            0.875
+          ],
+          [
+            0.0,
+            0.0625
+          ],
+          [
+            0.0625,
+            0.1875
+          ],
+          [
+            0.375,
+            0.8125
+          ],
+          [
+            0.875,
+            1.0
+          ],
+          [
+            0.0625,
+            0.1875
+          ],
+          [
+            0.4375,
+            0.8125
+          ],
+          [
+            0.8125,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "block_draws": 1999,
+        "full_minus_mask_95": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.3125
+          ],
+          [
+            0.0,
+            0.8125
+          ],
+          [
+            0.125,
+            0.4375
+          ],
+          [
+            0.0,
+            0.3125
+          ],
+          [
+            0.0,
+            0.8125
+          ],
+          [
+            0.1875,
+            0.5
+          ],
+          [
+            0.0,
+            0.125
+          ],
+          [
+            0.0,
+            0.8125
+          ],
+          [
+            0.1875,
+            0.5
+          ],
+          [
+            0.0,
+            0.1875
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "independent_groups": 3,
+        "recovered": [
+          0,
+          0,
+          1,
+          5,
+          33,
+          1,
+          5,
+          27,
+          45,
+          5,
+          28,
+          44,
+          48
+        ],
+        "supported": 48,
+        "unsupported": 0
+      },
+      "as_1995": {
+        "block_95": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0625
+          ],
+          [
+            0.0625,
+            0.3125
+          ],
+          [
+            0.8125,
+            0.9375
+          ],
+          [
+            0.0,
+            0.0625
+          ],
+          [
+            0.0625,
+            0.3125
+          ],
+          [
+            0.5625,
+            0.875
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0625,
+            0.3125
+          ],
+          [
+            0.625,
+            0.875
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "block_draws": 1999,
+        "full_minus_mask_95": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.3125
+          ],
+          [
+            0.0,
+            0.75
+          ],
+          [
+            0.0,
+            0.1875
+          ],
+          [
+            0.0,
+            0.3125
+          ],
+          [
+            0.0,
+            0.75
+          ],
+          [
+            0.0,
+            0.25
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.75
+          ],
+          [
+            0.0,
+            0.25
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "independent_groups": 3,
+        "recovered": [
+          0,
+          0,
+          1,
+          7,
+          41,
+          1,
+          7,
+          35,
+          48,
+          7,
+          36,
+          48,
+          48
+        ],
+        "supported": 48,
+        "unsupported": 0
+      },
+      "common": {
+        "block_95": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0625
+          ],
+          [
+            0.0625,
+            0.1875
+          ],
+          [
+            0.5625,
+            0.875
+          ],
+          [
+            0.0,
+            0.0625
+          ],
+          [
+            0.0625,
+            0.1875
+          ],
+          [
+            0.375,
+            0.8125
+          ],
+          [
+            0.875,
+            1.0
+          ],
+          [
+            0.0625,
+            0.1875
+          ],
+          [
+            0.4375,
+            0.8125
+          ],
+          [
+            0.75,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "block_draws": 1999,
+        "full_minus_mask_95": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.3125
+          ],
+          [
+            0.0,
+            0.8125
+          ],
+          [
+            0.125,
+            0.4375
+          ],
+          [
+            0.0,
+            0.3125
+          ],
+          [
+            0.0,
+            0.8125
+          ],
+          [
+            0.1875,
+            0.5
+          ],
+          [
+            0.0,
+            0.125
+          ],
+          [
+            0.0,
+            0.8125
+          ],
+          [
+            0.1875,
+            0.5
+          ],
+          [
+            0.0,
+            0.25
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "independent_groups": 3,
+        "recovered": [
+          0,
+          0,
+          1,
+          5,
+          33,
+          1,
+          5,
+          27,
+          45,
+          5,
+          28,
+          43,
+          48
+        ],
+        "supported": 48,
+        "unsupported": 0
+      },
+      "full": {
+        "block_95": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.375
+          ],
+          [
+            0.0625,
+            1.0
+          ],
+          [
+            0.8125,
+            1.0
+          ],
+          [
+            0.0,
+            0.375
+          ],
+          [
+            0.0625,
+            1.0
+          ],
+          [
+            0.5625,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0625,
+            1.0
+          ],
+          [
+            0.625,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "block_draws": 1999,
+        "independent_groups": 3,
+        "recovered": [
+          0,
+          0,
+          10,
+          30,
+          45,
+          10,
+          30,
+          41,
+          48,
+          30,
+          42,
+          48,
+          48
+        ],
+        "supported": 48,
+        "unsupported": 0
+      },
+      "without_local": {
+        "block_95": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.25
+          ],
+          [
+            0.0625,
+            0.875
+          ],
+          [
+            0.8125,
+            1.0
+          ],
+          [
+            0.0,
+            0.25
+          ],
+          [
+            0.0625,
+            0.875
+          ],
+          [
+            0.5625,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0625,
+            0.875
+          ],
+          [
+            0.625,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "block_draws": 1999,
+        "full_minus_mask_95": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.125
+          ],
+          [
+            0.0,
+            0.125
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.125
+          ],
+          [
+            0.0,
+            0.125
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.125
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "independent_groups": 3,
+        "recovered": [
+          0,
+          0,
+          7,
+          28,
+          45,
+          7,
+          28,
+          41,
+          48,
+          28,
+          42,
+          48,
+          48
+        ],
+        "supported": 48,
+        "unsupported": 0
+      }
+    },
+    "windows": 48
+  },
+  "levels_factor_magnitude": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.5,
+      4.0
+    ],
+    [
+      0.5,
+      4.3
+    ],
+    [
+      0.5,
+      4.6
+    ],
+    [
+      0.5,
+      5.0
+    ],
+    [
+      1.0,
+      4.0
+    ],
+    [
+      1.0,
+      4.3
+    ],
+    [
+      1.0,
+      4.6
+    ],
+    [
+      1.0,
+      5.0
+    ],
+    [
+      2.0,
+      4.0
+    ],
+    [
+      2.0,
+      4.3
+    ],
+    [
+      2.0,
+      4.6
+    ],
+    [
+      2.0,
+      5.0
+    ]
+  ],
+  "original_plan": "5b21ad042f690a9401f3acfab1926eb65d8328da320cc88087340a3bbec569cd",
+  "plan": "0422c0855ccd7b5aa8242afde01a7b3bcb1c33655ad539157550585beffbd5f0",
+  "scale_nm_s": 83.56273193422992,
+  "seed": 914120
+}

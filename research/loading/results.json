@@ -1,0 +1,538 @@
+{
+  "all": {
+    "air_shear_change": {
+      "block_95": [
+        -0.007176368020085714,
+        0.005600833208455685
+      ],
+      "blocks": 141,
+      "events": 355,
+      "matched_rms": 0.06866150366209373,
+      "mean_excess": -0.0005268135660509931,
+      "shift_p": 0.8871,
+      "unit": "kPa"
+    },
+    "moon": {
+      "block_95": [
+        -0.0053617786696629225,
+        0.012227618716171488
+      ],
+      "blocks": 168,
+      "events": 4009,
+      "matched_rms": 0.28665667363524794,
+      "mean_excess": 0.003399334214974606,
+      "shift_p": 0.4655,
+      "unit": "kPa"
+    },
+    "moon_and_sun": {
+      "block_95": [
+        -0.010799747384885955,
+        0.010995514288917044
+      ],
+      "blocks": 168,
+      "events": 4009,
+      "matched_rms": 0.3274449283600543,
+      "mean_excess": 0.00007936541510718003,
+      "shift_p": 0.9866,
+      "unit": "kPa"
+    },
+    "other_planets": {
+      "block_95": [
+        -2.1487322681750307e-7,
+        1.0839225418718827e-8
+      ],
+      "blocks": 168,
+      "events": 4009,
+      "matched_rms": 3.3724542886828137e-6,
+      "mean_excess": -9.334201804950159e-8,
+      "shift_p": 0.1509,
+      "unit": "kPa"
+    },
+    "pressure_change": {
+      "block_95": [
+        -0.01819894048480238,
+        0.022346817159598794
+      ],
+      "blocks": 141,
+      "events": 355,
+      "matched_rms": 0.2238065095593048,
+      "mean_excess": 0.0016196231165769052,
+      "shift_p": 0.8989,
+      "unit": "kPa"
+    },
+    "ringing": {
+      "0S0": {
+        "block_95": [
+          -0.027883266772637902,
+          0.06014896309205077
+        ],
+        "blocks": 46,
+        "events": 240,
+        "matched_rms": 0.6876022198219672,
+        "mean_excess": 0.013502447571828243,
+        "shift_p": 0.8145,
+        "unit": "relative"
+      },
+      "0S2": {
+        "block_95": [
+          -0.04474613160831181,
+          0.004286264756408212
+        ],
+        "blocks": 46,
+        "events": 240,
+        "matched_rms": 0.32750968929079527,
+        "mean_excess": -0.0149970133038502,
+        "shift_p": 0.2997,
+        "unit": "relative"
+      }
+    },
+    "sun": {
+      "block_95": [
+        -0.007559826920594145,
+        0.0010226688295702758
+      ],
+      "blocks": 168,
+      "events": 4009,
+      "matched_rms": 0.1302190709329801,
+      "mean_excess": -0.0033199687998674244,
+      "shift_p": 0.134,
+      "unit": "kPa"
+    },
+    "temperature_after_pressure": {
+      "block_95": [
+        -0.12002820281683155,
+        0.2383740021077919
+      ],
+      "blocks": 141,
+      "events": 355,
+      "matched_rms": 1.5035726534596325,
+      "mean_excess": 0.05258237843920504,
+      "shift_p": 0.5332,
+      "unit": "K"
+    },
+    "temperature_change": {
+      "block_95": [
+        -0.08890197642018109,
+        0.2758344401370097
+      ],
+      "blocks": 141,
+      "events": 355,
+      "matched_rms": 1.671017814011259,
+      "mean_excess": 0.08909187392820304,
+      "shift_p": 0.3456,
+      "unit": "K"
+    }
+  },
+  "catalog": "Global CMT, centroid times, Mw >= 5.5, depth <= 40 km",
+  "design": "Retrospective. See docs/loading.md. Mechanisms are known after rupture.",
+  "draws": 9999,
+  "quiet": {
+    "air_shear_change": {
+      "block_95": [
+        -0.009247617065563915,
+        0.005286844060143319
+      ],
+      "blocks": 141,
+      "events": 298,
+      "matched_rms": 0.07169644552680338,
+      "mean_excess": -0.0016531391959622981,
+      "shift_p": 0.6916,
+      "unit": "kPa"
+    },
+    "moon": {
+      "block_95": [
+        -0.013461992884493509,
+        0.005701964832501896
+      ],
+      "blocks": 168,
+      "events": 2964,
+      "matched_rms": 0.28254365466109416,
+      "mean_excess": -0.003979734270156486,
+      "shift_p": 0.4301,
+      "unit": "kPa"
+    },
+    "moon_and_sun": {
+      "block_95": [
+        -0.01952305960492559,
+        0.00322249490653892
+      ],
+      "blocks": 168,
+      "events": 2964,
+      "matched_rms": 0.32409929694860723,
+      "mean_excess": -0.008278332543291881,
+      "shift_p": 0.1568,
+      "unit": "kPa"
+    },
+    "other_planets": {
+      "block_95": [
+        -2.746196880178647e-7,
+        1.5122286536294917e-8
+      ],
+      "blocks": 168,
+      "events": 2964,
+      "matched_rms": 3.557295415551932e-6,
+      "mean_excess": -1.1771271913626389e-7,
+      "shift_p": 0.1429,
+      "unit": "kPa"
+    },
+    "pressure_change": {
+      "block_95": [
+        -0.023542972387426173,
+        0.020085221700768218
+      ],
+      "blocks": 141,
+      "events": 298,
+      "matched_rms": 0.23245923420918194,
+      "mean_excess": -0.002184455944966319,
+      "shift_p": 0.8735,
+      "unit": "kPa"
+    },
+    "ringing": {
+      "0S0": {
+        "block_95": [
+          -0.019482223741218913,
+          0.1308638931561617
+        ],
+        "blocks": 46,
+        "events": 197,
+        "matched_rms": 0.6829555227647823,
+        "mean_excess": 0.04549233506770787,
+        "shift_p": 0.4607,
+        "unit": "relative"
+      },
+      "0S2": {
+        "block_95": [
+          -0.03929476587481589,
+          0.006065627984484948
+        ],
+        "blocks": 46,
+        "events": 197,
+        "matched_rms": 0.3361026996712337,
+        "mean_excess": -0.012649056661649677,
+        "shift_p": 0.7051,
+        "unit": "relative"
+      }
+    },
+    "sun": {
+      "block_95": [
+        -0.008809356927838234,
+        0.00011614135698966039
+      ],
+      "blocks": 168,
+      "events": 2964,
+      "matched_rms": 0.12899400388480584,
+      "mean_excess": -0.004298598273135397,
+      "shift_p": 0.0774,
+      "unit": "kPa"
+    },
+    "temperature_after_pressure": {
+      "block_95": [
+        -0.1726725627777254,
+        0.2148804430561317
+      ],
+      "blocks": 141,
+      "events": 298,
+      "matched_rms": 1.5202841940100968,
+      "mean_excess": 0.014645147793066391,
+      "shift_p": 0.8705,
+      "unit": "K"
+    },
+    "temperature_change": {
+      "block_95": [
+        -0.13918410384507604,
+        0.2542594981531169
+      ],
+      "blocks": 141,
+      "events": 298,
+      "matched_rms": 1.6931331028032028,
+      "mean_excess": 0.05335695251900365,
+      "shift_p": 0.5805,
+      "unit": "K"
+    }
+  },
+  "quiet_free_depth": {
+    "air_shear_change": {
+      "block_95": [
+        -0.01700236810462332,
+        0.004816399158726294
+      ],
+      "blocks": 91,
+      "events": 154,
+      "matched_rms": 0.07001001964698719,
+      "mean_excess": -0.005220327421252716,
+      "shift_p": 0.3496,
+      "unit": "kPa"
+    },
+    "moon": {
+      "block_95": [
+        -0.019296854779722133,
+        0.006058915577526325
+      ],
+      "blocks": 163,
+      "events": 1463,
+      "matched_rms": 0.2766397702227626,
+      "mean_excess": -0.00678996257006636,
+      "shift_p": 0.3452,
+      "unit": "kPa"
+    },
+    "moon_and_sun": {
+      "block_95": [
+        -0.022309165825476145,
+        0.0078598683476404
+      ],
+      "blocks": 163,
+      "events": 1463,
+      "matched_rms": 0.3161316998760037,
+      "mean_excess": -0.0072903427111258145,
+      "shift_p": 0.3843,
+      "unit": "kPa"
+    },
+    "other_planets": {
+      "block_95": [
+        -3.6047815235112864e-7,
+        3.767552258792806e-8
+      ],
+      "blocks": 163,
+      "events": 1463,
+      "matched_rms": 3.489507983446691e-6,
+      "mean_excess": -1.478293940576475e-7,
+      "shift_p": 0.2099,
+      "unit": "kPa"
+    },
+    "pressure_change": {
+      "block_95": [
+        -0.03538652090009865,
+        0.03644099443075305
+      ],
+      "blocks": 91,
+      "events": 154,
+      "matched_rms": 0.2304482186177932,
+      "mean_excess": -0.0008421549674097422,
+      "shift_p": 0.9642,
+      "unit": "kPa"
+    },
+    "ringing": {
+      "0S0": {
+        "block_95": [
+          -0.00017717044430225207,
+          0.20646654371054607
+        ],
+        "blocks": 38,
+        "events": 121,
+        "matched_rms": 0.8120205131960512,
+        "mean_excess": 0.08749451668992611,
+        "shift_p": 0.3241,
+        "unit": "relative"
+      },
+      "0S2": {
+        "block_95": [
+          -0.053716529843201334,
+          0.021911152575947022
+        ],
+        "blocks": 38,
+        "events": 121,
+        "matched_rms": 0.4180425184004206,
+        "mean_excess": -0.011169450874286765,
+        "shift_p": 0.8464,
+        "unit": "relative"
+      }
+    },
+    "sun": {
+      "block_95": [
+        -0.007037376767405249,
+        0.006123747709223748
+      ],
+      "blocks": 163,
+      "events": 1463,
+      "matched_rms": 0.12547236780428442,
+      "mean_excess": -0.0005003801410594505,
+      "shift_p": 0.881,
+      "unit": "kPa"
+    },
+    "temperature_after_pressure": {
+      "block_95": [
+        -0.1018809038454084,
+        0.34833402191113016
+      ],
+      "blocks": 91,
+      "events": 154,
+      "matched_rms": 1.507479419757208,
+      "mean_excess": 0.1251321366260698,
+      "shift_p": 0.3051,
+      "unit": "K"
+    },
+    "temperature_change": {
+      "block_95": [
+        -0.10518054049696819,
+        0.3786109959760709
+      ],
+      "blocks": 91,
+      "events": 154,
+      "matched_rms": 1.6479987198387633,
+      "mean_excess": 0.1358223102139188,
+      "shift_p": 0.3128,
+      "unit": "K"
+    }
+  },
+  "quiet_without_10_km": {
+    "air_shear_change": {
+      "block_95": [
+        -0.009247617065563915,
+        0.005286844060143319
+      ],
+      "blocks": 141,
+      "events": 298,
+      "matched_rms": 0.07169644552680338,
+      "mean_excess": -0.0016531391959622981,
+      "shift_p": 0.6916,
+      "unit": "kPa"
+    },
+    "moon": {
+      "block_95": [
+        -0.013461992884493509,
+        0.005701964832501896
+      ],
+      "blocks": 168,
+      "events": 2964,
+      "matched_rms": 0.28254365466109416,
+      "mean_excess": -0.003979734270156486,
+      "shift_p": 0.4301,
+      "unit": "kPa"
+    },
+    "moon_and_sun": {
+      "block_95": [
+        -0.01952305960492559,
+        0.00322249490653892
+      ],
+      "blocks": 168,
+      "events": 2964,
+      "matched_rms": 0.32409929694860723,
+      "mean_excess": -0.008278332543291881,
+      "shift_p": 0.1568,
+      "unit": "kPa"
+    },
+    "other_planets": {
+      "block_95": [
+        -2.746196880178647e-7,
+        1.5122286536294917e-8
+      ],
+      "blocks": 168,
+      "events": 2964,
+      "matched_rms": 3.557295415551932e-6,
+      "mean_excess": -1.1771271913626389e-7,
+      "shift_p": 0.1429,
+      "unit": "kPa"
+    },
+    "pressure_change": {
+      "block_95": [
+        -0.023542972387426173,
+        0.020085221700768218
+      ],
+      "blocks": 141,
+      "events": 298,
+      "matched_rms": 0.23245923420918194,
+      "mean_excess": -0.002184455944966319,
+      "shift_p": 0.8735,
+      "unit": "kPa"
+    },
+    "ringing": {
+      "0S0": {
+        "block_95": [
+          -0.019482223741218913,
+          0.1308638931561617
+        ],
+        "blocks": 46,
+        "events": 197,
+        "matched_rms": 0.6829555227647823,
+        "mean_excess": 0.04549233506770787,
+        "shift_p": 0.4607,
+        "unit": "relative"
+      },
+      "0S2": {
+        "block_95": [
+          -0.03929476587481589,
+          0.006065627984484948
+        ],
+        "blocks": 46,
+        "events": 197,
+        "matched_rms": 0.3361026996712337,
+        "mean_excess": -0.012649056661649677,
+        "shift_p": 0.7051,
+        "unit": "relative"
+      }
+    },
+    "sun": {
+      "block_95": [
+        -0.008809356927838234,
+        0.00011614135698966039
+      ],
+      "blocks": 168,
+      "events": 2964,
+      "matched_rms": 0.12899400388480584,
+      "mean_excess": -0.004298598273135397,
+      "shift_p": 0.0774,
+      "unit": "kPa"
+    },
+    "temperature_after_pressure": {
+      "block_95": [
+        -0.1726725627777254,
+        0.2148804430561317
+      ],
+      "blocks": 141,
+      "events": 298,
+      "matched_rms": 1.5202841940100968,
+      "mean_excess": 0.014645147793066391,
+      "shift_p": 0.8705,
+      "unit": "K"
+    },
+    "temperature_change": {
+      "block_95": [
+        -0.13918410384507604,
+        0.2542594981531169
+      ],
+      "blocks": 141,
+      "events": 298,
+      "matched_rms": 1.6931331028032028,
+      "mean_excess": 0.05335695251900365,
+      "shift_p": 0.5805,
+      "unit": "K"
+    }
+  },
+  "quiet_without_largest_source": {
+    "0S0": {
+      "block_95": [
+        -0.026432983304193414,
+        0.08438402221433576
+      ],
+      "blocks": 46,
+      "events": 197,
+      "matched_rms": 0.38230107737693675,
+      "mean_excess": 0.02019644812556552,
+      "shift_p": 0.6613,
+      "unit": "relative"
+    },
+    "0S2": {
+      "block_95": [
+        -0.012783711738565554,
+        0.008665070952506055
+      ],
+      "blocks": 46,
+      "events": 197,
+      "matched_rms": 0.15114217857194556,
+      "mean_excess": -0.002376189900941674,
+      "shift_p": 0.6805,
+      "unit": "relative"
+    }
+  },
+  "sources": 56,
+  "weather_only": {
+    "area_weighted_pressure_fall": 0.59446078226326,
+    "area_weighted_pressure_rise": 0.3814733996347542,
+    "area_weighted_unchanged": 0.02406581810198581,
+    "warming_land_grid_days": 9005204
+  },
+  "years": [
+    2000,
+    2013
+  ]
+}

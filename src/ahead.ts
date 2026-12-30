@@ -4,6 +4,7 @@
 import { count, R, xyz } from './catalog.ts'
 import { day, near, type Report } from './feed.ts'
 import { arrivals, chance, hotspots, type Cells, type Forecaster, type Outlook, type Spot } from './outlook.ts'
+import { displayPlace } from './place.ts'
 
 /** Radius of the listed circles in km. */
 export const circle = 300
@@ -38,7 +39,7 @@ export function label(spot: { lat: number; lon: number }, known: Report[]) {
     const d = p[0] * c[0] + p[1] * c[1] + p[2] * c[2]
     if (d > most) [best, most] = [e.place, d]
   }
-  return near(best)
+  return displayPlace(near(best))
 }
 
 /** The busiest cells that together hold `part` of all expected events. */

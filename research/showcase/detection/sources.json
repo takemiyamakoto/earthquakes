@@ -1,0 +1,479 @@
+{
+  "availability_at_issue": "Unknown. Archival measurements may have been revised. Never used in forecasts.",
+  "files": {
+    "93-picks.xml": {
+      "bytes": 172896,
+      "canonical_sha256": "090c247d89d06e888fde2e2f5531c29f0a2fb11059c85a2fa81d730bb5e64361",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "090c247d89d06e888fde2e2f5531c29f0a2fb11059c85a2fa81d730bb5e64361",
+      "status": 200,
+      "url": "https://earthquake.usgs.gov/product/phase-data/usp00061nd/us/1415321651064/quakeml.xml"
+    },
+    "95-picks.xml": {
+      "bytes": 697523,
+      "canonical_sha256": "129e432a72bc17be699b68228a6cead67bd18450646b8875b0973d4b91b6f94f",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "129e432a72bc17be699b68228a6cead67bd18450646b8875b0973d4b91b6f94f",
+      "status": 200,
+      "url": "https://earthquake.usgs.gov/product/phase-data/usp0006vxw/us/1415321863736/quakeml.xml"
+    },
+    "A-picks.xml": {
+      "bytes": 529874,
+      "canonical_sha256": "868c219a764b87489484cfa831e31eb881abea6eaddec2707685d358a4d0235d",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "868c219a764b87489484cfa831e31eb881abea6eaddec2707685d358a4d0235d",
+      "status": 200,
+      "url": "https://earthquake.usgs.gov/product/phase-data/us20005id2/us/1467068494040/quakeml.xml"
+    },
+    "B-picks.xml": {
+      "bytes": 341897,
+      "canonical_sha256": "b1b65d2b3554dec8380be14b243126262426c29f2ce752dc23988c7067d82c32",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "b1b65d2b3554dec8380be14b243126262426c29f2ce752dc23988c7067d82c32",
+      "status": 200,
+      "url": "https://earthquake.usgs.gov/product/phase-data/us10006nlv/us/1481079369040/quakeml.xml"
+    },
+    "C-extra.mseed": {
+      "bytes": 82432,
+      "canonical_sha256": "0a49ac8789bce39dd0aa54f9df39b4f3740babbbda5a31299ce4f13f3337bcd6",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "42908a291e190de7fde11684f0071cb9e7c61ca8d66887885bb843866682fdda",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=IU&sta=CHTO&cha=BHZ&loc=10&starttime=2016-10-08T14:26:20&endtime=2016-10-08T15:01:30"
+    },
+    "C-picks.xml": {
+      "bytes": 801458,
+      "canonical_sha256": "5036f56d6ea1a8f8ee121d3b5975a206246efff6e87c0ca5995fda604f48e476",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "5036f56d6ea1a8f8ee121d3b5975a206246efff6e87c0ca5995fda604f48e476",
+      "status": 200,
+      "url": "https://earthquake.usgs.gov/product/phase-data/us20007cya/us/1483748447040/quakeml.xml"
+    },
+    "E-picks.xml": {
+      "bytes": 621076,
+      "canonical_sha256": "a454a9045d5a3061dd0fec3b8e80e47a4d384779ea0c6610809bdad98cff816f",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "a454a9045d5a3061dd0fec3b8e80e47a4d384779ea0c6610809bdad98cff816f",
+      "status": 200,
+      "url": "https://earthquake.usgs.gov/product/phase-data/us6000b48d/us/1601746343040/quakeml.xml"
+    },
+    "F-picks.xml": {
+      "bytes": 589008,
+      "canonical_sha256": "41d2f4c853e75c85cf06321d1b72a339ae0457b369f66c39c82296b87c38de0b",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "41d2f4c853e75c85cf06321d1b72a339ae0457b369f66c39c82296b87c38de0b",
+      "status": 200,
+      "url": "https://earthquake.usgs.gov/product/phase-data/us6000exg0/us/1632604102040/quakeml.xml"
+    },
+    "GE.xml": {
+      "bytes": 7352,
+      "canonical_sha256": "41710cf84560e69af23846e8ee679b041442b370eae1a6509f95ddc6ce8d04ad",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "ffcc8f3fff8dd03f82cc8b8884f0e5a481f32a950c11980ac8b7a0ad5dcabb2a",
+      "status": 200,
+      "url": "https://geofon.gfz.de/fdsnws/station/1/query?net=GE&sta=TNTI&cha=BHZ&level=response&starttime=1993-09-20&endtime=2021-07-22"
+    },
+    "II.xml": {
+      "bytes": 600392,
+      "canonical_sha256": "9f97c217cc1a2cbd0d53d34879e24596d8252aa643ee53fba705d571547061a4",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "4bdcb36c23f1bff0f1bb5cbefb359e3cb08cfe97a24c14fe28fa82aa2e639f5a",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/station/1/query?net=II&sta=WRAB,KAPI,ERM&cha=BHZ&level=response&starttime=1993-09-20&endtime=2021-07-22"
+    },
+    "IU.xml": {
+      "bytes": 1657115,
+      "canonical_sha256": "21099fd25e456b6a62a527b6a1d7344eddb0bd5ebe6f84024e51b0e99d3557cb",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "abacb718d4324ad32f9d6b11f38f66918f504e84da45de39aa295bc1a04f4d0b",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/station/1/query?net=IU&sta=GUMO,TATO,PMG,CHTO,CTAO,DAV,MAJO&cha=BHZ&level=response&starttime=1993-09-20&endtime=2021-07-22"
+    },
+    "after.txt": {
+      "bytes": 40266,
+      "canonical_sha256": "a3793d180e8769608c8e19364aed0b4dac89481ca643ab8b001f00376ab90f06",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "89e99171a0bdd0eef5e51ffa7cd214c1cf945c422cb96fa20759920deaaf40e7",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/station/1/query?starttime=2021-07-19&endtime=2021-07-20&level=channel&format=text&lat=6&lon=127&maxradius=40&cha=BHZ"
+    },
+    "dav-history.txt": {
+      "bytes": 865,
+      "canonical_sha256": "2301c4a7c772928c42a7530b3a1a820aa77b9166683c4837c08b6d1e631852ed",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "7d7bb1752df3c4877af6198346914ebddedd5d0ca0361e638a23597eef2e7855",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/station/1/query?sta=DAV&starttime=1993-10-01&endtime=1993-10-10&level=channel&format=text"
+    },
+    "historical.txt": {
+      "bytes": 4492,
+      "canonical_sha256": "e832ecd614767b55c89323fb667bb507e021c36701c9373e9bdf6917d183d7cb",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "363ec551be4332989926b46c307e71913deb18b117032bb84cb21716ea463dca",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/station/1/query?starttime=1993-10-01&endtime=1993-10-10&level=channel&format=text&lat=6&lon=127&maxradius=40&cha=BHZ"
+    },
+    "prior-a-ES-1.mseed": {
+      "bytes": 2600448,
+      "canonical_sha256": "c1c49f99149fc9a412818d9c382f7a1f76a1c63eb0fbaecff6c525538be2b5fd",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "17d1428adc0de9a8333c178a90e73727803a3e01bad8638ba84d384dddd0381f",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=IU,II&sta=GUMO,TATO,PMG,CHTO,CTAO,DAV,MAJO,WRAB,KAPI,ERM&cha=BHZ&starttime=2016-04-11T19:24:06&endtime=2016-04-11T19:59:06"
+    },
+    "prior-a-ES0.mseed": {
+      "bytes": 2495488,
+      "canonical_sha256": "542478ff57bd0ffce1fe88de3236f6286d703fb77b2d9b602555812e8a88898a",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "b31628d630e82517dfff38dbb3770586ea399f341b43264190a4c2ac24db1105",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=IU,II&sta=GUMO,TATO,PMG,CHTO,CTAO,DAV,MAJO,WRAB,KAPI,ERM&cha=BHZ&starttime=2016-04-12T19:24:06&endtime=2016-04-12T19:59:06"
+    },
+    "prior-a-GE-1.mseed": {
+      "bytes": 53248,
+      "canonical_sha256": "0ef43fde54a11d334b759d6fd6f8d514b0e2726a394d924cd03c82f1707c77d6",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "a07345e95ba647807725c873f6efc0264e09a4394053d90bc22bab8496c6a1d8",
+      "status": 200,
+      "url": "https://geofon.gfz.de/fdsnws/dataselect/1/query?net=GE&sta=TNTI&cha=BHZ&starttime=2016-04-11T19:24:06&endtime=2016-04-11T19:59:06"
+    },
+    "prior-a-GE0.mseed": {
+      "bytes": 52736,
+      "canonical_sha256": "28d0d6a9b6ad0dfe455df102381c50c5b1b2a9806507329efc30bd8feda9563a",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "11a5def6a4d52496bc0c77d8e0da82186b0630fed6ccc30f62ffc8741cca1565",
+      "status": 200,
+      "url": "https://geofon.gfz.de/fdsnws/dataselect/1/query?net=GE&sta=TNTI&cha=BHZ&starttime=2016-04-12T19:24:06&endtime=2016-04-12T19:59:06"
+    },
+    "prior-b-ES-1.mseed": {
+      "bytes": 2308608,
+      "canonical_sha256": "6be839e7700380a8dbb6e24d32372a92af93e19377daae2638102d7e37dfe86a",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "18e82a279209041a43522a0dbfc67991352bd507c739856a8751f84155ac2183",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=IU,II&sta=GUMO,TATO,PMG,CHTO,CTAO,DAV,MAJO,WRAB,KAPI,ERM&cha=BHZ&starttime=2016-09-05T14:54:33&endtime=2016-09-05T15:29:33"
+    },
+    "prior-b-ES0.mseed": {
+      "bytes": 2295808,
+      "canonical_sha256": "13023c6d2c321b64cde626a5438400c86657e5c6f2939777a02c206a0e7da15e",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "dbbde085d9d0efe1f54298468c31d192c5e1357fd4bf2948c3259fb569130fef",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=IU,II&sta=GUMO,TATO,PMG,CHTO,CTAO,DAV,MAJO,WRAB,KAPI,ERM&cha=BHZ&starttime=2016-09-06T14:54:33&endtime=2016-09-06T15:29:33"
+    },
+    "prior-b-GE-1.mseed": {
+      "bytes": 53760,
+      "canonical_sha256": "713c0f73c91e7469922644edc4b58fc1315509b194582533cc7b91877d502a03",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "a71b70410b4be3290dec54b30e903f585cb7532f8fe1d7fe8ea7ff3edfbd1cf2",
+      "status": 200,
+      "url": "https://geofon.gfz.de/fdsnws/dataselect/1/query?net=GE&sta=TNTI&cha=BHZ&starttime=2016-09-05T14:54:33&endtime=2016-09-05T15:29:33"
+    },
+    "prior-b-GE0.mseed": {
+      "bytes": 53760,
+      "canonical_sha256": "1f0b9585e6cba37b5bd55ad528523ae124b8f5249e37b148992d35d2f9b19297",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "0a0fabec24a474135dbeec212572d14f36bade1e670925534ca543f234373202",
+      "status": 200,
+      "url": "https://geofon.gfz.de/fdsnws/dataselect/1/query?net=GE&sta=TNTI&cha=BHZ&starttime=2016-09-06T14:54:33&endtime=2016-09-06T15:29:33"
+    },
+    "prior-c-ES-1.mseed": {
+      "bytes": 2763776,
+      "canonical_sha256": "bd8ae76412c4b4f32589363869ff51cd40acdc967a54fdb8f61155a561e155ff",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "74e26403b8f20c49f9225ff88d21357bda6155cc321c141f0a3364a63ad8da13",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=IU,II&sta=GUMO,TATO,PMG,CHTO,CTAO,DAV,MAJO,WRAB,KAPI,ERM&cha=BHZ&starttime=2016-10-06T22:26:35&endtime=2016-10-06T23:01:35"
+    },
+    "prior-c-ES0.mseed": {
+      "bytes": 2513408,
+      "canonical_sha256": "06dc9f8339e024a239ed06632a80f352ee84662e99bee3bfba5d98e3f79bb916",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "33ad1a7f4afc0935a7fdef1137e4576324fb6ccabcfb4935277dcb70a261eb22",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=IU,II&sta=GUMO,TATO,PMG,CHTO,CTAO,DAV,MAJO,WRAB,KAPI,ERM&cha=BHZ&starttime=2016-10-07T22:26:35&endtime=2016-10-07T23:01:35"
+    },
+    "prior-c-GE-1.mseed": {
+      "bytes": 67584,
+      "canonical_sha256": "98bcea0ef2388c2dd6c30537bc8ebc78b859f11f536de8a2e1b41e096af44c36",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "4ec1c08a188346d7defaf5473b7ea6374f4bab6430bc3bcb4e6e860234d14a5d",
+      "status": 200,
+      "url": "https://geofon.gfz.de/fdsnws/dataselect/1/query?net=GE&sta=TNTI&cha=BHZ&starttime=2016-10-06T22:26:35&endtime=2016-10-06T23:01:35"
+    },
+    "prior-c-GE0.mseed": {
+      "bytes": 69120,
+      "canonical_sha256": "42b69e4d9e13dd17519e55e3d760e04e9a746e2a0801f68e75c8321bd96aef0f",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "06e2fc6cc597e9482ef3feafbf9c56308945a0a0a4366020c374c3dd0eec7291",
+      "status": 200,
+      "url": "https://geofon.gfz.de/fdsnws/dataselect/1/query?net=GE&sta=TNTI&cha=BHZ&starttime=2016-10-07T22:26:35&endtime=2016-10-07T23:01:35"
+    },
+    "prior-e-ES-1.mseed": {
+      "bytes": 2420224,
+      "canonical_sha256": "b25bd733931dd6d29d1090b05b1b8bb81eebe95faf84ff3b261c053819838598",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "c1c3097e4cc0124e3c280ecbe1cc0846d43dab2c3a6636ab1aea4f9832e29b0f",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=IU,II&sta=GUMO,TATO,PMG,CHTO,CTAO,DAV,MAJO,WRAB,KAPI,ERM&cha=BHZ&starttime=2020-07-19T17:10:02&endtime=2020-07-19T17:45:02"
+    },
+    "prior-e-ES0.mseed": {
+      "bytes": 2439680,
+      "canonical_sha256": "0251e9d42f349da5f0b41c4ea185cbd6782c8f8b53d2445a9b9221afef3b8b63",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "961e7f22c82b4a2f9af2548a8af286f3714fc116b5f265e2508081a5808eadeb",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=IU,II&sta=GUMO,TATO,PMG,CHTO,CTAO,DAV,MAJO,WRAB,KAPI,ERM&cha=BHZ&starttime=2020-07-20T17:10:02&endtime=2020-07-20T17:45:02"
+    },
+    "prior-e-GE-1.mseed": {
+      "bytes": 52224,
+      "canonical_sha256": "ce5f267c7031a1d6dbf4e71632d999fa6c3e5efcf5b2c27b60c6a69b14110108",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "f8d4bb67c8814bb05b5816f3bbd2bab12c45065a09defe97c5beeae2d20f2e08",
+      "status": 200,
+      "url": "https://geofon.gfz.de/fdsnws/dataselect/1/query?net=GE&sta=TNTI&cha=BHZ&starttime=2020-07-19T17:10:02&endtime=2020-07-19T17:45:02"
+    },
+    "prior-e-GE0.mseed": {
+      "bytes": 53760,
+      "canonical_sha256": "f4fde78bd2b846a2f46f8a320c700577eb96d1f60246c0b20e8dfbae8c4954d8",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "6707cec5eb6df875c462b28c180f0ef5fa0570b4cb24f5077114e353d453137b",
+      "status": 200,
+      "url": "https://geofon.gfz.de/fdsnws/dataselect/1/query?net=GE&sta=TNTI&cha=BHZ&starttime=2020-07-20T17:10:02&endtime=2020-07-20T17:45:02"
+    },
+    "prior-f-ES-1.mseed": {
+      "bytes": 2609664,
+      "canonical_sha256": "8768e94f5b31e39d60a067b9065d2dd41aa5a491ec7277ed93c9c15122034a22",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "d215e2d334eb162faca3acd673b3094a9774f2b334cd5a61ae2a64e21fe7bb33",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=IU,II&sta=GUMO,TATO,PMG,CHTO,CTAO,DAV,MAJO,WRAB,KAPI,ERM&cha=BHZ&starttime=2021-07-18T21:59:13&endtime=2021-07-18T22:34:13"
+    },
+    "prior-f-ES0.mseed": {
+      "bytes": 2661376,
+      "canonical_sha256": "24460a13e5a20fce4040edc5d6a67ad7ba5e3840d6d7a9f4296088a8394f588b",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "05aca4b99569720adfa3234d3d30de99218c086e296c7913333f91a82c52f3d8",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=IU,II&sta=GUMO,TATO,PMG,CHTO,CTAO,DAV,MAJO,WRAB,KAPI,ERM&cha=BHZ&starttime=2021-07-19T21:59:13&endtime=2021-07-19T22:34:13"
+    },
+    "prior-f-GE-1.mseed": {
+      "bytes": 60928,
+      "canonical_sha256": "35b273110047721a165887ac8348b407a8155b2c3b72025809be719fe532f7a8",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "7dbc83aad062261aeb0d44a9dac666d968402a93c1740690fbdab68997e913d8",
+      "status": 200,
+      "url": "https://geofon.gfz.de/fdsnws/dataselect/1/query?net=GE&sta=TNTI&cha=BHZ&starttime=2021-07-18T21:59:13&endtime=2021-07-18T22:34:13"
+    },
+    "prior-f-GE0.mseed": {
+      "bytes": 65536,
+      "canonical_sha256": "59161fedea3488021aa45036a28c57140b5bea5e52e2c6f8ceb232abaf8e679c",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "c99f5893c810ca0821ba00a522091cecf94f76aa360a77cad9f28ae287074e0c",
+      "status": 200,
+      "url": "https://geofon.gfz.de/fdsnws/dataselect/1/query?net=GE&sta=TNTI&cha=BHZ&starttime=2021-07-19T21:59:13&endtime=2021-07-19T22:34:13"
+    },
+    "target-93-ES-1.mseed": {
+      "bytes": 307200,
+      "canonical_sha256": "cf95b0d8dc5e36fe0a87189d2f34a00ef037c61cd94417be296eda1803e1bd3f",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "303bd80e0ab4c559a868076b7b4299b35dda021714d9d1255c0c226846d1968a",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=IU,II&sta=GUMO,TATO,PMG,CHTO,CTAO,DAV,MAJO,WRAB,KAPI,ERM&cha=BHZ&starttime=1993-10-07T04:56:10&endtime=1993-10-07T05:31:10"
+    },
+    "target-93-ES0.mseed": {
+      "bytes": 315392,
+      "canonical_sha256": "a18ff138dbb14d23cc226d3982c374d80d6be7d2e366777bb2a347edebe80cc2",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "6091fe3e5d101797d96a62fe9208249748eec4accdbc81dd6fda14122688267d",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=IU,II&sta=GUMO,TATO,PMG,CHTO,CTAO,DAV,MAJO,WRAB,KAPI,ERM&cha=BHZ&starttime=1993-10-08T04:56:10&endtime=1993-10-08T05:31:10"
+    },
+    "target-95-ES-1.mseed": {
+      "bytes": 557056,
+      "canonical_sha256": "1b068c0d8ec8c9afdef816bf81f743973def6cb39e5af6265d7deb760a5ca280",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "d3ab1cfea4c29783e1f67daea0e9c8fbe9dc109e982819d7d2a5e1acd766b4e7",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=IU,II&sta=GUMO,TATO,PMG,CHTO,CTAO,DAV,MAJO,WRAB,KAPI,ERM&cha=BHZ&starttime=1995-04-19T08:25:11&endtime=1995-04-19T09:00:11"
+    },
+    "target-95-ES0.mseed": {
+      "bytes": 573440,
+      "canonical_sha256": "e96e4894b3268c0a16d9a9b74d938f1ab9e789e897ab1231f3300e25e6546939",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "688a29274af330dd2f1bfa2fed2e9738ff87ee28f866e2c73c7dd4802c58cc98",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=IU,II&sta=GUMO,TATO,PMG,CHTO,CTAO,DAV,MAJO,WRAB,KAPI,ERM&cha=BHZ&starttime=1995-04-20T08:25:11&endtime=1995-04-20T09:00:11"
+    },
+    "target-A-ES-1.mseed": {
+      "bytes": 2870784,
+      "canonical_sha256": "241c3a50269f05aa5111aac9543a8c1c1a03ad8e91ccb436a7d0e9bbc9053f6e",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "b6a7861e72baa928d0eda943d642fa101d5b70c60b4d51fc0114270ca1caafae",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=IU,II&sta=GUMO,TATO,PMG,CHTO,CTAO,DAV,MAJO,WRAB,KAPI,ERM&cha=BHZ&starttime=2016-04-14T04:30:11&endtime=2016-04-14T05:05:11"
+    },
+    "target-A-ES0.mseed": {
+      "bytes": 2938880,
+      "canonical_sha256": "75300dcb781f039ad0eaa65ff5828e2402832579be7c3cf38d2ff8936e60d953",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "2800f019e6552c73ed64eeac1924a00d03c44d6f3776a0b38427e325453c1c4e",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=IU,II&sta=GUMO,TATO,PMG,CHTO,CTAO,DAV,MAJO,WRAB,KAPI,ERM&cha=BHZ&starttime=2016-04-15T04:30:11&endtime=2016-04-15T05:05:11"
+    },
+    "target-A-GE-1.mseed": {
+      "bytes": 74752,
+      "canonical_sha256": "f9bc9e1384de69a4dd2593cdc00fc83acf92296cb8b1bd1f6ba662609b1f794f",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "38cf2eb69790bd976e1a9bfd8689dffb83ac9d06f8f48b4ad0e0c8f6b03f0256",
+      "status": 200,
+      "url": "https://geofon.gfz.de/fdsnws/dataselect/1/query?net=GE&sta=TNTI&cha=BHZ&starttime=2016-04-14T04:30:11&endtime=2016-04-14T05:05:11"
+    },
+    "target-A-GE0.mseed": {
+      "bytes": 80384,
+      "canonical_sha256": "70c203f9b6c1c01d81ad171f17db1f586d142202dfbde8f9dfb4a35586e804fc",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "4b8d5ec8e691737fadf8f3ffc35e8fb8e2ed32dd2db6a1d4acfb40f0228b8dfd",
+      "status": 200,
+      "url": "https://geofon.gfz.de/fdsnws/dataselect/1/query?net=GE&sta=TNTI&cha=BHZ&starttime=2016-04-15T04:30:11&endtime=2016-04-15T05:05:11"
+    },
+    "target-B-ES-1.mseed": {
+      "bytes": 2516992,
+      "canonical_sha256": "f3ad7ba4ce2a2cc932f04d427c9777a3b7ddc635f45bf6924f45735b0072993e",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "36b7db96d9c0b11fc351ac05a0faaa4402babc555f1af7a5352470bd5160afed",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=IU,II&sta=GUMO,TATO,PMG,CHTO,CTAO,DAV,MAJO,WRAB,KAPI,ERM&cha=BHZ&starttime=2016-09-09T16:09:07&endtime=2016-09-09T16:44:07"
+    },
+    "target-B-ES0.mseed": {
+      "bytes": 2449920,
+      "canonical_sha256": "e3d5e783265e773e1d148ddf0a29dd7c04abc38233218a82aa85d2984fafe3a1",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "11098d638187e27fbfe1fb3db60a6f67ba7dc0c23812b5e38eb189cafca4a0c9",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=IU,II&sta=GUMO,TATO,PMG,CHTO,CTAO,DAV,MAJO,WRAB,KAPI,ERM&cha=BHZ&starttime=2016-09-10T16:09:07&endtime=2016-09-10T16:44:07"
+    },
+    "target-B-GE-1.mseed": {
+      "bytes": 53248,
+      "canonical_sha256": "78cc2c2a89fef577512a45def629a564e59985160cb742fd23fed495c5cc6555",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "0cf869a68ea0ade5641001933e42505c83217c1c32ab6c45f12e62d74e148159",
+      "status": 200,
+      "url": "https://geofon.gfz.de/fdsnws/dataselect/1/query?net=GE&sta=TNTI&cha=BHZ&starttime=2016-09-09T16:09:07&endtime=2016-09-09T16:44:07"
+    },
+    "target-B-GE0.mseed": {
+      "bytes": 57856,
+      "canonical_sha256": "b35db2186a92058863ba49a435e4b232f1f148ae06349dd7ac590d102e717cb3",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "da1d181ac7a21a7c93e8ef08455a2ab830557e7e6e713ea718059977fcdb5b95",
+      "status": 200,
+      "url": "https://geofon.gfz.de/fdsnws/dataselect/1/query?net=GE&sta=TNTI&cha=BHZ&starttime=2016-09-10T16:09:07&endtime=2016-09-10T16:44:07"
+    },
+    "target-C-ES-1.mseed": {
+      "bytes": 750080,
+      "canonical_sha256": "e3bb8c62cc547289e4f0c07315440a4c6c0e9bcc4d0dc67791788f8aa08d88f7",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "72fd2a19b5e66daab66f1d2aa5ee9efba77435b2aa646e3fc1606871f0f645a1",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=IU,II&sta=GUMO,TATO,PMG,CHTO,CTAO,DAV,MAJO,WRAB,KAPI,ERM&cha=BHZ&loc=00&starttime=2016-10-08T14:26:26&endtime=2016-10-08T15:01:26"
+    },
+    "target-C-ES0.mseed": {
+      "bytes": 2498048,
+      "canonical_sha256": "b0357d2581a145f80d547fecff3d1a3abc149092db463ce552b24365d2ef425c",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "7bae7ab9b0a3f41de196f25605049e88e0a780094938f707e3ec4631df05c1f8",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=IU,II&sta=GUMO,TATO,PMG,CHTO,CTAO,DAV,MAJO,WRAB,KAPI,ERM&cha=BHZ&starttime=2016-10-09T14:26:26&endtime=2016-10-09T15:01:26"
+    },
+    "target-C-GE-1.mseed": {
+      "bytes": 55808,
+      "canonical_sha256": "b4cd7c1cdd4aa3707c124add889ad5105e5fb4462bd0b188d7f7aa25405db96e",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "4ff74e0976f4d5c831bd42443562c4af1e0ae40360c87d4a11b870d5282ce247",
+      "status": 200,
+      "url": "https://geofon.gfz.de/fdsnws/dataselect/1/query?net=GE&sta=TNTI&cha=BHZ&starttime=2016-10-08T14:26:26&endtime=2016-10-08T15:01:26"
+    },
+    "target-C-GE0.mseed": {
+      "bytes": 64000,
+      "canonical_sha256": "2bf6074ebdc98b1409114a1eff1adc30f8b7772b99b71a0bb9cdb4aad92e0676",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "6fd64f697a4a2192c85a19ec79c4392a97e286b7e24cc1e513780931b6f5c84e",
+      "status": 200,
+      "url": "https://geofon.gfz.de/fdsnws/dataselect/1/query?net=GE&sta=TNTI&cha=BHZ&starttime=2016-10-09T14:26:26&endtime=2016-10-09T15:01:26"
+    },
+    "target-E-ES-1.mseed": {
+      "bytes": 2920960,
+      "canonical_sha256": "37c2fb063cc702fe09fc9cb76bf1b9b7ae214ad2575579db6d7931f89f1fabb5",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "b69bc94d1ad533cafbd081efd7a6d0b7c3311fa4e963f0053a41822f908f824b",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=IU,II&sta=GUMO,TATO,PMG,CHTO,CTAO,DAV,MAJO,WRAB,KAPI,ERM&cha=BHZ&starttime=2020-07-25T02:52:27&endtime=2020-07-25T03:27:27"
+    },
+    "target-E-ES0.mseed": {
+      "bytes": 2685440,
+      "canonical_sha256": "fd547b49980aa33079c70d6ab2e3f023a109ebeeefebc882cb342c5ad796ecb3",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "74fdd24c3ddf9fa57a882292bb4e2e73bf4148cdd5126e15146836787f9ed1ca",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=IU,II&sta=GUMO,TATO,PMG,CHTO,CTAO,DAV,MAJO,WRAB,KAPI,ERM&cha=BHZ&starttime=2020-07-26T02:52:27&endtime=2020-07-26T03:27:27"
+    },
+    "target-E-GE-1.mseed": {
+      "bytes": 73728,
+      "canonical_sha256": "464c6c7975b13775137fab336032836fb2df5f4316bde9b97db7493937cc0f63",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "1e3bd7f6ab83239bf0c9243fee2e40d00947a500c9a9dfe81face28b14485747",
+      "status": 200,
+      "url": "https://geofon.gfz.de/fdsnws/dataselect/1/query?net=GE&sta=TNTI&cha=BHZ&starttime=2020-07-25T02:52:27&endtime=2020-07-25T03:27:27"
+    },
+    "target-E-GE0.mseed": {
+      "bytes": 73728,
+      "canonical_sha256": "804db0bfacdd37f994a538d8af5c36603725716a6a4f4048f51c3423086b8a22",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "c633ede6814d173557563bd7063314c740c856654b54053c3b0f3c9669f143a2",
+      "status": 200,
+      "url": "https://geofon.gfz.de/fdsnws/dataselect/1/query?net=GE&sta=TNTI&cha=BHZ&starttime=2020-07-26T02:52:27&endtime=2020-07-26T03:27:27"
+    },
+    "target-F-ES-1.mseed": {
+      "bytes": 2485248,
+      "canonical_sha256": "3dec44d11210de45c6cfe34e09fda0b4167536647b96ed8d72512ad53f659909",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "6172656c36b2da4232ecdd1bad535d5e5b0bd3fc11cdc3eeb229e03fb29441df",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=IU,II&sta=GUMO,TATO,PMG,CHTO,CTAO,DAV,MAJO,WRAB,KAPI,ERM&cha=BHZ&starttime=2021-07-19T20:06:46&endtime=2021-07-19T20:41:46"
+    },
+    "target-F-ES0.mseed": {
+      "bytes": 2456576,
+      "canonical_sha256": "2f123c9f913efb4117a2e4aa927cfceec34a3b1f45ebc71223d1381c28247801",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "f2c8cb8f2fa491d81c647a42cedebe863cca6833c45a2fa4f71f05048e485239",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=IU,II&sta=GUMO,TATO,PMG,CHTO,CTAO,DAV,MAJO,WRAB,KAPI,ERM&cha=BHZ&starttime=2021-07-20T20:06:46&endtime=2021-07-20T20:41:46"
+    },
+    "target-F-GE-1.mseed": {
+      "bytes": 53760,
+      "canonical_sha256": "5fe8e6608886775b3366b6d6a9741ff2d31e99dbc6b115672d6d7170b2a50bc9",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "b473afddd3a3e3c55e4285ff2f2c3fc27238fd99ea5a03284fa415fe709dbe9f",
+      "status": 200,
+      "url": "https://geofon.gfz.de/fdsnws/dataselect/1/query?net=GE&sta=TNTI&cha=BHZ&starttime=2021-07-19T20:06:46&endtime=2021-07-19T20:41:46"
+    },
+    "target-F-GE0.mseed": {
+      "bytes": 56320,
+      "canonical_sha256": "c5c2a257bc25542e058f8eca52258a28a5cb3a5a123ba4f4967e6f3067f8f032",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "6c4064653bd2262419a1c6910b1239853c986002fc0fb9ca518f3b93829b5b10",
+      "status": 200,
+      "url": "https://geofon.gfz.de/fdsnws/dataselect/1/query?net=GE&sta=TNTI&cha=BHZ&starttime=2021-07-20T20:06:46&endtime=2021-07-20T20:41:46"
+    }
+  },
+  "licenses": {
+    "earthquake.usgs.gov": "USGS ANSS ComCat, US public domain, DOI 10.5066/F7MS3QZH.",
+    "earthscope.org": "Open GSN data and metadata, no further license inferred. DOI 10.7914/SN/IU and 10.7914/SN/II. Metadata inventory includes other networks.",
+    "geofon.gfz.de": "GEOFON Data Centre (1993), CC BY 4.0, DOI 10.14470/TR560404."
+  },
+  "notes": "See README for licenses, units, source citations and archive caveats.",
+  "plan": "5b21ad042f690a9401f3acfab1926eb65d8328da320cc88087340a3bbec569cd",
+  "retrieved_utc": "2026-12-29",
+  "scope": "Historical windows only, final revisions. No assumption of issue-time availability.",
+  "units": "UTC, waveform counts and Hz, response in StationXML, daily percentages and sample spans, arrival distances in degrees, phase weights and magnitudes dimensionless"
+}

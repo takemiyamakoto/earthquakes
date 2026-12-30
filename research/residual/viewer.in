@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" href="data:," />
+  <title>What did Makoto add? · Seismic Atlas</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      color-scheme: dark;
+      --ink: #edf3fd;
+      --sub: #b3c4d7;
+      --line: #293b4d;
+      --blue: #83d8ff;
+      --violet: #ceafff;
+      --paper: #09131e;
+    }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      margin: 0;
+      font:
+        16px/1.5 system-ui,
+        sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    main {
+      max-width: 1080px;
+      margin: auto;
+      padding: 0 32px 48px;
+    }
+    header,
+    .row,
+    nav,
+    .track,
+    .compare {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header {
+      padding: 25px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+      letter-spacing: 0.02em;
+    }
+    header strong {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    header span {
+      font-size: 13px;
+      color: var(--sub);
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(34px, 5.4vw, 62px);
+      font-weight: 620;
+      letter-spacing: -0.055em;
+      line-height: 1.12;
+      margin: 34px 0 13px;
+    }
+    h2 {
+      font-size: clamp(22px, 3vw, 29px);
+      line-height: 1.2;
+      letter-spacing: -0.035em;
+      font-weight: 630;
+    }
+    p,
+    small,
+    td,
+    th {
+      color: var(--sub);
+    }
+    p {
+      max-width: 76ch;
+    }
+    small {
+      display: block;
+      font-size: 13px;
+    }
+    b {
+      color: var(--ink);
+      font-weight: 620;
+    }
+    button,
+    select {
+      color: var(--ink);
+      border: 1px solid #395165;
+      background: #0e1f2d;
+      font: inherit;
+      cursor: pointer;
+      border-radius: 6px;
+      font-size: 14px;
+      min-height: 42px;
+      padding: 8px 15px;
+    }
+    button:hover,
+    button:focus-visible,
+    select:focus-visible {
+      background: #1b3449;
+    }
+    button:focus-visible,
+    select:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 4px;
+    }
+    button[aria-pressed="true"] {
+      background: #c6eafd;
+      color: #05111d;
+      border-color: #c6eafd;
+    }
+    nav {
+      flex-wrap: wrap;
+      margin: 24px 0 37px;
+    }
+    nav div {
+      display: flex;
+      gap: 5px;
+    }
+    section {
+      padding: 30px 0;
+      border-top: 1px solid var(--line);
+    }
+    section p {
+      margin-top: 13px;
+      font-size: 15px;
+    }
+    #decision {
+      max-width: 780px;
+      line-height: 1.55;
+    }
+    #meta {
+      font-size: 13px;
+      letter-spacing: 0.015em;
+    }
+    #forest {
+      margin: 20px 0 16px;
+    }
+    .compare {
+      display: grid;
+      grid-template-columns: 155px minmax(80px, 1fr) 230px;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      width: 100%;
+      text-align: left;
+      padding: 16px 8px;
+      font-size: 15px;
+      font-weight: 550;
+      cursor: pointer;
+    }
+    .compare[aria-pressed="true"] {
+      background: #122637;
+      color: var(--blue);
+      box-shadow: inset 3px 0 var(--blue);
+    }
+    .compare[aria-pressed="true"] small {
+      color: #b9cfe1;
+    }
+    .compare .value {
+      text-align: right;
+      line-height: 1.45;
+    }
+    .value b {
+      font:
+        600 18px/1.5 ui-monospace,
+        monospace;
+    }
+    .track {
+      height: 30px;
+      position: relative;
+      background: linear-gradient(#384957, #384957) center/100% 1px no-repeat;
+    }
+    .track:before {
+      content: "";
+      background: #8ba1b5;
+      width: 1px;
+      height: 36px;
+      position: absolute;
+      left: 50%;
+      top: -3px;
+    }
+    .band {
+      height: 4px;
+      position: absolute;
+      background: var(--blue);
+      border-radius: 2px;
+    }
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 100%;
+      background: var(--blue);
+      position: absolute;
+      transform: translateX(-50%);
+      border: 2px solid #122637;
+    }
+    .neg {
+      background: var(--violet) !important;
+    }
+    .axis {
+      display: flex;
+      justify-content: space-between;
+      margin: 12px 250px 4px 175px;
+      color: var(--sub);
+      font-size: 12px;
+    }
+    #years {
+      display: flex;
+      gap: 4px;
+      margin: 12px 0;
+    }
+    .yr {
+      border: 0;
+      border-radius: 2px;
+      padding: 0;
+      flex: 1;
+      height: 165px;
+      position: relative;
+      background: transparent;
+      min-width: 0;
+      font-size: 13px;
+    }
+    .yr[aria-pressed="true"] {
+      background: #193145;
+      color: var(--blue);
+    }
+    .yr:before {
+      content: "";
+      position: absolute;
+      top: 68px;
+      height: 1px;
+      left: 0;
+      right: 0;
+      background: #5c748a;
+    }
+    .yr span {
+      position: absolute;
+      bottom: 4px;
+      left: 0;
+      right: 0;
+    }
+    .yr i {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(55%, 34px);
+      background: var(--blue);
+      border-radius: 2px;
+    }
+    #readout {
+      min-height: 30px;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+    #explain {
+      color: var(--ink);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      font-size: 14px;
+    }
+    td,
+    th {
+      text-align: right;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    th {
+      font-weight: 520;
+      color: var(--ink);
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    .chosen td {
+      background: #142638;
+      color: var(--blue);
+    }
+    #reliability {
+      margin-top: 16px;
+    }
+    #reliability .panels {
+      align-items: center;
+    }
+    @media (max-width: 920px) {
+      #reliability .panels {
+        display: block;
+      }
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 620;
+      font-size: 18px;
+      padding: 8px 0;
+    }
+    footer {
+      font-size: 13px;
+      color: var(--sub);
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+    }
+    @media (max-width: 780px) {
+      main {
+        padding: 0 19px 24px;
+      }
+      .compare {
+        grid-template-columns: 105px minmax(80px, 1fr) 155px;
+        font-size: 14px;
+        gap: 8px;
+      }
+      .axis {
+        margin: 8px 170px 0 120px;
+      }
+      .value b {
+        font-size: 16px;
+      }
+      .compare small {
+        font-size: 12px;
+      }
+      .row {
+        align-items: start;
+        flex-direction: column;
+        gap: 7px;
+      }
+    }
+    @media (max-width: 570px) {
+      main {
+        padding: 0 16px 24px;
+      }
+      nav {
+        margin: 18px 0 25px;
+      }
+      section {
+        padding: 24px 0;
+      }
+      header {
+        padding: 17px 0;
+      }
+      header strong {
+        gap: 7px;
+        font-size: 14px;
+      }
+      header span {
+        font-size: 11px;
+      }
+      .compare {
+        grid-template-columns: 1fr auto;
+        gap: 7px;
+        padding: 10px;
+      }
+      .compare .track {
+        grid-column: 1/-1;
+        grid-row: 2;
+        height: 25px;
+      }
+      .track:before {
+        height: 29px;
+        top: -2px;
+      }
+      .axis {
+        margin: 9px 8px;
+      }
+      .yr {
+        font-size: 11px;
+      }
+      #years {
+        gap: 1px;
+      }
+      td,
+      th {
+        font-size: 12px;
+        padding: 9px 3px;
+      }
+      button,
+      select {
+        padding: 7px 12px;
+      }
+      select,
+      nav div {
+        width: 100%;
+      }
+      nav button {
+        flex: 1;
+        padding: 7px 4px;
+      }
+      h1 {
+        margin-top: 26px;
+      }
+      p {
+        font-size: 15px;
+      }
+      section p {
+        font-size: 14px;
+      }
+    }
+    .pick,
+    .pick label,
+    .panels,
+    .scale {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pick {
+      margin: 18px 0;
+      flex-wrap: wrap;
+    }
+    .pick label {
+      flex: 1;
+      font-size: 13px;
+      color: var(--sub);
+    }
+    #sample {
+      width: 100%;
+      accent-color: var(--blue);
+      min-height: 34px;
+      cursor: pointer;
+    }
+    .panels {
+      gap: 24px;
+      margin: 16px 0;
+    }
+    .panels > * {
+      flex: 1;
+      min-width: 0;
+    }
+    .panels svg {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      background: #0c1924;
+      touch-action: manipulation;
+    }
+    .tile {
+      cursor: crosshair;
+    }
+    .tile rect {
+      stroke: #09131e;
+      stroke-width: 2;
+    }
+    .tile.selected rect {
+      stroke: white;
+      stroke-width: 5;
+    }
+    .tile:focus-visible {
+      outline: 4px solid var(--blue);
+    }
+    .scale {
+      width: min(100%, 330px);
+      border-top: 8px solid;
+      border-image: linear-gradient(
+          to right,
+          hsl(28 22% 9%),
+          hsl(17 54.5% 36%),
+          hsl(6 87% 63%)
+        )
+        1;
+      justify-content: space-between;
+      padding-top: 3px;
+    }
+    #examples .row {
+      margin: 16px 0;
+    }
+    #local {
+      margin: 22px 0;
+      background: #112233;
+      padding: 2px 18px;
+    }
+    #local .row {
+      margin-bottom: 0;
+    }
+    #local .panels {
+      margin: 0 0 18px;
+    }
+    #actual {
+      color: #78e8c1;
+    }
+    #local p {
+      font-size: 14px;
+    }
+    @media (max-width: 780px) {
+      #local .panels {
+        display: block;
+      }
+      .pick label {
+        min-width: 170px;
+      }
+      .panels {
+        gap: 8px;
+      }
+      .panels b {
+        font-size: 14px;
+      }
+    }
+    @media (max-width: 570px) {
+      .pick button {
+        padding: 6px 8px;
+        font-size: 12px;
+      }
+      .pick {
+        gap: 4px;
+      }
+      #local {
+        padding: 2px 11px;
+      }
+      .panels {
+        display: block;
+      }
+      .panels svg {
+        margin: 6px 0 13px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <strong
+        ><svg
+          width="32"
+          height="26"
+          viewBox="0 0 34 28"
+          fill="none"
+          stroke="#83d8ff"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <path
+            d="M2 12L10 9 17 2 31 6 17 17Z M2 17L17 22 31 11 M2 22L17 27 31 16"
+          /></svg
+        >Seismic Atlas</strong
+      ><span>Makoto Learn · Study 02</span>
+    </header>
+    <h1>What did Makoto add?</h1>
+    <p id="decision"></p>
+    <nav aria-label="Comparison settings">
+      <div id="horizons" role="group" aria-label="Forecast horizon">
+        <button data-h="1">24 hours</button><button data-h="7">7 days</button
+        ><button data-h="30">30 days</button>
+      </div>
+      <select aria-label="Study period" id="period">
+        <option value="replay">2014–25 · Main replay</option>
+        <option value="extension">2026 · Through 21 December</option>
+        <option value="dev">2004–13 · Development</option>
+      </select>
+    </nav>
+    <section>
+      <div class="row">
+        <h2>Gain over each reference</h2>
+        <small id="meta"></small>
+      </div>
+      <p id="explain"></p>
+      <div
+        id="forest"
+        role="group"
+        aria-label="Select a reference for the annual comparison"
+      ></div>
+      <small
+        >Points show nats per M5+ event. Lines span paired 95% ranges from
+        resampling region-quarters. A positive gain favors the selected Makoto
+        model. Select a row to compare years.</small
+      >
+    </section>
+    <section>
+      <div class="row">
+        <h2 id="annual"></h2>
+        <small id="fraction"></small>
+      </div>
+      <div id="years" role="group" aria-label="Annual score differences"></div>
+      <div id="readout" aria-live="polite"></div>
+      <small id="uncertainty"></small>
+    </section>
+    <section>
+      <h2>Where the score changed</h2>
+      <p id="parts"></p>
+      <p id="placement"></p>
+      <p id="calibration"></p>
+      <p id="high"></p>
+      <p id="delay"></p>
+      <p id="sensitivity"></p>
+      <details id="reliability">
+        <summary>How often did those chances come true?</summary>
+        <small
+          >Estimated chance of one or more M5+ events vs the fraction of cell
+          forecasts with an event. Points below the diagonal indicate
+          overestimation. Both axes use a logarithmic scale. The table includes
+          empty bands and zero observations.</small
+        >
+        <div class="panels">
+          <div>
+            <svg
+              viewBox="0 0 344 337"
+              style="max-width: 420px; margin: auto; background: none"
+              role="img"
+              aria-label="Forecast and observed frequency by probability band. See table for data."
+            >
+              <path
+                d="M30 18 V298 H310 M30 298L310 18"
+                fill="none"
+                stroke="#688299"
+              />
+              <path
+                d="M30 218H310M30 138H310M30 58H310 M110 18V298M190 18V298M270 18V298"
+                fill="none"
+                stroke="#293b4d"
+              />
+              <g fill="#b3c4d7" font-family="system-ui" font-size="11">
+                <text x="6" y="11">Observed</text>
+                <text x="3" y="61">10%</text>
+                <text x="0" y="141">0.1%</text>
+                <text x="2" y="221">.001%</text>
+                <text x="92" y="315">0.001%</text>
+                <text x="178" y="315">0.1%</text>
+                <text x="257" y="315">10%</text>
+                <text x="162" y="332">Forecast</text>
+                <text x="54" y="37" fill="#ceafff">□ Soon</text>
+                <text x="54" y="54" fill="#83d8ff">● Deep</text>
+              </g>
+              <g id="points"></g>
+            </svg>
+          </div>
+          <div>
+            <small>Average forecast / observed frequency</small>
+            <table>
+              <thead>
+                <tr>
+                  <th>Band (%)</th>
+                  <th>Soon</th>
+                  <th>Deep</th>
+                </tr>
+              </thead>
+              <tbody id="bins"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+    <section>
+      <h2>Why ridge won the earlier daily test</h2>
+      <p id="earlier"></p>
+      <p id="control"></p>
+    </section>
+    <section id="examples">
+      <div class="row">
+        <h2>Inside a 24-hour forecast</h2>
+        <small>2014–25 · Local grid · North up</small>
+      </div>
+      <div class="pick">
+        <button data-case="gain">Biggest gain</button
+        ><button data-case="loss">Biggest loss</button
+        ><button data-case="trace">Learned rule</button>
+      </div>
+      <div class="pick">
+        <select aria-label="Day in each year" id="mode">
+          <option value="gain">Highest score gain</option>
+          <option value="middle">Middle day by gain</option>
+          <option value="loss">Lowest score gain</option>
+          <option value="trace">Largest count change from ridge</option>
+        </select>
+        <label
+          >2014
+          <input
+            type="range"
+            id="sample"
+            min="2014"
+            max="2025"
+            value="2021"
+            step="1"
+            aria-label="Example year"
+          />
+          2025</label
+        >
+      </div>
+      <div class="row"><b id="date"></b><small id="world"></small></div>
+      <div class="panels">
+        <div>
+          <b>Soon</b
+          ><svg
+            id="soon-map"
+            role="group"
+            aria-label="Soon cell chances"
+            viewBox="0 0 590 444"
+          ></svg>
+        </div>
+        <div>
+          <b>Makoto Deep</b
+          ><svg
+            id="deep-map"
+            role="group"
+            aria-label="Deep cell chances"
+            viewBox="0 0 590 444"
+          ></svg>
+        </div>
+      </div>
+      <div class="row">
+        <div class="scale">
+          <small>≤0.0001%</small><small>0.1%</small><small>100%</small>
+        </div>
+        <small
+          ><span style="color: #68f1b7">●</span> At least one M5+
+          recorded</small
+        >
+      </div>
+      <small
+        >Estimated chance of one or more M5+ events, on a logarithmic scale.
+        Historical research only. Each event remains uncertain. Select a cell in
+        either grid, or use arrow keys.</small
+      >
+      <div id="local">
+        <div class="row"><b id="cellname"></b><b id="actual"></b></div>
+        <div class="panels">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Expected count</th>
+                <th>Chance</th>
+              </tr>
+            </thead>
+            <tbody id="cellrates"></tbody>
+          </table>
+          <div>
+            <p id="adjustment"></p>
+            <p id="cellgain"></p>
+          </div>
+        </div>
+      </div>
+      <small id="reason"></small>
+    </section>
+    <section>
+      <details id="steps">
+        <summary>Trace a 24-hour forecast from the 2024 fit</summary>
+        <p id="case"></p>
+        <p id="transforms"></p>
+        <div id="chains"></div>
+        <p id="final"></p>
+      </details>
+    </section>
+    <section>
+      <details id="all">
+        <summary>Compare every design with Soon</summary>
+        <p>
+          The highlighted design was selected using daily development scores.
+          Deep uses short chains of rectified units. Oblique uses cuts across
+          multiple features. The local versions preserve Soon’s regional total
+          among recently active cells. A and B are two different groupings of
+          past data.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Design</th>
+              <th>Gain</th>
+              <th>95% range</th>
+            </tr>
+          </thead>
+          <tbody id="designs"></tbody>
+        </table>
+      </details>
+    </section>
+    <footer>
+      Exploratory historical replay · Revised USGS ComCat catalogs · 130,392
+      equal-area cells · Individual events remain uncertain. These results
+      establish neither a physical cause nor a future earthquake time.
+    </footer>
+  </main>
+  <script>
+    const data = /*EXPORT*/;
+    const $ = (id) => document.getElementById(id);
+    const num = (v, n = 5) =>
+      (v < 0 ? "−" : v > 0 ? "+" : "") + Math.abs(v).toFixed(n);
+    const count = (v) => v.toLocaleString("en-US");
+    const band = (v, n = 5) => num(v[0], n) + " to " + num(v[1], n);
+    const labels = {
+      geometry: "Oblique",
+      deep: "Deep",
+      ridge: "Ridge",
+      tree: "Makoto tree",
+      cart: "CART",
+    };
+    const title = (k) =>
+      k
+        .split("-")
+        .map((s, i) =>
+          i ? (s === "local" ? "local" : s.toUpperCase()) : labels[s],
+        )
+        .join(" ");
+    const verdict = data.verdict,
+      key = verdict.chosen,
+      post = key.endsWith("local") ? "-local" : "";
+    const refs = ["Soon", "Ridge", "CART"];
+    let days = "1",
+      ref = 0,
+      yr = "";
+    function summary(s, k) {
+      if (k === 0) return [s.gains[key].gain, s.gains[key].range];
+      const v = s.gains[refs[k].toLowerCase() + post];
+      return [v.chosenMinus, v.pairedRange];
+    }
+    function strip(s, restore = false) {
+      const values = Object.entries(s.years).map(([year, o]) => [
+        year,
+        o[key] - (ref ? o[refs[ref].toLowerCase() + post] : 0),
+        o.events,
+      ]);
+      let peak = Math.max(...values.map((d) => Math.abs(d[1])), 1e-10);
+      if (!values.some((v) => yr === v[0])) yr = values.at(-1)[0];
+      $("annual").textContent = "By year versus " + refs[ref];
+      $("fraction").textContent =
+        values.filter((v) => v[1] > 0).length +
+        " of " +
+        values.length +
+        " years positive";
+      $("years").innerHTML = values
+        .map(([year, v]) => {
+          const height = (Math.abs(v) / peak) * 62;
+          return (
+            '<button class="yr" data-yr="' +
+            year +
+            '" aria-pressed="' +
+            (yr === year) +
+            '" aria-label="' +
+            year +
+            ", " +
+            num(v) +
+            ' nats per event"><i class="' +
+            (v < 0 ? "neg" : "") +
+            '" style="top:' +
+            (68 - (v > 0 ? height : 0)) +
+            "px;height:" +
+            height +
+            'px"></i><span>' +
+            (innerWidth < 570 && values.length > 1
+              ? "’" + year.slice(-2)
+              : year) +
+            "</span></button>"
+          );
+        })
+        .join("");
+      function show(y) {
+        const point = values.find((x) => x[0] === y);
+        if (!point) return;
+        const [year, v, n] = point;
+        $("readout").textContent =
+          year +
+          "  ·  " +
+          count(n) +
+          " events  ·  " +
+          num(v) +
+          " nats per event";
+        for (const el of $("years").children)
+          el.setAttribute("aria-pressed", el.dataset.yr === y);
+      }
+      show(yr);
+      for (const el of $("years").children) {
+        el.onclick = () => {
+          yr = el.dataset.yr;
+          show(yr);
+        };
+        el.onpointerenter = () => show(el.dataset.yr);
+        el.onpointerleave = () => show(yr);
+        el.onfocus = () => show(el.dataset.yr);
+        el.onblur = () => show(yr);
+      }
+      if (restore)
+        $("years")
+          .querySelector('[data-yr="' + yr + '"]')
+          .focus({ preventScroll: true });
+      $("uncertainty").textContent =
+        values.length === 1
+          ? "Only a partial year is available. There is no whole-year uncertainty estimate."
+          : "Bars use a separate scale for this comparison. Select a year for its score. The primary uncertainty range uses paired region-quarters.";
+    }
+    /*BANDS*/
+    function draw() {
+      const s = data[$("period").value][days],
+        p = s.forecast,
+        a = s.Soon,
+        n = a.counts.events;
+      const v = s.gains[key],
+        scores = refs.map((_, i) => summary(s, i));
+      for (const button of $("horizons").children)
+        button.setAttribute("aria-pressed", button.dataset.h === days);
+      calibration(s);
+      $("meta").textContent =
+        count(n) +
+        " M5+ events  ·  " +
+        count(a.counts.cells / 130392) +
+        " issues";
+      const lo = summary(s, 1)[1][0],
+        hi = summary(s, 1)[1][1];
+      $("explain").textContent =
+        title(key) +
+        " " +
+        (v.gain > 0 ? "gained " : "lost ") +
+        Math.abs(v.gain).toFixed(5) +
+        " nats per event against Soon. " +
+        (lo > 0
+          ? "It also led the matched ridge fit across the paired range."
+          : hi < 0
+            ? "Ridge led across the paired range."
+            : "Its difference from ridge is uncertain.");
+      const w = Math.max(
+        ...scores.map(([z, r]) =>
+          Math.max(Math.abs(z), Math.abs(r[0]), Math.abs(r[1])),
+        ),
+      );
+      const bound = Math.max(Math.ceil(w * 1000) / 1000, 0.001);
+      const x = (v) => 50 + (50 * v) / bound;
+      $("forest").innerHTML =
+        scores
+          .map(
+            ([v, r], i) =>
+              '<button data-ref="' +
+              i +
+              '" aria-pressed="' +
+              (ref === i) +
+              '" class="compare"><span>vs ' +
+              refs[i] +
+              '</span><span class="track"><span class="band ' +
+              (v < 0 ? "neg" : "") +
+              '" style="left:' +
+              x(r[0]) +
+              "%;width:" +
+              (x(r[1]) - x(r[0])) +
+              '%"></span><span class="dot ' +
+              (v < 0 ? "neg" : "") +
+              '" style="left:' +
+              x(v) +
+              '%"></span></span><span class="value"><b>' +
+              num(v) +
+              "</b><small>" +
+              band(r) +
+              "</small></span></button>",
+          )
+          .join("") +
+        '<div class="axis"><span>' +
+        num(-bound, 3) +
+        "</span><span>0</span><span>" +
+        num(bound, 3) +
+        "</span></div>";
+      for (const el of document.querySelectorAll("[data-ref]"))
+        el.onclick = () => {
+          ref = Number(el.dataset.ref);
+          strip(s);
+          for (const row of document.querySelectorAll("[data-ref]"))
+            row.setAttribute("aria-pressed", Number(row.dataset.ref) === ref);
+        };
+      strip(s);
+      $("parts").innerHTML =
+        "The correction within 100 km of an M4+ report in the previous week contributed <b>" +
+        num(s.gains[key + "-active-only"].gain) +
+        "</b> nats per event. The correction elsewhere contributed <b>" +
+        num(s.gains[key + "-background-only"].gain) +
+        "</b>. Both use the full event count as denominator.";
+      const split =
+        days === "1" && data.allocation[$("period").value]?.pooled[key];
+      $("placement").hidden = !split;
+      if (split)
+        $("placement").innerHTML =
+          "Of the <b>" +
+          num(split.total, 2) +
+          "</b> total nats against Soon, " +
+          num(split.placement, 2) +
+          " came from placing events within each day and " +
+          num(split.count, 2) +
+          " from the daily worldwide count. This is a second breakdown of the same gain.";
+      const top = p.bands.at(-1);
+      $("high").hidden = !top.cells;
+      if (top.cells)
+        $("high").textContent =
+          "Among " +
+          count(top.cells) +
+          " cell forecasts with at least a 50% chance of one or more events, the average chance was " +
+          ((100 * top.expected) / top.cells).toFixed(1) +
+          "%. Events occurred in " +
+          count(top.occupied) +
+          " of them (" +
+          ((100 * top.occupied) / top.cells).toFixed(1) +
+          "%).";
+      $("calibration").textContent =
+        "At 5% of Earth’s area, Soon missed " +
+        count(a.miss) +
+        " events and the new fit missed " +
+        count(p.miss) +
+        ". Brier loss per million cell-issues moved from " +
+        (1e6 * a.brier).toFixed(3) +
+        " to " +
+        (1e6 * p.brier).toFixed(3) +
+        ". Lower is better.";
+      $("delay").textContent =
+        "With recent reports delayed and perturbed in the correction alone, the gain against Soon was " +
+        num(s.gains[key + "-delayed"].gain) +
+        ". The historical Soon inputs stayed fixed.";
+      $("designs").innerHTML = Object.entries(s.gains)
+        .filter(([k]) => !k.endsWith("only") && !k.endsWith("delayed"))
+        .sort((a, b) => b[1].gain - a[1].gain)
+        .map(
+          ([k, v]) =>
+            '<tr class="' +
+            (key === k ? "chosen" : "") +
+            '"><td>' +
+            title(k) +
+            "</td><td>" +
+            num(v.gain) +
+            "</td><td>" +
+            band(v.range, 4) +
+            "</td></tr>",
+        )
+        .join("");
+    }
+    $("decision").textContent =
+      "In the 2014–25 replay, the selected " +
+      title(key) +
+      " model " +
+      (verdict.passesSoon
+        ? "met all ten criteria against Soon."
+        : "missed " +
+          Object.values(verdict.gates).filter((x) => !x).length +
+          " of ten criteria against Soon.") +
+      (verdict.beatsBothControls
+        ? " It beat ridge and a conventional tree (CART) at 24 hours. Gains at 7 and 30 days remain uncertain."
+        : " The daily comparison did not establish a Makoto advantage over both matched controls.") +
+      " All results are exploratory.";
+    const old = data.old["1"].ridgeMinusMakotoNats.issued;
+    $("earlier").textContent =
+      "The original model compressed twelve slopes into two sampled directions. Compressing first in the 2014–25 replay cost " +
+      old.ridgeMinusAffine.toFixed(2) +
+      " nats and the bends cost another " +
+      old.affineMinusRectified.toFixed(2) +
+      ". The attribution changes if the steps are reversed. Of the full " +
+      old.total.toFixed(2) +
+      "-nat difference, " +
+      old.insideGate.toFixed(2) +
+      " came from allocation within recently active cells.";
+    const v = data.restored["1"].pairedGainPerEvent.ridge.overRidge;
+    $("control").textContent =
+      "When the old bends were added to all twelve slopes with the same strength, their contribution was " +
+      num(v.estimate) +
+      " nats per event. The 95% range from resampling whole quarters was " +
+      band(v.timeRange) +
+      ".";
+    for (const el of $("horizons").children)
+      el.onclick = () => {
+        days = el.dataset.h;
+        draw();
+      };
+    $("period").onchange = draw;
+    const example = data.examples.active;
+    const absolute = (v) => Math.abs(v).toFixed(2);
+    const locationText =
+      absolute(example.latlon[0]) +
+      "° " +
+      (example.latlon[0] < 0 ? "S" : "N") +
+      ", " +
+      absolute(example.latlon[1]) +
+      "° " +
+      (example.latlon[1] < 0 ? "W" : "E");
+    $("case").textContent =
+      example.date +
+      " UTC · " +
+      locationText +
+      ". This cell had the largest absolute change in expected count from the new ridge fit among recently active cells in 2024–25. Its outcome played no role in selection.";
+    $("transforms").textContent =
+      "Each chain reads clipped, standardized inputs rounded to multiples of 1/512. A unit keeps the positive part of its expression. Makoto found these directions. Count fitting supplied the final weights.";
+    function expression(u) {
+      return (
+        u.terms
+          .map(
+            (t, i) =>
+              (t.weight < 0 ? " − " : i === 0 ? "" : " + ") +
+              (Math.abs(t.weight) === 1 ? "" : Math.abs(t.weight) + " × ") +
+              t.name,
+          )
+          .join("") + (u.bias ? " " + num(u.bias, 3) : "")
+      );
+    }
+    $("chains").innerHTML = example.traces
+      .map(
+        (t, i) =>
+          "<table><thead><tr><th>Chain " +
+          (i ? "B" : "A") +
+          "</th><th>Output</th><th>Weight</th></tr></thead><tbody>" +
+          t.units
+            .map(
+              (u, j) =>
+                "<tr><td>" +
+                (j + 1) +
+                ". " +
+                expression(u) +
+                "</td><td>" +
+                u.activation.toFixed(3) +
+                "</td><td>" +
+                num(u.alpha, 4) +
+                "</td></tr>",
+            )
+            .join("") +
+          "</tbody></table><small>Weighted sum " +
+          num(t.sum, 4) +
+          " · Linear overlap " +
+          num(t.overlap, 4) +
+          " · Bounded remainder " +
+          num(t.residual, 4) +
+          "</small>",
+      )
+      .join("");
+    $("final").textContent =
+      "Average the two remainders, add to the full linear fit, cap and shrink. Expected M5+ events in this cell changed from " +
+      example.Soon.toFixed(3) +
+      " for Soon to " +
+      example.ridge.toFixed(3) +
+      " for ridge and " +
+      example.forecast.toFixed(3) +
+      " for Deep. Recorded count was " +
+      example.recorded +
+      ". This is a case where the correction made the forecast worse.";
+    const media = matchMedia("(max-width:570px)");
+    media.addEventListener("change", () =>
+      strip(data[$("period").value][days]),
+    );
+    draw();
+    /*LOCAL*/
+  </script>
+</html>

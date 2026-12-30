@@ -1,0 +1,262 @@
+{
+  "cells": 73336,
+  "area": 0.05,
+  "selected": 3667,
+  "notes": [
+    "Exploratory 2024–25 replay. Every sample uses the original worldwide cutoff. Examples and the excluded cell were identified after scoring.",
+    "Gain means Frontier minus the simple combined map in nats per event. The simple map projects Depth stats probabilities onto the Incremental depth selection.",
+    "Mask only changes the selected set and intensity only changes the input probabilities. The two gain contributions average both orders of replacement.",
+    "Geometry compares Frontier with its 16 explicit shape terms muted at inference. All coefficients and earlier maps stay fixed, including the geometry information they already contain. Single-channel changes need not add to the joint change.",
+    "Reconstructed intermediate and muted values use published Float32 arrays. The maximum relative reconstruction error describes Frontier before muting. The simple map reproduces exactly."
+  ],
+  "validation": {
+    "events": 24665,
+    "frontierHits": 22079,
+    "combinedHits": 21910,
+    "gain": 0.007639325858353768
+  },
+  "exchanges": {
+    "cells": 123,
+    "occupiedGained": 16,
+    "occupiedLost": 25
+  },
+  "samples": {
+    "2024": {
+      "events": 2678,
+      "frontierHits": 2427,
+      "combinedHits": 2430,
+      "gained": 11,
+      "lost": 14,
+      "gain": 0.009844633794382373,
+      "maskOnly": -0.0005966798793885529,
+      "intensityOnly": 0.010075860012030235,
+      "maskGain": -0.00041395304851820757,
+      "intensityGain": 0.01025858684290058,
+      "geometryHits": 2,
+      "geometryGain": 0.0013249341274317481
+    },
+    "2025": {
+      "events": 3704,
+      "frontierHits": 3285,
+      "combinedHits": 3283,
+      "gained": 20,
+      "lost": 18,
+      "gain": -0.008562103693033002,
+      "maskOnly": -0.0009161461957335563,
+      "intensityOnly": -0.008278811202459905,
+      "maskGain": -0.0005997193431533264,
+      "intensityGain": -0.007962384349879677,
+      "geometryHits": 5,
+      "geometryGain": -0.0010154778014217023
+    },
+    "all": {
+      "events": 6382,
+      "frontierHits": 5712,
+      "combinedHits": 5713,
+      "gained": 31,
+      "lost": 32,
+      "gain": -0.0008383113095641825,
+      "maskOnly": -0.0007820924829206579,
+      "intensityOnly": -0.0005768667473667992,
+      "maskGain": -0.0005217685225590205,
+      "intensityGain": -0.00031654278700516195,
+      "geometryHits": 7,
+      "geometryGain": -0.000033399589972398534
+    },
+    "firstPerMonth": {
+      "events": 4175,
+      "frontierHits": 3664,
+      "combinedHits": 3674,
+      "gained": 20,
+      "lost": 30,
+      "gain": 0.007419914841315176,
+      "maskOnly": -0.0012402162429132608,
+      "intensityOnly": 0.007932280377925498,
+      "maskGain": -0.0008762908897617912,
+      "intensityGain": 0.008296205731076967,
+      "geometryHits": -1,
+      "geometryGain": 0.000005341335928513016
+    },
+    "repeats": {
+      "events": 2207,
+      "frontierHits": 2048,
+      "combinedHits": 2039,
+      "gained": 11,
+      "lost": 2,
+      "gain": -0.016460465446365802,
+      "maskOnly": 0.00008454399101188348,
+      "intensityOnly": -0.01667369014931305,
+      "maskGain": 0.00014888434697956504,
+      "intensityGain": -0.016609349793345368,
+      "geometryHits": 8,
+      "geometryGain": -0.00010668611722038001
+    },
+    "uniqueCells": {
+      "events": 2158,
+      "frontierHits": 1718,
+      "combinedHits": 1727,
+      "gained": 16,
+      "lost": 25,
+      "gain": 0.0015846143731617444,
+      "maskOnly": -0.0020654068169429648,
+      "intensityOnly": 0.0024853985158933872,
+      "maskGain": -0.0014830954798373038,
+      "intensityGain": 0.003067709852999048,
+      "geometryHits": -1,
+      "geometryGain": -0.00329635063667463
+    },
+    "independent": {
+      "events": 2873,
+      "frontierHits": 2433,
+      "combinedHits": 2445,
+      "gained": 14,
+      "lost": 26,
+      "gain": 0.006554708507044484,
+      "maskOnly": -0.0017550598371401393,
+      "intensityOnly": 0.007316694354236202,
+      "maskGain": -0.0012585228421659288,
+      "intensityGain": 0.007813231349210413,
+      "geometryHits": 0,
+      "geometryGain": -0.00117258027138994
+    },
+    "withoutTen": {
+      "events": 3406,
+      "frontierHits": 3210,
+      "combinedHits": 3224,
+      "gained": 3,
+      "lost": 17,
+      "gain": 0.013174356140421142,
+      "maskOnly": -0.0009856469386931056,
+      "intensityOnly": 0.013582887650766557,
+      "maskGain": -0.0006970892245192605,
+      "intensityGain": 0.013871445364940402,
+      "geometryHits": -5,
+      "geometryGain": 0.003524000753962681
+    },
+    "withoutLargestLoss": {
+      "events": 6296,
+      "frontierHits": 5626,
+      "combinedHits": 5627,
+      "gained": 31,
+      "lost": 32,
+      "gain": 0.0023019824810797235,
+      "maskOnly": -0.0007927754488563593,
+      "intensityOnly": 0.002566998236471028,
+      "maskGain": -0.000528895602123832,
+      "intensityGain": 0.0028308780832035554,
+      "geometryHits": 7,
+      "geometryGain": 0.00019582351096181013
+    }
+  },
+  "geometry": {
+    "months": {
+      "hits": 0,
+      "gain": -0.0008949871839732025
+    },
+    "repeats": {
+      "hits": 0,
+      "gain": 0.0008799792435831134
+    },
+    "ranking": {
+      "hits": 7,
+      "gain": 0.00004908503949560322
+    },
+    "all": {
+      "hits": 7,
+      "gain": -0.000033399589972398534
+    }
+  },
+  "examples": {
+    "largestGeometryGain": {
+      "cell": 19792,
+      "id": "us7000mztq",
+      "place": "southern Mid-Atlantic Ridge",
+      "events": 10,
+      "months": 2,
+      "exactTen": 10,
+      "logTotal": -0.07067015541717374,
+      "frontierRank": 3614,
+      "combinedRank": 3861,
+      "mutedRank": 3811
+    },
+    "largestGeometryLoss": {
+      "cell": 58059,
+      "id": "us7000nv00",
+      "place": "65 km WSW of Gazipaşa, Turkey",
+      "events": 2,
+      "months": 2,
+      "exactTen": 0,
+      "logTotal": -0.045634781588630526,
+      "frontierRank": 3723,
+      "combinedRank": 3612,
+      "mutedRank": 3565
+    },
+    "largestGain": {
+      "cell": 19792,
+      "id": "us7000mztq",
+      "place": "southern Mid-Atlantic Ridge",
+      "events": 10,
+      "months": 2,
+      "exactTen": 10,
+      "logTotal": -0.07067015541717374,
+      "frontierRank": 3614,
+      "combinedRank": 3861
+    },
+    "largestLoss": {
+      "cell": 73125,
+      "id": "us6000q4di",
+      "place": "north of Severnaya Zemlya",
+      "events": 3,
+      "months": 2,
+      "exactTen": 3,
+      "logTotal": -0.40842855701770703,
+      "frontierRank": 3883,
+      "combinedRank": 3666
+    },
+    "largestLogGain": {
+      "cell": 51510,
+      "id": "us7000lul3",
+      "place": "48 km SW of Hualien City, Taiwan",
+      "events": 83,
+      "months": 13,
+      "exactTen": 23,
+      "logTotal": 7.757699121166665,
+      "frontierRank": 31,
+      "combinedRank": 40
+    },
+    "largestLogLoss": {
+      "cell": 65744,
+      "id": "us6000qxfp",
+      "place": "162 km ESE of Petropavlovsk-Kamchatsky, Russia",
+      "events": 86,
+      "months": 5,
+      "exactTen": 62,
+      "logTotal": -19.843384478516377,
+      "frontierRank": 1660,
+      "combinedRank": 1264
+    }
+  },
+  "intervals": {
+    "draws": 2000,
+    "seed": 2024,
+    "blocks": 20736,
+    "degrees": 5,
+    "months": 3,
+    "interval": [
+      -0.010423970621123702,
+      0.00840017388362494
+    ],
+    "hitRateInterval": [
+      -0.003514376996805112,
+      0.0035708488881675054
+    ]
+  },
+  "maxRelativeError": 0,
+  "sources": {
+    "mapsSha256": "cc2c4a4e9c257ac80244c759d493c5bd494983710f22af401835620f5b0d6f61",
+    "detailsSha256": "000c0fef9041fa5073b41ccf4084c5eaaf95235fc94e95cd801919b1dc609e7b",
+    "catalogSha256": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+    "densitySha256": "0b64c0643c8af95e089fd0046cd42a2975352a35fdcdb85ff72f300df55d1338",
+    "effectsSha256": "91e1876885bb43b7027b1e71f9968ad95119ee52952d61a73f3ed1602071b749"
+  }
+}

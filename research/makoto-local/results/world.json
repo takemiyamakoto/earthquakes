@@ -1,0 +1,12 @@
+{
+ "file":"Makoto-Worldwide.html",
+ "sha256":"6ff32208557c346d838b032bf414a80d05e0ea21b66792805765b3f50e7b2457",
+ "bytes":169346581,
+ "encoding":"Gzip latitude rings, 50 x 35 x ring width little-endian Float32",
+ "encodedRingArchiveSHA256":"3d98933bb595fa8f45bf3119a305a828a8d6e058f67132ec9236307d762e5635",
+ "weeklyIssues":50,
+ "scenarios":2,
+ "cells":130392,
+ "methods":9,
+ "browserVerification":{"cities":24,"summedForecasts":21600,"terms":19200,"mappedValues":88000,"maxAbsDifference":1.1410901556985209e-8,"outcomeCountDifferences":0}
+}

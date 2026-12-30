@@ -189,7 +189,7 @@ export class Pulses {
         }
       if (!text) continue
       ctx.globalAlpha = Math.min(1, t * 9, (1 - t) * 5)
-      ctx.font = '600 12px Geist'
+      ctx.font = '600 12px Sora, system-ui, sans-serif'
       const w = ctx.measureText(text).width + 18
       const x = Math.min(v.width - w - 8, Math.max(8, at.x + 14)),
         y = Math.max(20, at.y - 26)

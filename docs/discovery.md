@@ -1,6 +1,9 @@
 # Choosing a 3D fit by its forecast performance
 
-Open **2024–25 test** on the globe. **Trained 3D** is the new forecast.
+The [Direct 3D experiment](direct.md) learns from forecast errors. Its
+[Adaptive 3D follow-up](trust.md) learns a weight for each cell.
+Open `#backtest?compare=history` on the globe for this earlier search.
+**Trained 3D** is the forecast selected here.
 The question above the map buttons lets you compare it with earthquake
 history, the [first fit](footprint.md) or a control that discards depth
 variation. **Show only disagreements** filters the timeline and globe to
@@ -157,8 +160,8 @@ validation results and final coefficients.
 ## Inspect a decision on the globe
 
 - Open `#backtest?compare=original&cut=tonga` to zoom in on Tonga. Select
-  **Did retraining help?** and alternate the map buttons to compare volumes
-  at the same location.
+  **Trained 3D vs first fit** and alternate the map buttons to compare
+  volumes at the same location.
 - Open `#backtest/us6000pxvx?compare=original` for the March 2025 M6.5 near
   Jan Mayen. Its cell rose from rank 3,783 to 3,419.
 - Open `#backtest/us6000qvbw?compare=first` for the Macquarie Island example.

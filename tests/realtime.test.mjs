@@ -5,8 +5,9 @@ const { ago, arrivals, minute, recent, watch } = await import('../src/realtime.t
 const { across, drum, stamp, tall, week } = await import('../src/now.ts')
 const { overhead, sunlight } = await import('../src/sun.ts')
 const { beam, Pulses } = await import('../src/pulses.ts')
-const { around, covered, crossing, free, hand, Sparks, travelling } = await import('../src/signals.ts')
+const { around, covered, crossing, free, hand, inZone, Sparks, travelling, zoneRadius } = await import('../src/signals.ts')
 const { Cells } = await import('../src/outlook.ts')
+const { screen } = await import('../src/ellipsoid.ts')
 
 const near = (a, b, e) => assert(Math.abs(a - b) < e, `${a} is not within ${e} of ${b}`)
 // The summary feed has more columns than the catalog, in another order.
@@ -110,6 +111,28 @@ test('a wave front stays at one distance, also around a pole', () => {
       near(Math.hypot(...q), 1, 1e-12)
       near(p[0] * q[0] + p[1] * q[1] + p[2] * q[2], Math.cos(1.1), 1e-12)
     }
+})
+
+test('forecast taps follow the tilted ellipse and leave nearby earthquake dots selectable', () => {
+  const axes = [[0, 1, 0], [0, 0, 1], [1, 0, 0]]
+  const v = { x: 430, y: 1880, r: 2000 }
+  const radius = zoneRadius(v.r)
+  // Rotate the ellipse away from both screen axes. The screen y axis points down.
+  function tap(z, radial = 0, tangent = 0) {
+    const d = Math.sqrt(1 - z * z)
+    const point = [z, 0.6 * d, 0.8 * d]
+    const at = screen(v, axes, point)
+    return inZone(v, axes, point, at.x + 0.6 * radial + 0.8 * tangent, at.y - 0.8 * radial + 0.6 * tangent)
+  }
+  assert(tap(0.5, radius / 2 + 3))
+  assert(!tap(0.5, radius / 2 + 5))
+  assert(tap(0.5, 0, -radius - 3))
+  assert(!tap(0.5, 0, -radius - 5))
+  assert(!tap(0.5, radius * 0.45, radius * 0.7), 'outside the ellipse but inside its bounding box')
+  assert(tap(0.1, radius / 4 + 3), 'minimum drawn width near the limb')
+  assert(!tap(0.1, radius / 4 + 5))
+  assert(!tap(0.05), 'below the visibility threshold')
+  assert(!tap(-0.5), 'far side')
 })
 
 test('labels never cover each other, and cover marks only when they must', () => {

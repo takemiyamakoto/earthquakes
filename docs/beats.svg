@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 962" role="img" aria-labelledby="title desc">
+<title id="title">The M2 stress reversal and the spring–neap cycle at eleven locations</title>
+<desc id="desc">Deep earthquake counts and mean M2 excess stress by era, split by the relative phases of the local M2 and S2 stresses. The second chart compares the change in the deep minus shallow M2 gap at event times with five model estimates.</desc>
+<rect width="1040" height="962" fill="white"/>
+<g font-family="system-ui, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="25" y="41" text-anchor="start" fill="#142e43" font-size="27" font-weight="650">Deep M2 stress across the spring–neap cycle</text>
+<text x="25" y="72" text-anchor="start" fill="#455f76" font-size="16" font-weight="400">At eleven locations we split deep earthquakes by the phases of the local M2 and S2 tidal stresses.</text>
+<text x="25" y="96" text-anchor="start" fill="#455f76" font-size="16" font-weight="400">They reinforce within a quarter cycle of each other (spring half) and oppose each other otherwise (neap half).</text>
+<text x="25" y="138" text-anchor="start" fill="#455f76" font-size="15" font-weight="600">Era</text>
+<text x="129" y="138" text-anchor="start" fill="#455f76" font-size="15" font-weight="600">M2 and S2</text>
+<text x="290" y="138" text-anchor="end" fill="#455f76" font-size="15" font-weight="600">Events</text>
+<text x="347" y="138" text-anchor="end" fill="#455f76" font-size="15" font-weight="600">Cells</text>
+<text x="1015" y="138" text-anchor="end" fill="#455f76" font-size="15" font-weight="600">M2 excess</text>
+<text x="387.0" y="138" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">−800</text>
+<path d="M387.0 150V470" stroke="#dde6ed" stroke-width="1"/>
+<text x="505.75" y="138" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">−400</text>
+<path d="M505.75 150V470" stroke="#dde6ed" stroke-width="1"/>
+<text x="624.5" y="138" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">0</text>
+<path d="M624.5 150V470" stroke="#849aaa" stroke-width="1.8"/>
+<text x="743.25" y="138" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">+400</text>
+<path d="M743.25 150V470" stroke="#dde6ed" stroke-width="1"/>
+<text x="862.0" y="138" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">+800</text>
+<path d="M862.0 150V470" stroke="#dde6ed" stroke-width="1"/>
+<text x="25" y="180" text-anchor="start" fill="#142e43" font-size="18" font-weight="650">1986–99</text>
+<text x="129" y="180" text-anchor="start" fill="#047465" font-size="16" font-weight="570">All phases</text>
+<text x="290" y="180" text-anchor="end" fill="#142e43" font-size="16" font-weight="500">29</text>
+<text x="347" y="180" text-anchor="end" fill="#455f76" font-size="16" font-weight="500">11</text>
+<rect x="624.5" y="168" width="181.82" height="12" rx="2" fill="#047465"/>
+<circle cx="806.32" cy="174" r="4" fill="#047465"/>
+<text x="1015" y="180" text-anchor="end" fill="#047465" font-size="17" font-weight="640">+612 Pa</text>
+<text x="129" y="212" text-anchor="start" fill="#12629b" font-size="16" font-weight="570">Reinforcing</text>
+<text x="290" y="212" text-anchor="end" fill="#142e43" font-size="16" font-weight="500">13</text>
+<text x="347" y="212" text-anchor="end" fill="#455f76" font-size="16" font-weight="500">6</text>
+<rect x="624.5" y="200" width="201.66" height="12" rx="2" fill="#12629b"/>
+<circle cx="826.16" cy="206" r="4" fill="#12629b"/>
+<text x="1015" y="212" text-anchor="end" fill="#12629b" font-size="17" font-weight="640">+679 Pa</text>
+<text x="129" y="244" text-anchor="start" fill="#7941a8" font-size="16" font-weight="570">Opposing</text>
+<text x="290" y="244" text-anchor="end" fill="#142e43" font-size="16" font-weight="500">16</text>
+<text x="347" y="244" text-anchor="end" fill="#455f76" font-size="16" font-weight="500">9</text>
+<rect x="624.5" y="232" width="168.03" height="12" rx="2" fill="#7941a8"/>
+<circle cx="792.53" cy="238" r="4" fill="#7941a8"/>
+<text x="1015" y="244" text-anchor="end" fill="#7941a8" font-size="17" font-weight="640">+566 Pa</text>
+<text x="25" y="288" text-anchor="start" fill="#142e43" font-size="18" font-weight="650">2000–13</text>
+<path d="M25 260H1015" stroke="#dde6ed"/>
+<text x="129" y="288" text-anchor="start" fill="#047465" font-size="16" font-weight="570">All phases</text>
+<text x="290" y="288" text-anchor="end" fill="#142e43" font-size="16" font-weight="500">37</text>
+<text x="347" y="288" text-anchor="end" fill="#455f76" font-size="16" font-weight="500">11</text>
+<rect x="597.55" y="276" width="26.95" height="12" rx="2" fill="#047465"/>
+<circle cx="597.55" cy="282" r="4" fill="#047465"/>
+<text x="1015" y="288" text-anchor="end" fill="#047465" font-size="17" font-weight="640">−91 Pa</text>
+<text x="129" y="320" text-anchor="start" fill="#12629b" font-size="16" font-weight="570">Reinforcing</text>
+<text x="290" y="320" text-anchor="end" fill="#142e43" font-size="16" font-weight="500">17</text>
+<text x="347" y="320" text-anchor="end" fill="#455f76" font-size="16" font-weight="500">10</text>
+<rect x="595.29" y="308" width="29.21" height="12" rx="2" fill="#12629b"/>
+<circle cx="595.29" cy="314" r="4" fill="#12629b"/>
+<text x="1015" y="320" text-anchor="end" fill="#12629b" font-size="17" font-weight="640">−98 Pa</text>
+<text x="129" y="352" text-anchor="start" fill="#7941a8" font-size="16" font-weight="570">Opposing</text>
+<text x="290" y="352" text-anchor="end" fill="#142e43" font-size="16" font-weight="500">20</text>
+<text x="347" y="352" text-anchor="end" fill="#455f76" font-size="16" font-weight="500">9</text>
+<rect x="599.73" y="340" width="24.77" height="12" rx="2" fill="#7941a8"/>
+<circle cx="599.73" cy="346" r="4" fill="#7941a8"/>
+<text x="1015" y="352" text-anchor="end" fill="#7941a8" font-size="17" font-weight="640">−83 Pa</text>
+<text x="25" y="396" text-anchor="start" fill="#142e43" font-size="18" font-weight="650">2014–25</text>
+<path d="M25 368H1015" stroke="#dde6ed"/>
+<text x="129" y="396" text-anchor="start" fill="#047465" font-size="16" font-weight="570">All phases</text>
+<text x="290" y="396" text-anchor="end" fill="#142e43" font-size="16" font-weight="500">46</text>
+<text x="347" y="396" text-anchor="end" fill="#455f76" font-size="16" font-weight="500">11</text>
+<rect x="534.84" y="384" width="89.66" height="12" rx="2" fill="#047465"/>
+<circle cx="534.84" cy="390" r="4" fill="#047465"/>
+<text x="1015" y="396" text-anchor="end" fill="#047465" font-size="17" font-weight="640">−302 Pa</text>
+<text x="129" y="428" text-anchor="start" fill="#12629b" font-size="16" font-weight="570">Reinforcing</text>
+<text x="290" y="428" text-anchor="end" fill="#142e43" font-size="16" font-weight="500">26</text>
+<text x="347" y="428" text-anchor="end" fill="#455f76" font-size="16" font-weight="500">9</text>
+<rect x="582.02" y="416" width="42.48" height="12" rx="2" fill="#12629b"/>
+<circle cx="582.02" cy="422" r="4" fill="#12629b"/>
+<text x="1015" y="428" text-anchor="end" fill="#12629b" font-size="17" font-weight="640">−143 Pa</text>
+<text x="129" y="460" text-anchor="start" fill="#7941a8" font-size="16" font-weight="570">Opposing</text>
+<text x="290" y="460" text-anchor="end" fill="#142e43" font-size="16" font-weight="500">20</text>
+<text x="347" y="460" text-anchor="end" fill="#455f76" font-size="16" font-weight="500">6</text>
+<rect x="465.17" y="448" width="159.33" height="12" rx="2" fill="#7941a8"/>
+<circle cx="465.17" cy="454" r="4" fill="#7941a8"/>
+<text x="1015" y="460" text-anchor="end" fill="#7941a8" font-size="17" font-weight="640">−537 Pa</text>
+<text x="25" y="498" text-anchor="start" fill="#455f76" font-size="15" font-weight="400">Weighted means compare modeled M2 stress at deep event times (over 70 to 150 km) with 127 times in each year.</text>
+<path d="M25 521H1015" stroke="#dde6ed"/>
+<text x="25" y="562" text-anchor="start" fill="#142e43" font-size="23" font-weight="650">How much did the deep minus shallow M2 gap change?</text>
+<text x="25" y="593" text-anchor="start" fill="#455f76" font-size="16" font-weight="400">Change from 1986–99 to 2014–25 in pascals. A negative value means the gap fell.</text>
+<text x="25" y="617" text-anchor="start" fill="#455f76" font-size="16" font-weight="400">The last four models were fitted on other regions. The final two let the response vary between eras.</text>
+<text x="25" y="657" text-anchor="start" fill="#455f76" font-size="15" font-weight="600">Timing assumption</text>
+<text x="1015" y="657" text-anchor="end" fill="#455f76" font-size="15" font-weight="600">Gap change</text>
+<text x="387.0" y="657" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">−1,200</text>
+<path d="M387.0 669V894" stroke="#dde6ed" stroke-width="1"/>
+<text x="482.0" y="657" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">−900</text>
+<path d="M482.0 669V894" stroke="#dde6ed" stroke-width="1"/>
+<text x="577.0" y="657" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">−600</text>
+<path d="M577.0 669V894" stroke="#dde6ed" stroke-width="1"/>
+<text x="672.0" y="657" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">−300</text>
+<path d="M672.0 669V894" stroke="#dde6ed" stroke-width="1"/>
+<text x="767.0" y="657" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">0</text>
+<path d="M767.0 669V894" stroke="#849aaa" stroke-width="1.8"/>
+<text x="862.0" y="657" text-anchor="middle" fill="#455f76" font-size="14" font-weight="500">+300</text>
+<path d="M862.0 669V894" stroke="#dde6ed" stroke-width="1"/>
+<text x="25" y="697" text-anchor="start" fill="#047465" font-size="17" font-weight="560">At event times</text>
+<rect x="494.57" y="685" width="272.43" height="12" rx="2" fill="#047465"/>
+<circle cx="494.57" cy="691" r="4" fill="#047465"/>
+<text x="1015" y="697" text-anchor="end" fill="#047465" font-size="17" font-weight="640">−860.3 Pa</text>
+<text x="25" y="733" text-anchor="start" fill="#b35416" font-size="17" font-weight="560">Hydraulic model</text>
+<rect x="766.65" y="721" width="0.35" height="12" rx="2" fill="#b35416"/>
+<circle cx="766.65" cy="727" r="4" fill="#b35416"/>
+<text x="1015" y="733" text-anchor="end" fill="#b35416" font-size="17" font-weight="640">−1.1 Pa</text>
+<path d="M25 745H1015" stroke="#dde6ed"/>
+<text x="25" y="769" text-anchor="start" fill="#142e43" font-size="17" font-weight="560">Steady main tides</text>
+<rect x="767.0" y="757" width="1.71" height="12" rx="2" fill="#142e43"/>
+<circle cx="768.71" cy="763" r="4" fill="#142e43"/>
+<text x="1015" y="769" text-anchor="end" fill="#142e43" font-size="17" font-weight="640">+5.4 Pa</text>
+<text x="25" y="805" text-anchor="start" fill="#142e43" font-size="17" font-weight="560">Steady with interactions</text>
+<rect x="767.0" y="793" width="0.87" height="12" rx="2" fill="#142e43"/>
+<circle cx="767.87" cy="799" r="4" fill="#142e43"/>
+<text x="1015" y="805" text-anchor="end" fill="#142e43" font-size="17" font-weight="640">+2.8 Pa</text>
+<path d="M25 817H1015" stroke="#dde6ed"/>
+<text x="25" y="841" text-anchor="start" fill="#142e43" font-size="17" font-weight="560">By era, main tides</text>
+<rect x="484.57" y="829" width="282.43" height="12" rx="2" fill="#142e43"/>
+<circle cx="484.57" cy="835" r="4" fill="#142e43"/>
+<text x="1015" y="841" text-anchor="end" fill="#142e43" font-size="17" font-weight="640">−891.9 Pa</text>
+<text x="25" y="877" text-anchor="start" fill="#142e43" font-size="17" font-weight="560">By era, with interactions</text>
+<rect x="432.86" y="865" width="334.14" height="12" rx="2" fill="#142e43"/>
+<circle cx="432.86" cy="871" r="4" fill="#142e43"/>
+<text x="1015" y="877" text-anchor="end" fill="#142e43" font-size="17" font-weight="640">−1,055.2 Pa</text>
+<text x="25" y="920" text-anchor="start" fill="#455f76" font-size="16" font-weight="400">Resampling whole years gives a central 95% range of −1,566 to +420 Pa for the change at event times.</text>
+<text x="25" y="944" text-anchor="start" fill="#455f76" font-size="15" font-weight="400">The gap compares deep earthquakes with shallow ones (over 0 to 40 km). These results are exploratory.</text>
+</g></svg>

@@ -1,0 +1,816 @@
+{
+  "modelSha256": "edbb618b63914a6f45190f04e31f57d4d571fc8a61d206f33da9a460ec091561",
+  "mapsSha256": "bb96eedf3955694326a33acef428db52ff538d47ca5398aa96dc1a249fa07127",
+  "sourceSha256": {
+    "network.rs": "cac1f00327f75d2ff32ad4f562084ad0a9d468f530ee007760dffbf393fc5006",
+    "connections.rs": "239b0036446cec31608b3ebf05d28d1aafb061a3a9cdd9c2616f316763d1feac",
+    "direct.rs": "031dfbe4e77584445f04230711c082296c285be9a1e318a46a39d2191098cb2e",
+    "trust.rs": "397f618851adf482805d5db955d723a105f6a8a8659331d2a3e6c7c1ed9803e9",
+    "discovery.rs": "7049b3fc509d97233a08942de17dd3eb5229cdf99955f9b9fa7e5888ef85f9c0",
+    "layers.rs": "427140a808d2b65e92f3b3d9b3a9fb26c825cf6b3158064d094476c64a896e2c",
+    "main.rs": "3cb28f5920daa3959150ff4c6f43a7811f4da7a63ed5c8c36c47f2ed92a26fa1"
+  },
+  "catalogSha256": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+  "footprintSha256": "336d5caf1035b4ec94e3fba78abc64025e1785269d499b72e4ac7ad7fdd9397d",
+  "trustSha256": "54973cd5755ab8dfa892ae27cdd4d89f5a15eaee5cbf0f4e138fc187d2638cc7",
+  "againstHistory": {
+    "bands": 240,
+    "area": 0.05,
+    "cells": 73336,
+    "selected": 3667,
+    "mass": 0.8838889082908281,
+    "historyMass": 0.8616527230733482,
+    "events": 6382,
+    "hits": 5700,
+    "misses": 682,
+    "empty": 1945,
+    "historyHits": 5585,
+    "historyEmpty": 2011,
+    "geometryOnly": 170,
+    "historyOnly": 55,
+    "gain": 0.09638015583793674,
+    "years": {
+      "2024": {
+        "events": 2678,
+        "hits": 2426,
+        "misses": 252,
+        "empty": 2552,
+        "historyHits": 2394,
+        "historyEmpty": 2581,
+        "geometryOnly": 59,
+        "historyOnly": 27,
+        "gain": 0.13830742312252234
+      },
+      "2025": {
+        "events": 3704,
+        "hits": 3274,
+        "misses": 430,
+        "empty": 2533,
+        "historyHits": 3191,
+        "historyEmpty": 2577,
+        "geometryOnly": 111,
+        "historyOnly": 28,
+        "gain": 0.06606665103552442
+      }
+    },
+    "firstPerMonth": {
+      "events": 4175,
+      "hits": 3664,
+      "misses": 511,
+      "empty": 1945,
+      "historyHits": 3585,
+      "historyEmpty": 2011,
+      "geometryOnly": 120,
+      "historyOnly": 41,
+      "gain": 0.10915271790735086
+    },
+    "withoutTen": {
+      "events": 3406,
+      "hits": 3230,
+      "misses": 176,
+      "empty": 2623,
+      "historyHits": 3201,
+      "historyEmpty": 2653,
+      "geometryOnly": 50,
+      "historyOnly": 21,
+      "gain": 0.10630973768794169
+    },
+    "bootstrap": {
+      "draws": 2000,
+      "seed": 2024,
+      "blocks": 20736,
+      "degrees": 5,
+      "months": 3,
+      "interval": [
+        0.05587184080752887,
+        0.14160146914026162
+      ],
+      "hitRateInterval": [
+        0.009370044687905435,
+        0.0299601593625498
+      ]
+    },
+    "catalogSha256": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+    "mapSha256": "90f064d8ff34cdb5aa063b981b0a2392a4d234eebaf9e0c6f082f0de78d75f0e"
+  },
+  "againstConstantDepth": {
+    "bands": 240,
+    "area": 0.05,
+    "cells": 73336,
+    "selected": 3667,
+    "mass": 0.8838889082908281,
+    "historyMass": 0.8839925473585026,
+    "events": 6382,
+    "hits": 5700,
+    "misses": 682,
+    "empty": 1945,
+    "historyHits": 5710,
+    "historyEmpty": 1940,
+    "geometryOnly": 13,
+    "historyOnly": 23,
+    "gain": 0.010138902797551046,
+    "years": {
+      "2024": {
+        "events": 2678,
+        "hits": 2426,
+        "misses": 252,
+        "empty": 2552,
+        "historyHits": 2431,
+        "historyEmpty": 2549,
+        "geometryOnly": 5,
+        "historyOnly": 10,
+        "gain": 0.007857363430369801
+      },
+      "2025": {
+        "events": 3704,
+        "hits": 3274,
+        "misses": 430,
+        "empty": 2533,
+        "historyHits": 3279,
+        "historyEmpty": 2529,
+        "geometryOnly": 8,
+        "historyOnly": 13,
+        "gain": 0.011788460687753853
+      }
+    },
+    "firstPerMonth": {
+      "events": 4175,
+      "hits": 3664,
+      "misses": 511,
+      "empty": 1945,
+      "historyHits": 3674,
+      "historyEmpty": 1940,
+      "geometryOnly": 10,
+      "historyOnly": 20,
+      "gain": 0.0006766102119336582
+    },
+    "withoutTen": {
+      "events": 3406,
+      "hits": 3230,
+      "misses": 176,
+      "empty": 2623,
+      "historyHits": 3225,
+      "historyEmpty": 2628,
+      "geometryOnly": 7,
+      "historyOnly": 2,
+      "gain": 0.031082339377828037
+    },
+    "bootstrap": {
+      "draws": 2000,
+      "seed": 2024,
+      "blocks": 20736,
+      "degrees": 5,
+      "months": 3,
+      "interval": [
+        -0.0034700230066043295,
+        0.02537123158098398
+      ],
+      "hitRateInterval": [
+        -0.003867225265871737,
+        0.0008677542519958348
+      ]
+    },
+    "catalogSha256": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+    "mapSha256": "83d9c8b702cee317d33f9a5413c50f45d7deecbb59415e897f2046adabf7a1f7"
+  },
+  "againstLocal": {
+    "bands": 240,
+    "area": 0.05,
+    "cells": 73336,
+    "selected": 3667,
+    "mass": 0.8838889082908281,
+    "historyMass": 0.8850260744002298,
+    "events": 6382,
+    "hits": 5700,
+    "misses": 682,
+    "empty": 1945,
+    "historyHits": 5700,
+    "historyEmpty": 1945,
+    "geometryOnly": 0,
+    "historyOnly": 0,
+    "gain": -0.0005798621200165031,
+    "years": {
+      "2024": {
+        "events": 2678,
+        "hits": 2426,
+        "misses": 252,
+        "empty": 2552,
+        "historyHits": 2426,
+        "historyEmpty": 2552,
+        "geometryOnly": 0,
+        "historyOnly": 0,
+        "gain": 0.000735139964731861
+      },
+      "2025": {
+        "events": 3704,
+        "hits": 3274,
+        "misses": 430,
+        "empty": 2533,
+        "historyHits": 3274,
+        "historyEmpty": 2533,
+        "geometryOnly": 0,
+        "historyOnly": 0,
+        "gain": -0.0015306114674668654
+      }
+    },
+    "firstPerMonth": {
+      "events": 4175,
+      "hits": 3664,
+      "misses": 511,
+      "empty": 1945,
+      "historyHits": 3664,
+      "historyEmpty": 1945,
+      "geometryOnly": 0,
+      "historyOnly": 0,
+      "gain": -0.00009316748537714528
+    },
+    "withoutTen": {
+      "events": 3406,
+      "hits": 3230,
+      "misses": 176,
+      "empty": 2623,
+      "historyHits": 3230,
+      "historyEmpty": 2623,
+      "geometryOnly": 0,
+      "historyOnly": 0,
+      "gain": 0.007116463468325766
+    },
+    "bootstrap": {
+      "draws": 2000,
+      "seed": 2024,
+      "blocks": 20736,
+      "degrees": 5,
+      "months": 3,
+      "interval": [
+        -0.003601603688798967,
+        0.002672101293085138
+      ],
+      "hitRateInterval": [
+        0,
+        0
+      ]
+    },
+    "catalogSha256": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+    "mapSha256": "8ec1815990437f0bf7787945194de2528ab08eeaed664b9d25c253858046c801"
+  },
+  "againstActivity": {
+    "bands": 240,
+    "area": 0.05,
+    "cells": 73336,
+    "selected": 3667,
+    "mass": 0.8838889082908281,
+    "historyMass": 0.8824976665528084,
+    "events": 6382,
+    "hits": 5700,
+    "misses": 682,
+    "empty": 1945,
+    "historyHits": 5699,
+    "historyEmpty": 1946,
+    "geometryOnly": 4,
+    "historyOnly": 3,
+    "gain": 0.010727112510965888,
+    "years": {
+      "2024": {
+        "events": 2678,
+        "hits": 2426,
+        "misses": 252,
+        "empty": 2552,
+        "historyHits": 2425,
+        "historyEmpty": 2553,
+        "geometryOnly": 2,
+        "historyOnly": 1,
+        "gain": 0.012603143453040944
+      },
+      "2025": {
+        "events": 3704,
+        "hits": 3274,
+        "misses": 430,
+        "empty": 2533,
+        "historyHits": 3274,
+        "historyEmpty": 2533,
+        "geometryOnly": 2,
+        "historyOnly": 2,
+        "gain": 0.00937073808794309
+      }
+    },
+    "firstPerMonth": {
+      "events": 4175,
+      "hits": 3664,
+      "misses": 511,
+      "empty": 1945,
+      "historyHits": 3663,
+      "historyEmpty": 1946,
+      "geometryOnly": 4,
+      "historyOnly": 3,
+      "gain": -0.0025540329233394764
+    },
+    "withoutTen": {
+      "events": 3406,
+      "hits": 3230,
+      "misses": 176,
+      "empty": 2623,
+      "historyHits": 3230,
+      "historyEmpty": 2623,
+      "geometryOnly": 1,
+      "historyOnly": 1,
+      "gain": -0.003999870846215497
+    },
+    "bootstrap": {
+      "draws": 2000,
+      "seed": 2024,
+      "blocks": 20736,
+      "degrees": 5,
+      "months": 3,
+      "interval": [
+        -0.000992985145807846,
+        0.02368182084829289
+      ],
+      "hitRateInterval": [
+        -0.000637551801083838,
+        0.0010080645161290322
+      ]
+    },
+    "catalogSha256": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+    "mapSha256": "254e1dd0d922abd8d3238c279a4af9bbdc8ece503501eeea48b92a20fd481e52"
+  },
+  "againstTrust": {
+    "bands": 240,
+    "area": 0.05,
+    "cells": 73336,
+    "selected": 3667,
+    "mass": 0.8838889082908281,
+    "historyMass": 0.8658298457776255,
+    "events": 6382,
+    "hits": 5700,
+    "misses": 682,
+    "empty": 1945,
+    "historyHits": 5573,
+    "historyEmpty": 2018,
+    "geometryOnly": 175,
+    "historyOnly": 48,
+    "gain": 0.07645022283477895,
+    "years": {
+      "2024": {
+        "events": 2678,
+        "hits": 2426,
+        "misses": 252,
+        "empty": 2552,
+        "historyHits": 2390,
+        "historyEmpty": 2583,
+        "geometryOnly": 60,
+        "historyOnly": 24,
+        "gain": 0.10087811528265445
+      },
+      "2025": {
+        "events": 3704,
+        "hits": 3274,
+        "misses": 430,
+        "empty": 2533,
+        "historyHits": 3183,
+        "historyEmpty": 2582,
+        "geometryOnly": 115,
+        "historyOnly": 24,
+        "gain": 0.05878880383493986
+      }
+    },
+    "firstPerMonth": {
+      "events": 4175,
+      "hits": 3664,
+      "misses": 511,
+      "empty": 1945,
+      "historyHits": 3575,
+      "historyEmpty": 2018,
+      "geometryOnly": 123,
+      "historyOnly": 34,
+      "gain": 0.08605587542664933
+    },
+    "withoutTen": {
+      "events": 3406,
+      "hits": 3230,
+      "misses": 176,
+      "empty": 2623,
+      "historyHits": 3195,
+      "historyEmpty": 2658,
+      "geometryOnly": 52,
+      "historyOnly": 17,
+      "gain": 0.0441481610067012
+    },
+    "bootstrap": {
+      "draws": 2000,
+      "seed": 2024,
+      "blocks": 20736,
+      "degrees": 5,
+      "months": 3,
+      "interval": [
+        0.048757419139095294,
+        0.10722153300978027
+      ],
+      "hitRateInterval": [
+        0.011279962400125333,
+        0.03175175897528414
+      ]
+    },
+    "catalogSha256": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+    "mapSha256": "afd5089ad3b7eb1f7a5846af13468657ce839ac9043951756e7ab21725cfe8fc"
+  },
+  "againstTrustDepth": {
+    "bands": 240,
+    "area": 0.05,
+    "cells": 73336,
+    "selected": 3667,
+    "mass": 0.8838889082908281,
+    "historyMass": 0.8646879597654333,
+    "events": 6382,
+    "hits": 5700,
+    "misses": 682,
+    "empty": 1945,
+    "historyHits": 5582,
+    "historyEmpty": 2011,
+    "geometryOnly": 170,
+    "historyOnly": 52,
+    "gain": 0.08264293450494561,
+    "years": {
+      "2024": {
+        "events": 2678,
+        "hits": 2426,
+        "misses": 252,
+        "empty": 2552,
+        "historyHits": 2395,
+        "historyEmpty": 2579,
+        "geometryOnly": 58,
+        "historyOnly": 27,
+        "gain": 0.10577007326715855
+      },
+      "2025": {
+        "events": 3704,
+        "hits": 3274,
+        "misses": 430,
+        "empty": 2533,
+        "historyHits": 3187,
+        "historyEmpty": 2579,
+        "geometryOnly": 112,
+        "historyOnly": 25,
+        "gain": 0.06592196322924306
+      }
+    },
+    "firstPerMonth": {
+      "events": 4175,
+      "hits": 3664,
+      "misses": 511,
+      "empty": 1945,
+      "historyHits": 3583,
+      "historyEmpty": 2011,
+      "geometryOnly": 119,
+      "historyOnly": 38,
+      "gain": 0.08722297627910862
+    },
+    "withoutTen": {
+      "events": 3406,
+      "hits": 3230,
+      "misses": 176,
+      "empty": 2623,
+      "historyHits": 3199,
+      "historyEmpty": 2654,
+      "geometryOnly": 50,
+      "historyOnly": 19,
+      "gain": 0.05166675987853726
+    },
+    "bootstrap": {
+      "draws": 2000,
+      "seed": 2024,
+      "blocks": 20736,
+      "degrees": 5,
+      "months": 3,
+      "interval": [
+        0.05046827541820266,
+        0.11556522965783328
+      ],
+      "hitRateInterval": [
+        0.009847148736037625,
+        0.030373831775700934
+      ]
+    },
+    "catalogSha256": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+    "mapSha256": "5412893ebe411cd456850f17cc0f802e27cb9f5be5187c85c453cbc4f53696ba"
+  },
+  "constantAgainstHistory": {
+    "bands": 240,
+    "area": 0.05,
+    "cells": 73336,
+    "selected": 3667,
+    "mass": 0.8839925473585026,
+    "historyMass": 0.8616527230733482,
+    "events": 6382,
+    "hits": 5710,
+    "misses": 672,
+    "empty": 1940,
+    "historyHits": 5585,
+    "historyEmpty": 2011,
+    "geometryOnly": 176,
+    "historyOnly": 51,
+    "gain": 0.086241253040383,
+    "years": {
+      "2024": {
+        "events": 2678,
+        "hits": 2431,
+        "misses": 247,
+        "empty": 2549,
+        "historyHits": 2394,
+        "historyEmpty": 2581,
+        "geometryOnly": 62,
+        "historyOnly": 25,
+        "gain": 0.13045005969215298
+      },
+      "2025": {
+        "events": 3704,
+        "hits": 3279,
+        "misses": 425,
+        "empty": 2529,
+        "historyHits": 3191,
+        "historyEmpty": 2577,
+        "geometryOnly": 114,
+        "historyOnly": 26,
+        "gain": 0.054278190347771205
+      }
+    },
+    "firstPerMonth": {
+      "events": 4175,
+      "hits": 3674,
+      "misses": 501,
+      "empty": 1940,
+      "historyHits": 3585,
+      "historyEmpty": 2011,
+      "geometryOnly": 126,
+      "historyOnly": 37,
+      "gain": 0.10847610769541642
+    },
+    "withoutTen": {
+      "events": 3406,
+      "hits": 3225,
+      "misses": 181,
+      "empty": 2628,
+      "historyHits": 3201,
+      "historyEmpty": 2653,
+      "geometryOnly": 45,
+      "historyOnly": 21,
+      "gain": 0.07522739831011298
+    },
+    "bootstrap": {
+      "draws": 2000,
+      "seed": 2024,
+      "blocks": 20736,
+      "degrees": 5,
+      "months": 3,
+      "interval": [
+        0.043898480227528534,
+        0.13099923673224964
+      ],
+      "hitRateInterval": [
+        0.010848126232741617,
+        0.03192740715846076
+      ]
+    },
+    "catalogSha256": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+    "mapSha256": "4a07549eccfccfb1571df303af14cd3132b388709486a23f73ad503d051fa288"
+  },
+  "activityAgainstHistory": {
+    "bands": 240,
+    "area": 0.05,
+    "cells": 73336,
+    "selected": 3667,
+    "mass": 0.8824976665528084,
+    "historyMass": 0.8616527230733482,
+    "events": 6382,
+    "hits": 5699,
+    "misses": 683,
+    "empty": 1946,
+    "historyHits": 5585,
+    "historyEmpty": 2011,
+    "geometryOnly": 170,
+    "historyOnly": 56,
+    "gain": 0.08565304332696723,
+    "years": {
+      "2024": {
+        "events": 2678,
+        "hits": 2425,
+        "misses": 253,
+        "empty": 2553,
+        "historyHits": 2394,
+        "historyEmpty": 2581,
+        "geometryOnly": 58,
+        "historyOnly": 27,
+        "gain": 0.12570427966948122
+      },
+      "2025": {
+        "events": 3704,
+        "hits": 3274,
+        "misses": 430,
+        "empty": 2533,
+        "historyHits": 3191,
+        "historyEmpty": 2577,
+        "geometryOnly": 112,
+        "historyOnly": 29,
+        "gain": 0.05669591294758194
+      }
+    },
+    "firstPerMonth": {
+      "events": 4175,
+      "hits": 3663,
+      "misses": 512,
+      "empty": 1946,
+      "historyHits": 3585,
+      "historyEmpty": 2011,
+      "geometryOnly": 120,
+      "historyOnly": 42,
+      "gain": 0.11170675083069002
+    },
+    "withoutTen": {
+      "events": 3406,
+      "hits": 3230,
+      "misses": 176,
+      "empty": 2623,
+      "historyHits": 3201,
+      "historyEmpty": 2653,
+      "geometryOnly": 50,
+      "historyOnly": 21,
+      "gain": 0.11030960853415699
+    },
+    "bootstrap": {
+      "draws": 2000,
+      "seed": 2024,
+      "blocks": 20736,
+      "degrees": 5,
+      "months": 3,
+      "interval": [
+        0.045723928037677844,
+        0.12824054859195594
+      ],
+      "hitRateInterval": [
+        0.009172976121141527,
+        0.029889121002731802
+      ]
+    },
+    "catalogSha256": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+    "mapSha256": "a8d7cf41db4696e98b4a85dd4c234d08d0d5e26ba1c6ed35ba98a8ead24bb5e6"
+  },
+  "incrementalAgainstHistory": {
+    "bands": 240,
+    "area": 0.05,
+    "cells": 73336,
+    "selected": 3667,
+    "mass": 0.8847171520610573,
+    "historyMass": 0.8616527230733482,
+    "events": 6382,
+    "hits": 5713,
+    "misses": 669,
+    "empty": 1940,
+    "historyHits": 5585,
+    "historyEmpty": 2011,
+    "geometryOnly": 179,
+    "historyOnly": 51,
+    "gain": 0.09034417053673448,
+    "years": {
+      "2024": {
+        "events": 2678,
+        "hits": 2430,
+        "misses": 248,
+        "empty": 2550,
+        "historyHits": 2394,
+        "historyEmpty": 2581,
+        "geometryOnly": 61,
+        "historyOnly": 25,
+        "gain": 0.13118078973891745
+      },
+      "2025": {
+        "events": 3704,
+        "hits": 3283,
+        "misses": 421,
+        "empty": 2528,
+        "historyHits": 3191,
+        "historyEmpty": 2577,
+        "geometryOnly": 118,
+        "historyOnly": 26,
+        "gain": 0.06081920665351541
+      }
+    },
+    "firstPerMonth": {
+      "events": 4175,
+      "hits": 3674,
+      "misses": 501,
+      "empty": 1940,
+      "historyHits": 3585,
+      "historyEmpty": 2011,
+      "geometryOnly": 126,
+      "historyOnly": 37,
+      "gain": 0.10619052090541824
+    },
+    "withoutTen": {
+      "events": 3406,
+      "hits": 3224,
+      "misses": 182,
+      "empty": 2629,
+      "historyHits": 3201,
+      "historyEmpty": 2653,
+      "geometryOnly": 44,
+      "historyOnly": 21,
+      "gain": 0.0755470488942602
+    },
+    "bootstrap": {
+      "draws": 2000,
+      "seed": 2024,
+      "blocks": 20736,
+      "degrees": 5,
+      "months": 3,
+      "interval": [
+        0.04971161992117454,
+        0.13389169764343653
+      ],
+      "hitRateInterval": [
+        0.011254501800720289,
+        0.032330489447687474
+      ]
+    },
+    "catalogSha256": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+    "mapSha256": "81f5306c6e2f2ee46866361eed325fdae5c0fc102328c4592b2e33c980260a47"
+  },
+  "incrementalAgainstConstantDepth": {
+    "bands": 240,
+    "area": 0.05,
+    "cells": 73336,
+    "selected": 3667,
+    "mass": 0.8847171520610573,
+    "historyMass": 0.8839925473585026,
+    "events": 6382,
+    "hits": 5713,
+    "misses": 669,
+    "empty": 1940,
+    "historyHits": 5710,
+    "historyEmpty": 1940,
+    "geometryOnly": 6,
+    "historyOnly": 3,
+    "gain": 0.004102917496351099,
+    "years": {
+      "2024": {
+        "events": 2678,
+        "hits": 2430,
+        "misses": 248,
+        "empty": 2550,
+        "historyHits": 2431,
+        "historyEmpty": 2549,
+        "geometryOnly": 1,
+        "historyOnly": 2,
+        "gain": 0.0007307300467647521
+      },
+      "2025": {
+        "events": 3704,
+        "hits": 3283,
+        "misses": 421,
+        "empty": 2528,
+        "historyHits": 3279,
+        "historyEmpty": 2529,
+        "geometryOnly": 5,
+        "historyOnly": 1,
+        "gain": 0.0065410163057442764
+      }
+    },
+    "firstPerMonth": {
+      "events": 4175,
+      "hits": 3674,
+      "misses": 501,
+      "empty": 1940,
+      "historyHits": 3674,
+      "historyEmpty": 1940,
+      "geometryOnly": 3,
+      "historyOnly": 3,
+      "gain": -0.0022855867899988407
+    },
+    "withoutTen": {
+      "events": 3406,
+      "hits": 3224,
+      "misses": 182,
+      "empty": 2629,
+      "historyHits": 3225,
+      "historyEmpty": 2628,
+      "geometryOnly": 1,
+      "historyOnly": 2,
+      "gain": 0.0003196505841471782
+    },
+    "bootstrap": {
+      "draws": 2000,
+      "seed": 2024,
+      "blocks": 20736,
+      "degrees": 5,
+      "months": 3,
+      "interval": [
+        0.000032679449451121154,
+        0.008169217087981438
+      ],
+      "hitRateInterval": [
+        -0.0006606110652353427,
+        0.00199203187250996
+      ]
+    },
+    "catalogSha256": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+    "mapSha256": "e2b4d4ecb4591dbbbcf85b5d7ecc79bc2bac778eceba9dc0247a4a8b1ea297e3"
+  }
+}

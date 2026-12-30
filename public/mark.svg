@@ -1,3 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="44" height="38" viewBox="0 0 44 38" fill="none" stroke="#ff8247" stroke-width="3.1" stroke-linecap="round">
-  <path d="M2 18v3m5-9v14m5-10v6m5-15v24m5-28v32m5-23v14m5-17v20m5-14v8m5-5v2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" color="white">
+  <title>Seismic Atlas</title>
+  <g id="seal" fill="white">
+    <rect width="128" height="128" rx="18" fill="#df2e1b"/>
+    <!-- 震, hand-lettered in the style of early Shōwa posters. -->
+    <path d="M28 9H100V16H71V20H103L110 27V42L97 48V26H71V47H57V26H31V42L18 48V27L25 20H57V16H28Z"/>
+    <path d="M35 30H47L53 36H35ZM35 40H47L53 46H35ZM75 30H87L93 36H75ZM75 40H87L93 46H75Z"/>
+    <path d="M26 51H104V57H39V68C39 81 32 90 15 93Q26 82 26 68ZM43 60H99V65H43ZM36 68H110V74H36Z"/>
+    <path d="M44 73H56V83L66 81V87L44 93ZM79 74Q82 77 85 78L93 74H108L91 81Q100 84 114 84L107 93Q78 90 65 74Z"/>
+    <!-- Five dandara peaks, with the outer slopes meeting the rounded corners. -->
+    <path fill="currentColor" d="M1.56 117.32L12.8 98 25.6 120 38.4 98 51.2 120 64 98 76.8 120 89.6 98 102.4 120 115.2 98 126.44 117.32A18 18 0 0 1 110 128H18A18 18 0 0 1 1.56 117.32Z"/>
+  </g>
 </svg>

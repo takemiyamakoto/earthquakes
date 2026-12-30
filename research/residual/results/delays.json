@@ -1,0 +1,588 @@
+{
+  "status": "post hoc daily sensitivity at fixed Soon, in nats/event unless marked natsVsSoon",
+  "replay": {
+    "events": 20821,
+    "blocks": [
+      {
+        "start": 2014,
+        "issues": 730,
+        "events": 3320,
+        "dropped": 125717,
+        "added": 8813,
+        "ordinary": {
+          "activeRows": 1066953,
+          "activeEvents": 1684,
+          "natsVsSoon": {
+            "deep": {
+              "active": 17.87066997378243,
+              "outside": 0.9006236802239878,
+              "total": 18.771293654006417
+            },
+            "ridge": {
+              "active": 10.569700841294866,
+              "outside": 0.359768031730352,
+              "total": 10.929468873025218
+            },
+            "cart": {
+              "active": 15.24902998260744,
+              "outside": 0.2505624075861723,
+              "total": 15.499592390193612
+            }
+          },
+          "deepMinus": {
+            "ridge": 0.0023619954159581923,
+            "cart": 0.0009854521878954231
+          }
+        },
+        "delayed": {
+          "activeRows": 950049,
+          "activeEvents": 1561,
+          "natsVsSoon": {
+            "deep": {
+              "active": 1.4910769258946557,
+              "outside": 2.483529244234104,
+              "total": 3.9746061701287596
+            },
+            "ridge": {
+              "active": -2.952306986571223,
+              "outside": 1.8201994424748296,
+              "total": -1.1321075440963935
+            },
+            "cart": {
+              "active": 0.3226175160741997,
+              "outside": 1.7863609236823184,
+              "total": 2.108978439756518
+            }
+          },
+          "deepMinus": {
+            "ridge": 0.0015381667813931183,
+            "cart": 0.0005619360633651331
+          }
+        }
+      },
+      {
+        "start": 2016,
+        "issues": 731,
+        "events": 3272,
+        "dropped": 115072,
+        "added": 8213,
+        "ordinary": {
+          "activeRows": 980836,
+          "activeEvents": 1465,
+          "natsVsSoon": {
+            "deep": {
+              "active": 5.983743231365857,
+              "outside": 4.9217061961910185,
+              "total": 10.905449427556874
+            },
+            "ridge": {
+              "active": 6.732666043965408,
+              "outside": 6.444096292395942,
+              "total": 13.17676233636135
+            },
+            "cart": {
+              "active": 6.191845188914849,
+              "outside": 2.3244784495416564,
+              "total": 8.516323638456505
+            }
+          },
+          "deepMinus": {
+            "ridge": -0.0006941665369206831,
+            "cart": 0.0007301729184292081
+          }
+        },
+        "delayed": {
+          "activeRows": 873977,
+          "activeEvents": 1358,
+          "natsVsSoon": {
+            "deep": {
+              "active": -1.26846667594502,
+              "outside": 6.133560375375002,
+              "total": 4.865093699429982
+            },
+            "ridge": {
+              "active": -1.6516647297841696,
+              "outside": 7.237001907934902,
+              "total": 5.585337178150732
+            },
+            "cart": {
+              "active": -2.583556978470694,
+              "outside": 2.9035626392861236,
+              "total": 0.3200056608154296
+            }
+          },
+          "deepMinus": {
+            "ridge": -0.00022012331256746642,
+            "cart": 0.001389085586373641
+          }
+        }
+      },
+      {
+        "start": 2018,
+        "issues": 730,
+        "events": 3413,
+        "dropped": 112664,
+        "added": 8454,
+        "ordinary": {
+          "activeRows": 967928,
+          "activeEvents": 1524,
+          "natsVsSoon": {
+            "deep": {
+              "active": 12.260264987793168,
+              "outside": 12.915467498500947,
+              "total": 25.175732486294116
+            },
+            "ridge": {
+              "active": 15.057454562317417,
+              "outside": 9.2894311953659,
+              "total": 24.346885757683317
+            },
+            "cart": {
+              "active": 11.035680836412245,
+              "outside": 7.716855313171955,
+              "total": 18.752536149584202
+            }
+          },
+          "deepMinus": {
+            "ridge": 0.00024284990583381153,
+            "cart": 0.0018819795888397053
+          }
+        },
+        "delayed": {
+          "activeRows": 863718,
+          "activeEvents": 1390,
+          "natsVsSoon": {
+            "deep": {
+              "active": 6.211578600848806,
+              "outside": 13.228241204787214,
+              "total": 19.43981980563602
+            },
+            "ridge": {
+              "active": 7.360333648830395,
+              "outside": 9.368183580785443,
+              "total": 16.72851722961584
+            },
+            "cart": {
+              "active": 5.6806715116892335,
+              "outside": 8.257466510590262,
+              "total": 13.938138022279496
+            }
+          },
+          "deepMinus": {
+            "ridge": 0.0007944045051333667,
+            "cart": 0.0016119782547191692
+          }
+        }
+      },
+      {
+        "start": 2020,
+        "issues": 731,
+        "events": 3676,
+        "dropped": 118914,
+        "added": 8881,
+        "ordinary": {
+          "activeRows": 1028903,
+          "activeEvents": 1860,
+          "natsVsSoon": {
+            "deep": {
+              "active": 33.677075447396895,
+              "outside": 3.3669139395314893,
+              "total": 37.04398938692839
+            },
+            "ridge": {
+              "active": 31.17652452982825,
+              "outside": 2.6710868315128007,
+              "total": 33.84761136134105
+            },
+            "cart": {
+              "active": 33.249914796113735,
+              "outside": 3.1974240185300644,
+              "total": 36.4473388146438
+            }
+          },
+          "deepMinus": {
+            "ridge": 0.0008695261223034103,
+            "cart": 0.00016230973130701526
+          }
+        },
+        "delayed": {
+          "activeRows": 918870,
+          "activeEvents": 1722,
+          "natsVsSoon": {
+            "deep": {
+              "active": 25.48139620319033,
+              "outside": 3.4859752043042427,
+              "total": 28.96737140749457
+            },
+            "ridge": {
+              "active": 24.43182745184887,
+              "outside": 2.8835485075774674,
+              "total": 27.31537595942634
+            },
+            "cart": {
+              "active": 24.353564820970856,
+              "outside": 3.6929177809322242,
+              "total": 28.04648260190308
+            }
+          },
+          "deepMinus": {
+            "ridge": 0.000449400285111053,
+            "cart": 0.0002505138208899597
+          }
+        }
+      },
+      {
+        "start": 2022,
+        "issues": 730,
+        "events": 3505,
+        "dropped": 120451,
+        "added": 8830,
+        "ordinary": {
+          "activeRows": 1042605,
+          "activeEvents": 1605,
+          "natsVsSoon": {
+            "deep": {
+              "active": 1.4915231353923781,
+              "outside": 12.477788071175107,
+              "total": 13.969311206567486
+            },
+            "ridge": {
+              "active": 1.4991729432568415,
+              "outside": 11.274694044687221,
+              "total": 12.773866987944063
+            },
+            "cart": {
+              "active": 2.617293387024799,
+              "outside": 11.004336341078957,
+              "total": 13.621629728103755
+            }
+          },
+          "deepMinus": {
+            "ridge": 0.00034106825067715366,
+            "cart": 9.919585690833967e-05
+          }
+        },
+        "delayed": {
+          "activeRows": 930984,
+          "activeEvents": 1466,
+          "natsVsSoon": {
+            "deep": {
+              "active": 3.3353239831478225,
+              "outside": 12.861740700625658,
+              "total": 16.19706468377348
+            },
+            "ridge": {
+              "active": 3.4480432523231643,
+              "outside": 11.509274001434958,
+              "total": 14.957317253758124
+            },
+            "cart": {
+              "active": 4.665140031159523,
+              "outside": 11.250020294171879,
+              "total": 15.915160325331403
+            }
+          },
+          "deepMinus": {
+            "ridge": 0.0003537082539273484,
+            "cart": 8.042920354980795e-05
+          }
+        }
+      },
+      {
+        "start": 2024,
+        "issues": 731,
+        "events": 3635,
+        "dropped": 120111,
+        "added": 8809,
+        "ordinary": {
+          "activeRows": 1024052,
+          "activeEvents": 1808,
+          "natsVsSoon": {
+            "deep": {
+              "active": 43.32897674847698,
+              "outside": 1.3578238597856584,
+              "total": 44.686800608262644
+            },
+            "ridge": {
+              "active": 42.144986977018625,
+              "outside": -1.4930151277259425,
+              "total": 40.651971849292686
+            },
+            "cart": {
+              "active": 43.85902626104091,
+              "outside": -0.675052121563172,
+              "total": 43.18397413947774
+            }
+          },
+          "deepMinus": {
+            "ridge": 0.0011099941565254354,
+            "cart": 0.00041343231603436126
+          }
+        },
+        "delayed": {
+          "activeRows": 912750,
+          "activeEvents": 1615,
+          "natsVsSoon": {
+            "deep": {
+              "active": 24.571323760699574,
+              "outside": 2.4604374106256,
+              "total": 27.031761171325172
+            },
+            "ridge": {
+              "active": 22.245239028630017,
+              "outside": -0.794080331241898,
+              "total": 21.45115869738812
+            },
+            "cart": {
+              "active": 21.383387858243463,
+              "outside": 0.271596039364546,
+              "total": 21.65498389760801
+            }
+          },
+          "deepMinus": {
+            "ridge": 0.0015352413958561353,
+            "cart": 0.0014791684384366337
+          }
+        }
+      }
+    ],
+    "ordinary": {
+      "activeEvents": 9946,
+      "outsideEvents": 10875,
+      "gainsVsSoon": {
+        "deep": 0.007230804321099656,
+        "ridge": 0.00651873431466537,
+        "cart": 0.0065328944268027295
+      },
+      "deepMinus": {
+        "ridge": {
+          "gain": 0.0007120700064342846,
+          "activeContribution": 0.0003569351917067529,
+          "outsideContribution": 0.00035513481472753154,
+          "activePerActiveEvent": 0.0007472096950056609,
+          "outsidePerOutsideEvent": 0.0006799321358567296,
+          "stability": {
+            "positive": 5,
+            "blocks": 6,
+            "leaveOneOut": [
+              0.00039907347140089375,
+              0.0009742619244841708,
+              0.000804064962968603,
+              0.0006783103866072268,
+              0.0007871659381696013,
+              0.0006279053209006332
+            ],
+            "pairedBlockRange": [
+              -2.409613599823163e-06,
+              0.0014422363403279763
+            ]
+          }
+        },
+        "cart": {
+          "gain": 0.0006979098942969267,
+          "activeContribution": 0.00011572273531980849,
+          "outsideContribution": 0.0005821871589771181,
+          "activePerActiveEvent": 0.00024225448140898176,
+          "outsidePerOutsideEvent": 0.0011146408126034553,
+          "stability": {
+            "positive": 6,
+            "blocks": 6,
+            "leaveOneOut": [
+              0.0006433621304693163,
+              0.0006918944737623762,
+              0.00046576203885836373,
+              0.0008127460680590097,
+              0.0008190979689704654,
+              0.0007580795671111025
+            ],
+            "pairedBlockRange": [
+              0.0002717859964916973,
+              0.0012430221056995794
+            ]
+          }
+        }
+      },
+      "publishedDeep": 0.007230804321099644,
+      "absoluteError": 1.214306433183765e-17
+    },
+    "delayed": {
+      "activeEvents": 9112,
+      "outsideEvents": 11709,
+      "gainsVsSoon": {
+        "deep": 0.004825691222217376,
+        "ridge": 0.004077882847809556,
+        "cart": 0.0039375509796692725
+      },
+      "deepMinus": {
+        "ridge": {
+          "gain": 0.0007478083744078202,
+          "activeContribution": 0.00033335387985971427,
+          "outsideContribution": 0.0004144544945481061,
+          "activePerActiveEvent": 0.0007617165422035898,
+          "outsidePerOutsideEvent": 0.0007369849714737482,
+          "stability": {
+            "positive": 5,
+            "blocks": 6,
+            "leaveOneOut": [
+              0.0005978746614090663,
+              0.0009282786279711648,
+              0.0007386727704230837,
+              0.0008117890181088942,
+              0.0008275797374410872,
+              0.0005812589136278465
+            ],
+            "pairedBlockRange": [
+              0.0002617015902086724,
+              0.0012297935235115285
+            ]
+          }
+        },
+        "cart": {
+          "gain": 0.0008881402425481028,
+          "activeContribution": 0.000288190194427241,
+          "outsideContribution": 0.000599950048120862,
+          "activePerActiveEvent": 0.0006585171244698842,
+          "outsidePerOutsideEvent": 0.001066834055164785,
+          "stability": {
+            "positive": 6,
+            "blocks": 6,
+            "leaveOneOut": [
+              0.0009500222992812872,
+              0.0007947392986198357,
+              0.0007462250808098303,
+              0.0010248515126569005,
+              0.0010516322263601277,
+              0.0007631322423121661
+            ],
+            "pairedBlockRange": [
+              0.00039618954515258125,
+              0.0013615445612497183
+            ]
+          }
+        }
+      },
+      "publishedDeep": 0.004825691222217396,
+      "absoluteError": 2.0816681711721685e-17
+    }
+  },
+  "extension": {
+    "events": 1971,
+    "blocks": [
+      {
+        "start": 2026,
+        "issues": 355,
+        "events": 1971,
+        "dropped": 56416,
+        "added": 4201,
+        "ordinary": {
+          "activeRows": 496295,
+          "activeEvents": 997,
+          "natsVsSoon": {
+            "deep": {
+              "active": 24.803522629170505,
+              "outside": 1.5985385633819378,
+              "total": 26.40206119255244
+            },
+            "ridge": {
+              "active": 24.58967553637977,
+              "outside": 1.6198973476209353,
+              "total": 26.209572884000703
+            },
+            "cart": {
+              "active": 26.19667896796301,
+              "outside": 1.5263459227509548,
+              "total": 27.723024890713965
+            }
+          },
+          "deepMinus": {
+            "ridge": 9.766022757571685e-05,
+            "cart": -0.0006701997453889011
+          }
+        },
+        "delayed": {
+          "activeRows": 444080,
+          "activeEvents": 929,
+          "natsVsSoon": {
+            "deep": {
+              "active": 9.765310245704365,
+              "outside": 1.269984252590853,
+              "total": 11.035294498295217
+            },
+            "ridge": {
+              "active": 9.53157080359774,
+              "outside": 1.135856267839422,
+              "total": 10.667427071437162
+            },
+            "cart": {
+              "active": 10.85770866107065,
+              "outside": 0.9302140717192247,
+              "total": 11.787922732789873
+            }
+          },
+          "deepMinus": {
+            "ridge": 0.00018663999333234655,
+            "cart": -0.00038185095611093666
+          }
+        }
+      }
+    ],
+    "ordinary": {
+      "activeEvents": 997,
+      "outsideEvents": 974,
+      "gainsVsSoon": {
+        "deep": 0.013395261893735383,
+        "ridge": 0.013297601666159667,
+        "cart": 0.014065461639124284
+      },
+      "deepMinus": {
+        "ridge": {
+          "gain": 9.766022757571685e-05,
+          "activeContribution": 0.00010849674925963284,
+          "outsideContribution": -1.083652168391553e-05,
+          "activePerActiveEvent": 0.0002144905644841889,
+          "outsidePerOutsideEvent": -2.192893659034652e-05,
+          "stability": null
+        },
+        "cart": {
+          "gain": -0.0006701997453889011,
+          "activeContribution": -0.0007068271632635741,
+          "outsideContribution": 3.6627417874674256e-05,
+          "activePerActiveEvent": -0.0013973483839443376,
+          "outsidePerOutsideEvent": 7.41197542412556e-05,
+          "stability": null
+        }
+      },
+      "publishedDeep": 0.013395261893735421,
+      "absoluteError": 3.8163916471489756e-17
+    },
+    "delayed": {
+      "activeEvents": 929,
+      "outsideEvents": 1042,
+      "gainsVsSoon": {
+        "deep": 0.00559883028832837,
+        "ridge": 0.005412190294996023,
+        "cart": 0.005980681244439306
+      },
+      "deepMinus": {
+        "ridge": {
+          "gain": 0.00018663999333234655,
+          "activeContribution": 0.00011858926540163623,
+          "outsideContribution": 6.805072793071079e-05,
+          "activePerActiveEvent": 0.00025160327460347146,
+          "outsidePerOutsideEvent": 0.00012872167442555755,
+          "stability": null
+        },
+        "cart": {
+          "gain": -0.00038185095611093666,
+          "activeContribution": -0.0005542356242345432,
+          "outsideContribution": 0.00017238466812360642,
+          "activePerActiveEvent": -0.0011758863459271096,
+          "outsidePerOutsideEvent": 0.0003260750296272824,
+          "stability": null
+        }
+      },
+      "publishedDeep": 0.005598830288328424,
+      "absoluteError": 5.377642775528102e-17
+    }
+  }
+}

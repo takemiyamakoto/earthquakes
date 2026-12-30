@@ -1,0 +1,17 @@
+{
+  "through": 2023,
+  "start": "2024-01-01",
+  "endExclusive": "2026-01-01",
+  "primary": "response",
+  "area": 0.05,
+  "targets": 65251,
+  "minimum": 4.8,
+  "criterion": "Strictly more hits and higher mean log probability than each control on identical events.",
+  "hashes": {
+    "public/data/response-model.json": "1aa1be11b0d0201fd2588e9a64b5addb244a6c5833ee8b8f65d7fcdbaa9259c4",
+    "public/data/frontier.bin": "cc2c4a4e9c257ac80244c759d493c5bd494983710f22af401835620f5b0d6f61",
+    "public/data/discovery-volume.json": "47e1017d70eb97d7a23d8f70a13fde56a81dafa487702ea09b08aaa8159fe1fe",
+    "scripts/score-response.mjs": "73b67722518d8277482dc199da229d1346e586eadc99459472fec736a18a7568",
+    "scripts/response-lock.mjs": "15f9220d40ff1606c09746389833c64d02ea9b217e95ff6edfa2f640f98d7aa2"
+  }
+}

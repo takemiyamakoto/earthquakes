@@ -1,0 +1,358 @@
+{
+  "caliper": {
+    "external": {
+      "balance": {
+        "body_stations": {
+          "left": 93.88,
+          "mean_abs_gap": 15.96,
+          "right": 95.6
+        },
+        "coast_km": {
+          "left": 82.31563296847406,
+          "mean_abs_gap": 21.426804303539505,
+          "right": 89.6131034059702
+        },
+        "depth_km": {
+          "left": 116.228,
+          "mean_abs_gap": 8.839999999999998,
+          "right": 115.34800000000001
+        },
+        "large_prior_12_weeks": {
+          "left": 0.6,
+          "mean_abs_gap": 0.72,
+          "right": 0.44
+        },
+        "mw": {
+          "left": 5.292087976163083,
+          "mean_abs_gap": 0.14907422658923775,
+          "right": 5.2806068641739365
+        },
+        "p_deg": {
+          "left": 72.25342459397113,
+          "mean_abs_gap": 9.67929958720866,
+          "right": 73.82006118490561
+        },
+        "small_prior_12_weeks": {
+          "left": 3.0,
+          "mean_abs_gap": 0.92,
+          "right": 2.56
+        },
+        "surface_stations": {
+          "left": 131.36,
+          "mean_abs_gap": 11.76,
+          "right": 133.36
+        },
+        "t_deg": {
+          "left": 35.47138676709326,
+          "mean_abs_gap": 13.326118471774656,
+          "right": 34.42059942167079
+        }
+      },
+      "cases": 27,
+      "cos": {
+        "left": 0.058364276964349246,
+        "mean_abs_gap": 0.8508199279601986,
+        "right": -0.09277264620402104
+      },
+      "fixed_match_ranges": {
+        "sequence": {
+          "central95": [
+            -0.26444286908294007,
+            0.5347065894093969
+          ],
+          "supported": 1999,
+          "unsupported": 0
+        },
+        "space_time": {
+          "central95": [
+            -0.5573253731302379,
+            0.8576390830413867
+          ],
+          "supported": 1999,
+          "unsupported": 0
+        },
+        "year": {
+          "central95": [
+            -0.43146192534110583,
+            0.6122371956466076
+          ],
+          "supported": 1999,
+          "unsupported": 0
+        }
+      },
+      "mean_paired_gap": 0.1511369231683703,
+      "negative_right": 14,
+      "pairs": 25,
+      "right_grids": 7,
+      "rms_distance": 1.641464246962103,
+      "same_class": 25,
+      "unpaired": 2
+    },
+    "seven": {
+      "balance": {
+        "body_stations": {
+          "left": 146.33333333333334,
+          "mean_abs_gap": 20.0,
+          "right": 126.33333333333333
+        },
+        "coast_km": {
+          "left": 42.47568505968684,
+          "mean_abs_gap": 22.497725152624998,
+          "right": 53.91523135828882
+        },
+        "depth_km": {
+          "left": 118.56666666666666,
+          "mean_abs_gap": 4.200000000000003,
+          "right": 118.43333333333334
+        },
+        "large_prior_12_weeks": {
+          "left": 0.6666666666666666,
+          "mean_abs_gap": 1.3333333333333333,
+          "right": 0.6666666666666666
+        },
+        "mw": {
+          "left": 5.672927409901544,
+          "mean_abs_gap": 0.19037530911941195,
+          "right": 5.53724972390683
+        },
+        "p_deg": {
+          "left": 70.1811225470086,
+          "mean_abs_gap": 18.147322914344723,
+          "right": 52.03379963266388
+        },
+        "small_prior_12_weeks": {
+          "left": 0.0,
+          "mean_abs_gap": 1.6666666666666667,
+          "right": 1.6666666666666667
+        },
+        "surface_stations": {
+          "left": 158.0,
+          "mean_abs_gap": 14.666666666666666,
+          "right": 143.33333333333334
+        },
+        "t_deg": {
+          "left": 31.55255747691753,
+          "mean_abs_gap": 25.8913748172609,
+          "right": 48.16543017722444
+        }
+      },
+      "cases": 7,
+      "cos": {
+        "left": -0.8858614457618591,
+        "mean_abs_gap": 0.9574085253878031,
+        "right": 0.07154707962594398
+      },
+      "fixed_match_ranges": {
+        "sequence": {
+          "central95": [
+            -1.95106529590364,
+            -0.35246026677245396
+          ],
+          "supported": 1999,
+          "unsupported": 0
+        },
+        "space_time": {
+          "central95": [
+            -1.95106529590364,
+            -0.46058014012988463
+          ],
+          "supported": 1757,
+          "unsupported": 242
+        },
+        "year": {
+          "central95": [
+            -1.95106529590364,
+            -0.46058014012988463
+          ],
+          "supported": 1999,
+          "unsupported": 0
+        }
+      },
+      "mean_paired_gap": -0.9574085253878031,
+      "negative_right": 2,
+      "pairs": 3,
+      "right_grids": 2,
+      "rms_distance": 2.1036543504911553,
+      "same_class": 3,
+      "unpaired": 4
+    }
+  },
+  "class": {
+    "external": {
+      "balance": {
+        "body_stations": {
+          "left": 91.37037037037037,
+          "mean_abs_gap": 16.77777777777778,
+          "right": 92.14814814814815
+        },
+        "coast_km": {
+          "left": 77.87387304498083,
+          "mean_abs_gap": 18.636034044123384,
+          "right": 83.59716623959338
+        },
+        "depth_km": {
+          "left": 116.32222222222224,
+          "mean_abs_gap": 9.822222222222221,
+          "right": 118.83333333333336
+        },
+        "large_prior_12_weeks": {
+          "left": 0.5555555555555556,
+          "mean_abs_gap": 0.5925925925925926,
+          "right": 0.4074074074074074
+        },
+        "mw": {
+          "left": 5.276987022311827,
+          "mean_abs_gap": 0.15709118374322667,
+          "right": 5.299501683115486
+        },
+        "p_deg": {
+          "left": 73.0436703569418,
+          "mean_abs_gap": 11.711401335336417,
+          "right": 70.8812903147975
+        },
+        "small_prior_12_weeks": {
+          "left": 3.037037037037037,
+          "mean_abs_gap": 1.1111111111111112,
+          "right": 2.6666666666666665
+        },
+        "surface_stations": {
+          "left": 129.74074074074073,
+          "mean_abs_gap": 11.62962962962963,
+          "right": 132.85185185185185
+        },
+        "t_deg": {
+          "left": 37.91568677263018,
+          "mean_abs_gap": 11.564912979401342,
+          "right": 38.82132897252196
+        }
+      },
+      "cases": 27,
+      "cos": {
+        "left": 0.07458301685671585,
+        "mean_abs_gap": 0.87314276898722,
+        "right": -0.05791974774202514
+      },
+      "fixed_match_ranges": {
+        "sequence": {
+          "central95": [
+            -0.23921989419813258,
+            0.5176218001921192
+          ],
+          "supported": 1999,
+          "unsupported": 0
+        },
+        "space_time": {
+          "central95": [
+            -0.6019881499013093,
+            0.8267250219443253
+          ],
+          "supported": 1999,
+          "unsupported": 0
+        },
+        "year": {
+          "central95": [
+            -0.4686003745652073,
+            0.5605624257490176
+          ],
+          "supported": 1999,
+          "unsupported": 0
+        }
+      },
+      "mean_paired_gap": 0.132502764598741,
+      "negative_right": 15,
+      "pairs": 27,
+      "right_grids": 7,
+      "rms_distance": 1.7438402449251447,
+      "same_class": 27,
+      "unpaired": 0
+    },
+    "seven": {
+      "balance": {
+        "body_stations": {
+          "left": 124.71428571428571,
+          "mean_abs_gap": 15.857142857142858,
+          "right": 122.85714285714286
+        },
+        "coast_km": {
+          "left": 38.11675959839472,
+          "mean_abs_gap": 23.54937714723169,
+          "right": 29.111927358831736
+        },
+        "depth_km": {
+          "left": 108.41428571428571,
+          "mean_abs_gap": 26.0,
+          "right": 123.5
+        },
+        "large_prior_12_weeks": {
+          "left": 0.5714285714285714,
+          "mean_abs_gap": 0.8571428571428571,
+          "right": 0.5714285714285714
+        },
+        "mw": {
+          "left": 5.5987570305702645,
+          "mean_abs_gap": 0.20521804863037488,
+          "right": 5.544074420248113
+        },
+        "p_deg": {
+          "left": 70.8504886212755,
+          "mean_abs_gap": 15.55280906762428,
+          "right": 63.43400869524028
+        },
+        "small_prior_12_weeks": {
+          "left": 1.7142857142857142,
+          "mean_abs_gap": 1.5714285714285714,
+          "right": 1.5714285714285714
+        },
+        "surface_stations": {
+          "left": 150.57142857142858,
+          "mean_abs_gap": 11.714285714285714,
+          "right": 149.42857142857142
+        },
+        "t_deg": {
+          "left": 28.812842638218644,
+          "mean_abs_gap": 24.655353191896847,
+          "right": 38.43785732913791
+        }
+      },
+      "cases": 7,
+      "cos": {
+        "left": -0.810568208827444,
+        "mean_abs_gap": 1.0898006680092462,
+        "right": 0.18447669424167196
+      },
+      "fixed_match_ranges": {
+        "sequence": {
+          "central95": [
+            -1.5495500577944106,
+            -0.4135517967629782
+          ],
+          "supported": 1999,
+          "unsupported": 0
+        },
+        "space_time": {
+          "central95": [
+            -1.95106529590364,
+            0.3316451772904564
+          ],
+          "supported": 1963,
+          "unsupported": 36
+        },
+        "year": {
+          "central95": [
+            -1.5179383175744114,
+            -0.4348867496850901
+          ],
+          "supported": 1999,
+          "unsupported": 0
+        }
+      },
+      "mean_paired_gap": -0.9950449030691159,
+      "negative_right": 3,
+      "pairs": 7,
+      "right_grids": 3,
+      "rms_distance": 2.3380817577898,
+      "same_class": 7,
+      "unpaired": 0
+    }
+  }
+}

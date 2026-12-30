@@ -1,0 +1,27 @@
+{
+  "source": "U.S. Geological Survey, doi:10.5066/F7MS3QZH",
+  "license": "U.S. public domain",
+  "selection": "2023 prefix from the M4+ history table and 2024–25 from eight original ComCat quarters. Keep earthquakes with 4.0 ≤ M < 4.8, one row per ID. Exclude IDs and exact UTC timestamps in the M4.8+ catalog. No depth filter.",
+  "layout": "Little endian, UTC milliseconds as Float64, then latitude, longitude and magnitude as Float32.",
+  "events": 39168,
+  "annual": {
+    "2023": 13074,
+    "2024": 11497,
+    "2025": 14597
+  },
+  "first": "2023-01-01T01:41:43.755Z",
+  "last": "2025-12-31T23:52:11.327Z",
+  "inputsSha256": {
+    "data/catalog.csv": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+    ".cache/footprint/history.csv": "b420d85563ab0bf383025fc9f0b58d944d8b7c022754e6a2014f607c647aa354",
+    ".cache/sources/comcat_full/m40_2024q1.csv": "cc395d2b4f8d627ad9c1df58eecb60ea630019771557fe747d92476c465e62f9",
+    ".cache/sources/comcat_full/m40_2024q2.csv": "19af848119616f6fb087a08c4bec3472a37dfee8e4e62c1b995a6df3b523efbc",
+    ".cache/sources/comcat_full/m40_2024q3.csv": "df569c0c00627989c0b83aef8c0fb3eda7b778c2fe7dae53a334b7eef53e1f9c",
+    ".cache/sources/comcat_full/m40_2024q4.csv": "9426a0a4e9cc0014ac8bd9f7818ea6be71a7b66ecffe3547497dee0e5195d07f",
+    ".cache/sources/comcat_full/m40_2025q1.csv": "c1a651183a5dbfcb80bba736a557efaa1965567d50b2ff9580f282b9a85b4f20",
+    ".cache/sources/comcat_full/m40_2025q2.csv": "33509065fb4af94235bbe9b7af3b0b8017bc3078c473d654eb054a391c896832",
+    ".cache/sources/comcat_full/m40_2025q3.csv": "41f2aa4dfacb6f9c1ac078f5fb96d945b5a6f30062cff680f0031aa8760e4c72",
+    ".cache/sources/comcat_full/m40_2025q4.csv": "865cbfd0939aa84ce4b26fb223d77f5e6eb304e6016306329e2d42211a459fe2"
+  },
+  "sha256": "5efa780f0e7ccecb4f4a00d96d9ca7a1cb4848ede7ae04acf002f61479937fae"
+}

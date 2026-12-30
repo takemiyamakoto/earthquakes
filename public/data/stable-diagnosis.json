@@ -1,0 +1,344 @@
+{
+  "mapsSha256": "0699647749a29e9723d0fc03fe82d012dbfc04802888ef30219f22150e649608",
+  "swaps": 48,
+  "samples": {
+    "all": {
+      "events": 6382,
+      "hits": -13,
+      "gain": 0.002296447494415995,
+      "maskOnly": -0.0005736126288234859,
+      "intensityOnly": 0.002867677887678926,
+      "maskGain": -0.0005724215110432083,
+      "intensityGain": 0.0028688690054592034,
+      "geometryGain": -0.00016345509883513356,
+      "geometryHits": 0
+    },
+    "first": {
+      "events": 4175,
+      "hits": -10,
+      "gain": 0.005046207328534944,
+      "maskOnly": -0.0007543182167741631,
+      "intensityOnly": 0.005775465787437022,
+      "maskGain": -0.0007417883378381209,
+      "intensityGain": 0.005787995666373065,
+      "geometryGain": -0.00025715865765115766,
+      "geometryHits": 1
+    },
+    "repeats": {
+      "events": 2207,
+      "hits": -3,
+      "gain": -0.002905295735056903,
+      "maskOnly": -0.00023177038609848433,
+      "intensityOnly": -0.0026330083295798236,
+      "maskGain": -0.0002520288957877819,
+      "intensityGain": -0.002653266839269121,
+      "geometryGain": 0.000013804691856706427,
+      "geometryHits": -1
+    },
+    "bothHit": {
+      "events": 5693,
+      "hits": 0,
+      "gain": 0.005600581795999902,
+      "maskOnly": -0.00005953549604930717,
+      "intensityOnly": 0.00567621935061106,
+      "maskGain": -0.00006758652533023256,
+      "intensityGain": 0.005668168321330134,
+      "geometryGain": 0.00004466908693237034,
+      "geometryHits": 3
+    },
+    "changed": {
+      "events": 27,
+      "hits": -13,
+      "gain": -0.12185246480503396,
+      "maskOnly": -0.11954501183635911,
+      "intensityOnly": -0.010421194410946247,
+      "maskGain": -0.11548814111522342,
+      "intensityGain": -0.006364323689810547,
+      "geometryGain": -0.04311061355879491,
+      "geometryHits": -3
+    },
+    "bothMiss": {
+      "events": 662,
+      "hits": 0,
+      "gain": -0.02105463399626752,
+      "maskOnly": -0.00014221283770556078,
+      "intensityOnly": -0.020742936910523632,
+      "maskGain": -0.00022695496172472386,
+      "intensityGain": -0.020827679034542794,
+      "geometryGain": -0.0002016389525443354,
+      "geometryHits": 0
+    }
+  },
+  "disagreements": [
+    {
+      "id": "us7000lui3",
+      "cell": 31550,
+      "place": "70 km W of Tarauacá, Brazil",
+      "time": "2024-01-28T09:38:56.538Z",
+      "hits": -1,
+      "before": 3525,
+      "after": 3996,
+      "muted": 4004
+    },
+    {
+      "id": "us7000lxv1",
+      "cell": 37827,
+      "place": "central Mid-Atlantic Ridge",
+      "time": "2024-02-08T21:29:14.887Z",
+      "hits": -1,
+      "before": 3451,
+      "after": 3753,
+      "muted": 3755
+    },
+    {
+      "id": "us7000m9rx",
+      "cell": 59650,
+      "place": "194 km ESE of Bingtuan Sanshiliu Tuan, China",
+      "time": "2024-04-04T00:39:38.283Z",
+      "hits": 1,
+      "before": 3824,
+      "after": 3440,
+      "muted": 3430
+    },
+    {
+      "id": "us6000myzk",
+      "cell": 37827,
+      "place": "central Mid-Atlantic Ridge",
+      "time": "2024-05-10T06:54:09.999Z",
+      "hits": -1,
+      "before": 3451,
+      "after": 3753,
+      "muted": 3755
+    },
+    {
+      "id": "us6000n0pe",
+      "cell": 67376,
+      "place": "63 km WSW of Novaya Chara, Russia",
+      "time": "2024-05-24T13:58:50.613Z",
+      "hits": -1,
+      "before": 3653,
+      "after": 4114,
+      "muted": 4120
+    },
+    {
+      "id": "us7000myfa",
+      "cell": 40902,
+      "place": "106 km WSW of Sangay, Philippines",
+      "time": "2024-07-11T02:13:18.585Z",
+      "hits": -1,
+      "before": 3555,
+      "after": 3958,
+      "muted": 3958
+    },
+    {
+      "id": "us7000mz90",
+      "cell": 55287,
+      "place": "57 km N of Kohlu, Pakistan",
+      "time": "2024-07-14T21:33:18.571Z",
+      "hits": -1,
+      "before": 3599,
+      "after": 3915,
+      "muted": 3922
+    },
+    {
+      "id": "us6000ni8v",
+      "cell": 32772,
+      "place": "80 km S of Tual, Indonesia",
+      "time": "2024-08-05T19:36:10.562Z",
+      "hits": 1,
+      "before": 3743,
+      "after": 3364,
+      "muted": 3359
+    },
+    {
+      "id": "us6000nj9s",
+      "cell": 63561,
+      "place": "151 km E of Dolinsk, Russia",
+      "time": "2024-08-10T03:28:32.681Z",
+      "hits": -1,
+      "before": 3640,
+      "after": 4501,
+      "muted": 3641
+    },
+    {
+      "id": "us6000nyjn",
+      "cell": 54242,
+      "place": "84 km W of Bahía de Kino, Mexico",
+      "time": "2024-10-14T09:18:51.176Z",
+      "hits": -1,
+      "before": 3593,
+      "after": 4154,
+      "muted": 4159
+    },
+    {
+      "id": "us6000nymi",
+      "cell": 15112,
+      "place": "119 km ENE of Pauanui, New Zealand",
+      "time": "2024-10-14T16:01:26.392Z",
+      "hits": -1,
+      "before": 3491,
+      "after": 4479,
+      "muted": 4477
+    },
+    {
+      "id": "us7000nyqr",
+      "cell": 15234,
+      "place": "56 km ESE of Molina, Chile",
+      "time": "2024-12-13T23:38:18.234Z",
+      "hits": -1,
+      "before": 3492,
+      "after": 3989,
+      "muted": 3987
+    },
+    {
+      "id": "us6000pxvx",
+      "cell": 71308,
+      "place": "34 km NE of Olonkinbyen, Svalbard and Jan Mayen",
+      "time": "2025-03-10T02:33:14.609Z",
+      "hits": -1,
+      "before": 3662,
+      "after": 4272,
+      "muted": 4271
+    },
+    {
+      "id": "us6000pz83",
+      "cell": 18462,
+      "place": "134 km NW of San José de Jáchal, Argentina",
+      "time": "2025-03-16T21:50:23.560Z",
+      "hits": -1,
+      "before": 3494,
+      "after": 4072,
+      "muted": 3512
+    },
+    {
+      "id": "us7000py39",
+      "cell": 4897,
+      "place": "Macquarie Island region",
+      "time": "2025-05-08T22:01:10.028Z",
+      "hits": 1,
+      "before": 3675,
+      "after": 3376,
+      "muted": 3677
+    },
+    {
+      "id": "us6000qk7h",
+      "cell": 14804,
+      "place": "southern East Pacific Rise",
+      "time": "2025-06-14T03:10:59.726Z",
+      "hits": -1,
+      "before": 3462,
+      "after": 3708,
+      "muted": 3709
+    },
+    {
+      "id": "us6000qk90",
+      "cell": 14804,
+      "place": "southern East Pacific Rise",
+      "time": "2025-06-14T06:43:33.708Z",
+      "hits": -1,
+      "before": 3462,
+      "after": 3708,
+      "muted": 3709
+    },
+    {
+      "id": "us6000qk9a",
+      "cell": 14804,
+      "place": "southern East Pacific Rise",
+      "time": "2025-06-14T08:14:25.374Z",
+      "hits": -1,
+      "before": 3462,
+      "after": 3708,
+      "muted": 3709
+    },
+    {
+      "id": "us6000qkc5",
+      "cell": 14804,
+      "place": "southern East Pacific Rise",
+      "time": "2025-06-14T19:16:15.974Z",
+      "hits": -1,
+      "before": 3462,
+      "after": 3708,
+      "muted": 3709
+    },
+    {
+      "id": "us6000qwqm",
+      "cell": 64532,
+      "place": "223 km SE of Severo-Kuril’sk, Russia",
+      "time": "2025-07-30T21:13:01.237Z",
+      "hits": 1,
+      "before": 3840,
+      "after": 3482,
+      "muted": 3479
+    },
+    {
+      "id": "us6000qwuh",
+      "cell": 64532,
+      "place": "222 km SE of Severo-Kuril’sk, Russia",
+      "time": "2025-07-31T05:27:14.789Z",
+      "hits": 1,
+      "before": 3840,
+      "after": 3482,
+      "muted": 3479
+    },
+    {
+      "id": "us6000qxpd",
+      "cell": 47188,
+      "place": "4 km S of Xagacía, Mexico",
+      "time": "2025-08-02T17:58:45.419Z",
+      "hits": -1,
+      "before": 3570,
+      "after": 4216,
+      "muted": 4218
+    },
+    {
+      "id": "us7000qvan",
+      "cell": 31544,
+      "place": "77 km E of Tocache, Peru",
+      "time": "2025-09-10T18:52:45.056Z",
+      "hits": -1,
+      "before": 3043,
+      "after": 3737,
+      "muted": 3066
+    },
+    {
+      "id": "us7000qvwe",
+      "cell": 31544,
+      "place": "83 km E of Tocache, Peru",
+      "time": "2025-09-13T03:57:57.423Z",
+      "hits": -1,
+      "before": 3043,
+      "after": 3737,
+      "muted": 3066
+    },
+    {
+      "id": "us7000qwci",
+      "cell": 64532,
+      "place": "246 km ESE of Severo-Kuril’sk, Russia",
+      "time": "2025-09-15T17:15:42.652Z",
+      "hits": 1,
+      "before": 3840,
+      "after": 3482,
+      "muted": 3479
+    },
+    {
+      "id": "us6000ricg",
+      "cell": 58171,
+      "place": "7 km WSW of Takahama, Japan",
+      "time": "2025-10-20T19:04:06.258Z",
+      "hits": -1,
+      "before": 3613,
+      "after": 4001,
+      "muted": 3996
+    },
+    {
+      "id": "us7000rp7d",
+      "cell": 4431,
+      "place": "Balleny Islands region",
+      "time": "2025-12-18T20:09:34.139Z",
+      "hits": 1,
+      "before": 3670,
+      "after": 3385,
+      "muted": 3379
+    }
+  ]
+}

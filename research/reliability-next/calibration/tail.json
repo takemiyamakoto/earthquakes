@@ -1,0 +1,79 @@
+{
+  "status": "exploratory post hoc",
+  "method": "delayed Deep monotone vs reference",
+  "dev": {
+    "nonPositiveDraws": {
+      "brierPerMillion": 11810,
+      "logPerOccupied": 19833,
+      "bandError": 19362
+    },
+    "draws": 20000,
+    "brierPerMillion": {
+      "referenceAtLeast50": {
+        "estimate": 0.002565715561519492,
+        "range": [
+          -0.008545051287329436,
+          0.01381554843416588
+        ]
+      },
+      "referenceBelow50": {
+        "estimate": -0.005486783330757884,
+        "range": [
+          -0.022429128126315485,
+          0.005978819011907579
+        ]
+      }
+    },
+    "fractionOfImprovementFromHigh": null
+  },
+  "replay": {
+    "nonPositiveDraws": {
+      "brierPerMillion": 15,
+      "logPerOccupied": 517,
+      "bandError": 4066
+    },
+    "draws": 20000,
+    "brierPerMillion": {
+      "referenceAtLeast50": {
+        "estimate": 0.011946952790557118,
+        "range": [
+          0.0038783426727334734,
+          0.02020062863998715
+        ]
+      },
+      "referenceBelow50": {
+        "estimate": 0.002397608907050062,
+        "range": [
+          -0.0027891471116154817,
+          0.007109093087977842
+        ]
+      }
+    },
+    "fractionOfImprovementFromHigh": 0.8328558963602672
+  },
+  "extension": {
+    "nonPositiveDraws": {
+      "brierPerMillion": 0,
+      "logPerOccupied": 0,
+      "bandError": 0
+    },
+    "draws": 20000,
+    "brierPerMillion": {
+      "referenceAtLeast50": {
+        "estimate": 0.052468208962258574,
+        "range": [
+          0.02466804624196426,
+          0.07858879314739453
+        ]
+      },
+      "referenceBelow50": {
+        "estimate": 0.0011891563949051535,
+        "range": [
+          -0.024469150418363735,
+          0.017629960004326702
+        ]
+      }
+    },
+    "fractionOfImprovementFromHigh": 0.9778379652635985
+  }
+}

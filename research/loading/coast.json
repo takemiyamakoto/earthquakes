@@ -1,0 +1,29 @@
+{
+  "source": "Made with Natural Earth. Land 5.1.1 and minor islands 4.1.0 at 1:10,000,000.",
+  "terms": "Public domain. https://www.naturalearthdata.com/about/terms-of-use/",
+  "retrieved_utc": "2026-12-26",
+  "method": "Fill inland waters, dissolve overlapping polygons at 1e-7 degree precision, remove map frame edges and match the opposite ends of coastlines across the antimeridian.",
+  "limitations": "A generalized static coastline. Small islands and detailed coastline bends may be absent. Natural Earth cautions about northern Russia and southern Chile.",
+  "inputs": {
+    "ne_10m_land.zip": {
+      "reference": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/",
+      "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_land.zip",
+      "bytes": 3269070,
+      "sha256": "e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc"
+    },
+    "ne_10m_minor_islands.zip": {
+      "reference": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-minor-islands/",
+      "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_minor_islands.zip",
+      "bytes": 314932,
+      "sha256": "47c0b3ce26df7b4dbabdbb251023918cb2f5c83462a426288f1f253da7284db2"
+    }
+  },
+  "outputs": {
+    "coast.bin": {
+      "description": "Sorted short arcs. Each row holds two ordered endpoints as longitude, latitude pairs in 1e-7 degrees, signed little-endian int32.",
+      "segments": 438189,
+      "bytes": 7011024,
+      "sha256": "e7d21169a84371d5bd4bbb860e449e9382e6efce0176d0ca3e63d7a896f243aa"
+    }
+  }
+}

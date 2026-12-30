@@ -1,0 +1,719 @@
+{
+  "sha256": {
+    "data/catalog.csv": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+    "public/data/stable.bin": "0699647749a29e9723d0fc03fe82d012dbfc04802888ef30219f22150e649608",
+    "public/data/direct-volume.json": "129acd358c38850eb1d5506209e8950fdd3b4f1a5ebd1e62ad447151e444a6d7",
+    "src/catalog.ts": "048be6a38254d3b4b47770c411e4105616dde0a6d1bd6fe001a4217d1f5b9ce3",
+    "src/patches.ts": "8845784d1e51df16d422767ec6831f638990276f4b976cc153cb6e719a5eaa4a",
+    "src/feed.ts": "d59543fa5b61d616ce222205dff7d2da3055d4f3e5db16bb363e7089db70028c",
+    "src/outlook.ts": "916a49894c0d3a8c5f61476484c90e1a03a48833c18ee0f2c59ab5fc934cac9c",
+    "src/learning-data.ts": "d278b3daa62ae672b9b410f123705212a52cac64b187ffdb675de30bd73e186c",
+    "src/learning.ts": "235a6403ba6a4802884f4d21d397428bbc4f8a9ce2e9dee359c85d03e6fdd637",
+    "src/learning-geometry.ts": "d7ed33e79d30ea0181f984904c2e2cb70b51b9b130fac00a023598541881ca40",
+    "src/deform.ts": "2ea226396a7dc7e25fc2b47e1d510007eec2a8292da3cf64554645399016feb0",
+    "scripts/fixed-losses.mjs": "6aee4ffe225fa072074d9a66514d616fbe39a85c14850822d68353ba717b5227"
+  },
+  "events": 6382,
+  "selected": 3667,
+  "tally": {
+    "constant": {
+      "hits": 5846,
+      "log": -7.439986979653107
+    },
+    "learning": {
+      "hits": 5845,
+      "log": -7.407542404011429
+    },
+    "local": {
+      "hits": 5844,
+      "log": -7.406952253734195
+    },
+    "flex": {
+      "hits": 5844,
+      "log": -7.406895400331994
+    },
+    "radial": {
+      "hits": 5845,
+      "log": -7.408983946666428
+    },
+    "muted": {
+      "hits": 5845,
+      "log": -7.408944353661047
+    }
+  },
+  "comparisons": [
+    {
+      "from": "constant",
+      "to": "learning",
+      "gained": 2,
+      "lost": 3
+    },
+    {
+      "from": "learning",
+      "to": "local",
+      "gained": 0,
+      "lost": 1
+    },
+    {
+      "from": "local",
+      "to": "flex",
+      "gained": 0,
+      "lost": 0
+    },
+    {
+      "from": "constant",
+      "to": "flex",
+      "gained": 2,
+      "lost": 4
+    }
+  ],
+  "units": {
+    "scores": "p is the observed cell probability, cutoff is the final selected cell probability. Log margin is ln(p / cutoff).",
+    "recent": "Shares of the observed cell probability from 2-day memory, 30-day memory and background.",
+    "parts": "Changes in log margin. Divide probabilities by daily background share to cancel global scaling. Location is the log cell change. Cutoff is the negative log boundary change. Average over daily parameter orders, then apply patch rates and shape."
+  },
+  "flips": [
+    {
+      "issue": "2024-04-04",
+      "cell": 59650,
+      "event": {
+        "id": "us7000m9rx",
+        "lat": 38.4599,
+        "lon": 90.8993,
+        "time": "2024-04-04T00:39:38.283Z",
+        "mag": 5.1,
+        "place": "194 km ESE of Bingtuan Sanshiliu Tuan, China",
+        "firstInCellMonth": true
+      },
+      "change": "lost",
+      "scores": {
+        "constant": {
+          "p": 0.000035588608645824345,
+          "cutoff": 0.000035406808213048054,
+          "rank": 3653,
+          "backgroundShare": 0.7097649357981061,
+          "logMargin": 0.00512148074336583
+        },
+        "learning": {
+          "p": 0.000034375853628706006,
+          "cutoff": 0.0000345127159924204,
+          "rank": 3675,
+          "backgroundShare": 0.6855775814572143,
+          "logMargin": -0.003973447105536615
+        },
+        "local": {
+          "p": 0.000034375853628706006,
+          "cutoff": 0.000034459354691458465,
+          "rank": 3674,
+          "backgroundShare": 0.6855775814572143,
+          "logMargin": -0.0024261161038875052
+        },
+        "flex": {
+          "p": 0.000034375853628706006,
+          "cutoff": 0.000034459354691458465,
+          "rank": 3674,
+          "backgroundShare": 0.6855775814572143,
+          "logMargin": -0.0024261161038875052
+        },
+        "radial": {
+          "p": 0.00003437679048939997,
+          "cutoff": 0.00003454298585621592,
+          "rank": 3679,
+          "backgroundShare": 0.6855962675811212,
+          "logMargin": -0.004822873716999552
+        },
+        "muted": {
+          "p": 0.00003440417257482039,
+          "cutoff": 0.00003447643407336247,
+          "rank": 3671,
+          "backgroundShare": 0.6856547237799397,
+          "logMargin": -0.0020981674978834057
+        }
+      },
+      "recent": {
+        "constant": {
+          "fast": 0,
+          "slow": 0,
+          "background": 1
+        },
+        "learning": {
+          "fast": 0,
+          "slow": 0,
+          "background": 1
+        }
+      },
+      "parts": {
+        "twoDay": {
+          "location": -1.665334536937735e-16,
+          "cutoff": -0.00032464423115465517,
+          "margin": -0.00032464423115482165
+        },
+        "thirtyDay": {
+          "location": 1.480297366166875e-16,
+          "cutoff": -0.00877807839069503,
+          "margin": -0.008778078390694883
+        },
+        "backgroundBlend": {
+          "location": 9.550054318711235e-7,
+          "cutoff": -6.005773931222352e-8,
+          "margin": 8.949476925589001e-7
+        },
+        "profileBlend": {
+          "location": 0,
+          "cutoff": 0.00000689982525464032,
+          "margin": 0.00000689982525464032
+        },
+        "patchRates": {
+          "location": 0,
+          "cutoff": 0.0015473310016490595,
+          "margin": 0.0015473310016490595
+        },
+        "patchShape": {
+          "location": 0,
+          "cutoff": 0,
+          "margin": 0
+        }
+      },
+      "total": {
+        "location": 9.55005431908131e-7,
+        "cutoff": -0.0075485518526852615,
+        "margin": -0.007547596847253354
+      }
+    },
+    {
+      "issue": "2025-03-13",
+      "cell": 4521,
+      "event": {
+        "id": "us6000pyj7",
+        "lat": -61.1785,
+        "lon": -56.4668,
+        "time": "2025-03-13T08:45:23.573Z",
+        "mag": 4.8,
+        "place": "South Shetland Islands",
+        "firstInCellMonth": true
+      },
+      "change": "lost",
+      "scores": {
+        "constant": {
+          "p": 0.0000435051553033747,
+          "cutoff": 0.00004350234605177453,
+          "rank": 3666,
+          "backgroundShare": 0.867726710055167,
+          "logMargin": 0.00006457492876812234
+        },
+        "learning": {
+          "p": 0.000040865888953678785,
+          "cutoff": 0.00004198152559844936,
+          "rank": 3719,
+          "backgroundShare": 0.8150773556786356,
+          "logMargin": -0.02693395065438237
+        },
+        "local": {
+          "p": 0.000040841327677656856,
+          "cutoff": 0.00004198152559844936,
+          "rank": 3717,
+          "backgroundShare": 0.8150773556786356,
+          "logMargin": -0.027535152794764775
+        },
+        "flex": {
+          "p": 0.00004084114642494028,
+          "cutoff": 0.00004198152559844936,
+          "rank": 3716,
+          "backgroundShare": 0.8150773556786356,
+          "logMargin": -0.02753959077778547
+        },
+        "radial": {
+          "p": 0.00004087230144334136,
+          "cutoff": 0.000042021134964773146,
+          "rank": 3721,
+          "backgroundShare": 0.8152052697317278,
+          "logMargin": -0.027720097857669594
+        },
+        "muted": {
+          "p": 0.000040969554225822307,
+          "cutoff": 0.00004196466346864443,
+          "rank": 3710,
+          "backgroundShare": 0.8152116305652526,
+          "logMargin": -0.023998707171210217
+        }
+      },
+      "recent": {
+        "constant": {
+          "fast": 0,
+          "slow": 0,
+          "background": 1
+        },
+        "learning": {
+          "fast": 0,
+          "slow": 0,
+          "background": 1
+        }
+      },
+      "parts": {
+        "twoDay": {
+          "location": 1.8503717077085935e-17,
+          "cutoff": -0.0030533572877707565,
+          "margin": -0.0030533572877707383
+        },
+        "thirtyDay": {
+          "location": 3.7007434154171876e-17,
+          "cutoff": -0.023952567548917093,
+          "margin": -0.02395256754891706
+        },
+        "backgroundBlend": {
+          "location": 0.000010051599780790764,
+          "cutoff": -0.0000011347248474033469,
+          "margin": 0.000008916874933387417
+        },
+        "profileBlend": {
+          "location": 0,
+          "cutoff": -0.000001517621395928462,
+          "margin": -0.000001517621395928462
+        },
+        "patchRates": {
+          "location": -0.0006012021403822712,
+          "cutoff": 0,
+          "margin": -0.0006012021403822712
+        },
+        "patchShape": {
+          "location": -0.000004437983020675967,
+          "cutoff": 0,
+          "margin": -0.000004437983020675967
+        }
+      },
+      "total": {
+        "location": -0.0005955885236222717,
+        "cutoff": -0.027008577182931277,
+        "margin": -0.027604165706553548
+      }
+    },
+    {
+      "issue": "2025-03-22",
+      "cell": 20451,
+      "event": {
+        "id": "us7000plrn",
+        "lat": -26.0219,
+        "lon": -178.7644,
+        "time": "2025-03-22T01:15:13.647Z",
+        "mag": 5.5,
+        "place": "south of the Fiji Islands",
+        "firstInCellMonth": true
+      },
+      "change": "lost",
+      "scores": {
+        "constant": {
+          "p": 0.00004159271424643323,
+          "cutoff": 0.00004114275462545178,
+          "rank": 3644,
+          "backgroundShare": 0.819093746566618,
+          "logMargin": 0.010877174286783165
+        },
+        "learning": {
+          "p": 0.000038561666078679455,
+          "cutoff": 0.00003908696517841142,
+          "rank": 3693,
+          "backgroundShare": 0.7554858915302491,
+          "logMargin": -0.013530363771032195
+        },
+        "local": {
+          "p": 0.00003863666973845373,
+          "cutoff": 0.00003910153525977459,
+          "rank": 3692,
+          "backgroundShare": 0.7554858915302491,
+          "logMargin": -0.011959912439349605
+        },
+        "flex": {
+          "p": 0.00003863907033290956,
+          "cutoff": 0.0000390235167451621,
+          "rank": 3692,
+          "backgroundShare": 0.7554858915302491,
+          "logMargin": -0.009900508520263002
+        },
+        "radial": {
+          "p": 0.00003856787147633708,
+          "cutoff": 0.000039116709345882945,
+          "rank": 3698,
+          "backgroundShare": 0.7556016361590128,
+          "logMargin": -0.01413013999671553
+        },
+        "muted": {
+          "p": 0.00003863227683692071,
+          "cutoff": 0.0000390635321323963,
+          "rank": 3692,
+          "backgroundShare": 0.7556161860696399,
+          "logMargin": -0.011101235191104569
+        }
+      },
+      "recent": {
+        "constant": {
+          "fast": 2.808641263204716e-21,
+          "slow": 0.010335995316749103,
+          "background": 0.9896640046832509
+        },
+        "learning": {
+          "fast": 4.059284801081942e-21,
+          "slow": 0.015428161866621057,
+          "background": 0.9845718381333789
+        }
+      },
+      "parts": {
+        "twoDay": {
+          "location": -9.251858538542969e-18,
+          "cutoff": -0.005709500018714396,
+          "margin": -0.0057095000187144035
+        },
+        "thirtyDay": {
+          "location": 0.005160212287375335,
+          "cutoff": -0.023993158962709038,
+          "margin": -0.018832946675333702
+        },
+        "backgroundBlend": {
+          "location": 0.000012305079003490104,
+          "cutoff": -0.00000388154196817404,
+          "margin": 0.000008423537035316064
+        },
+        "profileBlend": {
+          "location": -0.000001419960483303155,
+          "cutoff": 0.00012790505968081833,
+          "margin": 0.00012648509919751516
+        },
+        "patchRates": {
+          "location": 0.0019431424934305188,
+          "cutoff": -0.0003726911617476954,
+          "margin": 0.0015704513316828234
+        },
+        "patchShape": {
+          "location": 0.00006213061057426877,
+          "cutoff": 0.0019972733085123462,
+          "margin": 0.002059403919086615
+        }
+      },
+      "total": {
+        "location": 0.007176370509900087,
+        "cutoff": -0.02795405331694636,
+        "margin": -0.020777682807046276
+      }
+    },
+    {
+      "issue": "2025-07-31",
+      "cell": 57782,
+      "event": {
+        "id": "us6000qx4e",
+        "lat": 34.5635,
+        "lon": 136.8457,
+        "time": "2025-07-31T23:24:16.518Z",
+        "mag": 4.8,
+        "place": "8 km N of Toba, Japan",
+        "firstInCellMonth": true
+      },
+      "change": "lost",
+      "scores": {
+        "constant": {
+          "p": 0.000020013670874441835,
+          "cutoff": 0.000019445647007477482,
+          "rank": 3614,
+          "backgroundShare": 0.37271636897407784,
+          "logMargin": 0.028792342992730518
+        },
+        "learning": {
+          "p": 0.000014850195879516492,
+          "cutoff": 0.000014821877432473628,
+          "rank": 3666,
+          "backgroundShare": 0.2764360428237451,
+          "logMargin": 0.0019087615039898756
+        },
+        "local": {
+          "p": 0.000014781412349606234,
+          "cutoff": 0.000014848017883335684,
+          "rank": 3676,
+          "backgroundShare": 0.2764360428237451,
+          "logMargin": -0.004495911355598554
+        },
+        "flex": {
+          "p": 0.000014785201200216384,
+          "cutoff": 0.000014881085690775251,
+          "rank": 3676,
+          "backgroundShare": 0.2764360428237451,
+          "logMargin": -0.006464228219642571
+        },
+        "radial": {
+          "p": 0.000014851359080880346,
+          "cutoff": 0.000014850772575436253,
+          "rank": 3666,
+          "backgroundShare": 0.27644359045356,
+          "logMargin": 0.000039492481614154435
+        },
+        "muted": {
+          "p": 0.000014869191019962885,
+          "cutoff": 0.000014809500181371124,
+          "rank": 3661,
+          "backgroundShare": 0.2764388513534631,
+          "logMargin": 0.004022476508248517
+        }
+      },
+      "recent": {
+        "constant": {
+          "fast": 6.675492769621265e-24,
+          "slow": 0.0012423031474581609,
+          "background": 0.9987576968525418
+        },
+        "learning": {
+          "fast": 1.049186830685477e-23,
+          "slow": 0.0016751646091843577,
+          "background": 0.9983248353908156
+        }
+      },
+      "parts": {
+        "twoDay": {
+          "location": 9.251858538542968e-17,
+          "cutoff": -0.008972247622971616,
+          "margin": -0.008972247622971522
+        },
+        "thirtyDay": {
+          "location": 0.0004357881273142131,
+          "cutoff": -0.018346724740512892,
+          "margin": -0.01791093661319868
+        },
+        "backgroundBlend": {
+          "location": 0.0000022160247489089282,
+          "cutoff": -3.222081973061813e-7,
+          "margin": 0.0000018938165516027478
+        },
+        "profileBlend": {
+          "location": -0.000002291069122072738,
+          "cutoff": 0,
+          "margin": -0.000002291069122072738
+        },
+        "patchRates": {
+          "location": -0.004642586586782809,
+          "cutoff": -0.0017620862728054743,
+          "margin": -0.006404672859588283
+        },
+        "patchShape": {
+          "location": 0.00025629249859867155,
+          "cutoff": -0.0022246093626426214,
+          "margin": -0.00196831686404395
+        }
+      },
+      "total": {
+        "location": -0.00395058100524306,
+        "cutoff": -0.031305990207129986,
+        "margin": -0.03525657121237304
+      }
+    },
+    {
+      "issue": "2025-11-23",
+      "cell": 45513,
+      "event": {
+        "id": "us6000rq2x",
+        "lat": 13.588,
+        "lon": 40.672,
+        "time": "2025-11-23T12:21:17.620Z",
+        "mag": 5.5,
+        "place": "116 km WSW of Edd, Eritrea",
+        "firstInCellMonth": true
+      },
+      "change": "gained",
+      "scores": {
+        "constant": {
+          "p": 0.00003516274019399508,
+          "cutoff": 0.00004201409010528093,
+          "rank": 4140,
+          "backgroundShare": 0.8447013784621964,
+          "logMargin": -0.17801803595713914
+        },
+        "learning": {
+          "p": 0.00006163075684058782,
+          "cutoff": 0.0000377216042109159,
+          "rank": 2786,
+          "backgroundShare": 0.7110988069836068,
+          "logMargin": 0.4909280589786703
+        },
+        "local": {
+          "p": 0.0000616333180868984,
+          "cutoff": 0.00003765606508349228,
+          "rank": 2788,
+          "backgroundShare": 0.7110988069836068,
+          "logMargin": 0.49270856988461487
+        },
+        "flex": {
+          "p": 0.00006163337657516448,
+          "cutoff": 0.00003766394651059406,
+          "rank": 2785,
+          "backgroundShare": 0.7110988069836068,
+          "logMargin": 0.4925002404192586
+        },
+        "radial": {
+          "p": 0.00006147686231478232,
+          "cutoff": 0.00003774535534790984,
+          "rank": 2792,
+          "backgroundShare": 0.7112874748155358,
+          "logMargin": 0.4877984505152755
+        },
+        "muted": {
+          "p": 0.0000614836959580942,
+          "cutoff": 0.00003768237624140796,
+          "rank": 2792,
+          "backgroundShare": 0.7112600793225962,
+          "logMargin": 0.48957952184175124
+        }
+      },
+      "recent": {
+        "constant": {
+          "fast": 0.00002324853017784132,
+          "slow": 0.6937689429271109,
+          "background": 0.30620780854271124
+        },
+        "learning": {
+          "fast": 0.00002090738681971896,
+          "slow": 0.8529081246185178,
+          "background": 0.14707096799466246
+        }
+      },
+      "parts": {
+        "twoDay": {
+          "location": 0.000015008659447991284,
+          "cutoff": -0.006190213956516189,
+          "margin": -0.006175205297068198
+        },
+        "thirtyDay": {
+          "location": 0.733258023454992,
+          "cutoff": -0.05848880968353586,
+          "margin": 0.6747692137714562
+        },
+        "backgroundBlend": {
+          "location": -6.619202805449749e-7,
+          "cutoff": -0.00002379479555613978,
+          "margin": -0.000024456715836684753
+        },
+        "profileBlend": {
+          "location": 0.0000734477792103091,
+          "cutoff": 0.0003030953980480583,
+          "margin": 0.0003765431772583674
+        },
+        "patchRates": {
+          "location": 0.00004155706052166703,
+          "cutoff": 0.0017389538454229687,
+          "margin": 0.0017805109059446358
+        },
+        "patchShape": {
+          "location": 9.489711108367299e-7,
+          "cutoff": -0.00020927843646723833,
+          "margin": -0.0002083294653564016
+        }
+      },
+      "total": {
+        "location": 0.7333883240050021,
+        "cutoff": -0.06287004762860438,
+        "margin": 0.6705182763763977
+      }
+    },
+    {
+      "issue": "2025-11-23",
+      "cell": 45513,
+      "event": {
+        "id": "us6000rq2y",
+        "lat": 13.588,
+        "lon": 40.672,
+        "time": "2025-11-23T12:53:53.450Z",
+        "mag": 5.4,
+        "place": "116 km WSW of Edd, Eritrea",
+        "firstInCellMonth": false
+      },
+      "change": "gained",
+      "scores": {
+        "constant": {
+          "p": 0.00003516274019399508,
+          "cutoff": 0.00004201409010528093,
+          "rank": 4140,
+          "backgroundShare": 0.8447013784621964,
+          "logMargin": -0.17801803595713914
+        },
+        "learning": {
+          "p": 0.00006163075684058782,
+          "cutoff": 0.0000377216042109159,
+          "rank": 2786,
+          "backgroundShare": 0.7110988069836068,
+          "logMargin": 0.4909280589786703
+        },
+        "local": {
+          "p": 0.0000616333180868984,
+          "cutoff": 0.00003765606508349228,
+          "rank": 2788,
+          "backgroundShare": 0.7110988069836068,
+          "logMargin": 0.49270856988461487
+        },
+        "flex": {
+          "p": 0.00006163337657516448,
+          "cutoff": 0.00003766394651059406,
+          "rank": 2785,
+          "backgroundShare": 0.7110988069836068,
+          "logMargin": 0.4925002404192586
+        },
+        "radial": {
+          "p": 0.00006147686231478232,
+          "cutoff": 0.00003774535534790984,
+          "rank": 2792,
+          "backgroundShare": 0.7112874748155358,
+          "logMargin": 0.4877984505152755
+        },
+        "muted": {
+          "p": 0.0000614836959580942,
+          "cutoff": 0.00003768237624140796,
+          "rank": 2792,
+          "backgroundShare": 0.7112600793225962,
+          "logMargin": 0.48957952184175124
+        }
+      },
+      "recent": {
+        "constant": {
+          "fast": 0.00002324853017784132,
+          "slow": 0.6937689429271109,
+          "background": 0.30620780854271124
+        },
+        "learning": {
+          "fast": 0.00002090738681971896,
+          "slow": 0.8529081246185178,
+          "background": 0.14707096799466246
+        }
+      },
+      "parts": {
+        "twoDay": {
+          "location": 0.000015008659447991284,
+          "cutoff": -0.006190213956516189,
+          "margin": -0.006175205297068198
+        },
+        "thirtyDay": {
+          "location": 0.733258023454992,
+          "cutoff": -0.05848880968353586,
+          "margin": 0.6747692137714562
+        },
+        "backgroundBlend": {
+          "location": -6.619202805449749e-7,
+          "cutoff": -0.00002379479555613978,
+          "margin": -0.000024456715836684753
+        },
+        "profileBlend": {
+          "location": 0.0000734477792103091,
+          "cutoff": 0.0003030953980480583,
+          "margin": 0.0003765431772583674
+        },
+        "patchRates": {
+          "location": 0.00004155706052166703,
+          "cutoff": 0.0017389538454229687,
+          "margin": 0.0017805109059446358
+        },
+        "patchShape": {
+          "location": 9.489711108367299e-7,
+          "cutoff": -0.00020927843646723833,
+          "margin": -0.0002083294653564016
+        }
+      },
+      "total": {
+        "location": 0.7333883240050021,
+        "cutoff": -0.06287004762860438,
+        "margin": 0.6705182763763977
+      }
+    }
+  ]
+}

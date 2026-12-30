@@ -1,0 +1,41 @@
+{
+  "source": "van Keken, P. E. and Wilson, C. R., An introductory review of thermal structure of subduction zones, II and III. Low-resolution TerraFERMA numerical solutions for D80new.",
+  "doi": "10.5281/zenodo.13234021",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://zenodo.org/records/13234021/files/",
+  "files": {
+    "Subduction_parameters.json": "59fd6c996438c3196f5debba0771ea5dfffbbf5b7aa781b2fb9d9dc3db20651d",
+    "vankeken_wilson_peps_2023_TF_lowres_minimal.zip": "e5a6e86a7e6a7757c7647ef7f8c1da33d2d56ad7855573ebf84100e9f8570cb6"
+  },
+  "references": {
+    "Table2_Syracuse2010_updated.pdf": "f0b7260ae0dd554877668099475a1c1f322718eb0b0e9bc9ba2693ebec6f71a9",
+    "Table3_part_Syracuse2010_updated.pdf": "f690ccddab0557ee4673908810c8ea9c438fec7308174ab964c83380783e0e5b",
+    "Subduction_parameters.pdf": "8d35ef74532b6132a213e1ba14984ab834531dafdb61ab73252f0aec9837ff73",
+    "PEPS_part_II_preprint.pdf": "a71b723fbb5dd817b7532734042610e117cf57c54c6bb1a249f07cf6fa77ad85"
+  },
+  "method": "Match named slab segment using cell center and Slab2 ID only. Each is a representative 2-D section. Map positive-down depth and perpendicular inward distance onto the reported natural cubic slab spline. Interpolate potential temperature within the native mesh triangles and add 0.3 degrees Celsius per km below the local model top per Part II equation 96 and section 2.3.3. No geographic interpolation between margins.",
+  "limits": "The steady and time-dependent files are two model scenarios. The latter is the final state of a geological simulation. Neither contains annual variation or a local earthquake thermometry record. The mesh uses trench depth 6 km. The assignment at 24 S, 176 W is near the Tonga-Kermadec transition. There is no identified profile for Halmahera.",
+  "fields": "reference is [latitude, longitude], arc_km is depth under arc, arc_c is the D80new reference slab surface temperature under arc. These values and descent_km_myr come from updated Tables 2 and 3. age_ma follows A* in Subduction_parameters.json, which differs from Table 2 for Tonga (110 Ma) and Kermadec (105 Ma). Do not use the tabulated arc temperature as a local gradient.",
+  "segments": {
+    "21_Scotia": {"reference":[-57.8,-26.5],"arc_km":118,"arc_c":825,"age_ma":59.1,"descent_km_myr":55.1},
+    "30_E_Banda_Sea": {"reference":[-6.7,129.5],"arc_km":159,"arc_c":819,"age_ma":100,"descent_km_myr":20.8},
+    "31_New_Britain": {"reference":[-5.5,150.9],"arc_km":137,"arc_c":851,"age_ma":25,"descent_km_myr":93.4},
+    "33_N_Vanuatu": {"reference":[-13.8,167.5],"arc_km":172,"arc_c":869,"age_ma":44,"descent_km_myr":49.3},
+    "35_Tonga": {"reference":[-19.2,-174.9],"arc_km":123,"arc_c":766,"age_ma":100,"descent_km_myr":136.1},
+    "36_Kermadec": {"reference":[-30.2,-178.5],"arc_km":171,"arc_c":807,"age_ma":100,"descent_km_myr":56.9},
+    "38_S_Philippines": {"reference":[9.6,125.5],"arc_km":193,"arc_c":834,"age_ma":59.8,"descent_km_myr":65.3}
+  },
+  "assignments": [
+    ["sco",[-56,-27],"21_Scotia"],
+    ["ker",[-30,-178],"36_Kermadec"],
+    ["ker",[-24,-176],"35_Tonga"],
+    ["van",[-16,167],"33_N_Vanuatu"],
+    ["van",[-12,166],"33_N_Vanuatu"],
+    ["sum",[-7,129],"30_E_Banda_Sea"],
+    ["sum",[-6,130],"30_E_Banda_Sea"],
+    ["sol",[-6,150],"31_New_Britain"],
+    ["hal",[2,127],null],
+    ["hal",[3,128],null],
+    ["phi",[6,127],"38_S_Philippines"]
+  ]
+}

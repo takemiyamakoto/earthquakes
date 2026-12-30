@@ -1,0 +1,41 @@
+{
+  "status": "Exploratory retrospective evaluation on previously inspected years. No prospective claim.",
+  "issue": 2024,
+  "through": 2025,
+  "trainingThrough": 2023,
+  "minimumMagnitude": 4.8,
+  "rollingBaseStart": 2000,
+  "trainIssues": [2004, 2006, 2008, 2010, 2012, 2014, 2016, 2018, 2020, 2022],
+  "calibrationIssues": [2016, 2018, 2020, 2022],
+  "yearsPerFold": 2,
+  "static": "All 73336 cells, unchanged throughout the pair. Factor probabilities into mass in a 5 degree square by cell center and conditional probability of each cell within it.",
+  "active": "Conditional on a first available M4.8+ follow-up within 100 km and 30 days of an M4.8+ start with no such neighbor during the preceding 30 days. Require a full follow-up horizon in the pair. Latest unmatched eligible start has priority. Use start epicenter and magnitude without its depth. Factor 100 equal-area tiles into five distance rings and conditional direction within each ring.",
+  "geometry": {
+    "minimumYear": 1973, "minimumMagnitude": 4, "excludePinned": true, "depthKm": [0,700],
+    "kernelKm": 75, "radiusKm": 150, "maxReportsPerKernel": 48,
+    "branchCount": [1,2], "fit": "Radial quadratic surfaces in east, north and positive-down depth. Fit one or two branches to assigned historical depths with support, entropy and complexity penalties. No routing by outcome depth.",
+    "quadrature": "Four equal-area subtiles per original cell or tile. Integrate lifted path length with two Gauss-Legendre samples. Include local change, steepness, gradient alignment, bend, crossing proximity and continuity of depth and slope with neighboring fits."
+  },
+  "controls": {
+    "history": "Earlier rolling activity forecast with pairwise history correction.",
+    "fixed": "Add horizontal fabric and connectivity after assigning all eligible depths 30 km.",
+    "summary": "Add within-cell historical depth distribution without within-cell depth assignments.",
+    "real": "Add centered two-sheet spatial features using actual historical assignments.",
+    "permutation": "Same stages as real. Shuffle full eligible depths within cell, decade and magnitude below or at least 4.8 before extracting a common geographically sampled fit design. Separate assignment at each origin.",
+    "referenceSeeds": [700001,700012],
+    "firstTestSeed": 800001, "lastTestSeed": 800999, "shuffles": 999,
+    "previous": "Also report earlier Conditional history and fixed maps and cap forecasts."
+  },
+  "learner": {
+    "architecture": "Pinned Makoto affine search on nonlinear basis functions. Two independent 16-input fits per stage per training window. Use the same 12 independent reference permutations to center the entire geometry feature vector after interactions and hinges.",
+    "training": "Per head sample 1536 positive-vs-prior pairs plus 512 near-boundary rank pairs spanning the five areas. Train coarse and local contrasts separately. Half-weight dependent static observations in fitting only. Average the ten estimates and calibrate step sizes on forward predictions for the final four earlier windows. A zero step falls back to the previous stage.",
+    "ridge": "Scale each feature difference by its training RMS with floor 0.025. Truncate at five units. Ridge mass relative to training rows is 0.12 on first eight terms and 0.32 on remaining eight.",
+    "calibration": "Log probability gradient and information with four units of information centered on a quarter step, clamped to [0,1]."
+  },
+  "diagnostics": "Also report the real coarse correction alone, the real local correction alone and a fixed quarter step with both corrections. These checks cannot replace the primary model or change the decision.",
+  "areas": [0.02,0.04,0.05,0.06,0.10],
+  "primaryArea": 0.05,
+  "required": 950,
+  "consistency": "For each task, require strict improvement on 5% hits and mean log probability over history, fixed and the shuffle median pooled, both years, each of six longitude-sector omissions and outcomes excluding exact 10 km. Also require both metrics on quiet and first-per-cell-month events for static maps. Require more pooled hits at four or more budgets against each comparator, and wins over 950 or more of the 999 permutations on each pooled primary metric separately. Report joint wins and a literal sweep of all 999 separately. Both tasks must pass.",
+  "bootstrap": {"block":"5 degrees by 5 degrees by UTC quarter, including empty blocks","draws":2000,"seed":2024,"confidence":0.95}
+}

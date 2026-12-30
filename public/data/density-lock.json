@@ -1,0 +1,10 @@
+{
+  "modelSha256": "e287d47f83265256d9cc321263e811c9faf388bd6b4a8466bd010ad3a4f60fb0",
+  "mapsSha256": "0b64c0643c8af95e089fd0046cd42a2975352a35fdcdb85ff72f300df55d1338",
+  "sourceSha256": {
+    "density.rs": "95fcf689711f3663bbffe77c9b38c34c252153762410a3fbb255f30d364f2eb0",
+    "density/fields.rs": "bfe6f039f0b201dca1db07913a3ca06490086c7cd79af16645581478131c8c1d",
+    "density/learn.rs": "2a69b69a0925d2ec035cd6a7169ebce45004a013b04eb06520b1345f1ffe24d5"
+  },
+  "networkLockSha256": "8096bc9886de2bec7a08da396e39386cb11e7ee8f2c41e2b9a72f1dc42796c9d"
+}

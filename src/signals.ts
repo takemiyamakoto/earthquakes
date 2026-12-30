@@ -71,7 +71,7 @@ function trace(f: Frame, points: XYZ[]) {
  * the label is left out, unless it must show. */
 export function tag(f: Frame, x: number, gap: number, y: number, drop: number, words: string[], color: string, must = false) {
   const { ctx } = f
-  ctx.font = '600 11.5px Geist'
+  ctx.font = '600 11.5px Sora, system-ui, sans-serif'
   let last: Box | undefined
   for (const text of words) {
     const w = ctx.measureText(text).width + 14

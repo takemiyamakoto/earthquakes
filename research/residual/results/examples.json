@@ -1,0 +1,297 @@
+{
+  "active": {
+    "cell": 116767,
+    "latlon": [
+      52.02977344874275,
+      160.35532994923858
+    ],
+    "block": 2024,
+    "days": 1,
+    "part": "active",
+    "linear": -0.09713973939568163,
+    "log": -0.19796568219945587,
+    "traces": [
+      {
+        "units": [
+          {
+            "bias": 0.310546875,
+            "terms": [
+              {
+                "name": "log age",
+                "value": -1.75390625,
+                "weight": 1
+              },
+              {
+                "name": "post-parent acceleration",
+                "value": 1.150390625,
+                "weight": -1
+              }
+            ],
+            "activation": 0.0,
+            "alpha": 0.2704091322713225
+          },
+          {
+            "bias": 0.583984375,
+            "terms": [
+              {
+                "name": "log activity",
+                "value": 1.560546875,
+                "weight": -1
+              },
+              {
+                "name": "dominant share",
+                "value": 0.208984375,
+                "weight": -1
+              },
+              {
+                "name": "unit 1",
+                "value": 0.0,
+                "weight": 1
+              }
+            ],
+            "activation": 0.0,
+            "alpha": -0.29895107196310056
+          },
+          {
+            "bias": -3.9140625,
+            "terms": [
+              {
+                "name": "nearest distance",
+                "value": -1.177734375,
+                "weight": 1
+              },
+              {
+                "name": "deep share",
+                "value": -0.521484375,
+                "weight": -1
+              },
+              {
+                "name": "unit 2",
+                "value": 0.0,
+                "weight": 1
+              }
+            ],
+            "activation": 0.0,
+            "alpha": -0.09156997538403026
+          }
+        ],
+        "sum": 0.0,
+        "overlap": 0.24858773079329968,
+        "residual": -0.24858773079329968
+      },
+      {
+        "units": [
+          {
+            "bias": 0.0,
+            "terms": [
+              {
+                "name": "local persistence",
+                "value": 0.138671875,
+                "weight": 1
+              }
+            ],
+            "activation": 0.138671875,
+            "alpha": 0.02297785741014891
+          },
+          {
+            "bias": 0.0,
+            "terms": [
+              {
+                "name": "six-hour share",
+                "value": 2.544921875,
+                "weight": 1
+              },
+              {
+                "name": "unit 1",
+                "value": 0.138671875,
+                "weight": 1
+              }
+            ],
+            "activation": 2.68359375,
+            "alpha": -0.10485661109267422
+          },
+          {
+            "bias": 0.0,
+            "terms": [
+              {
+                "name": "nearest distance",
+                "value": -1.177734375,
+                "weight": -1
+              },
+              {
+                "name": "dominant share",
+                "value": 0.208984375,
+                "weight": 1
+              },
+              {
+                "name": "unit 2",
+                "value": 2.68359375,
+                "weight": 1
+              }
+            ],
+            "activation": 4.0703125,
+            "alpha": -0.0855293325156359
+          }
+        ],
+        "sum": -0.6263372748589825,
+        "overlap": -0.6060558248422174,
+        "residual": -0.020281450016765068
+      }
+    ],
+    "date": "2025-07-30",
+    "Soon": 11.189686415146896,
+    "ridge": 10.153848121071958,
+    "forecast": 9.179996432933391,
+    "recorded": 12
+  },
+  "background": {
+    "cell": 54338,
+    "latlon": [
+      -9.844168060020003,
+      164.88114104595877
+    ],
+    "block": 2024,
+    "days": 1,
+    "part": "background",
+    "linear": -0.16275916886132644,
+    "log": -0.353068584799444,
+    "traces": [
+      {
+        "units": [
+          {
+            "bias": -1.943359375,
+            "terms": [
+              {
+                "name": "three-year share",
+                "value": -0.17578125,
+                "weight": 1
+              },
+              {
+                "name": "local concentration",
+                "value": -4.0,
+                "weight": -1
+              }
+            ],
+            "activation": 1.880859375,
+            "alpha": 0.060073944371332115
+          },
+          {
+            "bias": -1.306640625,
+            "terms": [
+              {
+                "name": "local concentration",
+                "value": -4.0,
+                "weight": -1
+              },
+              {
+                "name": "earlier count residual",
+                "value": -0.439453125,
+                "weight": -1
+              },
+              {
+                "name": "unit 1",
+                "value": 1.880859375,
+                "weight": 1
+              }
+            ],
+            "activation": 5.013671875,
+            "alpha": 0.004249530809773101
+          },
+          {
+            "bias": 1.435546875,
+            "terms": [
+              {
+                "name": "three-year share",
+                "value": -0.17578125,
+                "weight": -1
+              },
+              {
+                "name": "quarters vs steady",
+                "value": -0.212890625,
+                "weight": 1
+              },
+              {
+                "name": "unit 2",
+                "value": 5.013671875,
+                "weight": 1
+              }
+            ],
+            "activation": 6.412109375,
+            "alpha": -0.08303729165495624
+          }
+        ],
+        "sum": -0.39814780172840036,
+        "overlap": -0.18096272347037418,
+        "residual": -0.2171850782580262
+      },
+      {
+        "units": [
+          {
+            "bias": 0.0,
+            "terms": [
+              {
+                "name": "steady vs neighbors",
+                "value": -4.0,
+                "weight": 1
+              },
+              {
+                "name": "older count rate",
+                "value": -0.87890625,
+                "weight": -1
+              }
+            ],
+            "activation": 0.0,
+            "alpha": -0.08371621048862099
+          },
+          {
+            "bias": 0.0,
+            "terms": [
+              {
+                "name": "three-year share",
+                "value": -0.17578125,
+                "weight": -1
+              },
+              {
+                "name": "local concentration",
+                "value": -4.0,
+                "weight": -1
+              },
+              {
+                "name": "unit 1",
+                "value": 0.0,
+                "weight": 1
+              }
+            ],
+            "activation": 4.17578125,
+            "alpha": -0.0031520782537367295
+          },
+          {
+            "bias": 0.0,
+            "terms": [
+              {
+                "name": "quarters vs reports",
+                "value": 0.896484375,
+                "weight": -1
+              },
+              {
+                "name": "neighbor size mix",
+                "value": -0.712890625,
+                "weight": -1
+              },
+              {
+                "name": "unit 2",
+                "value": 4.17578125,
+                "weight": 1
+              }
+            ],
+            "activation": 3.9921875,
+            "alpha": -0.07086108856684985
+          }
+        ],
+        "sum": -0.29605314128345744,
+        "overlap": -0.005746443706503471,
+        "residual": -0.290306697576954
+      }
+    ]
+  }
+}

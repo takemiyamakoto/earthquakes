@@ -1,0 +1,1949 @@
+{
+  "sha256": {
+    "scripts/deformation-audit.mjs": "baa5b65d58698ec674370b94bccbb3e484190511bf0907d0b796f029cf5117a4",
+    "public/data/response-score.json": "9229a92bf552b8faafb7f7a390ce795c6b79b6e086080fe9b1e5a6d2d07908df"
+  },
+  "start": "2024-01-01",
+  "endExclusive": "2026-01-01",
+  "selected": 3667,
+  "cells": 73336,
+  "units": {
+    "comparison": "Locked Learned response versus identical weights with the shape step disabled. All differences enable the step.",
+    "first": "First M4.8+ event per cell per UTC calendar month. Other reports in those cells that month are repeats.",
+    "near": "Ranks 3568 through 3767 with the step disabled.",
+    "reached": "Cell within at least one active source footprint. Recent share is the fraction of its disabled-step probability from recent sources.",
+    "direct": "At least one recent source has a nonzero shape term at this cell before spatial normalization. Normalization can also change other cells in the same footprint.",
+    "changed": "Absolute local probability change exceeds 1e-9 percent. Ranks and hits use unrounded probabilities.",
+    "swaps": "One swap exchanges one cell for another. Area totals count cell-days. Event totals count every report in each group.",
+    "margins": "Margin is the percent above or below that map’s cutoff. Local and cutoff changes are percentages of the disabled-step values. Log gains use natural logs.",
+    "examples": "Closest examples use rank with the step enabled. At exactly the cutoff the lower cell index wins. The largest near change uses the disabled-step rank band."
+  },
+  "area": {
+    "days": 731,
+    "daysWithSwaps": 319,
+    "totalSwaps": 342,
+    "maxDailySwaps": 3,
+    "daysWithCutoffMovement": 557,
+    "maxAbsCutoffPct": 0.3299571636,
+    "selected": {
+      "count": 2680577,
+      "reached": 1402229,
+      "direct": 1211156,
+      "changed": 1218793,
+      "atLeastTenthPct": 227435,
+      "atLeastOnePct": 20686,
+      "meanAbsPct": 0.0444910836,
+      "meanRecentShare": 0.0768979923
+    },
+    "near": {
+      "count": 146200,
+      "reached": 62713,
+      "direct": 51636,
+      "changed": 52450,
+      "atLeastTenthPct": 4564,
+      "atLeastOnePct": 464,
+      "meanAbsPct": 0.0189925763,
+      "meanRecentShare": 0.0259504522
+    },
+    "entered": {
+      "count": 342,
+      "reached": 257,
+      "direct": 200,
+      "changed": 207,
+      "atLeastTenthPct": 42,
+      "atLeastOnePct": 27,
+      "meanAbsPct": 0.1954237715,
+      "meanRecentShare": 0.100759645
+    },
+    "exited": {
+      "count": 342,
+      "reached": 332,
+      "direct": 322,
+      "changed": 326,
+      "atLeastTenthPct": 209,
+      "atLeastOnePct": 121,
+      "meanAbsPct": 1.1006817901,
+      "meanRecentShare": 0.2817011678
+    }
+  },
+  "groups": {
+    "all": {
+      "count": 6382,
+      "reached": 4798,
+      "direct": 4459,
+      "changed": 4466,
+      "atLeastTenthPct": 1296,
+      "atLeastOnePct": 60,
+      "meanAbsPct": 0.0821625293,
+      "meanRecentShare": 0.3017344252,
+      "frozenHits": 5852,
+      "hits": 5852,
+      "gained": 0,
+      "lost": 0,
+      "movedRanks": 1602,
+      "atCutoff": 2,
+      "frozenAtCutoff": 2,
+      "totalLogGain": 0.4786782332,
+      "meanLogGain": 0.0000750044,
+      "frozenLog": -7.2810453498,
+      "log": -7.2809703454
+    },
+    "first": {
+      "count": 4175,
+      "reached": 2794,
+      "direct": 2594,
+      "changed": 2600,
+      "atLeastTenthPct": 393,
+      "atLeastOnePct": 34,
+      "meanAbsPct": 0.0487972789,
+      "meanRecentShare": 0.1073999629,
+      "frozenHits": 3704,
+      "hits": 3704,
+      "gained": 0,
+      "lost": 0,
+      "movedRanks": 1306,
+      "atCutoff": 2,
+      "frozenAtCutoff": 2,
+      "totalLogGain": -0.8004435215,
+      "meanLogGain": -0.000191723,
+      "frozenLog": -8.3458732509,
+      "log": -8.3460649739
+    },
+    "repeats": {
+      "count": 2207,
+      "reached": 2004,
+      "direct": 1865,
+      "changed": 1866,
+      "atLeastTenthPct": 903,
+      "atLeastOnePct": 26,
+      "meanAbsPct": 0.1452798469,
+      "meanRecentShare": 0.6693585213,
+      "frozenHits": 2148,
+      "hits": 2148,
+      "gained": 0,
+      "lost": 0,
+      "movedRanks": 296,
+      "atCutoff": 0,
+      "frozenAtCutoff": 0,
+      "totalLogGain": 1.2791217547,
+      "meanLogGain": 0.0005795749,
+      "frozenLog": -5.2667016765,
+      "log": -5.2661221016
+    },
+    "near": {
+      "count": 42,
+      "reached": 12,
+      "direct": 9,
+      "changed": 9,
+      "atLeastTenthPct": 2,
+      "atLeastOnePct": 1,
+      "meanAbsPct": 0.0330654661,
+      "meanRecentShare": 0.0082273679,
+      "frozenHits": 23,
+      "hits": 23,
+      "gained": 0,
+      "lost": 0,
+      "movedRanks": 16,
+      "atCutoff": 2,
+      "frozenAtCutoff": 2,
+      "totalLogGain": -0.0139542164,
+      "meanLogGain": -0.0003322432,
+      "frozenLog": -10.1388009486,
+      "log": -10.1391331919
+    },
+    "nearFirst": {
+      "count": 39,
+      "reached": 12,
+      "direct": 9,
+      "changed": 9,
+      "atLeastTenthPct": 2,
+      "atLeastOnePct": 1,
+      "meanAbsPct": 0.0356089635,
+      "meanRecentShare": 0.0088602424,
+      "frozenHits": 20,
+      "hits": 20,
+      "gained": 0,
+      "lost": 0,
+      "movedRanks": 16,
+      "atCutoff": 2,
+      "frozenAtCutoff": 2,
+      "totalLogGain": -0.0139542164,
+      "meanLogGain": -0.0003578004,
+      "frozenLog": -10.1385371219,
+      "log": -10.1388949223
+    },
+    "nearHits": {
+      "count": 23,
+      "reached": 12,
+      "direct": 9,
+      "changed": 9,
+      "atLeastTenthPct": 2,
+      "atLeastOnePct": 1,
+      "meanAbsPct": 0.0603804163,
+      "meanRecentShare": 0.0150238892,
+      "frozenHits": 23,
+      "hits": 23,
+      "gained": 0,
+      "lost": 0,
+      "movedRanks": 13,
+      "atCutoff": 0,
+      "frozenAtCutoff": 0,
+      "totalLogGain": -0.0139542164,
+      "meanLogGain": -0.0006067051,
+      "frozenLog": -10.1250144618,
+      "log": -10.1256211669
+    },
+    "nearMisses": {
+      "count": 19,
+      "reached": 0,
+      "direct": 0,
+      "changed": 0,
+      "atLeastTenthPct": 0,
+      "atLeastOnePct": 0,
+      "meanAbsPct": 0,
+      "meanRecentShare": 0,
+      "frozenHits": 0,
+      "hits": 0,
+      "gained": 0,
+      "lost": 0,
+      "movedRanks": 3,
+      "atCutoff": 2,
+      "frozenAtCutoff": 2,
+      "totalLogGain": 0,
+      "meanLogGain": 0,
+      "frozenLog": -10.1554898536,
+      "log": -10.1554898536
+    }
+  },
+  "examples": {
+    "closestMiss": {
+      "issue": "2024-08-06",
+      "cell": 21314,
+      "id": "us6000nib8",
+      "lat": -25.237,
+      "lon": 178.2526,
+      "place": "south of the Fiji Islands",
+      "mag": 4.8,
+      "first": true,
+      "frozenRank": 3669,
+      "rank": 3669,
+      "reached": 0,
+      "direct": 0,
+      "recentShare": 0,
+      "frozenMarginPct": -0.15035428,
+      "marginPct": -0.1484671553,
+      "localPct": 0,
+      "cutoffPct": -0.0018899306,
+      "frozenLog": -10.1046836616,
+      "log": -10.1046836616,
+      "logGain": 0
+    },
+    "closestHit": {
+      "issue": "2024-10-14",
+      "cell": 15112,
+      "id": "us6000nymi",
+      "lat": -36.7174,
+      "lon": 177.1498,
+      "place": "119 km ENE of Pauanui, New Zealand",
+      "mag": 4.8,
+      "first": true,
+      "frozenRank": 3666,
+      "rank": 3665,
+      "reached": 1,
+      "direct": 1,
+      "recentShare": 0.005616509,
+      "frozenMarginPct": 0.0435763113,
+      "marginPct": 0.0353340763,
+      "localPct": -0.0102141575,
+      "cutoffPct": -0.0019756754,
+      "frozenLog": -10.0949670504,
+      "log": -10.0950691972,
+      "logGain": -0.0001021468
+    },
+    "closestChangedMiss": {
+      "issue": "2024-04-27",
+      "cell": 27188,
+      "id": "us6000mufa",
+      "lat": -14.9705,
+      "lon": -171.8184,
+      "place": "105 km S of Matavai, Samoa",
+      "mag": 4.9,
+      "first": true,
+      "frozenRank": 4138,
+      "rank": 4138,
+      "reached": 1,
+      "direct": 1,
+      "recentShare": 0.0667089886,
+      "frozenMarginPct": -14.8138005904,
+      "marginPct": -14.8511303462,
+      "localPct": -0.0456942866,
+      "cutoffPct": -0.0018737422,
+      "frozenLog": -10.7535097104,
+      "log": -10.7539667577,
+      "logGain": -0.0004570473
+    },
+    "closestChangedHit": {
+      "issue": "2024-10-14",
+      "cell": 15112,
+      "id": "us6000nymi",
+      "lat": -36.7174,
+      "lon": 177.1498,
+      "place": "119 km ENE of Pauanui, New Zealand",
+      "mag": 4.8,
+      "first": true,
+      "frozenRank": 3666,
+      "rank": 3665,
+      "reached": 1,
+      "direct": 1,
+      "recentShare": 0.005616509,
+      "frozenMarginPct": 0.0435763113,
+      "marginPct": 0.0353340763,
+      "localPct": -0.0102141575,
+      "cutoffPct": -0.0019756754,
+      "frozenLog": -10.0949670504,
+      "log": -10.0950691972,
+      "logGain": -0.0001021468
+    },
+    "tiedMiss": {
+      "issue": "2024-04-26",
+      "cell": 30372,
+      "id": "us6000mu0b",
+      "lat": -10.4664,
+      "lon": 115.0966,
+      "place": "184 km S of Nusa Dua, Indonesia",
+      "mag": 5,
+      "first": true,
+      "frozenRank": 3683,
+      "rank": 3683,
+      "reached": 0,
+      "direct": 0,
+      "recentShare": 0,
+      "frozenMarginPct": 0,
+      "marginPct": 0,
+      "localPct": 0,
+      "cutoffPct": 0,
+      "frozenLog": -10.2425230578,
+      "log": -10.2425230578,
+      "logGain": 0
+    },
+    "largestNearChange": {
+      "issue": "2024-12-26",
+      "cell": 41116,
+      "id": "us6000pfmi",
+      "lat": 7.3229,
+      "lon": -75.298,
+      "place": "10 km ENE of Valdivia, Colombia",
+      "mag": 5,
+      "first": true,
+      "frozenRank": 3608,
+      "rank": 3630,
+      "reached": 1,
+      "direct": 1,
+      "recentShare": 0.1582544922,
+      "frozenMarginPct": 2.2005501664,
+      "marginPct": 1.051081364,
+      "localPct": -1.1362596154,
+      "cutoffPct": -0.0116720926,
+      "frozenLog": -10.0794832588,
+      "log": -10.0909109025,
+      "logGain": -0.0114276437
+    }
+  },
+  "swaps": [
+    {
+      "issue": "2024-01-01",
+      "swaps": 1,
+      "cutoffPct": -0.0144199951
+    },
+    {
+      "issue": "2024-01-04",
+      "swaps": 1,
+      "cutoffPct": -0.0134114536
+    },
+    {
+      "issue": "2024-01-07",
+      "swaps": 1,
+      "cutoffPct": -0.0020700889
+    },
+    {
+      "issue": "2024-01-08",
+      "swaps": 1,
+      "cutoffPct": -0.0411585263
+    },
+    {
+      "issue": "2024-01-09",
+      "swaps": 1,
+      "cutoffPct": -0.0130058199
+    },
+    {
+      "issue": "2024-01-11",
+      "swaps": 1,
+      "cutoffPct": -0.061843423
+    },
+    {
+      "issue": "2024-01-12",
+      "swaps": 1,
+      "cutoffPct": -0.0110476772
+    },
+    {
+      "issue": "2024-01-19",
+      "swaps": 1,
+      "cutoffPct": -0.0057884649
+    },
+    {
+      "issue": "2024-01-20",
+      "swaps": 1,
+      "cutoffPct": -0.048432071
+    },
+    {
+      "issue": "2024-01-25",
+      "swaps": 1,
+      "cutoffPct": -0.0374433789
+    },
+    {
+      "issue": "2024-01-26",
+      "swaps": 2,
+      "cutoffPct": -0.0524341057
+    },
+    {
+      "issue": "2024-02-01",
+      "swaps": 1,
+      "cutoffPct": -0.0100487707
+    },
+    {
+      "issue": "2024-02-06",
+      "swaps": 1,
+      "cutoffPct": -0.0181109985
+    },
+    {
+      "issue": "2024-02-07",
+      "swaps": 1,
+      "cutoffPct": -0.0190536537
+    },
+    {
+      "issue": "2024-02-08",
+      "swaps": 1,
+      "cutoffPct": -0.0862405012
+    },
+    {
+      "issue": "2024-02-11",
+      "swaps": 1,
+      "cutoffPct": -0.1188595527
+    },
+    {
+      "issue": "2024-02-12",
+      "swaps": 1,
+      "cutoffPct": -0.0161246769
+    },
+    {
+      "issue": "2024-02-13",
+      "swaps": 1,
+      "cutoffPct": -0.0358332374
+    },
+    {
+      "issue": "2024-02-14",
+      "swaps": 1,
+      "cutoffPct": -0.0531037301
+    },
+    {
+      "issue": "2024-02-21",
+      "swaps": 1,
+      "cutoffPct": -0.0111584576
+    },
+    {
+      "issue": "2024-02-23",
+      "swaps": 1,
+      "cutoffPct": -0.0146107851
+    },
+    {
+      "issue": "2024-02-24",
+      "swaps": 1,
+      "cutoffPct": -0.0019661948
+    },
+    {
+      "issue": "2024-02-25",
+      "swaps": 2,
+      "cutoffPct": -0.0607171708
+    },
+    {
+      "issue": "2024-02-26",
+      "swaps": 1,
+      "cutoffPct": -0.0080396508
+    },
+    {
+      "issue": "2024-02-29",
+      "swaps": 1,
+      "cutoffPct": -0.0515350339
+    },
+    {
+      "issue": "2024-03-05",
+      "swaps": 1,
+      "cutoffPct": 0
+    },
+    {
+      "issue": "2024-03-06",
+      "swaps": 1,
+      "cutoffPct": 0.0181142792
+    },
+    {
+      "issue": "2024-03-11",
+      "swaps": 1,
+      "cutoffPct": -0.0135992784
+    },
+    {
+      "issue": "2024-03-17",
+      "swaps": 1,
+      "cutoffPct": -0.0091475506
+    },
+    {
+      "issue": "2024-03-18",
+      "swaps": 1,
+      "cutoffPct": -0.0090222139
+    },
+    {
+      "issue": "2024-03-19",
+      "swaps": 1,
+      "cutoffPct": -0.0309886285
+    },
+    {
+      "issue": "2024-03-20",
+      "swaps": 1,
+      "cutoffPct": -0.0042119799
+    },
+    {
+      "issue": "2024-03-23",
+      "swaps": 1,
+      "cutoffPct": -0.0184436816
+    },
+    {
+      "issue": "2024-03-24",
+      "swaps": 1,
+      "cutoffPct": -0.0093488256
+    },
+    {
+      "issue": "2024-03-25",
+      "swaps": 1,
+      "cutoffPct": -0.0617387451
+    },
+    {
+      "issue": "2024-03-26",
+      "swaps": 1,
+      "cutoffPct": -0.0133985667
+    },
+    {
+      "issue": "2024-03-28",
+      "swaps": 1,
+      "cutoffPct": -0.0078280174
+    },
+    {
+      "issue": "2024-03-29",
+      "swaps": 1,
+      "cutoffPct": -0.0444876914
+    },
+    {
+      "issue": "2024-04-01",
+      "swaps": 1,
+      "cutoffPct": -0.0085111124
+    },
+    {
+      "issue": "2024-04-06",
+      "swaps": 1,
+      "cutoffPct": 0.0120058558
+    },
+    {
+      "issue": "2024-04-07",
+      "swaps": 1,
+      "cutoffPct": 0.028165802
+    },
+    {
+      "issue": "2024-04-08",
+      "swaps": 1,
+      "cutoffPct": -0.0181479332
+    },
+    {
+      "issue": "2024-04-09",
+      "swaps": 1,
+      "cutoffPct": -0.0021011738
+    },
+    {
+      "issue": "2024-04-12",
+      "swaps": 2,
+      "cutoffPct": -0.0292532916
+    },
+    {
+      "issue": "2024-04-13",
+      "swaps": 1,
+      "cutoffPct": -0.0628285317
+    },
+    {
+      "issue": "2024-04-14",
+      "swaps": 1,
+      "cutoffPct": -0.0049199059
+    },
+    {
+      "issue": "2024-04-15",
+      "swaps": 1,
+      "cutoffPct": 0
+    },
+    {
+      "issue": "2024-04-16",
+      "swaps": 1,
+      "cutoffPct": 0.0025911695
+    },
+    {
+      "issue": "2024-04-17",
+      "swaps": 1,
+      "cutoffPct": -0.0103645276
+    },
+    {
+      "issue": "2024-04-18",
+      "swaps": 2,
+      "cutoffPct": -0.1093370846
+    },
+    {
+      "issue": "2024-04-19",
+      "swaps": 1,
+      "cutoffPct": -0.1098932947
+    },
+    {
+      "issue": "2024-04-20",
+      "swaps": 1,
+      "cutoffPct": -0.0877366732
+    },
+    {
+      "issue": "2024-04-21",
+      "swaps": 2,
+      "cutoffPct": -0.1659133653
+    },
+    {
+      "issue": "2024-04-22",
+      "swaps": 1,
+      "cutoffPct": -0.0610753607
+    },
+    {
+      "issue": "2024-04-23",
+      "swaps": 1,
+      "cutoffPct": -0.0921949209
+    },
+    {
+      "issue": "2024-04-27",
+      "swaps": 1,
+      "cutoffPct": -0.0018737422
+    },
+    {
+      "issue": "2024-04-28",
+      "swaps": 1,
+      "cutoffPct": 0
+    },
+    {
+      "issue": "2024-04-29",
+      "swaps": 1,
+      "cutoffPct": 0
+    },
+    {
+      "issue": "2024-04-30",
+      "swaps": 1,
+      "cutoffPct": 0.0064041129
+    },
+    {
+      "issue": "2024-05-01",
+      "swaps": 1,
+      "cutoffPct": 0.0092639167
+    },
+    {
+      "issue": "2024-05-02",
+      "swaps": 1,
+      "cutoffPct": -0.0102292674
+    },
+    {
+      "issue": "2024-05-05",
+      "swaps": 1,
+      "cutoffPct": -0.0258114785
+    },
+    {
+      "issue": "2024-05-08",
+      "swaps": 1,
+      "cutoffPct": -0.0232768597
+    },
+    {
+      "issue": "2024-05-10",
+      "swaps": 1,
+      "cutoffPct": 0
+    },
+    {
+      "issue": "2024-05-11",
+      "swaps": 1,
+      "cutoffPct": -0.0398539467
+    },
+    {
+      "issue": "2024-05-12",
+      "swaps": 2,
+      "cutoffPct": -0.1097356055
+    },
+    {
+      "issue": "2024-05-15",
+      "swaps": 1,
+      "cutoffPct": -0.0004275356
+    },
+    {
+      "issue": "2024-05-16",
+      "swaps": 1,
+      "cutoffPct": -0.0140864546
+    },
+    {
+      "issue": "2024-05-17",
+      "swaps": 1,
+      "cutoffPct": -0.004366357
+    },
+    {
+      "issue": "2024-05-19",
+      "swaps": 2,
+      "cutoffPct": -0.1014364674
+    },
+    {
+      "issue": "2024-05-20",
+      "swaps": 1,
+      "cutoffPct": -0.0166956935
+    },
+    {
+      "issue": "2024-05-22",
+      "swaps": 1,
+      "cutoffPct": -0.0205069302
+    },
+    {
+      "issue": "2024-05-23",
+      "swaps": 1,
+      "cutoffPct": -0.0050364519
+    },
+    {
+      "issue": "2024-05-24",
+      "swaps": 1,
+      "cutoffPct": -0.0291295606
+    },
+    {
+      "issue": "2024-05-27",
+      "swaps": 1,
+      "cutoffPct": 0.00972499
+    },
+    {
+      "issue": "2024-05-28",
+      "swaps": 1,
+      "cutoffPct": -0.0182265783
+    },
+    {
+      "issue": "2024-05-29",
+      "swaps": 1,
+      "cutoffPct": -0.006529361
+    },
+    {
+      "issue": "2024-05-30",
+      "swaps": 1,
+      "cutoffPct": -0.0062718851
+    },
+    {
+      "issue": "2024-06-09",
+      "swaps": 1,
+      "cutoffPct": -0.0069883039
+    },
+    {
+      "issue": "2024-06-11",
+      "swaps": 1,
+      "cutoffPct": -0.0182434691
+    },
+    {
+      "issue": "2024-06-12",
+      "swaps": 2,
+      "cutoffPct": -0.0201926184
+    },
+    {
+      "issue": "2024-06-13",
+      "swaps": 1,
+      "cutoffPct": -0.0081352688
+    },
+    {
+      "issue": "2024-06-14",
+      "swaps": 1,
+      "cutoffPct": -0.0080332129
+    },
+    {
+      "issue": "2024-06-15",
+      "swaps": 1,
+      "cutoffPct": -0.095572917
+    },
+    {
+      "issue": "2024-06-18",
+      "swaps": 1,
+      "cutoffPct": 0
+    },
+    {
+      "issue": "2024-06-23",
+      "swaps": 1,
+      "cutoffPct": -0.0030385684
+    },
+    {
+      "issue": "2024-06-26",
+      "swaps": 1,
+      "cutoffPct": -0.0162323899
+    },
+    {
+      "issue": "2024-06-30",
+      "swaps": 1,
+      "cutoffPct": -0.0323482964
+    },
+    {
+      "issue": "2024-07-01",
+      "swaps": 1,
+      "cutoffPct": -0.0203906801
+    },
+    {
+      "issue": "2024-07-04",
+      "swaps": 1,
+      "cutoffPct": -0.0091016028
+    },
+    {
+      "issue": "2024-07-05",
+      "swaps": 1,
+      "cutoffPct": 0.0300057051
+    },
+    {
+      "issue": "2024-07-07",
+      "swaps": 1,
+      "cutoffPct": -0.0169144685
+    },
+    {
+      "issue": "2024-07-12",
+      "swaps": 1,
+      "cutoffPct": -0.0279941754
+    },
+    {
+      "issue": "2024-07-15",
+      "swaps": 1,
+      "cutoffPct": -0.0107026205
+    },
+    {
+      "issue": "2024-07-17",
+      "swaps": 1,
+      "cutoffPct": -0.058317585
+    },
+    {
+      "issue": "2024-07-19",
+      "swaps": 1,
+      "cutoffPct": 0
+    },
+    {
+      "issue": "2024-07-21",
+      "swaps": 1,
+      "cutoffPct": -0.0134845141
+    },
+    {
+      "issue": "2024-07-22",
+      "swaps": 1,
+      "cutoffPct": -0.0176773257
+    },
+    {
+      "issue": "2024-07-25",
+      "swaps": 1,
+      "cutoffPct": -0.0098109124
+    },
+    {
+      "issue": "2024-08-03",
+      "swaps": 1,
+      "cutoffPct": -0.0028781807
+    },
+    {
+      "issue": "2024-08-05",
+      "swaps": 1,
+      "cutoffPct": -0.033970334
+    },
+    {
+      "issue": "2024-08-10",
+      "swaps": 1,
+      "cutoffPct": 0.077633275
+    },
+    {
+      "issue": "2024-08-21",
+      "swaps": 1,
+      "cutoffPct": 0
+    },
+    {
+      "issue": "2024-08-31",
+      "swaps": 1,
+      "cutoffPct": -0.0479595932
+    },
+    {
+      "issue": "2024-09-02",
+      "swaps": 1,
+      "cutoffPct": 0
+    },
+    {
+      "issue": "2024-09-05",
+      "swaps": 1,
+      "cutoffPct": 0
+    },
+    {
+      "issue": "2024-09-06",
+      "swaps": 1,
+      "cutoffPct": -0.0705856589
+    },
+    {
+      "issue": "2024-09-08",
+      "swaps": 1,
+      "cutoffPct": 0
+    },
+    {
+      "issue": "2024-09-13",
+      "swaps": 1,
+      "cutoffPct": 0
+    },
+    {
+      "issue": "2024-09-17",
+      "swaps": 1,
+      "cutoffPct": -0.0084504423
+    },
+    {
+      "issue": "2024-09-19",
+      "swaps": 2,
+      "cutoffPct": -0.0076973829
+    },
+    {
+      "issue": "2024-09-20",
+      "swaps": 1,
+      "cutoffPct": -0.015978127
+    },
+    {
+      "issue": "2024-09-21",
+      "swaps": 1,
+      "cutoffPct": 0
+    },
+    {
+      "issue": "2024-09-28",
+      "swaps": 1,
+      "cutoffPct": -0.0029830478
+    },
+    {
+      "issue": "2024-09-29",
+      "swaps": 1,
+      "cutoffPct": -0.0248852414
+    },
+    {
+      "issue": "2024-10-02",
+      "swaps": 1,
+      "cutoffPct": 0.0012821324
+    },
+    {
+      "issue": "2024-10-07",
+      "swaps": 1,
+      "cutoffPct": -0.0154453571
+    },
+    {
+      "issue": "2024-10-08",
+      "swaps": 1,
+      "cutoffPct": -0.0225553337
+    },
+    {
+      "issue": "2024-10-10",
+      "swaps": 1,
+      "cutoffPct": 0.0004341401
+    },
+    {
+      "issue": "2024-10-11",
+      "swaps": 1,
+      "cutoffPct": 0
+    },
+    {
+      "issue": "2024-10-12",
+      "swaps": 1,
+      "cutoffPct": 0.0239203208
+    },
+    {
+      "issue": "2024-10-14",
+      "swaps": 1,
+      "cutoffPct": -0.0019756754
+    },
+    {
+      "issue": "2024-10-17",
+      "swaps": 1,
+      "cutoffPct": -0.0787568923
+    },
+    {
+      "issue": "2024-10-18",
+      "swaps": 1,
+      "cutoffPct": -0.0099029252
+    },
+    {
+      "issue": "2024-10-19",
+      "swaps": 1,
+      "cutoffPct": -0.0317042449
+    },
+    {
+      "issue": "2024-10-21",
+      "swaps": 1,
+      "cutoffPct": -0.0787005686
+    },
+    {
+      "issue": "2024-10-29",
+      "swaps": 1,
+      "cutoffPct": 0
+    },
+    {
+      "issue": "2024-11-01",
+      "swaps": 1,
+      "cutoffPct": -0.0031311175
+    },
+    {
+      "issue": "2024-11-04",
+      "swaps": 1,
+      "cutoffPct": -0.0333173878
+    },
+    {
+      "issue": "2024-11-06",
+      "swaps": 1,
+      "cutoffPct": -0.0233492966
+    },
+    {
+      "issue": "2024-11-08",
+      "swaps": 1,
+      "cutoffPct": -0.0027627443
+    },
+    {
+      "issue": "2024-11-15",
+      "swaps": 1,
+      "cutoffPct": -0.0405870298
+    },
+    {
+      "issue": "2024-11-21",
+      "swaps": 1,
+      "cutoffPct": -0.0234236414
+    },
+    {
+      "issue": "2024-11-25",
+      "swaps": 1,
+      "cutoffPct": -0.0340098857
+    },
+    {
+      "issue": "2024-11-29",
+      "swaps": 1,
+      "cutoffPct": -0.0091146576
+    },
+    {
+      "issue": "2024-12-06",
+      "swaps": 1,
+      "cutoffPct": -0.0189989786
+    },
+    {
+      "issue": "2024-12-07",
+      "swaps": 2,
+      "cutoffPct": -0.0136780523
+    },
+    {
+      "issue": "2024-12-08",
+      "swaps": 1,
+      "cutoffPct": -0.0254491856
+    },
+    {
+      "issue": "2024-12-09",
+      "swaps": 1,
+      "cutoffPct": -0.0246487325
+    },
+    {
+      "issue": "2024-12-14",
+      "swaps": 1,
+      "cutoffPct": -0.0183876922
+    },
+    {
+      "issue": "2024-12-15",
+      "swaps": 1,
+      "cutoffPct": -0.0587115482
+    },
+    {
+      "issue": "2024-12-18",
+      "swaps": 1,
+      "cutoffPct": -0.0157271492
+    },
+    {
+      "issue": "2024-12-20",
+      "swaps": 1,
+      "cutoffPct": -0.0265665878
+    },
+    {
+      "issue": "2024-12-23",
+      "swaps": 1,
+      "cutoffPct": -0.0485241782
+    },
+    {
+      "issue": "2024-12-24",
+      "swaps": 1,
+      "cutoffPct": 0.0270732634
+    },
+    {
+      "issue": "2024-12-25",
+      "swaps": 1,
+      "cutoffPct": -0.000177383
+    },
+    {
+      "issue": "2024-12-26",
+      "swaps": 1,
+      "cutoffPct": -0.0116720926
+    },
+    {
+      "issue": "2024-12-27",
+      "swaps": 1,
+      "cutoffPct": -0.0851048437
+    },
+    {
+      "issue": "2024-12-30",
+      "swaps": 1,
+      "cutoffPct": -0.0524541961
+    },
+    {
+      "issue": "2024-12-31",
+      "swaps": 1,
+      "cutoffPct": 0.0124612817
+    },
+    {
+      "issue": "2025-01-01",
+      "swaps": 1,
+      "cutoffPct": 0.0286186241
+    },
+    {
+      "issue": "2025-01-06",
+      "swaps": 1,
+      "cutoffPct": -0.0183760951
+    },
+    {
+      "issue": "2025-01-07",
+      "swaps": 1,
+      "cutoffPct": -0.0206713709
+    },
+    {
+      "issue": "2025-01-10",
+      "swaps": 1,
+      "cutoffPct": -0.0254879261
+    },
+    {
+      "issue": "2025-01-12",
+      "swaps": 1,
+      "cutoffPct": -0.0544976119
+    },
+    {
+      "issue": "2025-01-13",
+      "swaps": 1,
+      "cutoffPct": -0.0697588683
+    },
+    {
+      "issue": "2025-01-15",
+      "swaps": 1,
+      "cutoffPct": -0.0087198757
+    },
+    {
+      "issue": "2025-01-22",
+      "swaps": 1,
+      "cutoffPct": -0.0074646517
+    },
+    {
+      "issue": "2025-01-23",
+      "swaps": 1,
+      "cutoffPct": -0.0150708665
+    },
+    {
+      "issue": "2025-01-24",
+      "swaps": 1,
+      "cutoffPct": -0.0455574914
+    },
+    {
+      "issue": "2025-01-25",
+      "swaps": 1,
+      "cutoffPct": -0.0146854062
+    },
+    {
+      "issue": "2025-01-26",
+      "swaps": 1,
+      "cutoffPct": -0.0093266784
+    },
+    {
+      "issue": "2025-01-27",
+      "swaps": 1,
+      "cutoffPct": -0.0211426499
+    },
+    {
+      "issue": "2025-01-29",
+      "swaps": 1,
+      "cutoffPct": -0.0437762636
+    },
+    {
+      "issue": "2025-02-02",
+      "swaps": 1,
+      "cutoffPct": -0.0198852572
+    },
+    {
+      "issue": "2025-02-03",
+      "swaps": 1,
+      "cutoffPct": -0.0127371729
+    },
+    {
+      "issue": "2025-02-04",
+      "swaps": 2,
+      "cutoffPct": -0.0613607265
+    },
+    {
+      "issue": "2025-02-06",
+      "swaps": 1,
+      "cutoffPct": 0
+    },
+    {
+      "issue": "2025-02-10",
+      "swaps": 1,
+      "cutoffPct": -0.0214740427
+    },
+    {
+      "issue": "2025-02-14",
+      "swaps": 1,
+      "cutoffPct": -0.0032586188
+    },
+    {
+      "issue": "2025-02-18",
+      "swaps": 1,
+      "cutoffPct": 0.0265209418
+    },
+    {
+      "issue": "2025-02-19",
+      "swaps": 1,
+      "cutoffPct": 0
+    },
+    {
+      "issue": "2025-02-20",
+      "swaps": 1,
+      "cutoffPct": -0.024281408
+    },
+    {
+      "issue": "2025-02-22",
+      "swaps": 1,
+      "cutoffPct": -0.0863620325
+    },
+    {
+      "issue": "2025-02-23",
+      "swaps": 1,
+      "cutoffPct": -0.0718943674
+    },
+    {
+      "issue": "2025-02-24",
+      "swaps": 1,
+      "cutoffPct": -0.0412519647
+    },
+    {
+      "issue": "2025-02-25",
+      "swaps": 1,
+      "cutoffPct": -0.015969551
+    },
+    {
+      "issue": "2025-03-01",
+      "swaps": 1,
+      "cutoffPct": -0.0774100973
+    },
+    {
+      "issue": "2025-03-03",
+      "swaps": 1,
+      "cutoffPct": -0.0218512874
+    },
+    {
+      "issue": "2025-03-09",
+      "swaps": 1,
+      "cutoffPct": -0.0028124329
+    },
+    {
+      "issue": "2025-03-11",
+      "swaps": 1,
+      "cutoffPct": -0.0537680209
+    },
+    {
+      "issue": "2025-03-16",
+      "swaps": 1,
+      "cutoffPct": -0.0508188111
+    },
+    {
+      "issue": "2025-03-17",
+      "swaps": 1,
+      "cutoffPct": -0.0155653834
+    },
+    {
+      "issue": "2025-03-20",
+      "swaps": 1,
+      "cutoffPct": -0.019769365
+    },
+    {
+      "issue": "2025-03-21",
+      "swaps": 1,
+      "cutoffPct": -0.0197530453
+    },
+    {
+      "issue": "2025-03-23",
+      "swaps": 1,
+      "cutoffPct": -0.0144909546
+    },
+    {
+      "issue": "2025-03-25",
+      "swaps": 1,
+      "cutoffPct": -0.0594422516
+    },
+    {
+      "issue": "2025-03-30",
+      "swaps": 1,
+      "cutoffPct": -0.0176537636
+    },
+    {
+      "issue": "2025-04-01",
+      "swaps": 1,
+      "cutoffPct": -0.0072101996
+    },
+    {
+      "issue": "2025-04-02",
+      "swaps": 1,
+      "cutoffPct": -0.2679364803
+    },
+    {
+      "issue": "2025-04-04",
+      "swaps": 1,
+      "cutoffPct": -0.030151151
+    },
+    {
+      "issue": "2025-04-07",
+      "swaps": 1,
+      "cutoffPct": -0.0125441731
+    },
+    {
+      "issue": "2025-04-08",
+      "swaps": 1,
+      "cutoffPct": 0.00473316
+    },
+    {
+      "issue": "2025-04-13",
+      "swaps": 2,
+      "cutoffPct": -0.0053422003
+    },
+    {
+      "issue": "2025-04-18",
+      "swaps": 1,
+      "cutoffPct": -0.0006367141
+    },
+    {
+      "issue": "2025-04-19",
+      "swaps": 1,
+      "cutoffPct": -0.1140487341
+    },
+    {
+      "issue": "2025-04-20",
+      "swaps": 1,
+      "cutoffPct": -0.0176859638
+    },
+    {
+      "issue": "2025-04-22",
+      "swaps": 1,
+      "cutoffPct": -0.0825262435
+    },
+    {
+      "issue": "2025-04-23",
+      "swaps": 1,
+      "cutoffPct": -0.0936136607
+    },
+    {
+      "issue": "2025-04-24",
+      "swaps": 2,
+      "cutoffPct": -0.1045852614
+    },
+    {
+      "issue": "2025-04-26",
+      "swaps": 1,
+      "cutoffPct": -0.0425877055
+    },
+    {
+      "issue": "2025-04-27",
+      "swaps": 1,
+      "cutoffPct": -0.1208787763
+    },
+    {
+      "issue": "2025-04-28",
+      "swaps": 1,
+      "cutoffPct": -0.0281494941
+    },
+    {
+      "issue": "2025-04-29",
+      "swaps": 1,
+      "cutoffPct": -0.0093796525
+    },
+    {
+      "issue": "2025-04-30",
+      "swaps": 1,
+      "cutoffPct": -0.0673905645
+    },
+    {
+      "issue": "2025-05-02",
+      "swaps": 1,
+      "cutoffPct": -0.0359644326
+    },
+    {
+      "issue": "2025-05-08",
+      "swaps": 1,
+      "cutoffPct": -0.026476653
+    },
+    {
+      "issue": "2025-05-09",
+      "swaps": 1,
+      "cutoffPct": -0.0593073463
+    },
+    {
+      "issue": "2025-05-10",
+      "swaps": 1,
+      "cutoffPct": -0.0209130124
+    },
+    {
+      "issue": "2025-05-11",
+      "swaps": 1,
+      "cutoffPct": -0.0308311118
+    },
+    {
+      "issue": "2025-05-12",
+      "swaps": 1,
+      "cutoffPct": -0.0295475613
+    },
+    {
+      "issue": "2025-05-15",
+      "swaps": 1,
+      "cutoffPct": -0.0300119484
+    },
+    {
+      "issue": "2025-05-18",
+      "swaps": 1,
+      "cutoffPct": 0.0041419358
+    },
+    {
+      "issue": "2025-05-23",
+      "swaps": 1,
+      "cutoffPct": -0.0483063704
+    },
+    {
+      "issue": "2025-05-27",
+      "swaps": 1,
+      "cutoffPct": -0.0415466016
+    },
+    {
+      "issue": "2025-05-29",
+      "swaps": 1,
+      "cutoffPct": -0.0138378901
+    },
+    {
+      "issue": "2025-05-30",
+      "swaps": 1,
+      "cutoffPct": -0.0141267668
+    },
+    {
+      "issue": "2025-05-31",
+      "swaps": 1,
+      "cutoffPct": -0.0120061828
+    },
+    {
+      "issue": "2025-06-01",
+      "swaps": 1,
+      "cutoffPct": -0.0276623185
+    },
+    {
+      "issue": "2025-06-02",
+      "swaps": 2,
+      "cutoffPct": -0.1798496476
+    },
+    {
+      "issue": "2025-06-03",
+      "swaps": 1,
+      "cutoffPct": -0.077068432
+    },
+    {
+      "issue": "2025-06-05",
+      "swaps": 1,
+      "cutoffPct": -0.0027116972
+    },
+    {
+      "issue": "2025-06-06",
+      "swaps": 1,
+      "cutoffPct": -0.0148458009
+    },
+    {
+      "issue": "2025-06-09",
+      "swaps": 1,
+      "cutoffPct": -0.0238767361
+    },
+    {
+      "issue": "2025-06-13",
+      "swaps": 1,
+      "cutoffPct": -0.0781201681
+    },
+    {
+      "issue": "2025-06-14",
+      "swaps": 1,
+      "cutoffPct": -0.0205060633
+    },
+    {
+      "issue": "2025-06-15",
+      "swaps": 1,
+      "cutoffPct": -0.0331392756
+    },
+    {
+      "issue": "2025-06-16",
+      "swaps": 1,
+      "cutoffPct": -0.0297474224
+    },
+    {
+      "issue": "2025-06-18",
+      "swaps": 1,
+      "cutoffPct": -0.0050033931
+    },
+    {
+      "issue": "2025-06-19",
+      "swaps": 1,
+      "cutoffPct": 0.0823605462
+    },
+    {
+      "issue": "2025-06-20",
+      "swaps": 1,
+      "cutoffPct": -0.0055805553
+    },
+    {
+      "issue": "2025-06-25",
+      "swaps": 1,
+      "cutoffPct": -0.0452682501
+    },
+    {
+      "issue": "2025-06-30",
+      "swaps": 1,
+      "cutoffPct": -0.0175449647
+    },
+    {
+      "issue": "2025-07-01",
+      "swaps": 1,
+      "cutoffPct": -0.0541677678
+    },
+    {
+      "issue": "2025-07-02",
+      "swaps": 1,
+      "cutoffPct": -0.0123235455
+    },
+    {
+      "issue": "2025-07-03",
+      "swaps": 1,
+      "cutoffPct": -0.0232057267
+    },
+    {
+      "issue": "2025-07-06",
+      "swaps": 1,
+      "cutoffPct": -0.0097150351
+    },
+    {
+      "issue": "2025-07-07",
+      "swaps": 2,
+      "cutoffPct": -0.1138141544
+    },
+    {
+      "issue": "2025-07-10",
+      "swaps": 1,
+      "cutoffPct": -0.0285993759
+    },
+    {
+      "issue": "2025-07-12",
+      "swaps": 1,
+      "cutoffPct": -0.0294266023
+    },
+    {
+      "issue": "2025-07-14",
+      "swaps": 1,
+      "cutoffPct": -0.0015772837
+    },
+    {
+      "issue": "2025-07-16",
+      "swaps": 1,
+      "cutoffPct": -0.031224761
+    },
+    {
+      "issue": "2025-07-18",
+      "swaps": 1,
+      "cutoffPct": -0.0241584694
+    },
+    {
+      "issue": "2025-07-20",
+      "swaps": 1,
+      "cutoffPct": -0.0078801674
+    },
+    {
+      "issue": "2025-07-23",
+      "swaps": 1,
+      "cutoffPct": -0.0064198376
+    },
+    {
+      "issue": "2025-07-24",
+      "swaps": 1,
+      "cutoffPct": -0.0042847753
+    },
+    {
+      "issue": "2025-07-26",
+      "swaps": 1,
+      "cutoffPct": -0.0355077478
+    },
+    {
+      "issue": "2025-07-30",
+      "swaps": 1,
+      "cutoffPct": -0.0180674401
+    },
+    {
+      "issue": "2025-07-31",
+      "swaps": 1,
+      "cutoffPct": -0.0261870407
+    },
+    {
+      "issue": "2025-08-06",
+      "swaps": 1,
+      "cutoffPct": 0.0619209475
+    },
+    {
+      "issue": "2025-08-08",
+      "swaps": 1,
+      "cutoffPct": -0.0681526928
+    },
+    {
+      "issue": "2025-08-09",
+      "swaps": 1,
+      "cutoffPct": -0.0631795992
+    },
+    {
+      "issue": "2025-08-10",
+      "swaps": 1,
+      "cutoffPct": -0.0183370302
+    },
+    {
+      "issue": "2025-08-11",
+      "swaps": 1,
+      "cutoffPct": -0.0087757022
+    },
+    {
+      "issue": "2025-08-13",
+      "swaps": 1,
+      "cutoffPct": -0.0457038475
+    },
+    {
+      "issue": "2025-08-16",
+      "swaps": 1,
+      "cutoffPct": -0.0061125802
+    },
+    {
+      "issue": "2025-08-19",
+      "swaps": 1,
+      "cutoffPct": -0.0256746179
+    },
+    {
+      "issue": "2025-08-20",
+      "swaps": 2,
+      "cutoffPct": -0.0026078056
+    },
+    {
+      "issue": "2025-08-27",
+      "swaps": 1,
+      "cutoffPct": -0.0167730407
+    },
+    {
+      "issue": "2025-08-28",
+      "swaps": 1,
+      "cutoffPct": 0.0617874051
+    },
+    {
+      "issue": "2025-08-29",
+      "swaps": 1,
+      "cutoffPct": -0.3299571636
+    },
+    {
+      "issue": "2025-08-30",
+      "swaps": 2,
+      "cutoffPct": -0.0435800086
+    },
+    {
+      "issue": "2025-08-31",
+      "swaps": 1,
+      "cutoffPct": -0.0293351816
+    },
+    {
+      "issue": "2025-09-01",
+      "swaps": 1,
+      "cutoffPct": -0.0048128622
+    },
+    {
+      "issue": "2025-09-07",
+      "swaps": 1,
+      "cutoffPct": -0.0259625643
+    },
+    {
+      "issue": "2025-09-11",
+      "swaps": 1,
+      "cutoffPct": -0.0869003963
+    },
+    {
+      "issue": "2025-09-13",
+      "swaps": 2,
+      "cutoffPct": -0.0332192175
+    },
+    {
+      "issue": "2025-09-14",
+      "swaps": 1,
+      "cutoffPct": -0.0018666453
+    },
+    {
+      "issue": "2025-09-17",
+      "swaps": 1,
+      "cutoffPct": -0.1082642894
+    },
+    {
+      "issue": "2025-09-24",
+      "swaps": 1,
+      "cutoffPct": -0.0762604475
+    },
+    {
+      "issue": "2025-09-25",
+      "swaps": 1,
+      "cutoffPct": -0.082787236
+    },
+    {
+      "issue": "2025-09-26",
+      "swaps": 2,
+      "cutoffPct": -0.1259266548
+    },
+    {
+      "issue": "2025-09-29",
+      "swaps": 1,
+      "cutoffPct": -0.0312408678
+    },
+    {
+      "issue": "2025-10-02",
+      "swaps": 1,
+      "cutoffPct": -0.03251055
+    },
+    {
+      "issue": "2025-10-03",
+      "swaps": 1,
+      "cutoffPct": -0.0718943674
+    },
+    {
+      "issue": "2025-10-04",
+      "swaps": 1,
+      "cutoffPct": -0.0718943674
+    },
+    {
+      "issue": "2025-10-05",
+      "swaps": 1,
+      "cutoffPct": -0.0473287786
+    },
+    {
+      "issue": "2025-10-07",
+      "swaps": 1,
+      "cutoffPct": -0.0275252116
+    },
+    {
+      "issue": "2025-10-08",
+      "swaps": 1,
+      "cutoffPct": -0.0037344856
+    },
+    {
+      "issue": "2025-10-09",
+      "swaps": 1,
+      "cutoffPct": 0.0072494414
+    },
+    {
+      "issue": "2025-10-10",
+      "swaps": 1,
+      "cutoffPct": 0.1455516947
+    },
+    {
+      "issue": "2025-10-11",
+      "swaps": 1,
+      "cutoffPct": -0.0330478069
+    },
+    {
+      "issue": "2025-10-16",
+      "swaps": 2,
+      "cutoffPct": -0.0563342448
+    },
+    {
+      "issue": "2025-10-17",
+      "swaps": 1,
+      "cutoffPct": -0.0768031506
+    },
+    {
+      "issue": "2025-10-20",
+      "swaps": 1,
+      "cutoffPct": -0.0062573307
+    },
+    {
+      "issue": "2025-10-23",
+      "swaps": 1,
+      "cutoffPct": -0.0094254313
+    },
+    {
+      "issue": "2025-10-25",
+      "swaps": 1,
+      "cutoffPct": -0.0085988968
+    },
+    {
+      "issue": "2025-10-28",
+      "swaps": 1,
+      "cutoffPct": -0.0050841984
+    },
+    {
+      "issue": "2025-10-30",
+      "swaps": 1,
+      "cutoffPct": -0.0627271116
+    },
+    {
+      "issue": "2025-11-06",
+      "swaps": 1,
+      "cutoffPct": -0.1044838337
+    },
+    {
+      "issue": "2025-11-08",
+      "swaps": 1,
+      "cutoffPct": -0.0161520367
+    },
+    {
+      "issue": "2025-11-10",
+      "swaps": 1,
+      "cutoffPct": -0.0000858866
+    },
+    {
+      "issue": "2025-11-11",
+      "swaps": 1,
+      "cutoffPct": 0.0938540375
+    },
+    {
+      "issue": "2025-11-14",
+      "swaps": 1,
+      "cutoffPct": -0.0318259264
+    },
+    {
+      "issue": "2025-11-18",
+      "swaps": 1,
+      "cutoffPct": -0.02176889
+    },
+    {
+      "issue": "2025-11-19",
+      "swaps": 1,
+      "cutoffPct": -0.021791644
+    },
+    {
+      "issue": "2025-11-20",
+      "swaps": 1,
+      "cutoffPct": -0.003467701
+    },
+    {
+      "issue": "2025-11-23",
+      "swaps": 2,
+      "cutoffPct": -0.0495789525
+    },
+    {
+      "issue": "2025-11-25",
+      "swaps": 1,
+      "cutoffPct": -0.025540554
+    },
+    {
+      "issue": "2025-11-26",
+      "swaps": 1,
+      "cutoffPct": -0.0179001177
+    },
+    {
+      "issue": "2025-11-28",
+      "swaps": 1,
+      "cutoffPct": -0.0182464314
+    },
+    {
+      "issue": "2025-11-29",
+      "swaps": 1,
+      "cutoffPct": -0.0100468175
+    },
+    {
+      "issue": "2025-12-04",
+      "swaps": 1,
+      "cutoffPct": -0.0181109985
+    },
+    {
+      "issue": "2025-12-06",
+      "swaps": 1,
+      "cutoffPct": -0.0256108897
+    },
+    {
+      "issue": "2025-12-12",
+      "swaps": 1,
+      "cutoffPct": -0.0416479155
+    },
+    {
+      "issue": "2025-12-13",
+      "swaps": 1,
+      "cutoffPct": -0.1190673448
+    },
+    {
+      "issue": "2025-12-14",
+      "swaps": 1,
+      "cutoffPct": -0.0136574624
+    },
+    {
+      "issue": "2025-12-15",
+      "swaps": 1,
+      "cutoffPct": -0.0153235119
+    },
+    {
+      "issue": "2025-12-16",
+      "swaps": 1,
+      "cutoffPct": 0.0011814284
+    },
+    {
+      "issue": "2025-12-19",
+      "swaps": 1,
+      "cutoffPct": -0.0961413216
+    },
+    {
+      "issue": "2025-12-20",
+      "swaps": 1,
+      "cutoffPct": -0.0004163475
+    },
+    {
+      "issue": "2025-12-23",
+      "swaps": 1,
+      "cutoffPct": -0.0301571602
+    },
+    {
+      "issue": "2025-12-24",
+      "swaps": 1,
+      "cutoffPct": -0.0173492525
+    },
+    {
+      "issue": "2025-12-25",
+      "swaps": 1,
+      "cutoffPct": -0.0521881878
+    },
+    {
+      "issue": "2025-12-26",
+      "swaps": 1,
+      "cutoffPct": -0.0032893793
+    },
+    {
+      "issue": "2025-12-27",
+      "swaps": 1,
+      "cutoffPct": -0.0125818395
+    },
+    {
+      "issue": "2025-12-28",
+      "swaps": 1,
+      "cutoffPct": -0.0432165053
+    },
+    {
+      "issue": "2025-12-29",
+      "swaps": 3,
+      "cutoffPct": -0.1603187231
+    },
+    {
+      "issue": "2025-12-30",
+      "swaps": 1,
+      "cutoffPct": -0.0171230014
+    }
+  ]
+}

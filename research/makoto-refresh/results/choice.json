@@ -1,0 +1,53 @@
+{
+ "at": "2026-12-30T09:46:13+00:00",
+ "candidate": "makoto",
+ "strength": {
+  "prompt": {
+   "ridge": 1.0,
+   "cart": 1.0,
+   "makoto": 1.0
+  },
+  "ideal": {
+   "ridge": 1.0,
+   "cart": 1.0,
+   "makoto": 1.0
+  }
+ },
+ "engine": "ae57a170e87e9219e787d5e1a92516e27d4fde1b94d56fade75ac5abb92ddac0",
+ "files": {
+  "research/makoto-refresh/PLAN.md": "a54d24f789eb983611ed724b52d61c2f702ef2f6b7094bfe9e0507a4609df833",
+  "research/makoto-refresh/events.py": "5168ba4932bed599354da77a3ffc6cb9f265511ecf6c193c338c5cc244912781",
+  "research/makoto-refresh/physics.py": "424936949805cde41c64197d3ebea251ae15de1117820f1922c2984e7ef2b546",
+  "research/makoto-refresh/hourly.py": "f0210ef1ab9a088be19dbb04cbcc6e785398bb01fc37635a6a356867c546cdcf",
+  "research/makoto-refresh/rows.py": "9ef33697e32f2da5639447fbc73f0ff9e381b19990161b1958bca83bee086b40",
+  "research/makoto-refresh/learners.py": "4bacee3054a597f7102b1bc1c5c9b1f51631f91976fa092588a3549e207683e6",
+  "research/makoto-refresh/develop.py": "c9d13fe3924a0310a234271e66037d098187b4403b4893b7d006c040bc3a0762",
+  "research/makoto-refresh/score.py": "185131cbfd575f2ef20cd76f867f1345111cbac6f338b5c94e97c0c753a78ac2",
+  "research/makoto-refresh/assess.py": "f0efac3a2f58ff99066044aa75d698beab82785ca873f22b4f88c0deed466bec",
+  "research/makoto-first/fit.py": "cb3893730aa89c3666d89cf611244d1b70052c871d96a00fd5c1375f408624b0",
+  "research/makoto-first/observations.py": "18a144f49d1f4314bf11a694378f99731569a4629f33f734e5417137e1f61f5d",
+  "research/makoto-first/adaptive/records.py": "8d6dae904b7e37a8383a6dbd35850d9bcf77a5d2c7b7b97d282681ce979cfec7",
+  "research/reliability-next/archive.py": "e6332a1e3e6d6919ff0b0bb94ea0ce2afcba72311b79400adc1d700f3848082e",
+  "research/makoto-placement/search/src/main.rs": "d4d5c89e879c16335dbe757bc9504d433d8afdb3004b32d82f3d64cfb1a83673",
+  "data/history.csv": "54f0d78537ee1a710958dd7460f3205c55814aa0e67c229c61be1ed7b59841f7",
+  "data/catalog.csv": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+  "data/confirm-2026.csv": "c8de35f06f4f7f824960ad01a06e4f01c46437c6943a69eb1edec98208a31eb0",
+  ".cache/soon/small.csv": "b0c4a9fbf693cc30541e594227b1fe73361ada09723fc7762d24b948c09bc1a7",
+  "research/makoto-refresh/results/physics/ideal-2004.json": "36fc12a195b5ec9aeed44903afe3741c5e3c51d1a27fb4f1f2a40494a3bfcea7",
+  "research/makoto-refresh/results/physics/ideal-2006.json": "7ed654e105315520e17bf174b11b1e7f524fefef098d8c88cb63b79ad867dab6",
+  "research/makoto-refresh/results/physics/ideal-2008.json": "26a7895dcc511f8717a934dec52d61b4c658990e0bbfcf7df6744f4c04ca527e",
+  "research/makoto-refresh/results/physics/ideal-2010.json": "74779056c9580b35393074e4a2dc9000f1074fb145126d190d892f985eb0ffe2",
+  "research/makoto-refresh/results/physics/ideal-2012.json": "bfcff510091bb811b319fd66f3dab854e28625e677d547c72d090facf3643e80",
+  "research/makoto-refresh/results/physics/prompt-2004.json": "80ad94ccffd7e7ca65395af83e59de30523a38c1c82b828b079ec463fd0f665d",
+  "research/makoto-refresh/results/physics/prompt-2006.json": "ef1a8db59898355cc9b4dd1ef5ead6a2750e1ff8c4788d249bf3d35ea4a5df70",
+  "research/makoto-refresh/results/physics/prompt-2008.json": "fe00cd826b9f8f51da2c6bd593d47706a5046e00f21d547de79d61aaa6113453",
+  "research/makoto-refresh/results/physics/prompt-2010.json": "cdaf94d317df6afe21f36b79f195d0fb22148ef513c05068edab9f9b430f0042",
+  "research/makoto-refresh/results/physics/prompt-2012.json": "893e813dc580b23abb145a44b22718fce1f3eca6796a7d06f98d0e0567a50f5b",
+  "research/makoto-refresh/results/fits/ideal-2008.json": "04c36f20d3d1e93ef89851a3da53e70d1b0fe15bea97e1774a821290f248d288",
+  "research/makoto-refresh/results/fits/ideal-2010.json": "4ec2642e7219c1998f3780686f503f86b50057ebc832bec7773f2a69a029cfdb",
+  "research/makoto-refresh/results/fits/ideal-2012.json": "4c156141f385fbe6d5f13bd86bb0409a831da11ec9371417305c0c73ea3917b8",
+  "research/makoto-refresh/results/fits/prompt-2008.json": "336b1ec88711a7fd464f6dea8f6dafc1a50c4de629d73fcd5813bce9a0c2e2ba",
+  "research/makoto-refresh/results/fits/prompt-2010.json": "b0ad85011130c7378235549838961035bccee2221903b89f2d98a254355127ff",
+  "research/makoto-refresh/results/fits/prompt-2012.json": "ea0595600312372621e33f19507bc25509c5f348d97f0a00710688923a69046b"
+ }
+}

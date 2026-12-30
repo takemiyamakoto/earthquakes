@@ -1,0 +1,42 @@
+{
+  "usp0006b60": {
+    "url": "https://earthquake.usgs.gov/product/phase-data/usp0006b60/us/1415321718625/quakeml.xml",
+    "bytes": 11147,
+    "sha256": "47a4f08e93e21763878c556cf46f64a4a6029d4470b31a9b973a11e9eb165247"
+  },
+  "usb000s4ze": {
+    "url": "https://earthquake.usgs.gov/product/phase-data/usb000s4ze/us/1415396857000/quakeml.xml",
+    "bytes": 29323,
+    "sha256": "cd324079a1f02d9f7d89453adf3014002a15914df5de4c794ebbb29ac2b6097d"
+  },
+  "us20005k4q": {
+    "url": "https://earthquake.usgs.gov/product/phase-data/us20005k4q/us/1466471650040/quakeml.xml",
+    "bytes": 72791,
+    "sha256": "3d31c12c4ac3237ec04ba3f2d5e7a4b9387cec9d9768a0f99a714f171bf67130"
+  },
+  "us10006nzi": {
+    "url": "https://earthquake.usgs.gov/product/phase-data/us10006nzi/us/1480733685040/quakeml.xml",
+    "bytes": 55120,
+    "sha256": "d15e9d6f43d197926cfc2b07ed85966265daa5abda8e238360cebffd8b55da64"
+  },
+  "us20007dvx": {
+    "url": "https://earthquake.usgs.gov/product/phase-data/us20007dvx/us/1483748445040/quakeml.xml",
+    "bytes": 38992,
+    "sha256": "dfcdc02738d8c140485bdd2b603f482b673ee9c7902d562ef0af16e9422afc2d"
+  },
+  "us7000arr4": {
+    "url": "https://earthquake.usgs.gov/product/phase-data/us7000arr4/us/1601139521040/quakeml.xml",
+    "bytes": 171371,
+    "sha256": "3372ef3f5285382072b729a992350bcfdef46a30061b2ec2b4d00ae5b73ca097"
+  },
+  "us6000eyca": {
+    "url": "https://earthquake.usgs.gov/product/phase-data/us6000eyca/us/1632604095040/quakeml.xml",
+    "bytes": 100760,
+    "sha256": "8b246f113f8f9feb287f7d2137a712a4d5ff2d26a38d2ec62464c0736a79c29b"
+  },
+  "us7000qrb0": {
+    "url": "https://earthquake.usgs.gov/product/phase-data/us7000qrb0/us/1760741502040/quakeml.xml",
+    "bytes": 55603,
+    "sha256": "e8c622a3368eca5b8085331147ce97906affb34c31118ff05b6629baf02f43bb"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "checks": [
+    {
+      "fitted": {
+        "events": 24665,
+        "gain": 0.021519733831388468,
+        "history": 21593,
+        "hits": 21636,
+        "objective": -7.405088067993765
+      },
+      "initial": {
+        "events": 24665,
+        "gain": 0.010735141758730998,
+        "history": 21593,
+        "hits": 21635,
+        "objective": -7.415501826988375
+      },
+      "massOnly": {
+        "events": 24665,
+        "gain": 0.02011293690650928,
+        "history": 21593,
+        "hits": 21550,
+        "objective": -7.406620881624912
+      },
+      "samples": 512
+    },
+    {
+      "fitted": {
+        "events": 24665,
+        "gain": 0.021760352924066646,
+        "history": 21593,
+        "hits": 21619,
+        "objective": -7.404732063021929
+      },
+      "initial": {
+        "events": 24665,
+        "gain": 0.01092621045573534,
+        "history": 21593,
+        "hits": 21624,
+        "objective": -7.4153070433601345
+      },
+      "massOnly": {
+        "events": 24665,
+        "gain": 0.020291616399843008,
+        "history": 21593,
+        "hits": 21548,
+        "objective": -7.406465709032596
+      },
+      "samples": 4096
+    }
+  ],
+  "steps": 5,
+  "trainingThrough": 2015,
+  "validationThrough": 2023
+}

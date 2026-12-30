@@ -1,0 +1,113 @@
+{
+  "availability_at_issue": "Final archives fetched retrospectively. No input to any operational model or replay predictor.",
+  "gauges": {
+    "citation": "Caldwell, Merrifield and Thompson (2015), JASL / UHSLC, NOAA NCEI accession 0019568, doi:10.7289/V5V40S7W",
+    "reference": "https://uhslc.soest.hawaii.edu/datainfo/",
+    "terms": "Public research archive, citation requested. No additional license in the NetCDF metadata. Keep raw records local.",
+    "units": "Hourly sea level mm above station zero on GMT. QA files give timing and reference history."
+  },
+  "inputs": {
+    "007Bmeta.yaml": {
+      "coverage": "1969-05-18/2024-12-31",
+      "sha256": "72ff9f2ce35440ffaaed4c41c8b819d7f8f5b1a20003818587124c2e676dab29",
+      "source": "gauges",
+      "url": "https://uhslc.soest.hawaii.edu/rqds/metadata_yaml/007Bmeta.yaml"
+    },
+    "033Ameta.yaml": {
+      "coverage": "1986-12-14/2018-12-31",
+      "sha256": "1f326796ae10b6dd742b947f808757313a87958385a76d9f5f19a0270a568dd1",
+      "source": "gauges",
+      "url": "https://uhslc.soest.hawaii.edu/rqds/metadata_yaml/033Ameta.yaml"
+    },
+    "372Ameta.yaml": {
+      "coverage": "1984-01-01/1997-07-31",
+      "sha256": "0560ba8628d3cd1ac84cda87e212cdd3b3da338d03e80e32e83d9a52f2117ec8",
+      "source": "gauges",
+      "url": "https://uhslc.soest.hawaii.edu/rqds/metadata_yaml/372Ameta.yaml"
+    },
+    "372Bmeta.yaml": {
+      "coverage": "1998-01-01/2024-12-31",
+      "sha256": "16c01a48dfd8a4b1bb6a72c2c3ab0cf20ef3f38b3277f24700bf824d54e2ec11",
+      "source": "gauges",
+      "url": "https://uhslc.soest.hawaii.edu/rqds/metadata_yaml/372Bmeta.yaml"
+    },
+    "52405t2007.txt.gz": {
+      "coverage": "2007",
+      "sha256": "99967ea7b99732f24bd39c313660fa14324d551039f67f4ebdabc09d439ada7a",
+      "source": "pressure",
+      "url": "https://www.ndbc.noaa.gov/data/historical/dart/52405t2007.txt.gz"
+    },
+    "52405t2010.txt.gz": {
+      "coverage": "2010",
+      "sha256": "798d6f8991ab86b121cedc184f2a5129f739a7680bbdab0451cbd160ec3c13b8",
+      "source": "pressure",
+      "url": "https://www.ndbc.noaa.gov/data/historical/dart/52405t2010.txt.gz"
+    },
+    "52405t2014.txt.gz": {
+      "coverage": "2014",
+      "sha256": "ed5f6341ee4ab6afd2f9ede6a152ef00c67a73bf8c62422f427f2de6a6efb5d3",
+      "source": "pressure",
+      "url": "https://www.ndbc.noaa.gov/data/historical/dart/52405t2014.txt.gz"
+    },
+    "52405t2016.txt.gz": {
+      "coverage": "2016",
+      "sha256": "094f2976676cbf12d73eee65dbab19c8dcfa44e28b31d48d92a466e9919b770e",
+      "source": "pressure",
+      "url": "https://www.ndbc.noaa.gov/data/historical/dart/52405t2016.txt.gz"
+    },
+    "52405t2020.txt.gz": {
+      "coverage": "2020",
+      "sha256": "b74cbdacd28bd29cd7af756dbef85515ba065f9852b50a57d63b9d123363864d",
+      "source": "pressure",
+      "url": "https://www.ndbc.noaa.gov/data/historical/dart/52405t2020.txt.gz"
+    },
+    "52405t2024.txt.gz": {
+      "coverage": "2024",
+      "sha256": "a6d31d9e577bee3f8001c3e42d2f6a323d84bc8cc45b2a9e23e8889672fbfeb9",
+      "source": "pressure",
+      "url": "https://www.ndbc.noaa.gov/data/historical/dart/52405t2024.txt.gz"
+    },
+    "h007b.nc": {
+      "coverage": "1969-05-18/2024-12-31",
+      "sha256": "c29c32c7e670990a13e90e59ff8eacba6b8b6544b5396b95a6306a560c41888e",
+      "source": "gauges",
+      "url": "https://uhslc.soest.hawaii.edu/data/netcdf/rqds/pacific/hourly/h007b.nc"
+    },
+    "h033a.nc": {
+      "coverage": "1986-12-14/2018-12-31",
+      "sha256": "28ae345e9825011a34841dee56a5db70ae756a3a544f739d229bdd07e282be77",
+      "source": "gauges",
+      "url": "https://uhslc.soest.hawaii.edu/data/netcdf/rqds/pacific/hourly/h033a.nc"
+    },
+    "h372a.nc": {
+      "coverage": "1984-01-01/1997-07-31",
+      "sha256": "207c00458e1c8cd10056c33b23465e4ac7d66badcd8ed992fca688a3f2cff9bf",
+      "source": "gauges",
+      "url": "https://uhslc.soest.hawaii.edu/data/netcdf/rqds/pacific/hourly/h372a.nc"
+    },
+    "h372b.nc": {
+      "coverage": "1998-01-01/2024-12-31",
+      "sha256": "97ab64ad684d24ab2b77749acb52b202bfebfad40711f8ccad885e15a1ac4579",
+      "source": "gauges",
+      "url": "https://uhslc.soest.hawaii.edu/data/netcdf/rqds/pacific/hourly/h372b.nc"
+    }
+  },
+  "pressure": {
+    "reference": "https://www.ndbc.noaa.gov/station_history.php?station=52405",
+    "terms": "Public NOAA NDBC observations. No license statement in the annual files. Keep raw records local.",
+    "units": "Pressure-equivalent water height m on GMT, routine observations each 15 min. Deployment depths vary."
+  },
+  "prior_sha256": {
+    ".cache/loading/downdip.json": "3f9af905cfe998438813bcc63064b67a0452e3603e0def00762fd796ef3515df",
+    ".cache/loading/east-fem.json": "b9e4b43c4b90dc78242925dd49ec8d986565a434ca7b9463850e88e5f873f913",
+    ".cache/loading/east.json": "da2f649a0f63f8538011761b0df38a1d18707ab133d1fb535011b8c61f72215f",
+    "research/loading/bathy.json": "736d2d7b030e68f9eb0db157ca2ead9ee16e91d9c778dc6cea04a386d09b3cec",
+    "research/loading/beats-results.json": "ef0121cc518a882536cf708452efa9d9ee8d29bab719c00fdbdde42480103b2a",
+    "research/loading/crust.json": "30228250ad47c4036c27b595d2493ba9e24b5ef7b36cb6dcf80f813b9ee14a16",
+    "research/loading/east-results.json": "6c879d3e11d0050d2fec985faa3607aa7bcbb951e8eddf1d1df0348c43c6a5bd",
+    "research/loading/ocean.json": "90a3e1472b44e5e497b51f24d1a40ee59818e6e746e140abd050ac9d3db69934",
+    "scripts/loading_east_fem.py": "68352f5e0ec6231a552d57fedc073f2686b6d073bdd1265c95c8473ec632004a",
+    "scripts/loading_east_resonance.py": "f0454a8955a0eb7bbe7b379c6204eef6698721e87ff53d57ca1541cd624e68ad"
+  },
+  "retrieved_utc": "2026-12-29"
+}

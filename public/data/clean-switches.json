@@ -1,0 +1,65 @@
+{
+  "hashes": {
+    "public/data/clean-score.json": "6991feea57f254973f8247049b29e80a8e80fa077eed01c309398cd4ded932d6",
+    "public/data/clean-lock.json": "9191382b2092a52075b1d109340624a0817283b9b1f02fb087a5e858838b7496",
+    "scripts/clean-switches.mjs": "9bf2849ea8ce963e88ae480bdea7d6064da91accc05b792a03701e37849a37b1",
+    "scripts/clean-audit.mjs": "5d815ae322dddc683ecc45ea2dd4bb2084c1d5d7c0210f4a1bf96f2d033764be"
+  },
+  "off": [
+    {
+      "id": "us7000px7i",
+      "issue": "2025-05-05",
+      "cell": 47193,
+      "lat": 16.5292,
+      "lon": -92.5534,
+      "mag": 5.8,
+      "rank": 3553,
+      "otherRank": 3673,
+      "change": "gained",
+      "logRatio": 0.054505323846166576,
+      "logCut": -0.019026637895596166,
+      "localRank": 3581,
+      "peersRank": 3629,
+      "ranks": {
+        "off": 3673,
+        "refitted": 3640,
+        "staticUpdate": 3625
+      },
+      "normalization": 0.0016939273220152318,
+      "local": 0.052811396524151344,
+      "level": -0.02658255013702171,
+      "historical": 0.008827987108272817,
+      "rolling": 0.04398340941587853,
+      "clipped": false
+    }
+  ],
+  "refitted": [
+    {
+      "id": "us6000m4sd",
+      "issue": "2024-01-19",
+      "cell": 60347,
+      "lat": 39.8359,
+      "lon": 48.8025,
+      "mag": 4.8,
+      "rank": 3776,
+      "otherRank": 3633,
+      "change": "lost",
+      "logRatio": -0.09292559011013246,
+      "logCut": -0.01510064983133909,
+      "localRank": 3797,
+      "peersRank": 3580,
+      "ranks": {
+        "off": 3679,
+        "refitted": 3633,
+        "staticUpdate": 3714
+      },
+      "normalization": 0.011794955524587203,
+      "local": -0.10472054563471966,
+      "level": -0.04219576508797146,
+      "historical": -0.023308815106445058,
+      "rolling": -0.03921596544030315,
+      "clipped": false
+    }
+  ],
+  "staticUpdate": []
+}

@@ -26,7 +26,7 @@ pub struct Epicenter {
     pub latitude: f64,
     pub longitude: f64,
     pub depth: Option<f64>,
-    mag: f64,
+    pub mag: f64,
 }
 impl Epicenter {
     pub fn year(&self) -> i64 {
@@ -108,7 +108,7 @@ impl History {
 // Low-discrepancy quadrature over a patch's two Gaussian coordinates and
 // normal residual, in the same frame as the cutaway. A sample contributes
 // only its fitted mass, never an observed or simulated target earthquake.
-fn reverse(mut i: usize, base: usize) -> f64 {
+pub fn reverse(mut i: usize, base: usize) -> f64 {
     let mut place = 1.;
     let mut value = 0.;
     while i > 0 {

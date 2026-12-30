@@ -1,0 +1,113 @@
+{
+  "availability_at_issue": "Delayed retrospective coverage audit only. No predictors.",
+  "inputs": {
+    "j3p0088c007.nc": {
+      "coverage": "2016-04-20 07:50:38.599601/2016-04-20 08:46:50.537920",
+      "sha256": "6afceaa5f786400f452c76752f1e7f94e7edb6e38840a1a8a81dd085f0043a1e",
+      "source": "rads",
+      "url": "https://www.star.nesdis.noaa.gov/pub/sod/lsa/rads/data/j3/a/c007/j3p0088c007.nc"
+    },
+    "j3p0088c021.nc": {
+      "coverage": "2016-09-06 03:30:00.399691/2016-09-06 04:26:12.910391",
+      "sha256": "12279b964ac0f85c2ae16e2a7cb06fa3fe7c25a5191669a3dd9e32c3dc0e2b5f",
+      "source": "rads",
+      "url": "https://www.star.nesdis.noaa.gov/pub/sod/lsa/rads/data/j3/a/c021/j3p0088c021.nc"
+    },
+    "j3p0088c024.nc": {
+      "coverage": "2016-10-05 21:25:35.619386/2016-10-05 22:21:48.197508",
+      "sha256": "18d2c43d341c756385d67c095a76e5ae6c511c61c82c0517da8f0d0345f24e04",
+      "source": "rads",
+      "url": "https://www.star.nesdis.noaa.gov/pub/sod/lsa/rads/data/j3/a/c024/j3p0088c024.nc"
+    },
+    "j3p0088c164.nc": {
+      "coverage": "2020-07-25 01:59:11.374376/2020-07-25 02:55:23.929481",
+      "sha256": "448e35a3939c90e282deac6fcd0ef58167c1dadcec2bba12eab0c2c6496eda34",
+      "source": "rads",
+      "url": "https://www.star.nesdis.noaa.gov/pub/sod/lsa/rads/data/j3/a/c164/j3p0088c164.nc"
+    },
+    "j3p0088c200.nc": {
+      "coverage": "2021-07-17 01:06:06.004641/2021-07-17 02:02:18.253618",
+      "sha256": "9a03910f0561f302f352484ce5741909be1bf5c82d80dea0d77e8acbf1ccc051",
+      "source": "rads",
+      "url": "https://www.star.nesdis.noaa.gov/pub/sod/lsa/rads/data/j3/a/c200/j3p0088c200.nc"
+    },
+    "j3p0177c006.nc": {
+      "coverage": "2016-04-13 21:15:13.851690/2016-04-13 22:11:26.336709",
+      "sha256": "a5094595feb61312e4216424f849b6679e54d609e447e44d8eed8dd3326c7a24",
+      "source": "rads",
+      "url": "https://www.star.nesdis.noaa.gov/pub/sod/lsa/rads/data/j3/a/c006/j3p0177c006.nc"
+    },
+    "j3p0177c021.nc": {
+      "coverage": "2016-09-09 14:53:06.304798/2016-09-09 15:49:18.638913",
+      "sha256": "e0cf8b613f5d67e427a736c2f8a62cdfae8ba0d79c02c8ad4841c3ac386edc53",
+      "source": "rads",
+      "url": "https://www.star.nesdis.noaa.gov/pub/sod/lsa/rads/data/j3/a/c021/j3p0177c021.nc"
+    },
+    "j3p0177c024.nc": {
+      "coverage": "2016-10-09 08:48:42.105982/2016-10-09 09:44:54.611815",
+      "sha256": "1bca5fb934cab10afc6818703c5b1b6ef26f7086e60dd75f69aac14361c8195f",
+      "source": "rads",
+      "url": "https://www.star.nesdis.noaa.gov/pub/sod/lsa/rads/data/j3/a/c024/j3p0177c024.nc"
+    },
+    "j3p0177c164.nc": {
+      "coverage": "2020-07-28 13:22:17.763240/2020-07-28 14:18:30.525962",
+      "sha256": "27e2ca0b7bd990dd778a51955def8a1bb1f5996712716216b79faea6f6d529e1",
+      "source": "rads",
+      "url": "https://www.star.nesdis.noaa.gov/pub/sod/lsa/rads/data/j3/a/c164/j3p0177c164.nc"
+    },
+    "j3p0177c200.nc": {
+      "coverage": "2021-07-20 12:29:12.124931/2021-07-20 13:25:24.231766",
+      "sha256": "3221e2e60737671fab7f5a2304327b08d9f983a1c62769c6fb83c7ceca3d92c2",
+      "source": "rads",
+      "url": "https://www.star.nesdis.noaa.gov/pub/sod/lsa/rads/data/j3/a/c200/j3p0177c200.nc"
+    },
+    "txp0088c039.nc": {
+      "coverage": "1993-10-08 08:12:47.481416/1993-10-08 09:08:59.192482",
+      "sha256": "349282a7c20ced46cfe87330d616ebd9b29e1f794ea96fb835fda0f3f83a8fad",
+      "source": "rads",
+      "url": "https://www.star.nesdis.noaa.gov/pub/sod/lsa/rads/data/tx/a/c039/txp0088c039.nc"
+    },
+    "txp0088c095.nc": {
+      "coverage": "1995-04-16 14:50:08.389906/1995-04-16 15:46:19.817442",
+      "sha256": "de7ee981ba71d6a8b4dee65d529542433541a899d143b055654533df5f68d277",
+      "source": "rads",
+      "url": "https://www.star.nesdis.noaa.gov/pub/sod/lsa/rads/data/tx/a/c095/txp0088c095.nc"
+    },
+    "txp0177c039.nc": {
+      "coverage": "1993-10-11 19:35:52.939876/1993-10-11 20:32:03.744286",
+      "sha256": "39ad3deb758ba876b5145caf6709526a2ffb7e5acd1f3f5020fd8daddaf40faa",
+      "source": "rads",
+      "url": "https://www.star.nesdis.noaa.gov/pub/sod/lsa/rads/data/tx/a/c039/txp0177c039.nc"
+    },
+    "txp0177c095.nc": {
+      "coverage": "1995-04-20 02:13:14.007438/1995-04-20 03:09:26.350560",
+      "sha256": "9c8d9407942efcadb8cccf72b31408de5207f12f8660880c58ac4dcb945ad08f",
+      "source": "rads",
+      "url": "https://www.star.nesdis.noaa.gov/pub/sod/lsa/rads/data/tx/a/c095/txp0177c095.nc"
+    },
+    "woce-434366.tab": {
+      "coverage": "1993-01-01/1993-12-31",
+      "sha256": "76592feca6777862bcdd8c05ca523c3d0c1c9381cf9038c355438148f3147a5d",
+      "source": "woce",
+      "url": "https://doi.pangaea.de/10.1594/PANGAEA.434366?format=textfile"
+    },
+    "woce-434368.tab": {
+      "coverage": "1995-01-01/1995-06-30",
+      "sha256": "429ed1323b6883b3816a8bcd4542c12a5c2beb6919485f54ae8a15fba4eed68f",
+      "source": "woce",
+      "url": "https://doi.pangaea.de/10.1594/PANGAEA.434368?format=textfile"
+    }
+  },
+  "rads": {
+    "license": "Public access under STAR disclaimer, no item-specific license found. Local caching for research only. https://www.star.nesdis.noaa.gov/star/productdisclaimer.php",
+    "reference": "https://www.star.nesdis.noaa.gov/socd/lsa/RADS.php",
+    "source": "NOAA Laboratory for Satellite Altimetry. RADS via NESDIS/STAR, TOPEX and Jason-3.",
+    "units": "Latitude and longitude in degrees, corrected sea surface height anomaly m, coast distance km, UTC"
+  },
+  "retrieved_utc": "2026-12-29",
+  "woce": {
+    "license": "CC BY 3.0 https://creativecommons.org/licenses/by/3.0/",
+    "source": "WOCE Sea Level, WSL (2006), Davao hourly records. Sea Level Center, University of Hawaii via PANGAEA.",
+    "units": "Hourly m NN in the archive, UTC"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "backgroundVectorsCompared": 391176,
+  "cases": [
+    {
+      "active": 1554,
+      "background": 128838,
+      "days": 1,
+      "delayed": false,
+      "differences": 0,
+      "differentFromSoon": 2347001,
+      "forecastPairs": 2347056,
+      "gateCells": 130392,
+      "removedLabels": 2
+    },
+    {
+      "active": 1415,
+      "background": 128977,
+      "days": 1,
+      "delayed": true,
+      "differences": 0,
+      "differentFromSoon": 2347000,
+      "forecastPairs": 2347056,
+      "gateCells": 130392,
+      "removedLabels": 2
+    },
+    {
+      "active": 1554,
+      "background": 128838,
+      "days": 7,
+      "delayed": false,
+      "differences": 0,
+      "differentFromSoon": 2346996,
+      "forecastPairs": 2347056,
+      "gateCells": 130392,
+      "removedLabels": 31
+    },
+    {
+      "active": 1415,
+      "background": 128977,
+      "days": 7,
+      "delayed": true,
+      "differences": 0,
+      "differentFromSoon": 2346999,
+      "forecastPairs": 2347056,
+      "gateCells": 130392,
+      "removedLabels": 31
+    },
+    {
+      "active": 1554,
+      "background": 128838,
+      "days": 30,
+      "delayed": false,
+      "differences": 0,
+      "differentFromSoon": 2346990,
+      "forecastPairs": 2347056,
+      "gateCells": 130392,
+      "removedLabels": 112
+    },
+    {
+      "active": 1415,
+      "background": 128977,
+      "days": 30,
+      "delayed": true,
+      "differences": 0,
+      "differentFromSoon": 2346991,
+      "forecastPairs": 2347056,
+      "gateCells": 130392,
+      "removedLabels": 112
+    }
+  ],
+  "featuresPerRow": 16,
+  "issue": "2014-01-01T00:00:00Z",
+  "methods": [
+    "ridge",
+    "cart",
+    "tree",
+    "geometry",
+    "deep",
+    "geometry-a",
+    "geometry-b",
+    "deep-a",
+    "deep-b",
+    "ridge-local",
+    "cart-local",
+    "tree-local",
+    "geometry-local",
+    "deep-local",
+    "geometry-a-local",
+    "geometry-b-local",
+    "deep-a-local",
+    "deep-b-local"
+  ],
+  "prior": [
+    {
+      "backgroundCellBlocksChecked": 912744,
+      "days": 1,
+      "differences": 0,
+      "earlierCellIssues": 666824688,
+      "earlierIssues": 5114
+    },
+    {
+      "backgroundCellBlocksChecked": 912744,
+      "days": 7,
+      "differences": 0,
+      "earlierCellIssues": 94925376,
+      "earlierIssues": 728
+    },
+    {
+      "backgroundCellBlocksChecked": 912744,
+      "days": 30,
+      "differences": 0,
+      "earlierCellIssues": 21905856,
+      "earlierIssues": 168
+    }
+  ],
+  "removedOrigins": 201050,
+  "scope": "Delete origins at or after issue. Keep archived baseline grids, levels, steady map, prior probability conversion and fitted corrections fixed. Rebuild earlier exposure and both gate variants."
+}

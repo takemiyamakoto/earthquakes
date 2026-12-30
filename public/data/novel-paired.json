@@ -1,0 +1,377 @@
+{
+  "note": "Post-replay joint training attribution. Here novel denotes the locked joint fit and still is its shape step disabled.",
+  "code": "f25c7b4934397e97a8330cdf5703c4e68b7a95930b80dfd8e4bc9f7ac77823d3",
+  "primary": "5a4a804470899149a2088410c9ed4f839aa72d63ec5d9f2cefb7d225fc28f955",
+  "changed": 15293,
+  "original": [
+    {
+      "issue": "2024-05-20",
+      "id": "us6000mzxl",
+      "cell": 27319,
+      "lat": -14.9188,
+      "lon": -70.2464,
+      "mag": 5.1,
+      "first": true,
+      "ten": false,
+      "rank": 3906,
+      "otherRank": 3643,
+      "change": "lost",
+      "logRatio": -0.12459820855888235,
+      "logCut": -0.0041168598573360846
+    },
+    {
+      "issue": "2024-08-30",
+      "id": "us6000nnn3",
+      "cell": 65878,
+      "lat": 53.015,
+      "lon": -33.1749,
+      "mag": 5.6,
+      "first": true,
+      "ten": true,
+      "rank": 3662,
+      "otherRank": 3669,
+      "change": "gained",
+      "logRatio": 0.00011739689142712816,
+      "logCut": -0.004571845488322146
+    }
+  ],
+  "flips": [
+    {
+      "issue": "2024-05-12",
+      "id": "us6000my1s",
+      "cell": 43961,
+      "lat": 11.8345,
+      "lon": -73.492,
+      "mag": 4.9,
+      "first": true,
+      "ten": true,
+      "rank": 3639,
+      "otherRank": 3729,
+      "change": "gained",
+      "logRatio": 0.03899853401963336,
+      "logCut": -0.007114757716304965
+    },
+    {
+      "issue": "2024-05-20",
+      "id": "us6000mzxl",
+      "cell": 27319,
+      "lat": -14.9188,
+      "lon": -70.2464,
+      "mag": 5.1,
+      "first": true,
+      "ten": false,
+      "rank": 4178,
+      "otherRank": 3613,
+      "change": "lost",
+      "logRatio": -0.2773100128283322,
+      "logCut": -0.008478593606996532
+    },
+    {
+      "issue": "2024-08-30",
+      "id": "us6000nnn3",
+      "cell": 65878,
+      "lat": 53.015,
+      "lon": -33.1749,
+      "mag": 5.6,
+      "first": true,
+      "ten": true,
+      "rank": 3657,
+      "otherRank": 3668,
+      "change": "gained",
+      "logRatio": 0.00014123422703343893,
+      "logCut": -0.005833932127086613
+    },
+    {
+      "issue": "2025-01-20",
+      "id": "us6000plc2",
+      "cell": 46576,
+      "lat": 15.4897,
+      "lon": 145.7051,
+      "mag": 4.8,
+      "first": true,
+      "ten": false,
+      "rank": 3668,
+      "otherRank": 3648,
+      "change": "lost",
+      "logRatio": -0.010677117525584949,
+      "logCut": -0.002507477208343522
+    },
+    {
+      "issue": "2025-04-01",
+      "id": "us7000pp8j",
+      "cell": 21314,
+      "lat": -25.2577,
+      "lon": 178.3266,
+      "mag": 5,
+      "first": true,
+      "ten": false,
+      "rank": 3642,
+      "otherRank": 3704,
+      "change": "gained",
+      "logRatio": 0.02784268945499349,
+      "logCut": -0.005032381503305627
+    },
+    {
+      "issue": "2025-08-02",
+      "id": "us6000qxpd",
+      "cell": 47188,
+      "lat": 17.1124,
+      "lon": -96.2645,
+      "mag": 5.8,
+      "first": true,
+      "ten": false,
+      "rank": 3620,
+      "otherRank": 3669,
+      "change": "gained",
+      "logRatio": 0.02380749799646357,
+      "logCut": 0.000981622878264378
+    },
+    {
+      "issue": "2025-09-18",
+      "id": "us7000qx2n",
+      "cell": 4771,
+      "lat": -60.4185,
+      "lon": -31.5333,
+      "mag": 5.4,
+      "first": true,
+      "ten": true,
+      "rank": 3641,
+      "otherRank": 3685,
+      "change": "gained",
+      "logRatio": 0.008395937471688967,
+      "logCut": -0.009228734667370241
+    },
+    {
+      "issue": "2025-09-21",
+      "id": "us7000qxn3",
+      "cell": 73125,
+      "lat": 83.7465,
+      "lon": 112.447,
+      "mag": 4.9,
+      "first": true,
+      "ten": true,
+      "rank": 3654,
+      "otherRank": 3669,
+      "change": "gained",
+      "logRatio": -0.006769980268548652,
+      "logCut": -0.014501928743763642
+    },
+    {
+      "issue": "2025-09-21",
+      "id": "us7000qxpt",
+      "cell": 73125,
+      "lat": 83.8577,
+      "lon": 113.1236,
+      "mag": 4.9,
+      "first": false,
+      "ten": true,
+      "rank": 3654,
+      "otherRank": 3669,
+      "change": "gained",
+      "logRatio": -0.006769980268548652,
+      "logCut": -0.014501928743763642
+    }
+  ],
+  "all": {
+    "scores": {
+      "events": 6382,
+      "novel": {
+        "hits": 5893,
+        "log": -7.235678957566958
+      },
+      "still": {
+        "hits": 5888,
+        "log": -7.236135609654135
+      }
+    },
+    "comparisons": {
+      "still": {
+        "gained": 7,
+        "lost": 2,
+        "hitRate": [
+          0,
+          0.001885902876001886
+        ],
+        "log": [
+          -0.0008536759601816589,
+          0.0018023247349490052
+        ]
+      }
+    }
+  },
+  "first": {
+    "scores": {
+      "events": 4175,
+      "novel": {
+        "hits": 3741,
+        "log": -8.224456234374882
+      },
+      "still": {
+        "hits": 3737,
+        "log": -8.223646142018668
+      }
+    },
+    "comparisons": {
+      "still": {
+        "gained": 6,
+        "lost": 2,
+        "hitRate": [
+          -0.00023185717597959656,
+          0.0023781212841854932
+        ],
+        "log": [
+          -0.001591828083482538,
+          0.00005079394762768951
+        ]
+      }
+    }
+  },
+  "withoutTen": {
+    "scores": {
+      "events": 3406,
+      "novel": {
+        "hits": 3243,
+        "log": -6.9938399460799525
+      },
+      "still": {
+        "hits": 3243,
+        "log": -6.993803886943092
+      }
+    },
+    "comparisons": {
+      "still": {
+        "gained": 2,
+        "lost": 2,
+        "hitRate": [
+          -0.0011795930404010617,
+          0.0011198208286674132
+        ],
+        "log": [
+          -0.00155386138126464,
+          0.0015575793640047386
+        ]
+      }
+    }
+  },
+  "eligible": {
+    "scores": {
+      "events": 4175,
+      "novel": {
+        "hits": 3748,
+        "log": -8.075155021462688
+      },
+      "still": {
+        "hits": 3746,
+        "log": -8.075539739919975
+      }
+    },
+    "comparisons": {
+      "still": {
+        "gained": 4,
+        "lost": 2,
+        "hitRate": [
+          -0.0004743833017077799,
+          0.0014255167498218105
+        ],
+        "log": [
+          -0.00042849343331747213,
+          0.001238723377338643
+        ]
+      }
+    }
+  },
+  "years": {
+    "2024": {
+      "all": {
+        "events": 2678,
+        "novel": {
+          "hits": 2466,
+          "log": -7.662753923169721
+        },
+        "still": {
+          "hits": 2465,
+          "log": -7.6641108583542605
+        }
+      },
+      "first": {
+        "events": 2028,
+        "novel": {
+          "hits": 1826,
+          "log": -8.182739541898599
+        },
+        "still": {
+          "hits": 1825,
+          "log": -8.182780879117821
+        }
+      },
+      "withoutTen": {
+        "events": 1522,
+        "novel": {
+          "hits": 1435,
+          "log": -7.367783490562184
+        },
+        "still": {
+          "hits": 1436,
+          "log": -7.369012185505146
+        }
+      },
+      "eligible": {
+        "events": 2028,
+        "novel": {
+          "hits": 1828,
+          "log": -8.082564584669544
+        },
+        "still": {
+          "hits": 1828,
+          "log": -8.08334314615277
+        }
+      }
+    },
+    "2025": {
+      "all": {
+        "events": 3704,
+        "novel": {
+          "hits": 3427,
+          "log": -6.9269028350279385
+        },
+        "still": {
+          "hits": 3423,
+          "log": -6.926708580491349
+        }
+      },
+      "first": {
+        "events": 2147,
+        "novel": {
+          "hits": 1915,
+          "log": -8.263860730109371
+        },
+        "still": {
+          "hits": 1912,
+          "log": -8.262246399663276
+        }
+      },
+      "withoutTen": {
+        "events": 1884,
+        "novel": {
+          "hits": 1808,
+          "log": -6.691747549741318
+        },
+        "still": {
+          "hits": 1807,
+          "log": -6.69068975190519
+        }
+      },
+      "eligible": {
+        "events": 2147,
+        "novel": {
+          "hits": 1920,
+          "log": -8.068156142010665
+        },
+        "still": {
+          "hits": 1918,
+          "log": -8.068168846654926
+        }
+      }
+    }
+  }
+}

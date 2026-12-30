@@ -1,0 +1,37 @@
+{
+  "source": "Goddard Ocean Tide model GOT5.5, R. D. Ray, NASA Goddard Space Flight Center, June 2024",
+  "reference": "https://earth.gsfc.nasa.gov/geo/data/ocean-tide-models",
+  "terms": "Public download. The GOT5.5 README excludes navigation and applications that risk life or property. This retrospective study distributes only derived statistics.",
+  "retrieved_utc": "2026-12-26",
+  "inputs": {
+    "GOT5.5.tar.gz": {
+      "url": "https://earth.gsfc.nasa.gov/sites/default/files/2024-07/GOT5.5.tar%201.gz",
+      "bytes": 723781210,
+      "sha256": "ac706d312253320cb8b95670a9eba09f54841970de57f7cec10f6b2f26e58e03",
+      "members": [
+        "GOT5.5/ocean_tides/m2.nc",
+        "GOT5.5/ocean_tides/s2.nc",
+        "GOT5.5/ocean_tides/k1.nc",
+        "GOT5.5/ocean_tides/o1.nc"
+      ]
+    }
+  },
+  "grid": {
+    "rows": 1441,
+    "latitude_start": 90,
+    "latitude_step": -0.125,
+    "columns": 2880,
+    "longitude_start": 0,
+    "longitude_step": 0.125,
+    "wet_cells": 2767160,
+    "constituents": ["M2", "S2", "K1", "O1"]
+  },
+  "outputs": {
+    "ocean.bin": {
+      "description": "GOT5.5 ocean height amplitude in metres times exp(-i Greenwich phase lag), rounded to 1e-8 m. Dry or missing grid points are NaN in all channels.",
+      "encoding": "IEEE float32 little-endian, row major (latitude, longitude, constituent, [real, imaginary]).",
+      "bytes": 132802560,
+      "sha256": "1e7952105747d74d221bd60ce21ca4e878b137fab53077fedaf2b5f884beebfd"
+    }
+  }
+}

@@ -1,0 +1,1081 @@
+{
+  "provider": "Nevada Geodetic Laboratory, University of Nevada, Reno. Blewitt, Hammond & Kreemer (2018), https://doi.org/10.1029/2018EO104623",
+  "base": "https://geodesy.unr.edu/gps_timeseries/IGS20/tenv3/IGS20/",
+  "attributions": "https://geodesy.unr.edu/NGLStationPages/attributions/{site}.atr",
+  "snapshot": "2026-12-27",
+  "last_observation": "2025-12-31",
+  "format": "https://geodesy.unr.edu/gps_timeseries/readmes/README_tenv3.txt",
+  "inventory": {
+    "DataHoldings.txt": {
+      "url": "https://geodesy.unr.edu/NGLStationPages/DataHoldings.txt",
+      "sha256": "4f70093f927d7991136accc4842dfaa90823287bfd618e099435c37d922b5a99"
+    },
+    "steps.txt": {
+      "url": "https://geodesy.unr.edu/NGLStationPages/steps.txt",
+      "sha256": "5246041312c8a972c7e2f538cb7a42ad4d0ba930fe8637f173ef4325f9840d09"
+    }
+  },
+  "selection": "All stations within 500 km, start before 2025, at least 90 solutions in the holdings snapshot. Steps are type 1 equipment or processing flags through 2025. Historical SHA-256 includes tenv3 header and complete lines through 2025.",
+  "cells": [
+    [
+      -56,
+      -27
+    ],
+    [
+      -30,
+      -178
+    ],
+    [
+      -24,
+      -176
+    ],
+    [
+      -22,
+      170
+    ],
+    [
+      -20,
+      169
+    ],
+    [
+      -16,
+      167
+    ],
+    [
+      -16,
+      -173
+    ],
+    [
+      -15,
+      -174
+    ],
+    [
+      -12,
+      166
+    ],
+    [
+      -7,
+      129
+    ],
+    [
+      -6,
+      130
+    ],
+    [
+      -6,
+      147
+    ],
+    [
+      -6,
+      150
+    ],
+    [
+      2,
+      127
+    ],
+    [
+      3,
+      128
+    ],
+    [
+      6,
+      127
+    ],
+    [
+      12,
+      143
+    ]
+  ],
+  "stations": {
+    "AMBN": {
+      "position": [
+        -3.6956,
+        128.1849
+      ],
+      "agencies": [
+        "Badan Informasi Geospasial",
+        "Badan Informasi Geospasial (BIG)"
+      ],
+      "steps": [],
+      "historical_sha256": "530c2bdb303f1280fd6d0fadc3b5d225003ef95dd10a6e946c1b0149fa9e4320"
+    },
+    "AMME": {
+      "position": [
+        15.2173,
+        145.7181
+      ],
+      "agencies": [
+        "NPSGIS"
+      ],
+      "steps": [],
+      "historical_sha256": "ed460b91852e9a4730c120301c4cf9c0fc06adaec5882dbc37fa79a0fce64fcb"
+    },
+    "ASPA": {
+      "position": [
+        -14.3261,
+        189.2776
+      ],
+      "agencies": [
+        "American Samoa Department of Commerce",
+        "NGS/NOAA",
+        "NOAA, National Geodetic Survey"
+      ],
+      "steps": [
+        "2008-10-01",
+        "2011-01-10",
+        "2022-10-11"
+      ],
+      "historical_sha256": "bf61c81dedd0ea955553c79311adf8743dcfa641cb61b503567b60de1794776b"
+    },
+    "AVUN": {
+      "position": [
+        -15.6436,
+        167.0933
+      ],
+      "agencies": [],
+      "steps": [],
+      "historical_sha256": "3046b84d6fe5ddf5bdd644d38fc3efc686a09467ec8ad783784b2c0373d4ae89"
+    },
+    "BANI": {
+      "position": [
+        -4.5223,
+        129.9046
+      ],
+      "agencies": [
+        "BAKO/GFZ"
+      ],
+      "steps": [],
+      "historical_sha256": "2155a9c19277d5fb2b7427427aee5a5c94af4828af02b9413d9e5cb8e3ba9b6b"
+    },
+    "BTNG": {
+      "position": [
+        1.4389,
+        125.1904
+      ],
+      "agencies": [
+        "Pacific GPS Facility"
+      ],
+      "steps": [
+        "2023-11-21"
+      ],
+      "historical_sha256": "80ea99eb5d758d25531820a810e99e3be5f419cd5edc31a957114b98969cdaaa"
+    },
+    "CNMI": {
+      "position": [
+        15.2083,
+        145.7496
+      ],
+      "agencies": [
+        "LNR/CNMI"
+      ],
+      "steps": [],
+      "historical_sha256": "ae5c14ec9f118ff6bb412ad3efdc03a44ae6bd5e45bf19cc2c3631cbd81856c9"
+    },
+    "CNMR": {
+      "position": [
+        15.2297,
+        145.7431
+      ],
+      "agencies": [
+        "Commonwealth of the Northern Mariana Isl",
+        "LNR/CNMR",
+        "NOAA, National Geodetic Survey"
+      ],
+      "steps": [
+        "2006-08-01",
+        "2008-02-05",
+        "2010-09-14",
+        "2014-10-22",
+        "2022-06-13"
+      ],
+      "historical_sha256": "dd58943ba6e0ad525327c07de9420243b48f288271bc9faafdeb90361b534975"
+    },
+    "DVAO": {
+      "position": [
+        7.0719,
+        125.6129
+      ],
+      "agencies": [
+        "JPL"
+      ],
+      "steps": [
+        "2018-02-02",
+        "2021-01-26"
+      ],
+      "historical_sha256": "e585120c3cbd4ad850ad229403b7d9173081c466afeddd7c977fcd43a4c771df"
+    },
+    "ESP2": {
+      "position": [
+        -15.9737,
+        167.1919
+      ],
+      "agencies": [],
+      "steps": [],
+      "historical_sha256": "1406c24ff50c5b50b4f9df7da854db110027fddf3e0dc8097a4a9b5c5523de24"
+    },
+    "FALE": {
+      "position": [
+        -13.8322,
+        188.0005
+      ],
+      "agencies": [
+        "Pacific GPS Facility",
+        "Samoa DLSE"
+      ],
+      "steps": [
+        "2003-09-17",
+        "2010-10-22",
+        "2014-03-04"
+      ],
+      "historical_sha256": "4041bc7c4b7bc841f27e6b0bd4aaa783d4cc9b492b68482da46bcf9f39c87e97"
+    },
+    "FTNA": {
+      "position": [
+        -14.3078,
+        181.8791
+      ],
+      "agencies": [
+        "CNES"
+      ],
+      "steps": [
+        "2012-05-20",
+        "2015-10-21"
+      ],
+      "historical_sha256": "879eab19ac1ac3fbfb6698dd4adddbc0cdcf013d066dca6b43c9cf8fd1407027"
+    },
+    "FTTG": {
+      "position": [
+        -14.296,
+        181.8398
+      ],
+      "agencies": [],
+      "steps": [],
+      "historical_sha256": "a9982b21401e1c74d6e6de86c8408269fd12971b895074e3a23d57d92d5ffb0b"
+    },
+    "GORO": {
+      "position": [
+        -22.315,
+        166.905
+      ],
+      "agencies": [
+        "DITTT/ST"
+      ],
+      "steps": [
+        "2014-02-12"
+      ],
+      "historical_sha256": "9d8b37f361610fa9e0853387eeedc7a16ab3d765e8a8285ee4d0e9949f72bbe1"
+    },
+    "GUAM": {
+      "position": [
+        13.5893,
+        144.8684
+      ],
+      "agencies": [
+        "JPL",
+        "UNITED STATES DEPARTMENT OF THE INTERIOR",
+        "jpl"
+      ],
+      "steps": [
+        "2000-04-26",
+        "2006-05-22",
+        "2013-11-21",
+        "2014-03-17",
+        "2019-03-07",
+        "2021-11-26"
+      ],
+      "historical_sha256": "c5ff6a7ef217253f712b5d1852c56283f9baf8c99502da26b13d0ea3661072ab"
+    },
+    "GUGO": {
+      "position": [
+        13.5052,
+        144.7747
+      ],
+      "agencies": [
+        "GUAMLM"
+      ],
+      "steps": [],
+      "historical_sha256": "c01cd9e21679e3b568bfbcf021a1fd65a95c2e884d55218c9403a8ca7b82157a"
+    },
+    "GUUG": {
+      "position": [
+        13.4332,
+        144.8027
+      ],
+      "agencies": [
+        "NGS/NOAA",
+        "NOAA, National Geodetic Survey",
+        "University of Guam"
+      ],
+      "steps": [
+        "2006-08-01",
+        "2008-02-07",
+        "2010-09-14",
+        "2011-06-26",
+        "2019-04-10",
+        "2019-06-10",
+        "2021-09-23"
+      ],
+      "historical_sha256": "92a8cb1610c40c43f3de48670c3c566c64ed4c537907569503871c4ce71d3073"
+    },
+    "HGHN": {
+      "position": [
+        -20.6888,
+        164.9431
+      ],
+      "agencies": [
+        "DITTT/ST/BGN",
+        "GOUV",
+        "GOUV_NC"
+      ],
+      "steps": [
+        "2014-02-19"
+      ],
+      "historical_sha256": "9b1f000c0305cb1e4ff7178935178cc9608cb662dea219c8002f78c9a2e48ac5"
+    },
+    "HIDE": {
+      "position": [
+        -5.9131,
+        142.7708
+      ],
+      "agencies": [
+        "Geoscience Australa"
+      ],
+      "steps": [],
+      "historical_sha256": "bb0469051395f6f77fbfd5f887fa4a5c1177a20d7f9c9d3f4ef85feb50ecc721"
+    },
+    "HLOB": {
+      "position": [
+        -21.2769,
+        165.6273
+      ],
+      "agencies": [
+        "GOUV_NC"
+      ],
+      "steps": [],
+      "historical_sha256": "7b9a85501c27914c12106c23f49ff6f4a6fb40cec43c392dad5edf7919705f90"
+    },
+    "HLOU": {
+      "position": [
+        -21.277,
+        165.6273
+      ],
+      "agencies": [
+        "DITTT/ST/BGN",
+        "GOUV",
+        "GOUV_NC",
+        "Gouv.nc"
+      ],
+      "steps": [
+        "2014-02-19"
+      ],
+      "historical_sha256": "17c2324d6ee6538db3bd4f6c54e3085ad40129b4fbf4c9e086e1f9c34603200d"
+    },
+    "IAAI": {
+      "position": [
+        -20.5748,
+        166.5658
+      ],
+      "agencies": [],
+      "steps": [
+        "2024-08-07",
+        "2025-07-02"
+      ],
+      "historical_sha256": "54fe126688f8969bb8c553edde4836f151312faa6cec59816603c4f8029a367c"
+    },
+    "KOUC": {
+      "position": [
+        -20.5587,
+        164.2873
+      ],
+      "agencies": [
+        "DITTT/ST/BGN",
+        "GOUV",
+        "GOUV_NC",
+        "IRD",
+        "IRD NOUMEA",
+        "Pacific GPS Facility"
+      ],
+      "steps": [
+        "2006-05-16",
+        "2009-11-17",
+        "2014-02-19"
+      ],
+      "historical_sha256": "b3fad69c25ecd1d0d97723681bbc4d385c505a46fa5b64390955c48ae6b31966"
+    },
+    "LAE1": {
+      "position": [
+        -6.6737,
+        146.9932
+      ],
+      "agencies": [
+        "PNG University of Technology"
+      ],
+      "steps": [],
+      "historical_sha256": "9e74561995b604b9d6a7bea4bacd8d48f5ed27b4cc626a6c7f12999b8e5deacd"
+    },
+    "LCAP": {
+      "position": [
+        -21.4803,
+        165.3755
+      ],
+      "agencies": [
+        "DITTT/ST/BGN",
+        "GOUV",
+        "GOUV_NC",
+        "Gouv.nc"
+      ],
+      "steps": [
+        "2012-03-21",
+        "2013-12-11"
+      ],
+      "historical_sha256": "09512dc81cec9e21069bc7f9799596ba13c60c0a0cf4d6258c55d3c9c80127f5"
+    },
+    "LFOA": {
+      "position": [
+        -21.7094,
+        165.8316
+      ],
+      "agencies": [
+        "DITTT/ST",
+        "DITTT/ST/BGN",
+        "GOUV",
+        "GOUV_NC"
+      ],
+      "steps": [
+        "2010-02-22",
+        "2014-02-19"
+      ],
+      "historical_sha256": "e98486e9f21a09fcc0595a9c21fbca8b1d28ff6809f06b2e9cdb46628fdde282"
+    },
+    "LPI1": {
+      "position": [
+        -20.9183,
+        167.2643
+      ],
+      "agencies": [
+        "GOUV_NC"
+      ],
+      "steps": [],
+      "historical_sha256": "8fcbb723bc68510f74cd8b01a15467c79ac510ee206be3afcda43a50e2ae8a22"
+    },
+    "LPIL": {
+      "position": [
+        -20.918,
+        167.2638
+      ],
+      "agencies": [
+        "DITTT/ST/BGN",
+        "GOUV",
+        "GOUV_NC"
+      ],
+      "steps": [
+        "2014-02-13"
+      ],
+      "historical_sha256": "98e92694747cafb011049655c2739d91ab7faa65108c1645f14292c19a3c3953"
+    },
+    "MORE": {
+      "position": [
+        -9.4341,
+        147.1867
+      ],
+      "agencies": [
+        "NMB PNG",
+        "National Mapping Bureau"
+      ],
+      "steps": [],
+      "historical_sha256": "d9ce6da8a373bcdfb119ba05fa262bd600ce85c977b736c953d1bcf843393979"
+    },
+    "MRTG": {
+      "position": [
+        -21.5476,
+        167.8758
+      ],
+      "agencies": [],
+      "steps": [
+        "2024-08-06"
+      ],
+      "historical_sha256": "bb0888168cd4d91eb67c7f84847ddda0457c20879544c71b23ccc5d1d1f04052"
+    },
+    "MUTG": {
+      "position": [
+        -13.2846,
+        183.8315
+      ],
+      "agencies": [
+        "SHOM"
+      ],
+      "steps": [],
+      "historical_sha256": "b29bdc06e3824ad54f58392e7fbf6b5cf37426aaa3139531b806fc6693734014"
+    },
+    "NBTG": {
+      "position": [
+        -22.242,
+        166.4161
+      ],
+      "agencies": [
+        "Institut Geographique National"
+      ],
+      "steps": [],
+      "historical_sha256": "0bc80a373563ecb1c1840010e15ed3dd34c15da2c33a64676754668581d22f5c"
+    },
+    "NIUC": {
+      "position": [
+        -19.0624,
+        190.0689
+      ],
+      "agencies": [
+        "Niue JLS Dept."
+      ],
+      "steps": [],
+      "historical_sha256": "28fdfda00be8222504cfca677ef09339b896640131e8d54f5ae40ae08d1e1506"
+    },
+    "NIUM": {
+      "position": [
+        -19.0765,
+        190.0729
+      ],
+      "agencies": [
+        "GEOSCIENCE AUSTRALIA",
+        "GNS"
+      ],
+      "steps": [
+        "2014-03-13",
+        "2022-12-12",
+        "2024-02-27"
+      ],
+      "historical_sha256": "e7acfaf6067778bd5d3f8a85a6a458720cfe428d9990ba585d53b3f1a9a8de38"
+    },
+    "NIUT": {
+      "position": [
+        -19.053,
+        190.0793
+      ],
+      "agencies": [
+        "GEOSCIENCE AUSTRALIA"
+      ],
+      "steps": [],
+      "historical_sha256": "cf34bcf7b54207ef1fc59623d595aa2f2ce24d66f050895f7fe08759e4bab92a"
+    },
+    "NMB2": {
+      "position": [
+        -9.4341,
+        147.1867
+      ],
+      "agencies": [
+        "Geoscience Australa",
+        "PNG Department of Lands"
+      ],
+      "steps": [],
+      "historical_sha256": "c55acee892badd780a3723ee078fba437f093f37c672d53138e12a909e110cd1"
+    },
+    "NMEA": {
+      "position": [
+        -22.2648,
+        166.4425
+      ],
+      "agencies": [
+        "DITTT/ST/BGN",
+        "GOUV",
+        "GOUV_NC"
+      ],
+      "steps": [
+        "2013-12-09",
+        "2024-05-03"
+      ],
+      "historical_sha256": "cf8a5cbe0cbfe2192ccf50d6be88e7af1e5bfe0d51820596b24d2323f131545e"
+    },
+    "NOUM": {
+      "position": [
+        -22.2699,
+        166.4102
+      ],
+      "agencies": [
+        "D.I.T.T.T.",
+        "DITTT/ST/BGN"
+      ],
+      "steps": [
+        "2001-11-23",
+        "2004-03-16"
+      ],
+      "historical_sha256": "0cac227a350e3df4b3f167adad922dcfcd5f103ffd586ab7650c5de9cb0f781d"
+    },
+    "NRMD": {
+      "position": [
+        -22.2283,
+        166.4849
+      ],
+      "agencies": [
+        "DITTT/ST/BGN",
+        "GOUV",
+        "GOUV_NC"
+      ],
+      "steps": [
+        "2009-10-02",
+        "2014-02-18"
+      ],
+      "historical_sha256": "fb59f033312ea699f77e22a055c2eb0a74fae397311f66d513f9bfe8eb8036cc"
+    },
+    "NRMG": {
+      "position": [
+        -22.2283,
+        166.4849
+      ],
+      "agencies": [
+        "CNES"
+      ],
+      "steps": [
+        "2015-10-21",
+        "2018-06-21"
+      ],
+      "historical_sha256": "6b2f6920614fe888fed413aae3952fe5ea06ff29e6e10da9820876a7e19501b9"
+    },
+    "NUE1": {
+      "position": [
+        -19.0762,
+        190.0728
+      ],
+      "agencies": [
+        "IPS Radio and Space Services"
+      ],
+      "steps": [],
+      "historical_sha256": "dff112967e345fec4bacb8d1970f878c806ff7079feeb5a5b7231ccf53c64bb6"
+    },
+    "OGU2": {
+      "position": [
+        13.4774,
+        144.7948
+      ],
+      "agencies": [
+        "JAXA"
+      ],
+      "steps": [],
+      "historical_sha256": "accb2b27fd6f60130050720eacefb20d602927aabad7f349aab227d6f26b3f68"
+    },
+    "PCOT": {
+      "position": [
+        7.1996,
+        124.247
+      ],
+      "agencies": [
+        "NAMRIA"
+      ],
+      "steps": [],
+      "historical_sha256": "92d4165dc977fab847559fed732e1c6f7153c3a5a014b79303478c55ad2373d6"
+    },
+    "PDAV": {
+      "position": [
+        7.1265,
+        125.6434
+      ],
+      "agencies": [
+        "NAMRIA"
+      ],
+      "steps": [],
+      "historical_sha256": "827f4b0a72968d74faff301e95b415b96f5adb158f9641e8e3760079c09e79a6"
+    },
+    "PDIP": {
+      "position": [
+        8.5868,
+        123.3443
+      ],
+      "agencies": [
+        "NAMRIA"
+      ],
+      "steps": [],
+      "historical_sha256": "b6cab990be4ee1fb510e0bd74bd6db0c97300f5b4ead220d2f2f4574a3c87269"
+    },
+    "PDMA": {
+      "position": [
+        -20.9379,
+        165.3513
+      ],
+      "agencies": [
+        "GOUV_NC"
+      ],
+      "steps": [],
+      "historical_sha256": "6a0becba650d8e0550284a01de6d99835b7458a1f231c6e8f81e679a954b4490"
+    },
+    "PDME": {
+      "position": [
+        -20.9379,
+        165.3513
+      ],
+      "agencies": [
+        "DITTT/ST/BGN",
+        "GOUV",
+        "GOUV_NC"
+      ],
+      "steps": [
+        "2014-05-26"
+      ],
+      "historical_sha256": "1cc350dba2eac60932fa72de1f82c3239a3580c5077174a82fb6e32b69cf9477"
+    },
+    "PEBO": {
+      "position": [
+        -20.3925,
+        164.581
+      ],
+      "agencies": [
+        "DITTT/ST/BGN",
+        "GOUV",
+        "GOUV_NC"
+      ],
+      "steps": [
+        "2014-02-19"
+      ],
+      "historical_sha256": "bb9db082718972e988bd47a781ee88733080d0d187ca23b6f77f842ba6ed3e2d"
+    },
+    "PGEN": {
+      "position": [
+        6.0649,
+        125.1317
+      ],
+      "agencies": [
+        "NAMRIA"
+      ],
+      "steps": [],
+      "historical_sha256": "7746f19cc3470c5d7ac7431c99bbd90b6b568cbb7b8673e097f03fd2e502a0ef"
+    },
+    "PMBT": {
+      "position": [
+        -21.1186,
+        164.9014
+      ],
+      "agencies": [
+        "DITTT/ST/BGN",
+        "GOUV",
+        "GOUV_NC",
+        "www.banian.gouv.nc"
+      ],
+      "steps": [
+        "2014-02-19"
+      ],
+      "historical_sha256": "dcfa97bf9130c91f20ab41928c03e47c0f9eead96c1f6f534f33811e500befa1"
+    },
+    "PMIN": {
+      "position": [
+        6.0649,
+        125.1317
+      ],
+      "agencies": [
+        "JAXA"
+      ],
+      "steps": [],
+      "historical_sha256": "c5937140dd9c5c904d42d3ebaa3417748962d78d3f4429b75636ac03bd3a11cd"
+    },
+    "PNGM": {
+      "position": [
+        -2.0432,
+        147.366
+      ],
+      "agencies": [
+        "AMSAT",
+        "GEOSCIENCE AUSTRALIA",
+        "Geoscience Australia"
+      ],
+      "steps": [
+        "2012-09-08",
+        "2023-03-23",
+        "2024-11-28"
+      ],
+      "historical_sha256": "8fe130dfec9d76835963fade0655bb883db9f623418687c455a215daacd3b786"
+    },
+    "PORG": {
+      "position": [
+        -5.4714,
+        143.1102
+      ],
+      "agencies": [
+        "Geoscience Australa"
+      ],
+      "steps": [],
+      "historical_sha256": "e76703294d133a73b022ece4b5d4b30e757007b03ef6e5d016f77537fb588d13"
+    },
+    "PSUR": {
+      "position": [
+        9.7918,
+        125.4937
+      ],
+      "agencies": [
+        "NAMRIA"
+      ],
+      "steps": [],
+      "historical_sha256": "d82f6b916190826acc77cedff97b8b056c9f5d1bc728ca611c1b0ddb230740fe"
+    },
+    "PTGO": {
+      "position": [
+        8.5259,
+        124.755
+      ],
+      "agencies": [
+        "NAMRIA"
+      ],
+      "steps": [],
+      "historical_sha256": "273795555d2aa25b64529fd88b734c705cf066baf9f2572a87cc500102e16fc8"
+    },
+    "PTVL": {
+      "position": [
+        -17.7494,
+        168.315
+      ],
+      "agencies": [
+        "GEOSCIENCE AUSTRALIA",
+        "Geoscience Australia"
+      ],
+      "steps": [
+        "2018-01-23",
+        "2022-12-09"
+      ],
+      "historical_sha256": "55ead9b21b4f7b3c28ac13a1b7672421fb35f0c034353d2cb6456547a0180996"
+    },
+    "PVVU": {
+      "position": [
+        -17.733,
+        168.3231
+      ],
+      "agencies": [
+        "JPL"
+      ],
+      "steps": [],
+      "historical_sha256": "9d4c1c2d2134c29d8ee3bd8919ed6762809cbe0c9f236e1b1739399d08236786"
+    },
+    "RAUL": {
+      "position": [
+        -29.2447,
+        182.071
+      ],
+      "agencies": [
+        "GNS"
+      ],
+      "steps": [
+        "2012-08-26",
+        "2015-08-31"
+      ],
+      "historical_sha256": "56b990c572378aa24adda08378a39470a6406395755007adc5687d9de19ae626"
+    },
+    "RVO_": {
+      "position": [
+        -4.1909,
+        152.1638
+      ],
+      "agencies": [
+        "GEOSCIENCE AUSTRALIA"
+      ],
+      "steps": [],
+      "historical_sha256": "f1fa26b8d572a2b2dd6a40a276f111fcca254035e5c91cc73b65d1a66f8b0bbf"
+    },
+    "SA42": {
+      "position": [
+        -2.0609,
+        147.4253
+      ],
+      "agencies": [
+        "UCAR"
+      ],
+      "steps": [],
+      "historical_sha256": "85a350b3392dbd0294262c755b3bdfccd6f86a6a3f7862845da85ce1726fe062"
+    },
+    "SAMO": {
+      "position": [
+        -13.8492,
+        188.2616
+      ],
+      "agencies": [
+        "GEOSCIENCE AUSTRALIA",
+        "Lands Surveys & Environment",
+        "Samoa Lands & Survey"
+      ],
+      "steps": [
+        "2012-05-01",
+        "2017-10-04",
+        "2022-11-25"
+      ],
+      "historical_sha256": "cc7f37ed90c63c8bdd0eb03691bcfb94c2403c8368f31573f1c206f6fe8bc2f1"
+    },
+    "SSAN": {
+      "position": [
+        -15.6458,
+        166.8318
+      ],
+      "agencies": [],
+      "steps": [],
+      "historical_sha256": "955b5394c94a49145846858e7a679b5265dbb1cd9c9c6bcf76e2ed467e4d998c"
+    },
+    "TAU1": {
+      "position": [
+        -14.2305,
+        190.486
+      ],
+      "agencies": [
+        "USGS Hawaiian Volcano Observatory"
+      ],
+      "steps": [],
+      "historical_sha256": "597609dc72c6e2404abf617f653e08eeceed4b9d7764443da33c0d60425bdd61",
+      "doi": "https://doi.org/10.7283/STY1-JQ23"
+    },
+    "TAU2": {
+      "position": [
+        -14.222,
+        190.5801
+      ],
+      "agencies": [
+        "USGS Hawaiian Volcano Observatory"
+      ],
+      "steps": [],
+      "historical_sha256": "86bb49b142c2f9c0682397bcfbe26b256be6e834c24bb3e56bd9a6546fd1a51d",
+      "doi": "https://doi.org/10.7283/B6BW-W022"
+    },
+    "THIO": {
+      "position": [
+        -21.6086,
+        166.2154
+      ],
+      "agencies": [
+        "DITTT/ST/BGN",
+        "GOUV"
+      ],
+      "steps": [
+        "2013-12-09"
+      ],
+      "historical_sha256": "bcfea9b12a1f6263b54be7770b7a658745c97aabe4171c646c796de9c5524dd7"
+    },
+    "TNGA": {
+      "position": [
+        -21.1491,
+        184.8182
+      ],
+      "agencies": [
+        "General Manager"
+      ],
+      "steps": [],
+      "historical_sha256": "30ad0f9fb3c236373c073a70e3adf6ab1759d4292d484d5c34d34851467b9bfe"
+    },
+    "TOGT": {
+      "position": [
+        -21.1303,
+        184.8032
+      ],
+      "agencies": [
+        "GEOSCIENCE AUSTRALIA"
+      ],
+      "steps": [],
+      "historical_sha256": "1a590612368872904086fe1297924daee6b93882050998ef81db0f8726a7913c"
+    },
+    "TONG": {
+      "position": [
+        -21.1447,
+        184.8208
+      ],
+      "agencies": [
+        "GA",
+        "GEOSCIENCE AUSTRALIA",
+        "Lands & Survey",
+        "Lands and Survey"
+      ],
+      "steps": [
+        "2011-09-07",
+        "2016-06-21",
+        "2017-06-07",
+        "2025-10-29"
+      ],
+      "historical_sha256": "88bf9c60d672d758b0411796c362bc7a5c3f9b9d072ac2bfc91b3bdb00fb4d04"
+    },
+    "TTTA": {
+      "position": [
+        -22.0115,
+        166.2169
+      ],
+      "agencies": [
+        "DITTT/ST",
+        "DITTT/ST/BGN",
+        "GOUV",
+        "GOUV_NC"
+      ],
+      "steps": [
+        "2013-12-17"
+      ],
+      "historical_sha256": "3f93ce2eecc6ede1005b4ddf5efd71c00ca2a3ab27a91eb55d0e470bf42f11a1"
+    },
+    "UACO": {
+      "position": [
+        -20.8363,
+        164.4699
+      ],
+      "agencies": [
+        "DITTT/ST/BGN",
+        "GOUV",
+        "GOUV_NC",
+        "Gouv.nc"
+      ],
+      "steps": [
+        "2014-04-23",
+        "2022-11-16"
+      ],
+      "historical_sha256": "58c5bf057916d7d6ed993bd4c5deea6aa41ca73cac588fecb7b47a659e2909ab"
+    },
+    "VANU": {
+      "position": [
+        -17.744,
+        168.3151
+      ],
+      "agencies": [
+        "GEOSCIENCE AUSTRALIA",
+        "Vanuatu Lands and Survey"
+      ],
+      "steps": [],
+      "historical_sha256": "a901159a09e34806590db624ab3b169fdf2ec19fb180471d68339a6aac80d1dd"
+    },
+    "VAVS": {
+      "position": [
+        -18.6507,
+        186.0168
+      ],
+      "agencies": [
+        "Tonga MLSNR"
+      ],
+      "steps": [
+        "2009-06-08"
+      ],
+      "historical_sha256": "65471689c5a2fc468a2006f627e45562051a3db2a7741a19d4de621a91ebf5ea"
+    },
+    "WAIG": {
+      "position": [
+        -9.4427,
+        147.1814
+      ],
+      "agencies": [
+        "Geoscience Australa"
+      ],
+      "steps": [],
+      "historical_sha256": "1bf58898cd64d1f199b389ae830ccab8be1caf6cce6b6f222e5c0043cc0932f9"
+    },
+    "WAP1": {
+      "position": [
+        13.4226,
+        144.6757
+      ],
+      "agencies": [
+        "NPSGIS"
+      ],
+      "steps": [],
+      "historical_sha256": "cdc25cede0921c6d6e6b2af319533840864e1c4ba81dbe94d924a6a3bd6b90cf"
+    },
+    "YATE": {
+      "position": [
+        -22.1595,
+        166.9444
+      ],
+      "agencies": [
+        "DITTT/ST",
+        "DITTT/ST/BGN",
+        "GOUV",
+        "GOUV_NC"
+      ],
+      "steps": [
+        "2010-09-02",
+        "2014-02-18"
+      ],
+      "historical_sha256": "21daf367319eab2dec1402232718145f4e88be43f29025b23499dbf0ed14925e"
+    }
+  }
+}
