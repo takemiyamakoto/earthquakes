@@ -3,11 +3,12 @@ import { twoFingers, webkitGesture, wheelGesture } from './globe-gesture.ts'
 import { trackpad } from './trackpad.ts'
 import { rocks, comparison, scale, type LocalSurface } from './rock.ts'
 import type { SlabMesh } from './slabs.ts'
+import { onEarth, rho } from './ellipsoid.ts'
 import { crossings, seamColor, sheetColors, supportXY } from './manifolds.ts'
 import { Earth, loadTerrain, type View, type Scene } from './earth.ts'
 import type { Overlay } from './overlays.ts'
 import { drawOutcomes, type BacktestLayer, type OutcomeMark } from './backtest-layer.ts'
-import { beam, core, liveColor, Pulses, type Live } from './pulses.ts'
+import { above, beam, core, liveColor, Pulses, type Live } from './pulses.ts'
 import { alertColor, inZone, type Box, type Raised, type Sparks } from './signals.ts'
 import { ago } from './realtime.ts'
 import { dots, sky } from './sphere.ts'
@@ -125,7 +126,10 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
   document.body.classList.toggle('software', !gpu)
   const pulses = new Pulses()
   const rock = rocks()
-  let middle = 0
+  // Where the map center belongs on the page. Up there does not pass through
+  // Earth's center, so view.x and view.y differ from this by up to 21 km.
+  let across = 0,
+    middle = 0
   const both = () => Boolean(layers.glass && !layers.backtest)
   // The replay scores epicenters. When tilted, show the reported depth
   // without changing the outcome or the event's assigned forecast cell.
@@ -165,13 +169,14 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
   const dotScale = () => (1 - detail) * clamp(Math.sqrt(view.r / 465), 0.74, 2.65) + detail * 1.05
   // Follow the surface at overview scale and the middle of the 0–700 km
   // column up close. A centered zoom should never pan as the globe tilts.
-  const focusRadius = () => view.r * (1 - detail * 350 / R)
+  const pivotDepth = () => detail * 350
+  const focusRadius = () => view.r * (1 - pivotDepth() / R)
   function anchorAt(x: number, y: number) {
     anchor = undefined
-    if (Math.hypot(x - view.x, y - view.y) >= view.r) return
+    if (rho((x - view.x) / view.r, (view.y - y) / view.r, axes) >= 1) return
     const r = focusRadius()
-    const offset = zoomOffset((x - view.x) / r, (y - middle) / r, view.tilt, detail)
-    const point = underPointer(offset.x, offset.y, view.tilt, axes)
+    const offset = zoomOffset((x - across) / r, (y - middle) / r, view.tilt, detail)
+    const point = underPointer(offset.x, offset.y, view.tilt, axes, pivotDepth())
     if (point) anchor = { point, x, y, dx: 0, dy: 0 }
   }
   const compass = $('orient').querySelector('svg')!
@@ -190,7 +195,7 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
   let clock = Date.now()
   function paint(moving = false) {
     const backtest = layers.backtest
-    const { x, width, height, zoom } = view
+    const { width, height, zoom } = view
     detail = layers.learned ? detailAt(zoom) : 0
     // Move continuously from overhead to an oblique view. When the reader
     // sets the angles, keep them until zooming back out to the whole Earth.
@@ -201,8 +206,8 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     const r = view.r = baseRadius * zoom
     if (anchor) {
       const radius = focusRadius()
-      const offset = zoomOffset((anchor.x - x) / radius, (anchor.y - middle) / radius, view.tilt, detail)
-      const next = centerOn(anchor.point, offset.x + anchor.dx / radius, offset.y + anchor.dy / radius, view)
+      const offset = zoomOffset((anchor.x - across) / radius, (anchor.y - middle) / radius, view.tilt, detail)
+      const next = centerOn(anchor.point, offset.x + anchor.dx / radius, offset.y + anchor.dy / radius, view, pivotDepth())
       if (next) Object.assign(view, next)
       if (!next || (zoom === aim && pointers.size < 2 && !nativeGesture)) anchor = undefined
     }
@@ -212,7 +217,9 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     view.axes = view.tilt || view.turn ? axes : undefined
     const [east, north, eye] = axes
     // Keep the midpoint of the 0–700 km column centered as Earth tilts.
-    const y = view.y = middle + r * (1 - 350 / R) * Math.sin(view.tilt * rad)
+    const focus = onEarth(center, 350)
+    const x = view.x = across - r * dot(focus, east)
+    const y = view.y = middle + r * dot(focus, north)
     const bearing = Math.atan2(Math.sin(view.turn * rad), Math.cos(view.turn * rad) * Math.cos(view.tilt * rad))
     compass.style.transform = `rotate(${bearing}rad)`
     if (weight !== 1) pad?.cancel()
@@ -237,8 +244,8 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     terrain.style.opacity = both() ? '0.2' : ''
     ctx.clearRect(0, 0, width, height)
     low.clearRect(0, 0, width, height)
-    const X = (p: XYZ) => x + dot(p, east) * r
-    const Y = (p: XYZ) => y - dot(p, north) * r
+    const X = (p: XYZ) => x + dot(onEarth(p), east) * r
+    const Y = (p: XYZ) => y - dot(onEarth(p), north) * r
     const front = (p: XYZ) => dot(p, eye) > 0
     const trace = (ctx: CanvasRenderingContext2D) => (points: XYZ[]) => {
       let pen = false,
@@ -249,8 +256,11 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
           all = false
           continue
         }
-        if (pen) ctx.lineTo(X(p), Y(p))
-        else ctx.moveTo(X(p), Y(p))
+        const q = onEarth(p)
+        const u = x + dot(q, east) * r,
+          v = y - dot(q, north) * r
+        if (pen) ctx.lineTo(u, v)
+        else ctx.moveTo(u, v)
         pen = true
       }
       return all
@@ -317,9 +327,9 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
       const p = event.point
       const near = front(p)
       if (!near && !both()) continue
-      const deep = depths() ? 1 - event.depth / R : 1
-      const u = x + (X(p) - x) * deep,
-        v = y + (Y(p) - y) * deep
+      const q = onEarth(p, depths() ? event.depth : 0)
+      const u = x + dot(q, east) * r,
+        v = y - dot(q, north) * r
       if (u < -30 || u > width + 30 || v < -30 || v > height + 30) continue
       if (backtest) {
         const hit = backtest.outcomes.get(event)
@@ -394,11 +404,11 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
       hits.push({ x: u, y: v, item: f })
     }
     if (selected && front(selected.point)) {
-      const k = depths() && 'depth' in selected ? 1 - selected.depth / R : 1
+      const q = onEarth(selected.point, depths() && 'depth' in selected ? selected.depth : 0)
       const a = X(selected.point),
         b = Y(selected.point)
-      const u = x + (a - x) * k,
-        v = y + (b - y) * k
+      const u = x + dot(q, east) * r,
+        v = y - dot(q, north) * r
       // Connect the selected hypocenter to its epicenter, at the same
       // projected depth as the catalog dot and the fitted surface.
       if (detail && Math.hypot(u - a, v - b) > 16) {
@@ -427,7 +437,7 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
       // On phones leave room for the folded forecast, the touch hint
       // and the timeline when the globe turns underneath them.
       pulses.reserved.push(...phoneBars)
-      const ruler = scale(ctx, view, rulerX)
+      const ruler = scale(ctx, view, axes, rulerX)
       if (ruler) pulses.reserved.push(ruler)
     }
     $('coords').textContent = formatCoordinate(lat, lon)
@@ -464,8 +474,9 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
       Math.min((free - top - (narrowTest ? 36 : 0)) * (mobile ? 0.465 : 0.43), (width - left - gap) * (mobile ? 0.474 : 0.445)),
     )
     middle = (free + top - (narrowTest ? 36 : 0)) / 2
-    Object.assign(view, { width, height, x: (width + left - gap) / 2 })
-    rulerX = Math.max(left + 55, view.x - baseRadius)
+    across = (width + left - gap) / 2
+    Object.assign(view, { width, height })
+    rulerX = Math.max(left + 55, across - baseRadius)
     // The dial needs space around the globe, which phones don't have.
     pulses.left = left
     pulses.right = width > 1080 ? width - 290 - $('controls').parentElement!.parentElement!.offsetLeft : width
@@ -785,9 +796,11 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     let best: Live | undefined
     for (const e of pulses.live) {
       if (dot(e.point, axes[2]) < 0.02 || e.time > clock || (best && best.mag > e.mag)) continue
-      const [u, w] = [dot(e.point, axes[0]) * view.r, dot(e.point, axes[1]) * view.r]
       // The tip of a beam counts as the earthquake too.
-      const d = Math.min(...[0, view.tilt ? 0 : beam(e.mag)].map((h) => Math.hypot(view.x + u * (1 + h) - x, view.y - w * (1 + h) - y)))
+      const d = Math.min(...[0, view.tilt ? 0 : beam(e.mag)].map((h) => {
+        const [u, w] = above(view, axes, e.point, h)
+        return Math.hypot(u - x, w - y)
+      }))
       if (d < Math.max(7, core(e.mag, dotScale()) + 3)) best = e
     }
     return best

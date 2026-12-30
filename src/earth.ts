@@ -1,7 +1,8 @@
 import { heatGrid, ramp } from './curvature-map.ts'
 import type { Feature } from './catalog.ts'
-import type { Angles, Axes } from './subsurface.ts'
-import { clamp, rad } from './catalog.ts'
+import { outline } from './ellipsoid.ts'
+import { camera, type Angles, type Axes } from './subsurface.ts'
+import { clamp } from './catalog.ts'
 
 // Build a north-west hillshade directly from NOAA's elevation samples. An
 // orthographic software renderer keeps the atlas usable without a GPU.
@@ -70,12 +71,18 @@ export class Earth {
     halo.addColorStop(1, '#0a213700')
     ctx.fillStyle = halo
     ctx.fillRect(0, 0, width, height)
-    const left = Math.max(0, Math.floor(x - r))
-    const top = Math.max(0, Math.floor(y - r))
-    const w = Math.ceil((Math.min(width, x + r) - left) * res)
-    const h = Math.ceil((Math.min(height, y + r) - top) * res)
-    const c = Math.cos(lat * rad),
-      s = Math.sin(lat * rad)
+    const axes = v.axes ?? camera({ lat, lon, tilt: 0, turn: 0 })
+    const { long, short, angle, polar } = outline(axes)
+    const reach = r * long
+    const left = Math.max(0, Math.floor(x - reach))
+    const top = Math.max(0, Math.floor(y - reach))
+    const w = Math.ceil((Math.min(width, x + reach) - left) * res)
+    const h = Math.ceil((Math.min(height, y + reach) - top) * res)
+    // Follow each ray to the ellipsoid, as leave in ellipsoid.ts does. There,
+    // up leans toward the axis of rotation by `squash` times the height on it.
+    const [px, py, pz] = axes.map((a) => a[2])
+    const squash = (long / polar) ** 2 - 1
+    const curve = 1 + squash * pz * pz
     this.buffer.width = w
     this.buffer.height = h
     const buf = this.buffer.getContext('2d')!
@@ -90,14 +97,18 @@ export class Earth {
       const b = (y - top - (j + 0.5) / res) / r
       for (let i = 0; i < w; i++) {
         const a = (left + (i + 0.5) / res - x) / r
-        const z2 = 1 - a * a - b * b
-        if (z2 < 0) continue
-        const z = Math.sqrt(z2)
-        const axis = v.axes
-        const component = (k: number) => axis![0][k]*a + axis![1][k]*b + axis![2][k]*z
-        const longitude = axis ? 0.5 + Math.atan2(component(1), component(0))/(2*Math.PI)
-          : ((lon + 540) / 360 + Math.atan2(a, z * c - b * s) / (2 * Math.PI)) % 1
-        const latitude = 0.5 - Math.asin(clamp(axis ? component(2) : b * c + z * s, -1, 1)) / Math.PI
+        const flat = a * px + b * py
+        const half = squash * flat * pz
+        const inside = half * half - curve * (a * a + b * b + squash * flat * flat - long * long)
+        if (inside < 0) continue
+        const near = (Math.sqrt(inside) - half) / curve
+        const lean = squash * (flat + near * pz)
+        const [ux, uy, uz] = [a + lean * px, b + lean * py, near + lean * pz]
+        const size = Math.sqrt(ux * ux + uy * uy + uz * uz)
+        const z = uz / size
+        const component = (k: number) => (axes[0][k] * ux + axes[1][k] * uy + axes[2][k] * uz) / size
+        const longitude = 0.5 + Math.atan2(component(1), component(0)) / (2 * Math.PI)
+        const latitude = 0.5 - Math.asin(clamp(component(2), -1, 1)) / Math.PI
         const u = Math.floor(tw * longitude) % tw
         const t = Math.min(th - 1, Math.floor(th * latitude))
         const p = (j * w + i) * 4,
@@ -142,7 +153,7 @@ export class Earth {
     buf.putImageData(out, 0, 0)
     ctx.save()
     ctx.beginPath()
-    ctx.arc(x, y, r, 0, Math.PI * 2)
+    ctx.ellipse(x, y, r * short, r * long, -angle, 0, Math.PI * 2)
     ctx.clip()
     ctx.drawImage(this.buffer, left, top, w / res, h / res)
     ctx.restore()

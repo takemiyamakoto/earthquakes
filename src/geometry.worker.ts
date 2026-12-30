@@ -32,5 +32,5 @@ self.onmessage = ({ data }: MessageEvent<Request>) => {
     triangles[count++] = triangles[i + 2]
   }
   const surface = geometry(positions, triangles.subarray(0, count), position)
-  self.postMessage({ surface, id }, { transfer: [surface.points.buffer, surface.normal.buffer, triangles.buffer] })
+  self.postMessage({ surface, id }, { transfer: [surface.points.buffer, surface.depth.buffer, surface.normal.buffer, triangles.buffer] })
 }

@@ -131,6 +131,15 @@ normalized distance and use [surface nets](../src/isosurface.ts) to trace
 one level of the sum. The contour fades toward the edge of the 950 km
 sampling radius. Vertical scale matches horizontal scale.
 
+The globe has the [shape of the WGS84 ellipsoid](../src/ellipsoid.ts), the one
+that the fits use: 6,378.1 km to the equator and 6,356.8 km to the poles. We draw
+that 0.34% difference at true scale, so it amounts to a pixel or two for the
+whole Earth and to some 20 pixels close up. Latitudes are geodetic, and depth
+runs along the local vertical, which misses Earth's center by up to 21 km. Relief
+and the geoid only shade the surface. Mountains would raise it by at most
+8.8 km and the geoid by about 0.1 km. The forecast's cells and distances still
+use a sphere of 6,371 km, as they did when it was fitted and tested.
+
 A lower level can connect concentrations and a higher level can split them.
 The grid can miss thin structures. A contour cannot by itself identify a
 fault or establish a physical cause.

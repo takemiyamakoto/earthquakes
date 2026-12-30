@@ -75,6 +75,10 @@ a unique fault surface, hazard or future event times.
 - `globe.ts` runs one animation loop that stops when nothing moves. `sphere.ts` draws
   stars, Earth and earthquake dots with WebGL 2, and `earth.ts` is the software
   renderer for browsers without it. Keep both working. `sun.ts` places the night side.
+  `ellipsoid.ts` holds Earth's shape for all of them. Points on the unit sphere are
+  directions of up at a geodetic latitude, so pass them through `onEarth` or `screen`
+  to draw them, and never scale them toward the center for depth. Its shader functions
+  repeat its TypeScript ones, so change both together.
   Skip motion when the reader prefers less.
 - `src/realtime.ts` asks the USGS summary feed for the past week once a minute.
   `now.ts` shows it in the Live card and `pulses.ts` on the globe. The Explorer must

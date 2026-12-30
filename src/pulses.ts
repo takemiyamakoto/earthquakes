@@ -2,7 +2,9 @@
 // attention should go. Ripples are decoration, not a picture of seismic waves.
 // The marks that do carry information of their own are in signals.ts.
 import { dot, type XYZ } from './catalog.ts'
-import { alertColor, crossing, drawDial, drawRaised, drawWaves, liveColor, nameWaves, travelling, type Box, type Frame, type Raised, type Sparks, type Wave } from './signals.ts'
+import type { Scene } from './earth.ts'
+import { rho, screen } from './ellipsoid.ts'
+import { alertColor, crossing, drawDial, drawRaised, drawWaves, lean, liveColor, nameWaves, travelling, type Box, type Frame, type Raised, type Sparks, type Wave } from './signals.ts'
 
 /** A recent earthquake. It has no depth, by design. See feed.ts. */
 export interface Live {
@@ -29,6 +31,11 @@ const length = 2600
 export const core = (mag: number, scale: number) => (2 + 1.15 * Math.max(0, mag - 2.5)) * Math.min(1.7, scale)
 /** Beam height as a share of Earth's radius. Only sizes recorded worldwide get one. */
 export const beam = (mag: number) => (mag < 4.5 ? 0 : 0.045 + 0.075 * (mag - 4.5))
+/** A point straight above an epicenter, as a share of Earth's radius. */
+export function above(v: Pick<Scene, 'x' | 'y' | 'r'>, axes: Frame['axes'], p: XYZ, height: number) {
+  const { x, y } = screen(v, axes, p)
+  return [x + dot(p, axes[0]) * v.r * height, y - dot(p, axes[1]) * v.r * height] as const
+}
 /** Spread the pulses out, so they do not beat together. */
 const offset = (id: string) => {
   let n = 0
@@ -80,7 +87,6 @@ export class Pulses {
   }
 
   draw(ctx: CanvasRenderingContext2D, v: Frame['v'], axes: [XYZ, XYZ, XYZ], scale: number, now: number, clock: number, calm: boolean) {
-    const [east, north, center] = axes
     ctx.clearRect(0, 0, v.width, v.height)
     const grown = this.growth(now, clock, calm)
     const frame: Frame = { ctx, v, axes, scale, now, clock, calm, grown, left: this.left + 8, right: Math.min(this.right, v.width) - 8, labels: [...this.reserved], marks: [] }
@@ -91,13 +97,13 @@ export class Pulses {
     const moving = this.replaying || v.tilt ? [] : travelling(live, clock)
     drawWaves(frame, moving, calm || v.tilt ? [] : this.waves)
     const place = (p: XYZ) => {
-      const z = dot(p, center)
-      return z > 0.02 ? { x: v.x + dot(p, east) * v.r, y: v.y - dot(p, north) * v.r, z } : undefined
+      const at = screen(v, axes, p)
+      return at.z > 0.02 ? { ...at, angle: lean(axes, p) } : undefined
     }
-    /** A circle lying on the sphere flattens toward the edge. */
-    const ring = (at: { x: number; y: number; z: number }, radius: number) => {
+    /** A circle lying on the ground flattens toward the edge. */
+    const ring = (at: { x: number; y: number; z: number; angle: number }, radius: number) => {
       ctx.beginPath()
-      ctx.ellipse(at.x, at.y, radius * at.z, radius, Math.atan2(at.y - v.y, at.x - v.x), 0, tau)
+      ctx.ellipse(at.x, at.y, radius * at.z, radius, at.angle, 0, tau)
     }
     ctx.save()
     // Beams stand up from Earth. Past the edge, tall ones still show their tips.
@@ -105,27 +111,26 @@ export class Pulses {
     for (const e of live) {
       const tall = v.tilt ? 0 : beam(e.mag) * grown(e)
       if (tall <= 0) continue
-      const [u, w] = [dot(e.point, east), dot(e.point, north)]
-      const out = Math.hypot(u, w)
-      const from = dot(e.point, center) > 0 ? 0 : 1 / Math.max(1e-6, out) - 1
+      const foot = screen(v, axes, e.point)
+      const from = foot.z > 0 ? 0 : 1 / Math.max(1e-6, rho((foot.x - v.x) / v.r, (v.y - foot.y) / v.r, axes)) - 1
       if (from >= tall) continue
-      const X = (h: number) => v.x + u * v.r * (1 + h),
-        Y = (h: number) => v.y - w * v.r * (1 + h)
+      const low = above(v, axes, e.point, from),
+        high = above(v, axes, e.point, tall)
       const age = (clock - e.time) / hour
       const strength = age < 24 ? 1 : 0.62 - 0.4 * Math.min(1, age / 168)
-      const fade = ctx.createLinearGradient(X(from), Y(from), X(tall), Y(tall))
+      const fade = ctx.createLinearGradient(...low, ...high)
       fade.addColorStop(0, liveColor + '20')
       fade.addColorStop(1, liveColor)
       ctx.globalAlpha = strength
       ctx.strokeStyle = fade
       ctx.lineWidth = (e.mag >= 6 ? 2.6 : 1.7) * Math.min(1.6, scale)
       ctx.beginPath()
-      ctx.moveTo(X(from), Y(from))
-      ctx.lineTo(X(tall), Y(tall))
+      ctx.moveTo(...low)
+      ctx.lineTo(...high)
       ctx.stroke()
       ctx.fillStyle = age < 24 ? '#f6ffd0' : liveColor
       ctx.beginPath()
-      ctx.arc(X(tall), Y(tall), (e.mag >= 6 ? 2.8 : 1.8) * Math.min(1.6, scale), 0, tau)
+      ctx.arc(...high, (e.mag >= 6 ? 2.8 : 1.8) * Math.min(1.6, scale), 0, tau)
       ctx.fill()
     }
     ctx.strokeStyle = ctx.fillStyle = liveColor

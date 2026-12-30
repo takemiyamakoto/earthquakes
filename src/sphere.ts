@@ -1,8 +1,9 @@
 // The moving parts of the globe on the GPU: stars, Earth and earthquake dots.
 // Browsers without WebGL 2 use the software renderer in earth.ts instead.
-import { band, colors, xyz, type Feature, type Quake, type XYZ } from './catalog.ts'
+import { band, colors, R, xyz, type Feature, type Quake, type XYZ } from './catalog.ts'
 import { heatGrid, ramp } from './curvature-map.ts'
 import type { Scene } from './earth.ts'
+import { shape } from './ellipsoid.ts'
 
 type GL = WebGL2RenderingContext
 const options = { alpha: true, antialias: false, premultipliedAlpha: true, failIfMajorPerformanceCaveat: true }
@@ -27,6 +28,8 @@ function build(gl: GL, vertex: string, fragment: string) {
 }
 /** Columns point screen right, screen up and toward the viewer. */
 const basis = (v: Scene) => new Float32Array(v.axes?.flat() ?? [...xyz(0, v.lon + 90), ...xyz(v.lat + 90, v.lon), ...xyz(v.lat, v.lon)])
+/** The axis that Earth turns about, along the same three directions. */
+const pole = (turn: Float32Array) => [turn[2], turn[5], turn[8]] as const
 function attribute(gl: GL, slot: number, size: number, data: Float32Array, usage: number) {
   const buffer = gl.createBuffer()!
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
@@ -71,21 +74,25 @@ layout(location=0) in vec2 corner;
 void main() { gl_Position = vec4(corner, 0., 1.); }`
 const earthFragment = `
 uniform mat3 basis; uniform vec2 middle; uniform float r;
-uniform vec3 sun; uniform float daylight, heated;
+uniform vec3 sun, pole; uniform float daylight, heated;
 uniform sampler2D relief, heat, palette;
 out vec4 ink;
 const float PI = 3.14159265358979;
+${shape}
 float land(float code) { return smoothstep(127.2, 127.8, code); }
 float grain(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453) - .5; }
 void main() {
   vec2 q = (gl_FragCoord.xy - middle) / r;
-  float rho = length(q);
+  float share = rho(q, pole);
   vec3 color = vec3(0.);
-  float cover = clamp((1. - rho) * r + .5, 0., 1.);
+  float cover = clamp((1. - share) * r + .5, 0., 1.);
   if (cover > 0.) {
-    vec2 s = rho > .9999 ? q / rho * .9999 : q;
-    float z = sqrt(max(0., 1. - dot(s, s)));
-    vec3 p = basis * vec3(s, z);
+    vec2 at = share > .9999 ? q / share * .9999 : q;
+    vec3 hit = vec3(at, leave(at, pole, A, B).x);
+    // Up, along the screen's axes and then Earth's. Its angle is the latitude.
+    vec3 s = normalize(hit + pole * dot(hit, pole) * (A * A / (B * B) - 1.));
+    float z = max(0., s.z);
+    vec3 p = basis * s;
     vec2 uv = vec2(atan(p.y, p.x) / (2. * PI) + .5, .5 - asin(clamp(p.z, -1., 1.)) / PI);
     vec2 grid = vec2(textureSize(relief, 0));
     // Pick the mipmap by hand. Automatic choice draws a seam at 180°.
@@ -111,14 +118,14 @@ void main() {
       // Interpolate the overlay's opacity separately from curvature.
       // A missing neighbor fades the footprint without inventing low curvature.
       ivec2 cells = textureSize(heat, 0);
-      vec2 at = vec2(uv.x * float(cells.x) - .5, clamp(uv.y * float(cells.y) - .5, 0., float(cells.y - 1)));
-      ivec2 c = ivec2(floor(at)); vec2 f = at - floor(at);
+      vec2 node = vec2(uv.x * float(cells.x) - .5, clamp(uv.y * float(cells.y) - .5, 0., float(cells.y - 1)));
+      ivec2 c = ivec2(floor(node)); vec2 f = node - floor(node);
       #define C(i, j) (texelFetch(heat, ivec2((c.x + i + cells.x) % cells.x, min(c.y + j, cells.y - 1)), 0).r * 255.)
       vec4 v = vec4(C(0, 0), C(1, 0), C(0, 1), C(1, 1));
-      vec4 share = vec4((1. - f.x) * (1. - f.y), f.x * (1. - f.y), (1. - f.x) * f.y, f.x * f.y);
-      float opacity = dot(share, step(.5, v));
+      vec4 part = vec4((1. - f.x) * (1. - f.y), f.x * (1. - f.y), (1. - f.x) * f.y, f.x * f.y);
+      float opacity = dot(part, step(.5, v));
       if (opacity > 0.) {
-        vec3 tone = texelFetch(palette, ivec2(int(dot(share, v) / opacity + .5), 0), 0).rgb;
+        vec3 tone = texelFetch(palette, ivec2(int(dot(part, v) / opacity + .5), 0), 0).rgb;
         color = color * (1. - .38 * opacity) + tone * .65 * opacity;
       }
     }
@@ -126,8 +133,8 @@ void main() {
     color += (pow(rim, 3.) * .19 + pow(rim, 12.) * .55) * (1. + s.y * .33) * vec3(.42, .82, 1.2) * mix(1., mix(.5, 1.35, day), daylight);
   }
   // Air glows past the edge, brighter where the Sun is up.
-  float g = max(0., rho - 1.);
-  float lit = mix(1., mix(.42, 1.3, smoothstep(-.35, .45, dot(basis * vec3(q / max(rho, 1e-4), 0.), sun))), daylight);
+  float g = max(0., share - 1.);
+  float lit = mix(1., mix(.42, 1.3, smoothstep(-.35, .45, dot(basis * vec3(q / max(share, 1e-4), 0.), sun))), daylight);
   float air = (.62 * exp(-g * 34.) + .27 * exp(-g * 7.5)) * smoothstep(.62, 0., g) * lit * (1. - cover);
   vec3 sky = mix(vec3(.09, .31, .56), vec3(.45, .78, 1.), exp(-g * 24.));
   color += grain(gl_FragCoord.xy) / 200.;
@@ -137,15 +144,18 @@ void main() {
 const dotVertex = `
 layout(location=0) in vec3 at; layout(location=1) in vec3 look; layout(location=2) in float born;
 uniform mat3 basis; uniform vec2 size, middle; uniform float r, scale, ratio, now, glass;
-uniform vec3 inks[4]; uniform float depthScale;
+uniform vec3 inks[4], pole; uniform float depthScale;
+const float R = ${R}.;
+${shape}
 out vec3 tint; out float strength, heat;
 void main() {
   vec3 v = at * basis;
   float age = now - born;
   gl_Position = vec4(2., 2., 2., 1.); gl_PointSize = 0.;
   if (age < 0. || (v.z < 0. && glass < .5)) return;
-  float deep = 1. - depthScale * look.y / 6371.;
-  vec2 p = middle + v.xy * r * deep;
+  // Straight down from the epicenter, not toward Earth's center.
+  vec3 q = surface(v, pole) - v * depthScale * look.y / R;
+  vec2 p = middle + q.xy * r;
   // Larger earthquakes flare longer when they appear.
   heat = exp(-age * mix(4.6, 1.5, clamp((look.x - 5.) / 3., 0., 1.)));
   float s = (4.1 + pow(max(0., look.x - 4.8), 1.6) * 1.4) * scale;
@@ -238,6 +248,7 @@ export function sky(canvas: HTMLCanvasElement, relief: ImageBitmap | HTMLImageEl
       gl.useProgram(id)
       gl.bindVertexArray(parts.quad)
       gl.uniformMatrix3fv(at('basis'), false, turn)
+      gl.uniform3f(at('pole'), ...pole(turn))
       gl.uniform2f(at('middle'), ...middle)
       gl.uniform1f(at('r'), v.r * ratio)
       gl.uniform3f(at('sun'), ...sun)
@@ -320,7 +331,9 @@ export function dots(canvas: HTMLCanvasElement, events: Quake[], redraw: () => v
       gl.useProgram(id)
       gl.enable(gl.BLEND)
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
-      gl.uniformMatrix3fv(at('basis'), false, basis(v))
+      const turn = basis(v)
+      gl.uniformMatrix3fv(at('basis'), false, turn)
+      gl.uniform3f(at('pole'), ...pole(turn))
       gl.uniform2f(at('size'), canvas.width, canvas.height)
       gl.uniform2f(at('middle'), v.x * ratio, (v.height - v.y) * ratio)
       gl.uniform1f(at('r'), v.r * ratio)

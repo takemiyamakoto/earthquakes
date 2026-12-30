@@ -1,7 +1,8 @@
 // Draw the fitted 3D field between the terrain and earthquake layers. A small
 // software depth buffer also works when the browser has no WebGL context.
-import { clamp, dot, R, rad, type XYZ } from './catalog.ts'
+import { clamp, dot, R, rad, xyz, type XYZ } from './catalog.ts'
 import type { Scene } from './earth.ts'
+import { onEarth, screen as seenAt } from './ellipsoid.ts'
 import { coverage, radius, rim, type Axes, type Surface } from './subsurface.ts'
 import type { SlabMesh } from './slabs.ts'
 import type { Pen } from './overlays.ts'
@@ -25,11 +26,11 @@ export function comparison({ ctx, X, Y, front }: Pen, mesh: SlabMesh) {
 
 /** Project a depth ruler parallel to the central vertical. Its length
  * changes with both magnification and foreshortening. */
-export function scale(ctx: CanvasRenderingContext2D, v: Scene, x: number): Box | undefined {
+export function scale(ctx: CanvasRenderingContext2D, v: Scene, axes: Axes, x: number): Box | undefined {
   const vertical = v.r * Math.sin(v.tilt * rad)
   const length = vertical * 700 / R
   if (length < 44) return
-  const top = v.y - vertical
+  const top = seenAt(v, axes, xyz(v.lat, v.lon)).y
   ctx.save()
   ctx.font = '11px Plex'
   ctx.textAlign = 'right'
@@ -59,6 +60,12 @@ export function scale(ctx: CanvasRenderingContext2D, v: Scene, x: number): Box |
   ctx.restore()
   return [x - 48, top - 10, 54, length + 20]
 }
+/** Direction of a site from Earth's center, to compare with positions there. */
+const toward = (center: XYZ) => {
+  const p = onEarth(center),
+    length = Math.hypot(...p)
+  return p.map((x) => x / length) as XYZ
+}
 const project = (points: Float32Array, i: number, a: XYZ) =>
   points[i] * a[0] + points[i + 1] * a[1] + points[i + 2] * a[2]
 
@@ -82,6 +89,7 @@ export function rocks() {
     const jump = moving ? 4 : 1
     ctx.save()
     ctx.globalCompositeOperation = 'lighter'
+    const site = mesh && toward(mesh.center)
     // A shallow angle concentrates many distant samples into a few pixels.
     const alpha = (moving ? 0.54 : 0.18) * (1 - 0.8 * Math.sin(v.tilt * rad))
     for (let i = 0; i < cloud.length; i += 3 * jump) {
@@ -91,9 +99,9 @@ export function rocks() {
         y = v.y - v.r * project(cloud, i, axes[1])
       if (x < -s || y < -s || x > v.width + s || y > v.height + s) continue
       let strength = alpha * Math.min(1, facing * 4)
-      if (mesh && opacity) {
+      if (site && opacity) {
         const length = Math.hypot(cloud[i], cloud[i + 1], cloud[i + 2])
-        strength *= 1 - opacity * coverage(project(cloud, i, mesh.center) / length)
+        strength *= 1 - opacity * coverage(project(cloud, i, site) / length)
       }
       if (!strength) continue
       ctx.globalAlpha = strength
@@ -107,13 +115,14 @@ export function rocks() {
     zbuf = new Float32Array(0)
   let image: ImageData
   function local(ctx: CanvasRenderingContext2D, v: Scene, axes: Axes, mesh: LocalSurface, moving: boolean, opacity: number) {
-    const { points, normal, triangles, center } = mesh
+    const { points, depth, normal, triangles } = mesh
     if (!triangles.length) return
     const ratio = moving ? 0.85 : Math.min(2, Math.max(1.25, devicePixelRatio))
     // Only the projected sampling area needs a depth buffer. Bound its
     // displacement from the central column by the surface arc length.
-    const pad = v.r * radius / R
-    const cx = v.r * dot(center, axes[0]), cy = v.r * dot(center, axes[1])
+    const pad = 1.01 * v.r * radius / R
+    const site = onEarth(mesh.center), center = toward(mesh.center)
+    const cx = v.r * dot(site, axes[0]), cy = v.r * dot(site, axes[1])
     const x0 = Math.max(0, Math.floor(v.x + cx - pad - Math.max(0, cx) * 700 / R))
     const y0 = Math.max(0, Math.floor(v.y - cy - pad + Math.min(0, cy) * 700 / R))
     const w = Math.ceil(Math.min(v.width - x0, 2 * pad + Math.abs(cx) * 700 / R + 1) * ratio)
@@ -134,7 +143,7 @@ export function rocks() {
       screen[k] = ratio * (v.x - x0 + v.r * project(points, i, axes[0]))
       screen[k + 1] = ratio * (v.y - y0 - v.r * project(points, i, axes[1]))
       screen[k + 2] = project(points, i, axes[2])
-      screen[k + 3] = (1 - length) * R
+      screen[k + 3] = depth[i / 3]
       screen[k + 4] = project(points, i, center) / length
       const nx = project(normal, i, axes[0]),
         ny = project(normal, i, axes[1]),

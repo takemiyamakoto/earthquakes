@@ -1,6 +1,7 @@
 // Common camera for terrain, live epicenters, forecasts, historical depths
 // and the learned volume. Distances use the same scale at every zoom.
-import { R, clamp, rad, wrap, xyz, type XYZ } from './catalog.ts'
+import { R, clamp, dot, rad, wrap, xyz, type XYZ } from './catalog.ts'
+import { facing, onEarth } from './ellipsoid.ts'
 import { ecef, geodetic, height, type Patch } from './patches.ts'
 
 export interface Angles {
@@ -52,22 +53,48 @@ export function zoomOffset(dx: number, dy: number, tilt: number, detail: number)
   return { x: dx * scale, y: dy * scale }
 }
 
-/** Invert an orthographic projection on the visible hemisphere. Offsets
- * are measured from the focus in radii, positive right and down. */
-export function underPointer(dx: number, dy: number, tilt: number, [right, up, eye]: Axes): XYZ | undefined {
-  const y = Math.sin(tilt * rad) - dy
-  const front = 1 - dx * dx - y * y
-  if (front <= 0) return
-  return right.map((x, i) => dx * x + y * up[i] + Math.sqrt(front) * eye[i]) as XYZ
+/** The place under a point on screen. Offsets are measured from the focus,
+ * positive right and down, in units of Earth's radius at the focus depth. */
+export function underPointer(dx: number, dy: number, tilt: number, axes: Axes, depth = 0): XYZ | undefined {
+  const [right, up, eye] = axes
+  const [s, c] = [Math.sin(tilt * rad), Math.cos(tilt * rad)]
+  const focus = onEarth(eye.map((x, i) => x * c + up[i] * s) as XYZ, depth)
+  const k = 1 - depth / R
+  return facing(dot(focus, right) + dx * k, dot(focus, up) - dy * k, axes, depth / R)
 }
 
 /** Find the new map center which keeps a geographic point under a gesture
- * as the globe grows and tilts. At 0°N, 0°E the axes are up, east, north.
- * Near a pole some screen positions are unreachable with north fixed. */
-export function centerOn(point: XYZ, dx: number, dy: number, view: Angles & { lon: number }) {
-  const local = underPointer(dx, dy, view.tilt, camera({ lat: 0, lon: 0, tilt: view.tilt, turn: view.turn }))
-  if (!local) return
-  const [up, east, north] = local
+ * as the globe grows and tilts. A sphere has a direct answer. Correct it by
+ * what it misses on the ellipsoid, which shrinks some 300 times per round. */
+export function centerOn(point: XYZ, dx: number, dy: number, view: Angles & { lon: number }, depth = 0) {
+  let x = dx,
+    y = dy
+  let best: { lat: number; lon: number } | undefined
+  const p = onEarth(point, depth)
+  const k = 1 - depth / R
+  for (let i = 0; i < 8; i++) {
+    const next = centerOnSphere(point, x, y, view)
+    if (!next) break
+    best = next
+    const [right, up] = camera({ ...view, ...next })
+    const focus = onEarth(xyz(next.lat, next.lon), depth)
+    const away = p.map((v, j) => (v - focus[j]) / k) as XYZ
+    const [u, v] = [dx - dot(away, right), dy + dot(away, up)]
+    if (Math.hypot(u, v) < 1e-12) break
+    x += u
+    y += v
+  }
+  return best
+}
+
+/** At 0°N, 0°E the axes are up, east, north. Near a pole some screen
+ * positions are unreachable with north fixed. */
+function centerOnSphere(point: XYZ, dx: number, dy: number, view: Angles & { lon: number }) {
+  const [right, above, eye] = camera({ lat: 0, lon: 0, tilt: view.tilt, turn: view.turn })
+  const rise = Math.sin(view.tilt * rad) - dy
+  const front = 1 - dx * dx - rise * rise
+  if (front <= 0) return
+  const [up, east, north] = right.map((x, i) => dx * x + rise * above[i] + Math.sqrt(front) * eye[i])
   const [x, y, z] = point
   const flat = x * x + y * y - east * east
   if (flat < 1e-10) return
@@ -84,7 +111,9 @@ export function centerOn(point: XYZ, dx: number, dy: number, view: Angles & { lo
 export type Component = Patch & { weight: number }
 export type Fit = { fit: { events: number; years: number[] }; patches: Component[] }
 export interface Surface {
+  /** Positions in units of R, with km below ground beside them. */
   points: Float32Array
+  depth: Float32Array
   normal: Float32Array
   triangles: Uint32Array
 }
@@ -109,14 +138,15 @@ export function cloud(patches: Component[]) {
         y = p.spread[1] * d * Math.sin(t)
       const z =
         height(p, x, y) + p.sigma * Math.sqrt(-2 * Math.log(reverse(i, 5))) * Math.cos(2 * Math.PI * reverse(i, 7))
-      const [lat, lon, depth] = geodetic(o.map((v, k) => v + x * a[k] + y * b[k] + z * n[k]) as XYZ)
-      if (depth >= 0 && depth <= 700) cloud.push(...xyz(lat, lon).map((x) => x * (1 - depth / R)))
+      const at = o.map((v, k) => v + x * a[k] + y * b[k] + z * n[k]) as XYZ
+      const depth = geodetic(at)[2]
+      if (depth >= 0 && depth <= 700) cloud.push(...at.map((x) => x / R))
     }
   }
   return Float32Array.from(cloud)
 }
 
-/** Convert grid vertices to the same radial coordinates as the catalog.
+/** Place grid vertices where the catalog's hypocenters are drawn.
  * Average area-weighted normals over each fan for continuous lighting. */
 export function geometry(
   positions: Float32Array,
@@ -130,11 +160,12 @@ export function geometry(
     triangles[i + 2] = second
   }
   const points = new Float32Array(positions.length),
-    normal = new Float32Array(positions.length)
+    normal = new Float32Array(positions.length),
+    depths = new Float32Array(positions.length / 3)
   for (let i = 0; i < points.length; i += 3) {
     const [lat, lon, depth] = position(positions[i], positions[i + 1], positions[i + 2])
-    const p = xyz(lat, lon)
-    for (let k = 0; k < 3; k++) points[i + k] = p[k] * (1 - depth / R)
+    points.set(onEarth(xyz(lat, lon), depth), i)
+    depths[i / 3] = depth
   }
   for (let i = 0; i < triangles.length; i += 3) {
     const a = triangles[i] * 3,
@@ -155,5 +186,5 @@ export function geometry(
     const length = Math.hypot(normal[i], normal[i + 1], normal[i + 2]) || 1
     for (let k = 0; k < 3; k++) normal[i + k] /= length
   }
-  return { points, normal, triangles }
+  return { points, depth: depths, normal, triangles }
 }

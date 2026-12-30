@@ -3,6 +3,7 @@
 // a 24-hour dial around the globe. pulses.ts draws the earthquakes themselves.
 import { dot, R, type XYZ } from './catalog.ts'
 import type { Scene } from './earth.ts'
+import { screen } from './ellipsoid.ts'
 import { circle } from './ahead.ts'
 import type { Cells } from './outlook.ts'
 import type { Live } from './pulses.ts'
@@ -37,7 +38,7 @@ const meet = (a: Box, b: Box) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1
 /** The first free box. It may cover a mark, but never another label. */
 export const free = (boxes: Box[], labels: Box[], marks: Box[]) =>
   boxes.find((b) => ![...labels, ...marks].some((o) => meet(b, o))) ?? boxes.find((b) => !labels.some((o) => meet(b, o)))
-const spot = ({ v, axes: [east, north, center] }: Pick<Frame, 'v' | 'axes'>, p: XYZ) => ({ x: v.x + dot(p, east) * v.r, y: v.y - dot(p, north) * v.r, z: dot(p, center) })
+const spot = ({ v, axes }: Pick<Frame, 'v' | 'axes'>, p: XYZ) => screen(v, axes, p)
 
 /** Points on the sphere at one angle from `p`. */
 export function around(p: XYZ, angle: number, n = 72, from = 0, to = tau): XYZ[] {
@@ -117,11 +118,12 @@ export interface Raised {
 const zone = circle / R
 /** Drawn at true size once it is large enough to see. */
 export const zoneRadius = (r: number) => Math.max(13, r * Math.sin(zone))
-/** The short axis points away from the projected center of Earth. */
+/** A circle on the ground is foreshortened along the way that up leans. */
+export const lean = (axes: Frame['axes'], p: XYZ) => Math.atan2(-dot(p, axes[1]), dot(p, axes[0]))
 function zoneShape(v: Scene, axes: Frame['axes'], point: XYZ) {
   const { x, y, z } = spot({ v, axes }, point)
   if (z < 0.06) return
-  return { x, y, z, angle: Math.atan2(y - v.y, x - v.x), scale: Math.max(0.25, z) }
+  return { x, y, z, angle: lean(axes, point), scale: Math.max(0.25, z) }
 }
 
 export function inZone(v: Scene, axes: [XYZ, XYZ, XYZ], point: XYZ, x: number, y: number): boolean {

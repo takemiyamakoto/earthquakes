@@ -2,12 +2,20 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { dot, R, rad, xyz } from '../src/catalog.ts'
 import { densityGrid } from '../src/density.ts'
+import { ground, onEarth } from '../src/ellipsoid.ts'
 import { isoSurface } from '../src/isosurface.ts'
 import { ecef, height } from '../src/patches.ts'
 import { camera, centerOn, cloud, coverage, detailAt, geometry, pan, radius, underPointer, zoomOffset } from '../src/subsurface.ts'
 
 const near = (a, b, tolerance = 1e-8) => assert.ok(Math.abs(a - b) < tolerance, `${a} != ${b}`)
 const deep = (p, depth) => p.map((x) => x * (1 - depth / R))
+/** Where a place appears from the map center, right and down in Earth radii. */
+const seen = (point, view, depth = 0) => {
+  const [right, up] = camera(view)
+  const center = onEarth(xyz(view.lat, view.lon), depth)
+  const away = onEarth(point, depth).map((x, i) => x - center[i])
+  return [dot(away, right), -dot(away, up)]
+}
 
 test('camera turns about the selected site and projects depth downward at true scale', () => {
   for (const [lat, lon, tilt, turn] of [
@@ -25,7 +33,7 @@ test('camera turns about the selected site and projects depth downward at true s
     near(dot(p, right), 0)
     near(dot(p, eye), Math.cos(tilt * rad))
     // The screen's vertical coordinate is minus the up projection.
-    near((dot(p, up) - dot(deep(p, 630), up)) * R, 630 * Math.sin(tilt * rad))
+    near((dot(onEarth(p), up) - dot(onEarth(p, 630), up)) * R, 630 * Math.sin(tilt * rad))
   }
 })
 
@@ -57,12 +65,14 @@ test('an off-center zoom follows the same location through tilt and across the d
   for (const zoom of [1.5, 2.5, 3.8, 4.5, 5.9, 8, 4, 2, 1]) {
     const detail = detailAt(zoom)
     const view = { ...center, tilt: detail * 65, turn: -28 * detail }
-    const r = zoom * (1 - detail * 350 / R)
-    center = centerOn(point, 0.24 / r, 0.13 / r, view)
+    const depth = detail * 350
+    const r = zoom * (1 - depth / R)
+    center = centerOn(point, 0.24 / r, 0.13 / r, view, depth)
     if (zoom > 4) assert.ok(center.lon < -160)
-    const [right, up, eye] = camera({ ...view, ...center })
-    near(dot(point, right) * r, 0.24)
-    near((Math.sin(view.tilt * rad) - dot(point, up)) * r, 0.13)
+    const [, , eye] = camera({ ...view, ...center })
+    const [x, y] = seen(point, { ...view, ...center }, depth)
+    near(x * zoom, 0.24)
+    near(y * zoom, 0.13)
     assert.ok(dot(point, eye) > 0)
   }
   near(center.lat, start.lat)
@@ -75,24 +85,29 @@ test('a centered zoom stays put and the inverse camera recovers an offset on the
   const still = centerOn(point, 0, 0, view)
   near(still.lat, 51)
   near(still.lon, 160)
-  const next = centerOn(point, 0.04, -0.02, view)
-  const [right, up] = camera({ ...view, ...next })
-  near(dot(point, right), 0.04)
-  near(Math.sin(view.tilt * rad) - dot(point, up), -0.02)
+  for (const depth of [0, 350]) {
+    const next = centerOn(point, 0.04, -0.02, view, depth)
+    const k = 1 - depth / R
+    const [x, y] = seen(point, { ...view, ...next }, depth)
+    near(x, 0.04 * k)
+    near(y, -0.02 * k)
+    const back = underPointer(0.04, -0.02, view.tilt, camera({ ...view, ...next }), depth)
+    // At depth this is good to a few meters.
+    back.forEach((v, i) => near(v, point[i], depth ? 1e-6 : 1e-9))
+  }
 })
 
 test('zooming over Tonga, Japan or Kamchatka brings the pointed location into the full detail area', () => {
   const start = { lat: 12, lon: 145, tilt: 0, turn: 0 }
-  const [right, up] = camera(start)
   for (const point of [xyz(-20.5, -178.2), xyz(38, 141), xyz(54.45, 161.69)]) {
-    const dx = dot(point, right), dy = -dot(point, up)
+    const [dx, dy] = seen(point, start)
     let lon = start.lon
     for (const zoom of [1, 2, 3, 4, 5, 6, 8, 14, 6, 4, 2, 1]) {
       const detail = detailAt(zoom)
       const tilt = 65 * detail
       const r = zoom * (1 - detail * 350 / R)
       const { x, y } = zoomOffset(dx / r, dy / r, tilt, detail)
-      const center = centerOn(point, x, y, { lon, tilt, turn: -28 * detail })
+      const center = centerOn(point, x, y, { lon, tilt, turn: -28 * detail }, detail * 350)
       if (zoom >= 6) assert.equal(coverage(dot(point, xyz(center.lat, center.lon))), 1)
       if (zoom === 1) {
         near(center.lat, start.lat)
@@ -134,17 +149,18 @@ test('a sampled layer has outward normals at its top and bottom after mapping de
     values.fill(180 - Math.abs(depth - 300), k * nx * ny, (k + 1) * nx * ny)
   }
   const { positions, triangles } = isoSurface(values, nx, ny, nz, 0)
-  const { points, normal } = geometry(positions, triangles, position)
+  const { points, depth: below, normal } = geometry(positions, triangles, position)
   const depths = new Set()
   for (let i = 0; i < points.length; i += 3) {
     const p = points.subarray(i, i + 3),
       n = normal.subarray(i, i + 3)
-    const depth = (1 - Math.hypot(...p)) * R
-    const top = depth < 300
-    near(depth, top ? 120 : 480, 0.001)
+    const { up, depth } = ground(p)
+    const top = depth * R < 300
+    near(below[i / 3], top ? 120 : 480, 0.001)
+    near(depth * R, top ? 120 : 480, 0.002)
     near(Math.hypot(...n), 1, 1e-6)
-    assert.ok(dot(p, n) * (top ? 1 : -1) > 0.9)
-    depths.add(Math.round(depth))
+    assert.ok(dot(up, n) * (top ? 1 : -1) > 0.95)
+    depths.add(Math.round(depth * R))
   }
   assert.deepEqual(depths, new Set([120, 480]))
 })
@@ -177,12 +193,9 @@ test('deterministic samples reproduce both Gaussian spreads and the residual abo
   const means = [0, 0, 0],
     seconds = [0, 0, 0]
   for (let i = 0; i < samples.length; i += 3) {
-    // Undo the spherical display projection, then recover local distances in
-    // the ellipsoidal coordinate system used to fit the mixture.
-    const [x, y, z] = samples.subarray(i, i + 3)
-    const lat = Math.atan2(z, Math.hypot(x, y)) / rad,
-      lon = Math.atan2(y, x) / rad
-    const delta = ecef([lat, lon, (1 - Math.hypot(x, y, z)) * R]).map((x, k) => x - o[k])
+    // The globe has the shape that the mixture was fitted in, so local
+    // distances come straight from the drawn positions.
+    const delta = Array.from(samples.subarray(i, i + 3), (x, k) => x * R - o[k])
     const [u, v, w] = p.axes.map((axis) => dot(delta, axis))
     const standard = [u / p.spread[0], v / p.spread[1], (w - height(p, u, v)) / p.sigma]
     standard.forEach((t, k) => {
