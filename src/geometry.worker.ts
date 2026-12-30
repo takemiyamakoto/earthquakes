@@ -1,11 +1,13 @@
 import { cloud, geometry, radius, type Fit } from './subsurface.ts'
 import { densityGrid } from './density.ts'
 import { isoSurface } from './isosurface.ts'
+import { voxels } from './voxels.ts'
 
 let fit: Fit
 let grid: ReturnType<typeof densityGrid> | undefined
 let key = ''
-export type Request = { fit: Fit } | { lat: number; lon: number; level: number; id: number }
+/** Without a level, send the sampled volume itself for the GPU to draw. */
+export type Request = { fit: Fit } | { lat: number; lon: number; level?: number; id: number }
 self.onmessage = ({ data }: MessageEvent<Request>) => {
   if ('fit' in data) {
     fit = data.fit
@@ -19,6 +21,11 @@ self.onmessage = ({ data }: MessageEvent<Request>) => {
     key = lat + '/' + lon
   }
   const { values, nx, ny, nz, position } = grid
+  if (level === undefined) {
+    const volume = voxels(values, nx, ny, nz)
+    self.postMessage({ volume, id }, { transfer: [volume.field.buffer, volume.haze.buffer, volume.blocks.buffer] })
+    return
+  }
   const { positions, triangles } = isoSurface(values, nx, ny, nz, level)
   // Skip the corners of the sampling grid. The renderer blends back into
   // the global field before the edge of the sampled area.

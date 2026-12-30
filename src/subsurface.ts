@@ -11,9 +11,10 @@ export interface Angles {
 export const radius = 950 // km of high-resolution sampling around the map center
 export const rim = Math.cos(radius / R)
 const innerAngle = 680 / R
-const inner = Math.cos(innerAngle)
+/** Detail is complete inside this angle and fades out by the rim. */
+export const innerRim = Math.cos(innerAngle)
 /** Fade the contour into the overview before reaching the grid boundary. */
-export const coverage = (cosine: number) => clamp((cosine - rim) / (inner - rim), 0, 1)
+export const coverage = (cosine: number) => clamp((cosine - rim) / (innerRim - rim), 0, 1)
 
 // Leave enough room for the overview flights to live epicenters.
 export const overhead = 2.6

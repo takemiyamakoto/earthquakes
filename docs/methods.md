@@ -123,13 +123,24 @@ are absent from the export. Neither the Slab2 comparison nor the forecast
 supplies any part of this field.
 
 From a distance, a deterministic sample of the mixture gives a faint glow.
-As you zoom in, the globe tilts to reveal a contour of the same density.
+As you zoom in, the globe tilts to reveal shells of equal density, one inside
+another, at 1, 10 and 100 fitted events per million cubic kilometres. **Density**
+shows all three or one alone. Color gives depth, as on the ruler, and lines on
+the shells mark every 100 km. **Cut** removes the side nearest the reader along
+a vertical plane. The face of the cut is colored by density.
+
 We evaluate [the density](../src/density.ts) on a 10 km grid to 700 km depth.
 Horizontal coordinates use an azimuthal equidistant projection about the
 map center. We skip contributions beyond eight standard deviations in
-normalized distance and use [surface nets](../src/isosurface.ts) to trace
-one level of the sum. The contour fades toward the edge of the 950 km
-sampling radius. Vertical scale matches horizontal scale.
+normalized distance. The shells and the face of the cut are
+[drawn on the graphics card](../src/shells.ts) by following a ray through that
+grid for each pixel. Between grid points we interpolate the logarithm of the
+density and [correct for its curvature](../src/voxels.ts), which keeps sheets
+a few kilometres thick from breaking up. The volume fades toward the edge of the
+950 km sampling radius. Vertical scale matches horizontal scale. Earthquakes
+behind a shell look dimmer, and those in the part cut away are hidden.
+Without WebGL 2, [surface nets](../src/isosurface.ts) trace one level at a time
+and there is no cut.
 
 The globe has the [shape of the WGS84 ellipsoid](../src/ellipsoid.ts), the one
 that the fits use: 6,378.1 km to the equator and 6,356.8 km to the poles. We draw
