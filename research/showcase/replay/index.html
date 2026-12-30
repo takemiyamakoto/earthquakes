@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Compare daily earthquake forecasts and their observed outcomes on the same equal-area grid. An exploratory study by Seismic Atlas."
+    />
+    <title>Forecast replay · Seismic Atlas</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script src="frames.js" defer></script>
+    <script src="map.js" defer></script>
+    <script src="replay.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#inspect">Skip maps</a>
+    <header>
+      <div class="wrap line">
+        <div class="brand">
+          <svg
+            viewBox="0 0 44 38"
+            width="39"
+            height="34"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linejoin="round"
+          >
+            <path d="M2 16Q12 12 19 3Q28 11 42 8L25 22Q12 20 2 16Z" />
+            <path d="M2 22Q13 27 25 28L42 14M2 28Q13 33 25 34L42 20" /></svg
+          >Seismic Atlas
+        </div>
+        <nav>
+          <a href="#results">Scores</a><a href="#calibrate">Calibration</a
+          ><a href="../tides/viewer.html">Tidal study ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro line">
+        <div>
+          <div class="kicker">Makoto Learn &nbsp; / &nbsp; 2014–2025</div>
+          <h1>Forecast replay</h1>
+        </div>
+        <div class="segmented" role="group" aria-label="Compare models">
+          <button data-model="Outlook" aria-pressed="true">Outlook vs ETAS</button>
+          <button data-model="candidate" aria-pressed="false">New fit vs Soon</button>
+        </div>
+      </div>
+      <p class="lede" id="headline"></p>
+      <section aria-label="Synchronized daily forecasts">
+        <div class="controls line">
+          <div class="presets" role="group" aria-label="Choose an example">
+            <button data-pick="Gain">Largest gain</button>
+            <button data-pick="Middle">Median day</button>
+            <button data-pick="Loss">Largest loss</button>
+          </div>
+          <label class="observed"
+            ><input id="show" type="checkbox" checked /><span></span> Recorded events</label
+          >
+        </div>
+        <p class="key-date">
+          <time id="stamp"></time> · 24 h · M5+ chances per cell. Individual events remain
+          uncertain. <span id="here"></span>
+        </p>
+        <div class="maps">
+          <div class="map">
+            <canvas
+              id="before"
+              width="800"
+              height="510"
+              tabindex="0"
+              aria-describedby="map-help"
+              aria-label="Reference map"
+            ></canvas>
+            <div class="map-label">
+              <div>
+                <small>Reference</small>
+                <h2 id="baseName"></h2>
+              </div>
+              <strong id="oldChance"></strong>
+            </div>
+          </div>
+          <div class="map">
+            <canvas
+              id="after"
+              width="800"
+              height="510"
+              tabindex="0"
+              aria-describedby="map-help"
+              aria-label="Map with Makoto Learn"
+            ></canvas>
+            <div class="map-label">
+              <div>
+                <small>With Makoto Learn</small>
+                <h2 id="newName"></h2>
+              </div>
+              <strong id="newChance"></strong>
+            </div>
+          </div>
+        </div>
+        <div class="legend line">
+          <div class="key">
+            <span>M5+ in 24 h</span><i></i><span>0.001%</span><i></i><span>0.1%</span><i></i
+            ><span>10%+</span>
+          </div>
+          <span id="map-help"
+            >Point on either map, tap or use the arrow keys. Press Esc to recenter.</span
+          >
+        </div>
+        <p class="note">
+          Each cell covers about 3,912 km². These exploratory forecasts use revised catalogs. Raised
+          odds cannot tell us when an individual earthquake will happen.
+        </p>
+        <div class="timeline">
+          <div class="time-nav">
+            <button id="prev" aria-label="Previous sampled date">←</button>
+            <div><span class="mono" id="date"></span><small>00:00 UTC</small></div>
+            <button id="next" aria-label="Next sampled date">→</button>
+          </div>
+          <div class="scrub">
+            <input
+              type="range"
+              id="slider"
+              min="0"
+              max="14"
+              step="1"
+              aria-label="Sampled forecast date"
+            />
+            <div><span id="first"></span><span id="samples"></span><span id="last"></span></div>
+          </div>
+          <div class="score">
+            <strong class="mono" id="dayScore"></strong><small>Global gain · nats</small>
+          </div>
+        </div>
+        <details class="method">
+          <summary>How were these days and places chosen?</summary>
+          <p>
+            For each comparison we ranked all 4,383 daily issues by their worldwide change in count
+            log score. We show the highest, middle and lowest, plus 1 July every year. The map
+            centers on the cell with the largest absolute score change that day. Ties use the
+            earliest date and first grid index. Green rings mark occupied cells. The selected
+            cell’s count appears above the maps and in the inspector. The maps use an azimuthal equidistant projection around
+            that center.
+          </p>
+        </details>
+      </section>
+      <section id="inspect" class="section">
+        <div class="split">
+          <div>
+            <div class="kicker">Selected cell <span id="cell"></span></div>
+            <h2 id="coords"></h2>
+            <p id="outcome"></p>
+            <dl id="numbers"></dl>
+            <p class="note" id="readout"></p>
+            <button class="link" id="center">Return to central cell ↗</button>
+          </div>
+          <div>
+            <div class="kicker">Model explanation</div>
+            <h2>What moved the odds?</h2>
+            <p id="why"></p>
+            <div id="parts"></div>
+            <details id="rule">
+              <summary>Inspect a learned rule</summary>
+              <label class="rule-picker"
+                >Contribution before clipping
+                <select id="ruleNumber"></select
+              ></label>
+              <div id="formula"></div>
+              <p id="proposal" class="note"></p>
+              <div class="table-scroll"><table id="direction"></table></div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section id="results" class="section">
+        <div class="line">
+          <div>
+            <div class="kicker">All cells · 2014–2025</div>
+            <h2>Did it generalize?</h2>
+          </div>
+          <div class="segmented" role="group" aria-label="Score horizon">
+            <button data-days="1" aria-pressed="true">24 h</button
+            ><button data-days="7" aria-pressed="false">7 days</button
+            ><button data-days="30" aria-pressed="false">30 days</button>
+          </div>
+        </div>
+        <p id="decision"></p>
+        <p id="attribution" class="note"></p>
+        <div class="split two">
+          <div>
+            <h3>Paired gain <small>nats per M5+ event</small></h3>
+            <div id="gains"></div>
+            <p id="uncertainty" class="note"></p>
+          </div>
+          <div>
+            <h3 id="yearHeading">By issue year</h3>
+            <div id="years"></div>
+            <p class="note" id="omission"></p>
+          </div>
+        </div>
+        <div class="table-scroll"><table id="comparison"></table></div>
+        <p class="note">
+          The highest 5% of cells are selected separately at every issue. Misses count M5+ events
+          outside that area. Next uses the Soon implementation of its history features. Past
+          performance includes years we had already studied.
+        </p>
+        <details>
+          <summary>Where did the score change?</summary>
+          <div class="table-scroll"><table id="subgroups"></table></div>
+          <p id="components" class="note"></p>
+          <p class="note">
+            Active means at least one M5+ within 100 km during the preceding 30 days.
+            The deep subset covers cells where Slab2 reaches 70 km. That footprint
+            overlaps quiet and active cells. Longitude sectors go from west to east.
+          </p>
+        </details>
+        <details>
+          <summary>Compare the new fit with matched controls</summary>
+          <div class="table-scroll"><table id="controls"></table></div>
+          <p class="note" id="seed"></p>
+        </details>
+      </section>
+      <section id="calibrate" class="section split">
+        <div>
+          <div class="kicker" id="bandTitle">Occurrence probability</div>
+          <h2>How often did it happen?</h2>
+          <p>
+            Each point groups cells with similar chances. On the diagonal, the recorded frequency
+            equals the stated chance. Both axes use a log scale.
+          </p>
+          <div class="cal-key" id="calKey"></div>
+          <div id="calPlot"></div>
+        </div>
+        <div>
+          <div id="reliability"></div>
+          <p id="highBand"></p>
+          <p class="note" id="conversion"></p>
+          <details>
+            <summary>Inspect probability bands</summary>
+            <div class="table-scroll"><table id="bands"></table></div>
+          </details>
+        </div>
+      </section>
+      <footer class="section">
+        <div class="kicker">Study record</div>
+        <h2>What the replay leaves open</h2>
+        <p id="limits"></p>
+        <p id="costs" class="note"></p>
+        <nav>
+          <a href="../README.md">Report ↗</a><a href="../METHODS.md">Methods ↗</a
+          ><a href="../results/verdict.json">Verdict ↗</a
+          ><a href="../tides/viewer.html">Tides ↗</a>
+          <a href="../CREDITS.md">Credits ↗</a>
+        </nav>
+        <p class="note">
+          Earthquakes from USGS ComCat. Display relief from NOAA NCEI
+          <a href="https://doi.org/10.25921/fd45-gt74">ETOPO 2022</a>, reduced for Seismic Atlas.
+          Approximate coastlines, provided without warranty. These retrospective comparisons
+          establish no physical cause or individual event time.
+        </p>
+      </footer>
+    </main>
+    <noscript
+      >This local replay requires JavaScript. The text report is available in the parent
+      directory.</noscript
+    >
+  </body>
+</html>

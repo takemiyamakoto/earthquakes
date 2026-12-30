@@ -1,0 +1,18 @@
+{
+  "byteIdentical": true,
+  "days": 1,
+  "fit": 2024,
+  "issues": 731,
+  "model": "history",
+  "predictSeconds": 0.157392042,
+  "predictedRows": 1024052,
+  "ruleBytes": 2473,
+  "scoreDelta": 13.064204328073988,
+  "trainingEvents": 19361,
+  "trainingRows": 10881234,
+  "trainingSeconds": 15.776036459,
+  "seconds": 18.018187042000136,
+  "platform": "Darwin",
+  "machine": "arm64",
+  "peakRSSBytes": 2258141184
+}

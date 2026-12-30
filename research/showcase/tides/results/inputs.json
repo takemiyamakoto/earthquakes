@@ -1,0 +1,46 @@
+{
+  "comcat_prefix_rows_and_sha256": {
+    ".cache/soon/small.csv": [
+      330956,
+      "65535d0cb075eba1cda8671ca3d1ed00885e96a9ab85d6c7e68c16ee78b8f2ef"
+    ],
+    "data/catalog.csv": [
+      33889,
+      "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029"
+    ],
+    "data/history.csv": [
+      70403,
+      "54f0d78537ee1a710958dd7460f3205c55814aa0e67c229c61be1ed7b59841f7"
+    ]
+  },
+  "end_exclusive": "2026-01-01",
+  "files": {
+    ".cache/loading/clusters.json": "7fb98d5e817023addf7855c65daca121d97dbadc96004830beb2d0591ff17938",
+    ".cache/loading/coast.bin": "e7d21169a84371d5bd4bbb860e449e9382e6efce0176d0ca3e63d7a896f243aa",
+    ".cache/loading/downdip.json": "3f9af905cfe998438813bcc63064b67a0452e3603e0def00762fd796ef3515df",
+    ".cache/loading/later.ndk": "0089e872a36f2e53aa0f7c299a2cf33aed949e34b0fc951998ac92565666605c",
+    ".cache/loading/magnitude.json": "6fc383ca17ba4defbce3572e544e935c680d51addc14e6b3ed4bb099da397cfe",
+    ".cache/loading/opposition.json": "d4fbebd74b333849db27dedf3092f4adfb7b57dd0ccca106b1a094ba95213d41",
+    ".cache/loading/stress-rate.json": "b4a1258583726d4bb7955e9042b75735321ac82ff29b122c0912b5cc053078a9",
+    ".cache/sources/gcmt/jan76_dec20.ndk": "baed5ad29a69b57344c6025b27769b1012858aa6b5c807f984696d573c0f0eb4",
+    "data/sources.json": "2d8d89b5ed41e354d92f4fbb64ba20bb0a6094b222c4d00da792e592c5257361",
+    "research/loading/bathy.json": "736d2d7b030e68f9eb0db157ca2ead9ee16e91d9c778dc6cea04a386d09b3cec",
+    "research/loading/beats-results.json": "ef0121cc518a882536cf708452efa9d9ee8d29bab719c00fdbdde42480103b2a",
+    "research/loading/coast.json": "4595f64cb50eb2f6308ab7937c830ae3689623133600f1843f5b8c0e2986dc87",
+    "research/loading/crust.json": "30228250ad47c4036c27b595d2493ba9e24b5ef7b36cb6dcf80f813b9ee14a16",
+    "research/loading/downdip-results.json": "08956ad2d9a6e4a890f11f6cd2bba5511cd14c934075cee818b977ec09df58d8",
+    "research/loading/east-results.json": "6c879d3e11d0050d2fec985faa3607aa7bcbb951e8eddf1d1df0348c43c6a5bd",
+    "research/loading/gcmt.json": "1c879cebafc7d9090a1276f57139d72482fc36b2e9f93a7cf172dfceff3dec4b",
+    "research/loading/m4-results.json": "3a9155748d2150e6f2d0f1450cec71db8dc9fea29165f79e828270e40ca023a5",
+    "research/loading/ocean.json": "90a3e1472b44e5e497b51f24d1a40ee59818e6e746e140abd050ac9d3db69934",
+    "research/loading/opposition-results.json": "b37787ce20d7881162f71decb08f7b0407d8e5cbcdacf31bb25c4f3d3f8e792a",
+    "research/loading/seven-results.json": "6212111455063c03fbe1163e5912420362dcd54178777a4697cf02d6a9c28332",
+    "research/showcase/tides/PLAN.md": "92c89208f01a536b98cfba71fc041c5d6907b56fc91bfd883ff17b7d078a3200",
+    "research/sky/src/ephem.rs": "a945c8609c1d801532580c29319a8601eec5a566cc06c066973678897b125101"
+  },
+  "purpose": "conditional historical timing only",
+  "versions": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3"
+  }
+}

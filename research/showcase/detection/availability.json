@@ -1,0 +1,110 @@
+{
+  "availability_at_issue": "Unknown. Archival measurements may have been revised. Never used in forecasts.",
+  "data": "Archived daily BHZ fractions or sample spans. No operational availability inferred.",
+  "files": {
+    "93-availability.csv": {
+      "bytes": 5258,
+      "canonical_sha256": "308dc56109c1425b146f11a4c86d802afc194acf0205e90d648ec747011682c8",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "557488fc20546e2fba97c9ac0fb93956535d486af2267cd96d404e9ec0975a6c",
+      "status": 200,
+      "url": "https://service.earthscope.org/mustang/measurements/1/query?metric=percent_availability&target=IU.GUMO.*.BHZ.*,IU.TATO.*.BHZ.*,IU.PMG.*.BHZ.*,IU.CHTO.*.BHZ.*,IU.CTAO.*.BHZ.*,IU.DAV.*.BHZ.*,IU.MAJO.*.BHZ.*,II.WRAB.*.BHZ.*,II.KAPI.*.BHZ.*,II.ERM.*.BHZ.*&start=1993-10-01&end=1993-10-08T23:59:59&format=text"
+    },
+    "95-availability.csv": {
+      "bytes": 7502,
+      "canonical_sha256": "21269552255de9e17e3bc1276cade886aab79ae97cb1bbb9e80613f24c77bacd",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "1da0a487b2352ba406b1b21766e7b0c435f49add293d68287f061342a44317ad",
+      "status": 200,
+      "url": "https://service.earthscope.org/mustang/measurements/1/query?metric=percent_availability&target=IU.GUMO.*.BHZ.*,IU.TATO.*.BHZ.*,IU.PMG.*.BHZ.*,IU.CHTO.*.BHZ.*,IU.CTAO.*.BHZ.*,IU.DAV.*.BHZ.*,IU.MAJO.*.BHZ.*,II.WRAB.*.BHZ.*,II.KAPI.*.BHZ.*,II.ERM.*.BHZ.*&start=1995-04-13&end=1995-04-20T23:59:59&format=text"
+    },
+    "A-availability.csv": {
+      "bytes": 16733,
+      "canonical_sha256": "cee79e633b34617c9d050439c5ce7941211bfd683e34a2c4aa0a8a8bd206ca9c",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "34762d2912bdee8f3b0ce1139b1653fb2308100c87208b851ef80c09151c26f9",
+      "status": 200,
+      "url": "https://service.earthscope.org/mustang/measurements/1/query?metric=percent_availability&target=IU.GUMO.*.BHZ.*,IU.TATO.*.BHZ.*,IU.PMG.*.BHZ.*,IU.CHTO.*.BHZ.*,IU.CTAO.*.BHZ.*,IU.DAV.*.BHZ.*,IU.MAJO.*.BHZ.*,II.WRAB.*.BHZ.*,II.KAPI.*.BHZ.*,II.ERM.*.BHZ.*&start=2016-04-08&end=2016-04-15T23:59:59&format=text"
+    },
+    "A-availability.txt": {
+      "bytes": 327,
+      "canonical_sha256": "a037b878dc9401f357e3f421642553af136b65bfbd98ab3dd26dd077b7ba969a",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "d673d360d297bf944a69a1cda5ae64c2ab7b5e0228ca0f2db8bed4ecdceeb7dd",
+      "status": 200,
+      "url": "https://geofon.gfz.de/fdsnws/availability/1/query?net=GE&sta=TNTI&cha=BHZ&start=2016-04-08&end=2016-04-15T23:59:59.999999&format=text"
+    },
+    "B-availability.csv": {
+      "bytes": 16710,
+      "canonical_sha256": "3e5be26fb51a1d9376eae45e3622cdc57f963d9306a2923ed274f94ea0723687",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "7e2e0fdccfab1e59bb874b807c7b33c435cc232255a720ab302522add4134fcf",
+      "status": 200,
+      "url": "https://service.earthscope.org/mustang/measurements/1/query?metric=percent_availability&target=IU.GUMO.*.BHZ.*,IU.TATO.*.BHZ.*,IU.PMG.*.BHZ.*,IU.CHTO.*.BHZ.*,IU.CTAO.*.BHZ.*,IU.DAV.*.BHZ.*,IU.MAJO.*.BHZ.*,II.WRAB.*.BHZ.*,II.KAPI.*.BHZ.*,II.ERM.*.BHZ.*&start=2016-09-03&end=2016-09-10T23:59:59&format=text"
+    },
+    "B-availability.txt": {
+      "bytes": 218,
+      "canonical_sha256": "e290030d9c773291923d301b2794090b5463df12caf5366038166300b647735b",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "a2b803872057bc71be9df3b3eb665b7d71de61faee3a2a4c07cf547076cf5014",
+      "status": 200,
+      "url": "https://geofon.gfz.de/fdsnws/availability/1/query?net=GE&sta=TNTI&cha=BHZ&start=2016-09-03&end=2016-09-10T23:59:59.999999&format=text"
+    },
+    "C-availability.csv": {
+      "bytes": 16720,
+      "canonical_sha256": "38c05401ed5a187a36ea39c71a275f5945519bf9922dcd3a23b38cfad9d810e0",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "c5ee5c70b92b807aeeac7461d330e31a2ee032d8a925c919ac2da2d44aa0a35f",
+      "status": 200,
+      "url": "https://service.earthscope.org/mustang/measurements/1/query?metric=percent_availability&target=IU.GUMO.*.BHZ.*,IU.TATO.*.BHZ.*,IU.PMG.*.BHZ.*,IU.CHTO.*.BHZ.*,IU.CTAO.*.BHZ.*,IU.DAV.*.BHZ.*,IU.MAJO.*.BHZ.*,II.WRAB.*.BHZ.*,II.KAPI.*.BHZ.*,II.ERM.*.BHZ.*&start=2016-10-02&end=2016-10-09T23:59:59&format=text"
+    },
+    "C-availability.txt": {
+      "bytes": 218,
+      "canonical_sha256": "1253b1d5b7d9282d1eba7b08c6135301fbc3f630bb461617fbd9b2180013cd7e",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "83b1c9dc910d58cde309289ee9c060b5ebbe5e728b94b05feb7a5c28c048e5ee",
+      "status": 200,
+      "url": "https://geofon.gfz.de/fdsnws/availability/1/query?net=GE&sta=TNTI&cha=BHZ&start=2016-10-02&end=2016-10-09T23:59:59.999999&format=text"
+    },
+    "E-availability.csv": {
+      "bytes": 16734,
+      "canonical_sha256": "11dcfb70dee7881ff23397b41ca831fc99572efe715dbcaecd38a93df0181f24",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "a618550efd23434a603ae2d4fc58d4358be748baf1f72d727ed5bc487de24f13",
+      "status": 200,
+      "url": "https://service.earthscope.org/mustang/measurements/1/query?metric=percent_availability&target=IU.GUMO.*.BHZ.*,IU.TATO.*.BHZ.*,IU.PMG.*.BHZ.*,IU.CHTO.*.BHZ.*,IU.CTAO.*.BHZ.*,IU.DAV.*.BHZ.*,IU.MAJO.*.BHZ.*,II.WRAB.*.BHZ.*,II.KAPI.*.BHZ.*,II.ERM.*.BHZ.*&start=2020-07-19&end=2020-07-26T23:59:59&format=text"
+    },
+    "E-availability.txt": {
+      "bytes": 218,
+      "canonical_sha256": "27366976173597e0337a270b74477342e31545514b055de3fb02980e906f9cd1",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "2d9a69a4e4e8a74097a621488dbd42cf6c1b7d10bceea648e9a3da59025acd56",
+      "status": 200,
+      "url": "https://geofon.gfz.de/fdsnws/availability/1/query?net=GE&sta=TNTI&cha=BHZ&start=2020-07-19&end=2020-07-26T23:59:59.999999&format=text"
+    },
+    "F-availability.csv": {
+      "bytes": 16710,
+      "canonical_sha256": "b0996b2244c0e88d0b077d927f45c44b372c9d35ca8889393044fdb213cb1016",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "b0edcf8eebb81811bdc13fc6913f8281b11b46439bd160b227a5570ab3008dcf",
+      "status": 200,
+      "url": "https://service.earthscope.org/mustang/measurements/1/query?metric=percent_availability&target=IU.GUMO.*.BHZ.*,IU.TATO.*.BHZ.*,IU.PMG.*.BHZ.*,IU.CHTO.*.BHZ.*,IU.CTAO.*.BHZ.*,IU.DAV.*.BHZ.*,IU.MAJO.*.BHZ.*,II.WRAB.*.BHZ.*,II.KAPI.*.BHZ.*,II.ERM.*.BHZ.*&start=2021-07-13&end=2021-07-20T23:59:59&format=text"
+    },
+    "F-availability.txt": {
+      "bytes": 327,
+      "canonical_sha256": "3b6c2ee25391db1d39600af5c80bf6b32fa2039316c50f3bac8e40affb54f8dc",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "54ead0f4f46fad9634237d8b97e906570f081c727a900b6ce1f7aeb59e22c354",
+      "status": 200,
+      "url": "https://geofon.gfz.de/fdsnws/availability/1/query?net=GE&sta=TNTI&cha=BHZ&start=2021-07-13&end=2021-07-20T23:59:59.999999&format=text"
+    }
+  },
+  "licenses": {
+    "earthquake.usgs.gov": "USGS ANSS ComCat, US public domain, DOI 10.5066/F7MS3QZH.",
+    "earthscope.org": "Open GSN data and metadata, no further license inferred. DOI 10.7914/SN/IU and 10.7914/SN/II. Metadata inventory includes other networks.",
+    "geofon.gfz.de": "GEOFON Data Centre (1993), CC BY 4.0, DOI 10.14470/TR560404."
+  },
+  "plan": "5b21ad042f690a9401f3acfab1926eb65d8328da320cc88087340a3bbec569cd",
+  "retrieved_utc": "2026-12-29",
+  "units": "UTC, waveform counts and Hz, response in StationXML, daily percentages and sample spans, arrival distances in degrees, phase weights and magnitudes dimensionless"
+}

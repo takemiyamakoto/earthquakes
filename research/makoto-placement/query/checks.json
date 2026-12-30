@@ -1,0 +1,143 @@
+{
+  "checks": {
+    "cityIntervals": 144,
+    "cityScenariosWithPartialGroup": 133,
+    "cityScenariosWithSupport": 133,
+    "citySoonChances": 288,
+    "gridForecasts": 48,
+    "gridProbabilities": 6258816,
+    "intervalsWithEvent": 6,
+    "weeklyCityCountMeans": 192
+  },
+  "exploratoryClipping": {
+    "1": {
+      "2026-01-01": {
+        "delayed": {
+          "cells": 2297,
+          "clipped": 2200,
+          "lower": 152,
+          "matchesRidge": 151,
+          "multiCenterGroups": 182,
+          "upper": 0
+        },
+        "revised": {
+          "cells": 2558,
+          "clipped": 2432,
+          "lower": 166,
+          "matchesRidge": 166,
+          "multiCenterGroups": 203,
+          "upper": 0
+        }
+      },
+      "2026-12-21": {
+        "delayed": {
+          "cells": 1730,
+          "clipped": 1618,
+          "lower": 98,
+          "matchesRidge": 97,
+          "multiCenterGroups": 127,
+          "upper": 0
+        },
+        "revised": {
+          "cells": 1863,
+          "clipped": 1740,
+          "lower": 102,
+          "matchesRidge": 99,
+          "multiCenterGroups": 134,
+          "upper": 0
+        }
+      }
+    },
+    "7": {
+      "2026-01-01": {
+        "delayed": {
+          "cells": 2297,
+          "clipped": 2247,
+          "lower": 164,
+          "matchesRidge": 162,
+          "multiCenterGroups": 181,
+          "upper": 0
+        },
+        "revised": {
+          "cells": 2558,
+          "clipped": 2488,
+          "lower": 182,
+          "matchesRidge": 181,
+          "multiCenterGroups": 204,
+          "upper": 0
+        }
+      },
+      "2026-12-10": {
+        "delayed": {
+          "cells": 2031,
+          "clipped": 1970,
+          "lower": 119,
+          "matchesRidge": 118,
+          "multiCenterGroups": 141,
+          "upper": 0
+        },
+        "revised": {
+          "cells": 2322,
+          "clipped": 2258,
+          "lower": 139,
+          "matchesRidge": 138,
+          "multiCenterGroups": 163,
+          "upper": 0
+        }
+      }
+    },
+    "30": {
+      "2026-01-01": {
+        "delayed": {
+          "cells": 2297,
+          "clipped": 2242,
+          "lower": 161,
+          "matchesRidge": 161,
+          "multiCenterGroups": 181,
+          "upper": 0
+        },
+        "revised": {
+          "cells": 2558,
+          "clipped": 2488,
+          "lower": 179,
+          "matchesRidge": 179,
+          "multiCenterGroups": 204,
+          "upper": 0
+        }
+      },
+      "2026-10-28": {
+        "delayed": {
+          "cells": 2694,
+          "clipped": 2615,
+          "lower": 190,
+          "matchesRidge": 190,
+          "multiCenterGroups": 219,
+          "upper": 0
+        },
+        "revised": {
+          "cells": 2967,
+          "clipped": 2869,
+          "lower": 212,
+          "matchesRidge": 212,
+          "multiCenterGroups": 246,
+          "upper": 0
+        }
+      }
+    }
+  },
+  "issues": {
+    "1": [
+      "2026-01-01",
+      "2026-12-21"
+    ],
+    "7": [
+      "2026-01-01",
+      "2026-12-10"
+    ],
+    "30": [
+      "2026-01-01",
+      "2026-10-28"
+    ]
+  },
+  "modelSHA256": "2d31b55cabe838e1ab64d459e46d08edf45ff8185013547f6c8d6da649869f9f"
+}

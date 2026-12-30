@@ -1,0 +1,318 @@
+{
+  "source": "Global CMT, Standard CMT monthly solutions, January 2021 through December 2025",
+  "reference": "https://www.globalcmt.org/CMTfiles.html",
+  "format": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/allorder.ndk_explained",
+  "citation": "Dziewonski et al. (1981), doi:10.1029/JB086iB04p02825 and Ekström et al. (2012), doi:10.1016/j.pepi.2012.04.002",
+  "terms": "The Global CMT Project requests citation. We keep source records in the ignored cache and publish only derived statistics.",
+  "retrieved_utc": "2026-12-26",
+  "inputs": {
+    "jan21.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2021/jan21.ndk",
+      "bytes": 83835,
+      "sha256": "c9c5977b7cffa904304ba80571f9c7f0e747ee349e3fefd96393629e44e8f3cb"
+    },
+    "feb21.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2021/feb21.ndk",
+      "bytes": 115425,
+      "sha256": "ab12992d59c174922cbf4fb789f28671cf30a2d0734b03fa499ff2e3a85e171e"
+    },
+    "mar21.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2021/mar21.ndk",
+      "bytes": 133245,
+      "sha256": "bc898cb8b108f9dd016be18e5437c82a5a98ae023174224dd96ca7b1fe891b2c"
+    },
+    "apr21.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2021/apr21.ndk",
+      "bytes": 85860,
+      "sha256": "8915738f5fcf0882d4feb6746a93446b4b835725024e17d70673f83ccdbaf869"
+    },
+    "may21.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2021/may21.ndk",
+      "bytes": 94770,
+      "sha256": "814a6c3309094a6edf3320ef4aa4f09f4d9941af6e385fd813cb3b9e467602fc"
+    },
+    "jun21.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2021/jun21.ndk",
+      "bytes": 71280,
+      "sha256": "08fe05f7a00b5c096ccb3600d75758b8588baef4fa8786e3c97d5f85705e4662"
+    },
+    "jul21.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2021/jul21.ndk",
+      "bytes": 85455,
+      "sha256": "e2a75526635a2618a440c01640f08578aed87d420ab55ebd6c9f03b6e2d7d2be"
+    },
+    "aug21.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2021/aug21.ndk",
+      "bytes": 123120,
+      "sha256": "b1079d1449819e5a010e98483baf2a3dbdefa22d0df9c170ed77e12baac70226"
+    },
+    "sep21.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2021/sep21.ndk",
+      "bytes": 95580,
+      "sha256": "693f828a39960c638d7449a6d867f61df842200e665222a37418a0e0e74feed1"
+    },
+    "oct21.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2021/oct21.ndk",
+      "bytes": 75735,
+      "sha256": "d3d86cde414a8ed38f6baf10deb8504695f571e224eca99e7f39cb90a4e29fe0"
+    },
+    "nov21.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2021/nov21.ndk",
+      "bytes": 89910,
+      "sha256": "145b4633c1652fcbc6ae7683309a22cfbed69b0cc48940a198510c3f7f8e6fc0"
+    },
+    "dec21.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2021/dec21.ndk",
+      "bytes": 99630,
+      "sha256": "b54979023f1bb103232dca47985e33f015a72a87d438c3af6318c3d12d09e128"
+    },
+    "jan22.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2022/jan22.ndk",
+      "bytes": 86670,
+      "sha256": "39db78424cac132a60062d9a09d0751c94fa2f7f25364356ab902099de3c8c4e"
+    },
+    "feb22.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2022/feb22.ndk",
+      "bytes": 79380,
+      "sha256": "fc1451e7c0116aff30a348fb7db4f0005d1e9a3099bfb5d1599330f31774a084"
+    },
+    "mar22.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2022/mar22.ndk",
+      "bytes": 93150,
+      "sha256": "a96217c04ae30197ecfd128921338c4e2e9d4f86cf3e4fade049baab62f85666"
+    },
+    "apr22.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2022/apr22.ndk",
+      "bytes": 86670,
+      "sha256": "1b0df5af2da14d88ac07f8b21bcb8e3ee7c7adf03b4dc19c6d48083acc67e140"
+    },
+    "may22.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2022/may22.ndk",
+      "bytes": 79785,
+      "sha256": "ef577082b15c3351e83d20b1c0d3fbd8a92d147090af0255fd6863edba7d132a"
+    },
+    "jun22.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2022/jun22.ndk",
+      "bytes": 89505,
+      "sha256": "9aa864e7c55274aca88868b2d41213164dfb405ac74c9046e628beb54e123262"
+    },
+    "jul22.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2022/jul22.ndk",
+      "bytes": 87075,
+      "sha256": "934e09d1a05d61d706e7378dbf530625a819c9e5669006d37f8908dab75b72f9"
+    },
+    "aug22.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2022/aug22.ndk",
+      "bytes": 80595,
+      "sha256": "23d7d642555fbb3881fb6b7b1941a7c1bd566a4ffef31b43f516b3e070e7efc4"
+    },
+    "sep22.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2022/sep22.ndk",
+      "bytes": 129195,
+      "sha256": "8acb4ec8e1343d6f64aa95e21596abe53f95c2d41860eb8d0841c46227bf3c0c"
+    },
+    "oct22.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2022/oct22.ndk",
+      "bytes": 90720,
+      "sha256": "c20d8c95e2520565aed5d9602c3aee34d461a758e18c9045c35dd6f6782ccee4"
+    },
+    "nov22.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2022/nov22.ndk",
+      "bytes": 89505,
+      "sha256": "b6b4beaaf1fcdb693b50cecbec5f126da788431037d40dd57b40f1eb2210a7ca"
+    },
+    "dec22.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2022/dec22.ndk",
+      "bytes": 83430,
+      "sha256": "bd87ad2e821a6597aa274737067cd6855d4d2b2ff82cc1febfd95e0ed705ef31"
+    },
+    "jan23.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2023/jan23.ndk",
+      "bytes": 81000,
+      "sha256": "764cbff6cc54c322b8c14ca1c8796bf9932566059f11620b83ce59ad23c25eb8"
+    },
+    "feb23.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2023/feb23.ndk",
+      "bytes": 75330,
+      "sha256": "2ec7588633ebe8d6f198fc86324e3849bd1148b2bfaabc2d7d5fbfc1673c23f1"
+    },
+    "mar23.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2023/mar23.ndk",
+      "bytes": 84645,
+      "sha256": "d3fce9a711fbfdd3266dae832151a508ea17a9a3055b61e8fda79c4d094d4d2d"
+    },
+    "apr23.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2023/apr23.ndk",
+      "bytes": 78570,
+      "sha256": "a53fcea11171fbc7b3fdb3e7fe99b7db06d56d5b84cd1c3ebc401dd651798596"
+    },
+    "may23.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2023/may23.ndk",
+      "bytes": 80190,
+      "sha256": "a488dc36bd91d59e5f1b40ea1dea6dae9a8883147e753df678c573b46e7bce58"
+    },
+    "jun23.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2023/jun23.ndk",
+      "bytes": 93555,
+      "sha256": "6668072441b299c22fe0ba6d7977b3255fc298c4d5e324333fca727731865fe3"
+    },
+    "jul23.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2023/jul23.ndk",
+      "bytes": 70470,
+      "sha256": "c27fb82418208a6a982cf031b09edb231b4fb29ba9d894c85bed5ecf343e69f8"
+    },
+    "aug23.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2023/aug23.ndk",
+      "bytes": 72090,
+      "sha256": "46d2b9ee0ca21d4db6fab399288487c74324d53ec36f6a3476449815852dd6d1"
+    },
+    "sep23.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2023/sep23.ndk",
+      "bytes": 73305,
+      "sha256": "2447e55b3c28d3ff8b4bdcf4ef0b9b55e65dbfc71552a4b390fce06b5157c87d"
+    },
+    "oct23.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2023/oct23.ndk",
+      "bytes": 101655,
+      "sha256": "1b51322d57f0f62cda31ec806db85adf85aa2c125fde1b13482b90233de31cca"
+    },
+    "nov23.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2023/nov23.ndk",
+      "bytes": 89100,
+      "sha256": "3769efbf7854fc073a7ba4bd3b383c396a87fcda7a8fa14fc42d5473e1853927"
+    },
+    "dec23.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2023/dec23.ndk",
+      "bytes": 129600,
+      "sha256": "192066f1cfd526163ddaeb4af78a0a46ff6cfa57033e44b83ebf65836d6989ae"
+    },
+    "jan24.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2024/jan24.ndk",
+      "bytes": 75735,
+      "sha256": "3447330b1608e6c284e2955f70d3da82896404c68f2285d7cc79c4c0086ac3b6"
+    },
+    "feb24.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2024/feb24.ndk",
+      "bytes": 75735,
+      "sha256": "086556bb8ee29d0f00e019db62971a8601c6f08302813ae1099343241fad9589"
+    },
+    "mar24.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2024/mar24.ndk",
+      "bytes": 76545,
+      "sha256": "b863de2f329a845e9de43761c228a9976c5d6247f78d4d0315c7108bae00eab3"
+    },
+    "apr24.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2024/apr24.ndk",
+      "bytes": 106920,
+      "sha256": "337347e5a64919e939f203024b0d85ffa2140b0e48e7a92846ff3d6b54ec7fb3"
+    },
+    "may24.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2024/may24.ndk",
+      "bytes": 91125,
+      "sha256": "7d882c3f8decce2b88006e653ab6c1c16b7281b4cf53984f854546ba9d0f5c28"
+    },
+    "jun24.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2024/jun24.ndk",
+      "bytes": 83430,
+      "sha256": "6dc895f67307e3c7f9a1d61c63d37d32c7d8c57529f05c934ea6cbeb8dbe49e6"
+    },
+    "jul24.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2024/jul24.ndk",
+      "bytes": 78165,
+      "sha256": "4663c3bf2a1c37b0d7b0bb5c4e9e068130e31ae2c085feca6c8beafc8e4a4324"
+    },
+    "aug24.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2024/aug24.ndk",
+      "bytes": 62370,
+      "sha256": "b32bbba95b9ba06edcd1b3e05ea7bd9ebbace92aeb23eff096ea6e39a5d3badd"
+    },
+    "sep24.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2024/sep24.ndk",
+      "bytes": 79785,
+      "sha256": "18f520470f2e230ce971709d8063873af5a512dc72bef08fc874c9b1d77a8d68"
+    },
+    "oct24.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2024/oct24.ndk",
+      "bytes": 79785,
+      "sha256": "08bd86515375991f336b46018b0c2edb071eba3d1a6eceb59e312dc59574e4e4"
+    },
+    "nov24.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2024/nov24.ndk",
+      "bytes": 74115,
+      "sha256": "787419a2171f47b913c05ab4501ab2443560deae2b4c7cfaa7d8e95323eb3fb3"
+    },
+    "dec24.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2024/dec24.ndk",
+      "bytes": 84645,
+      "sha256": "6523695c0222bfed7f0d8eee9946264f7b055f493b9d995edb715545f4a3c659"
+    },
+    "jan25.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2025/jan25.ndk",
+      "bytes": 110970,
+      "sha256": "50a2894eae1f4b3cc0ce6cb8df821413304ef54aaad185194d8d745b23b2cd6d"
+    },
+    "feb25.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2025/feb25.ndk",
+      "bytes": 91125,
+      "sha256": "44230491162256e7943fa780f200ba081033e742dfdf7a0925bd23ae3d014532"
+    },
+    "mar25.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2025/mar25.ndk",
+      "bytes": 68445,
+      "sha256": "f45b496f74a5a12695406757b8bed2c8a5f082d4dfebff9f68aa82f429ed6c3d"
+    },
+    "apr25.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2025/apr25.ndk",
+      "bytes": 76950,
+      "sha256": "e32473ecb72eae65e547899409d2107ba20ad7f5e1d440f457e208cf4b709247"
+    },
+    "may25.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2025/may25.ndk",
+      "bytes": 82215,
+      "sha256": "99e6af8268c4cf70d86bd49f068f2637238cc4cf56d4e83678463f4cfc56a52d"
+    },
+    "jun25.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2025/jun25.ndk",
+      "bytes": 84645,
+      "sha256": "c7e0b53631343bcb44519307e44425089c0807738cca25df3b53ee6cf56c6d69"
+    },
+    "jul25.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2025/jul25.ndk",
+      "bytes": 129600,
+      "sha256": "aa40325af20a86d56f9eb29b40ca2430a5f3e55bcb1c2d28ab44715825c92a64"
+    },
+    "aug25.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2025/aug25.ndk",
+      "bytes": 123525,
+      "sha256": "6c53f9f85daaeb49336ebb3c5755a0fa1168704da9382abde5e181022f255e86"
+    },
+    "sep25.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2025/sep25.ndk",
+      "bytes": 91935,
+      "sha256": "6dfa6d7d80e185d2adcc4006a717961945dfbfa4cb9ba15f6e5b08d9d84cb170"
+    },
+    "oct25.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2025/oct25.ndk",
+      "bytes": 93960,
+      "sha256": "e0722eb2e8f58b6b1f133042c00592eec445a94a9ae61f74d059b95006ba2c3e"
+    },
+    "nov25.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2025/nov25.ndk",
+      "bytes": 84240,
+      "sha256": "bdf21fe60dcbd7d580b0dcda6332def90bbbadefee92ceab595a8301a82581de"
+    },
+    "dec25.ndk": {
+      "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2025/dec25.ndk",
+      "bytes": 85860,
+      "sha256": "fe265c7530e49097bd34fa020ec30fab604f7c10e72d943dfbf490c9229c548d"
+    }
+  },
+  "outputs": {
+    "later.ndk": {
+      "description": "Unmodified monthly files concatenated in calendar order. All 60 files use standard solutions (S-).",
+      "records": 13212,
+      "bytes": 5350860,
+      "sha256": "0089e872a36f2e53aa0f7c299a2cf33aed949e34b0fc951998ac92565666605c"
+    }
+  }
+}

@@ -1,0 +1,3190 @@
+{
+  "allGrids": true,
+  "blocks": [
+    {
+      "allCellsParentMass": 0.21438340985018295,
+      "census": {
+        "above1eMinus5": 27,
+        "expected": -0.1864705240296168,
+        "hitLog": -0.05832988893391044,
+        "hits": 2843,
+        "maxAbsLog": 0.33865526476658014,
+        "rows": 19901,
+        "touched": 19,
+        "touchedHits": 2,
+        "worst": {
+          "archived": 0.00016681055785946943,
+          "cell": 102566,
+          "census": 0.00011889057350344956,
+          "day": "2000-08-09",
+          "hit": false,
+          "logRatio": -0.33865526476658014,
+          "removed": 4.791963543238238e-05,
+          "row": 13527,
+          "sources": {
+            "ci3031154": 1.9654826383206477e-08,
+            "ci3031243": 2.241949150408162e-08,
+            "ci3032166": 1.6409822057426877e-08,
+            "ci3172554": 7.388308482281768e-08,
+            "ci3320847": 1.7180481020877493e-06,
+            "ci3321590": 4.6069220105527096e-05
+          }
+        }
+      },
+      "checkedIssues": 731,
+      "days": 1,
+      "issues": 731,
+      "parents": 10,
+      "residual": {
+        "above1eMinus5": 8,
+        "expected": 2.2588023787809546e-05,
+        "hitLog": -0.0001547054078685144,
+        "hits": 2843,
+        "maxAbsLog": 1.4801396409719756e-05,
+        "rows": 19901,
+        "touched": 19,
+        "touchedHits": 2,
+        "worst": {
+          "archived": 0.013846377895373196,
+          "cell": 47068,
+          "census": 0.013846172951161861,
+          "day": "2001-06-24",
+          "hit": false,
+          "logRatio": -1.4801396409719756e-05,
+          "removed": 0,
+          "row": 14412,
+          "sources": {}
+        }
+      },
+      "start": 2000,
+      "threshold": {
+        "above1eMinus5": 19,
+        "expected": -0.18649311205340538,
+        "hitLog": -0.05817518352604182,
+        "hits": 2843,
+        "maxAbsLog": 0.338652329940755,
+        "rows": 19901,
+        "touched": 19,
+        "touchedHits": 2,
+        "worst": {
+          "archived": 0.00016681055785946943,
+          "cell": 102566,
+          "day": "2000-08-09",
+          "hit": false,
+          "logRatio": -0.338652329940755,
+          "removed": 4.791963543238238e-05,
+          "row": 13527,
+          "sources": {
+            "ci3031154": 1.9654826383206477e-08,
+            "ci3031243": 2.241949150408162e-08,
+            "ci3032166": 1.6409822057426877e-08,
+            "ci3172554": 7.388308482281768e-08,
+            "ci3320847": 1.7180481020877493e-06,
+            "ci3321590": 4.6069220105527096e-05
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 0.40012769064201203,
+      "census": {
+        "above1eMinus5": 32,
+        "expected": -0.2825237008193812,
+        "hitLog": -0.060663865299334555,
+        "hits": 2673,
+        "maxAbsLog": 3.9152450513243817,
+        "rows": 18711,
+        "touched": 20,
+        "touchedHits": 1,
+        "worst": {
+          "archived": 0.004625515006652719,
+          "cell": 99358,
+          "census": 9.221270738635212e-05,
+          "day": "2003-02-12",
+          "hit": false,
+          "logRatio": -3.9152450513243817,
+          "removed": 0.004533302171146374,
+          "row": 6852,
+          "sources": {
+            "ci9886485": 0.004533302171146374
+          }
+        }
+      },
+      "checkedIssues": 730,
+      "days": 1,
+      "issues": 730,
+      "parents": 12,
+      "residual": {
+        "above1eMinus5": 12,
+        "expected": -1.0455355179341581e-05,
+        "hitLog": -8.041401603758214e-05,
+        "hits": 2673,
+        "maxAbsLog": 1.3942283677280323e-05,
+        "rows": 18711,
+        "touched": 20,
+        "touchedHits": 1,
+        "worst": {
+          "archived": 0.005637831427228752,
+          "cell": 42030,
+          "census": 0.005637752823531628,
+          "day": "2002-08-20",
+          "hit": false,
+          "logRatio": -1.3942283677280323e-05,
+          "removed": 0,
+          "row": 18416,
+          "sources": {}
+        }
+      },
+      "start": 2002,
+      "threshold": {
+        "above1eMinus5": 20,
+        "expected": -0.2825132454642027,
+        "hitLog": -0.06058345128329703,
+        "hits": 2673,
+        "maxAbsLog": 3.915243661929064,
+        "rows": 18711,
+        "touched": 20,
+        "touchedHits": 1,
+        "worst": {
+          "archived": 0.004625515006652719,
+          "cell": 99358,
+          "day": "2003-02-12",
+          "hit": false,
+          "logRatio": -3.915243661929064,
+          "removed": 0.004533302171146374,
+          "row": 6852,
+          "sources": {
+            "ci9886485": 0.004533302171146374
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 0.45979365302219144,
+      "census": {
+        "above1eMinus5": 159,
+        "expected": -1.1828390714541832,
+        "hitLog": -0.002373065512099542,
+        "hits": 3514,
+        "maxAbsLog": 9.440385611928718,
+        "rows": 24598,
+        "touched": 41,
+        "touchedHits": 3,
+        "worst": {
+          "archived": 0.06052448655105269,
+          "cell": 99898,
+          "census": 4.808656285604229e-06,
+          "day": "2004-06-16",
+          "hit": false,
+          "logRatio": -9.440385611928718,
+          "removed": 0.060519677895150184,
+          "row": 7578,
+          "sources": {
+            "ci14065544": 0.060519677895150184
+          }
+        }
+      },
+      "checkedIssues": 731,
+      "days": 1,
+      "issues": 731,
+      "parents": 8,
+      "residual": {
+        "above1eMinus5": 119,
+        "expected": -2.119731249120061e-05,
+        "hitLog": -0.00020838111036555675,
+        "hits": 3514,
+        "maxAbsLog": 3.1648495767830576e-05,
+        "rows": 24598,
+        "touched": 41,
+        "touchedHits": 3,
+        "worst": {
+          "archived": 0.0013952548971764248,
+          "cell": 70163,
+          "census": 0.0013952107401564717,
+          "day": "2005-01-31",
+          "hit": true,
+          "logRatio": -3.1648495767830576e-05,
+          "removed": 0,
+          "row": 1993,
+          "sources": {}
+        }
+      },
+      "start": 2004,
+      "threshold": {
+        "above1eMinus5": 40,
+        "expected": -1.1828178741416915,
+        "hitLog": -0.002164684401733805,
+        "hits": 3514,
+        "maxAbsLog": 9.440385691596784,
+        "rows": 24598,
+        "touched": 41,
+        "touchedHits": 3,
+        "worst": {
+          "archived": 0.06052448655105269,
+          "cell": 99898,
+          "day": "2004-06-16",
+          "hit": false,
+          "logRatio": -9.440385691596784,
+          "removed": 0.060519677895150184,
+          "row": 7578,
+          "sources": {
+            "ci14065544": 0.060519677895150184
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 0.44135422085738524,
+      "census": {
+        "above1eMinus5": 60,
+        "expected": -0.6858559450129067,
+        "hitLog": -0.06539099861870182,
+        "hits": 4163,
+        "maxAbsLog": 0.8674390889601469,
+        "rows": 29141,
+        "touched": 48,
+        "touchedHits": 3,
+        "worst": {
+          "archived": 0.03112466082751628,
+          "cell": 108574,
+          "census": 0.013073161244392395,
+          "day": "2006-03-27",
+          "hit": false,
+          "logRatio": -0.8674390889601469,
+          "removed": 0.018051514711846177,
+          "row": 19260,
+          "sources": {
+            "iscgem10610584": 0.018051514711846177
+          }
+        }
+      },
+      "checkedIssues": 730,
+      "days": 1,
+      "issues": 730,
+      "parents": 8,
+      "residual": {
+        "above1eMinus5": 12,
+        "expected": 9.81670818214433e-06,
+        "hitLog": -0.00043046979215902615,
+        "hits": 4163,
+        "maxAbsLog": 1.8064071936371748e-05,
+        "rows": 29141,
+        "touched": 48,
+        "touchedHits": 3,
+        "worst": {
+          "archived": 0.03334404038279547,
+          "cell": 48913,
+          "census": 0.03334343805909157,
+          "day": "2007-08-16",
+          "hit": true,
+          "logRatio": -1.8064071936371748e-05,
+          "removed": 0,
+          "row": 3199,
+          "sources": {}
+        }
+      },
+      "start": 2006,
+      "threshold": {
+        "above1eMinus5": 48,
+        "expected": -0.6858657617210866,
+        "hitLog": -0.06496052882654303,
+        "hits": 4163,
+        "maxAbsLog": 0.8674402461960107,
+        "rows": 29141,
+        "touched": 48,
+        "touchedHits": 3,
+        "worst": {
+          "archived": 0.03112466082751628,
+          "cell": 108574,
+          "day": "2006-03-27",
+          "hit": false,
+          "logRatio": -0.8674402461960107,
+          "removed": 0.018051514711846177,
+          "row": 19260,
+          "sources": {
+            "iscgem10610584": 0.018051514711846177
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 0.6341974263142152,
+      "census": {
+        "above1eMinus5": 61,
+        "expected": -0.6786541280203254,
+        "hitLog": -0.7690678686042691,
+        "hits": 4036,
+        "maxAbsLog": 1.2308840138789647,
+        "rows": 28252,
+        "touched": 61,
+        "touchedHits": 10,
+        "worst": {
+          "archived": 3.9929527442796805e-05,
+          "cell": 99898,
+          "census": 1.1660791642498225e-05,
+          "day": "2008-05-19",
+          "hit": false,
+          "logRatio": -1.2308840138789647,
+          "removed": 2.8268736085033944e-05,
+          "row": 7769,
+          "sources": {
+            "ci10147909": 9.191941159566977e-06,
+            "ci14065544": 1.907679492546697e-05
+          }
+        }
+      },
+      "checkedIssues": 731,
+      "days": 1,
+      "issues": 731,
+      "parents": 9,
+      "residual": {
+        "above1eMinus5": 1,
+        "expected": 3.0497308465016333e-05,
+        "hitLog": 6.66319920355245e-05,
+        "hits": 4036,
+        "maxAbsLog": 1.0456471071329708e-05,
+        "rows": 28252,
+        "touched": 61,
+        "touchedHits": 10,
+        "worst": {
+          "archived": 0.003719778278637169,
+          "cell": 113042,
+          "census": 0.003719739383086562,
+          "day": "2009-01-17",
+          "hit": false,
+          "logRatio": -1.0456471071329708e-05,
+          "removed": 0,
+          "row": 19250,
+          "sources": {}
+        }
+      },
+      "start": 2008,
+      "threshold": {
+        "above1eMinus5": 60,
+        "expected": -0.6786846253287887,
+        "hitLog": -0.7691345005963085,
+        "hits": 4036,
+        "maxAbsLog": 1.2308840382971498,
+        "rows": 28252,
+        "touched": 61,
+        "touchedHits": 10,
+        "worst": {
+          "archived": 3.9929527442796805e-05,
+          "cell": 99898,
+          "day": "2008-05-19",
+          "hit": false,
+          "logRatio": -1.2308840382971498,
+          "removed": 2.8268736085033944e-05,
+          "row": 7769,
+          "sources": {
+            "ci10147909": 9.191941159566977e-06,
+            "ci14065544": 1.907679492546697e-05
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 0.7844741993720893,
+      "census": {
+        "above1eMinus5": 259,
+        "expected": -0.7308627706440506,
+        "hitLog": -1.288222756021909,
+        "hits": 5098,
+        "maxAbsLog": 2.5410678104162563,
+        "rows": 35686,
+        "touched": 226,
+        "touchedHits": 25,
+        "worst": {
+          "archived": 0.011328071542548057,
+          "cell": 60668,
+          "census": 0.0008924507419578731,
+          "day": "2010-07-06",
+          "hit": false,
+          "logRatio": -2.5410678104162563,
+          "removed": 0.01043562096468184,
+          "row": 32978,
+          "sources": {
+            "iscgem17177047": 0.01043562096468184
+          }
+        }
+      },
+      "checkedIssues": 730,
+      "days": 1,
+      "issues": 730,
+      "parents": 10,
+      "residual": {
+        "above1eMinus5": 39,
+        "expected": 3.687273424514701e-05,
+        "hitLog": -0.0005282298080557799,
+        "hits": 5098,
+        "maxAbsLog": 1.8798872309414238e-05,
+        "rows": 35686,
+        "touched": 226,
+        "touchedHits": 25,
+        "worst": {
+          "archived": 0.01023278063919555,
+          "cell": 106995,
+          "census": 0.010232588276267052,
+          "day": "2011-03-13",
+          "hit": false,
+          "logRatio": -1.8798872309414238e-05,
+          "removed": 0,
+          "row": 22431,
+          "sources": {}
+        }
+      },
+      "start": 2010,
+      "threshold": {
+        "above1eMinus5": 219,
+        "expected": -0.7308996433782983,
+        "hitLog": -1.2876945262138502,
+        "hits": 5098,
+        "maxAbsLog": 2.5410679942826175,
+        "rows": 35686,
+        "touched": 226,
+        "touchedHits": 25,
+        "worst": {
+          "archived": 0.011328071542548057,
+          "cell": 60668,
+          "day": "2010-07-06",
+          "hit": false,
+          "logRatio": -2.5410679942826175,
+          "removed": 0.01043562096468184,
+          "row": 32978,
+          "sources": {
+            "iscgem17177047": 0.01043562096468184
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 1.8354121984964429,
+      "census": {
+        "above1eMinus5": 238,
+        "expected": -1.5135040303460126,
+        "hitLog": -1.1101739750783877,
+        "hits": 3308,
+        "maxAbsLog": 4.266364188084078,
+        "rows": 23156,
+        "touched": 257,
+        "touchedHits": 42,
+        "worst": {
+          "archived": 0.0031002455748381525,
+          "cell": 69467,
+          "census": 4.3504849600140005e-05,
+          "day": "2012-12-28",
+          "hit": false,
+          "logRatio": -4.266364188084078,
+          "removed": 0.0030567407359777684,
+          "row": 15898,
+          "sources": {
+            "iscgem602391775": 0.0030567407359777684
+          }
+        }
+      },
+      "checkedIssues": 731,
+      "days": 1,
+      "issues": 731,
+      "parents": 17,
+      "residual": {
+        "above1eMinus5": 13,
+        "expected": -2.173135323167366e-05,
+        "hitLog": -7.496437597978442e-05,
+        "hits": 3308,
+        "maxAbsLog": 1.2774396116428294e-05,
+        "rows": 23156,
+        "touched": 257,
+        "touchedHits": 42,
+        "worst": {
+          "archived": 0.015037046049602308,
+          "cell": 117913,
+          "census": 0.015036853961646557,
+          "day": "2013-05-25",
+          "hit": false,
+          "logRatio": -1.2774396116428294e-05,
+          "removed": 0,
+          "row": 6000,
+          "sources": {}
+        }
+      },
+      "start": 2012,
+      "threshold": {
+        "above1eMinus5": 227,
+        "expected": -1.5134822989927865,
+        "hitLog": -1.1100990107024056,
+        "hits": 3308,
+        "maxAbsLog": 4.266364434947526,
+        "rows": 23156,
+        "touched": 257,
+        "touchedHits": 42,
+        "worst": {
+          "archived": 0.0031002455748381525,
+          "cell": 69467,
+          "day": "2012-12-28",
+          "hit": false,
+          "logRatio": -4.266364434947526,
+          "removed": 0.0030567407359777684,
+          "row": 15898,
+          "sources": {
+            "iscgem602391775": 0.0030567407359777684
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 2.6986643578618765,
+      "census": {
+        "above1eMinus5": 367,
+        "expected": -3.0735761857354262,
+        "hitLog": -5.842799878168852,
+        "hits": 3320,
+        "maxAbsLog": 3.050226659039646,
+        "rows": 23240,
+        "touched": 417,
+        "touchedHits": 59,
+        "worst": {
+          "archived": 0.01382829466873915,
+          "cell": 102683,
+          "census": 0.0006547447410412133,
+          "day": "2014-10-06",
+          "hit": false,
+          "logRatio": -3.050226659039646,
+          "removed": 0.013173549888308928,
+          "row": 21407,
+          "sources": {
+            "iscgem605725124": 0.013173549888308928
+          }
+        }
+      },
+      "checkedIssues": 730,
+      "days": 1,
+      "issues": 730,
+      "parents": 25,
+      "residual": {
+        "above1eMinus5": 1,
+        "expected": 1.1039030425790937e-06,
+        "hitLog": -1.5278683251437165e-06,
+        "hits": 3320,
+        "maxAbsLog": 1.126603522660942e-05,
+        "rows": 23240,
+        "touched": 417,
+        "touchedHits": 59,
+        "worst": {
+          "archived": 0.0010392534809875696,
+          "cell": 118656,
+          "census": 0.001039265189319849,
+          "day": "2014-02-21",
+          "hit": false,
+          "logRatio": 1.126603522660942e-05,
+          "removed": 0,
+          "row": 15568,
+          "sources": {}
+        }
+      },
+      "start": 2014,
+      "threshold": {
+        "above1eMinus5": 365,
+        "expected": -3.0735772896384748,
+        "hitLog": -5.842798350300518,
+        "hits": 3320,
+        "maxAbsLog": 3.0502265988803106,
+        "rows": 23240,
+        "touched": 417,
+        "touchedHits": 59,
+        "worst": {
+          "archived": 0.01382829466873915,
+          "cell": 102683,
+          "day": "2014-10-06",
+          "hit": false,
+          "logRatio": -3.0502265988803106,
+          "removed": 0.013173549888308928,
+          "row": 21407,
+          "sources": {
+            "iscgem605725124": 0.013173549888308928
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 2.396274124737863,
+      "census": {
+        "above1eMinus5": 565,
+        "expected": -1.778494100899226,
+        "hitLog": -0.7580284829858748,
+        "hits": 3272,
+        "maxAbsLog": 8.254640216924294,
+        "rows": 22904,
+        "touched": 608,
+        "touchedHits": 82,
+        "worst": {
+          "archived": 0.024904927174510632,
+          "cell": 58301,
+          "census": 6.476503131125355e-06,
+          "day": "2016-08-14",
+          "hit": false,
+          "logRatio": -8.254640216924294,
+          "removed": 0.024898450672319525,
+          "row": 18508,
+          "sources": {
+            "iscgem609521943": 0.024898450672319525
+          }
+        }
+      },
+      "checkedIssues": 731,
+      "days": 1,
+      "issues": 731,
+      "parents": 32,
+      "residual": {
+        "above1eMinus5": 18,
+        "expected": 2.2565454150356656e-05,
+        "hitLog": 9.880792912332185e-05,
+        "hits": 3272,
+        "maxAbsLog": 1.4383521528183941e-05,
+        "rows": 22904,
+        "touched": 608,
+        "touchedHits": 82,
+        "worst": {
+          "archived": 0.00020055180019036862,
+          "cell": 118656,
+          "census": 0.00020055468485224992,
+          "day": "2016-11-21",
+          "hit": false,
+          "logRatio": 1.4383521528183941e-05,
+          "removed": 0,
+          "row": 5583,
+          "sources": {}
+        }
+      },
+      "start": 2016,
+      "threshold": {
+        "above1eMinus5": 550,
+        "expected": -1.778516666353392,
+        "hitLog": -0.758127290915002,
+        "hits": 3272,
+        "maxAbsLog": 8.254640362067272,
+        "rows": 22904,
+        "touched": 608,
+        "touchedHits": 82,
+        "worst": {
+          "archived": 0.024904927174510632,
+          "cell": 58301,
+          "day": "2016-08-14",
+          "hit": false,
+          "logRatio": -8.254640362067272,
+          "removed": 0.024898450672319525,
+          "row": 18508,
+          "sources": {
+            "iscgem609521943": 0.024898450672319525
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 3.3209934991885324,
+      "census": {
+        "above1eMinus5": 896,
+        "expected": -3.69993705222451,
+        "hitLog": -5.186230438474806,
+        "hits": 3413,
+        "maxAbsLog": 4.144994233060864,
+        "rows": 23891,
+        "touched": 1107,
+        "touchedHits": 222,
+        "worst": {
+          "archived": 0.0026699717275707412,
+          "cell": 42140,
+          "census": 4.2301770008634776e-05,
+          "day": "2018-03-17",
+          "hit": false,
+          "logRatio": -4.144994233060864,
+          "removed": 0.002627669957324603,
+          "row": 9253,
+          "sources": {
+            "iscgem611805278": 0.002627669957324603
+          }
+        }
+      },
+      "checkedIssues": 730,
+      "days": 1,
+      "issues": 730,
+      "parents": 47,
+      "residual": {
+        "above1eMinus5": 20,
+        "expected": 5.518564375136426e-05,
+        "hitLog": 2.7378266271510054e-05,
+        "hits": 3413,
+        "maxAbsLog": 2.080849787980043e-05,
+        "rows": 23891,
+        "touched": 1107,
+        "touchedHits": 222,
+        "worst": {
+          "archived": 0.0037408164516296817,
+          "cell": 57718,
+          "census": 0.0037407386116683483,
+          "day": "2019-05-31",
+          "hit": false,
+          "logRatio": -2.080849787980043e-05,
+          "removed": 0,
+          "row": 7279,
+          "sources": {}
+        }
+      },
+      "start": 2018,
+      "threshold": {
+        "above1eMinus5": 876,
+        "expected": -3.69999223786825,
+        "hitLog": -5.186257816741083,
+        "hits": 3413,
+        "maxAbsLog": 4.1449942274463565,
+        "rows": 23891,
+        "touched": 1107,
+        "touchedHits": 222,
+        "worst": {
+          "archived": 0.0026699717275707412,
+          "cell": 42140,
+          "day": "2018-03-17",
+          "hit": false,
+          "logRatio": -4.1449942274463565,
+          "removed": 0.002627669957324603,
+          "row": 9253,
+          "sources": {
+            "iscgem611805278": 0.002627669957324603
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 1.4867438490495992,
+      "census": {
+        "above1eMinus5": 869,
+        "expected": -1.6100004636683476,
+        "hitLog": -5.853090161928664,
+        "hits": 3676,
+        "maxAbsLog": 5.919652116924608,
+        "rows": 25732,
+        "touched": 1046,
+        "touchedHits": 169,
+        "worst": {
+          "archived": 0.021841665792555393,
+          "cell": 7414,
+          "census": 5.866965148015879e-05,
+          "day": "2020-02-06",
+          "hit": false,
+          "logRatio": -5.919652116924608,
+          "removed": 0.02178299615013031,
+          "row": 22107,
+          "sources": {
+            "iscgem617544356": 0.02178299615013031
+          }
+        }
+      },
+      "checkedIssues": 731,
+      "days": 1,
+      "issues": 731,
+      "parents": 48,
+      "residual": {
+        "above1eMinus5": 38,
+        "expected": 4.165915295416347e-06,
+        "hitLog": -0.00045507316979975565,
+        "hits": 3676,
+        "maxAbsLog": 2.0467380957915515e-05,
+        "rows": 25732,
+        "touched": 1046,
+        "touchedHits": 169,
+        "worst": {
+          "archived": 0.025162997649575157,
+          "cell": 9750,
+          "census": 0.025162482634186745,
+          "day": "2021-08-13",
+          "hit": false,
+          "logRatio": -2.0467380957915515e-05,
+          "removed": 0,
+          "row": 17095,
+          "sources": {}
+        }
+      },
+      "start": 2020,
+      "threshold": {
+        "above1eMinus5": 831,
+        "expected": -1.6100046295836328,
+        "hitLog": -5.852635088758848,
+        "hits": 3676,
+        "maxAbsLog": 5.919652271264656,
+        "rows": 25732,
+        "touched": 1046,
+        "touchedHits": 169,
+        "worst": {
+          "archived": 0.021841665792555393,
+          "cell": 7414,
+          "day": "2020-02-06",
+          "hit": false,
+          "logRatio": -5.919652271264656,
+          "removed": 0.02178299615013031,
+          "row": 22107,
+          "sources": {
+            "iscgem617544356": 0.02178299615013031
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 0.6710828192268707,
+      "census": {
+        "above1eMinus5": 781,
+        "expected": -1.307294494002272,
+        "hitLog": -0.40785720559511335,
+        "hits": 3505,
+        "maxAbsLog": 6.727329980568558,
+        "rows": 24535,
+        "touched": 1103,
+        "touchedHits": 182,
+        "worst": {
+          "archived": 0.010020871712055538,
+          "cell": 107616,
+          "census": 1.2002265066257678e-05,
+          "day": "2023-09-11",
+          "hit": false,
+          "logRatio": -6.727329980568558,
+          "removed": 0.01000886942720542,
+          "row": 22852,
+          "sources": {
+            "nc73934641": 0.01000886942720542
+          }
+        }
+      },
+      "checkedIssues": 730,
+      "days": 1,
+      "issues": 730,
+      "parents": 46,
+      "residual": {
+        "above1eMinus5": 14,
+        "expected": -4.102812707068732e-05,
+        "hitLog": 5.339778819338729e-05,
+        "hits": 3505,
+        "maxAbsLog": 1.4673243208426219e-05,
+        "rows": 24535,
+        "touched": 1103,
+        "touchedHits": 182,
+        "worst": {
+          "archived": 0.004620716720938858,
+          "cell": 46280,
+          "census": 0.004620648920536041,
+          "day": "2023-05-11",
+          "hit": false,
+          "logRatio": -1.4673243208426219e-05,
+          "removed": 0,
+          "row": 11369,
+          "sources": {}
+        }
+      },
+      "start": 2022,
+      "threshold": {
+        "above1eMinus5": 765,
+        "expected": -1.3072534658752009,
+        "hitLog": -0.4079106033833075,
+        "hits": 3505,
+        "maxAbsLog": 6.727328332226024,
+        "rows": 24535,
+        "touched": 1103,
+        "touchedHits": 182,
+        "worst": {
+          "archived": 0.010020871712055538,
+          "cell": 107616,
+          "day": "2023-09-11",
+          "hit": false,
+          "logRatio": -6.727328332226024,
+          "removed": 0.01000886942720542,
+          "row": 22852,
+          "sources": {
+            "nc73934641": 0.01000886942720542
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 0.3845075037489589,
+      "census": {
+        "above1eMinus5": 635,
+        "expected": -0.32486633870869963,
+        "hitLog": -0.17834059257758128,
+        "hits": 3635,
+        "maxAbsLog": 0.17744599869087843,
+        "rows": 25445,
+        "touched": 805,
+        "touchedHits": 118,
+        "worst": {
+          "archived": 7.743562410789646e-05,
+          "cell": 7414,
+          "census": 6.484507321147248e-05,
+          "day": "2025-12-07",
+          "hit": false,
+          "logRatio": -0.17744599869087843,
+          "removed": 1.2590502632522292e-05,
+          "row": 17894,
+          "sources": {
+            "iscgem617544356": 1.2590502632522292e-05
+          }
+        }
+      },
+      "checkedIssues": 731,
+      "days": 1,
+      "issues": 731,
+      "parents": 39,
+      "residual": {
+        "above1eMinus5": 45,
+        "expected": 1.5670199337939002e-05,
+        "hitLog": -5.3598016460535284e-05,
+        "hits": 3635,
+        "maxAbsLog": 2.8485909083861916e-05,
+        "rows": 25445,
+        "touched": 805,
+        "touchedHits": 118,
+        "worst": {
+          "archived": 0.025104498349226064,
+          "cell": 116769,
+          "census": 0.02510378323495388,
+          "day": "2025-07-30",
+          "hit": true,
+          "logRatio": -2.8485909083861916e-05,
+          "removed": 0,
+          "row": 2613,
+          "sources": {}
+        }
+      },
+      "start": 2024,
+      "threshold": {
+        "above1eMinus5": 583,
+        "expected": -0.32488200890803764,
+        "hitLog": -0.1782869945611212,
+        "hits": 3635,
+        "maxAbsLog": 0.17744525439557046,
+        "rows": 25445,
+        "touched": 805,
+        "touchedHits": 118,
+        "worst": {
+          "archived": 7.743562410789646e-05,
+          "cell": 7414,
+          "day": "2025-12-07",
+          "hit": false,
+          "logRatio": -0.17744525439557046,
+          "removed": 1.2590502632522292e-05,
+          "row": 17894,
+          "sources": {
+            "iscgem617544356": 1.2590502632522292e-05
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 0.2921498477099408,
+      "census": {
+        "above1eMinus5": 256,
+        "expected": -0.24570835364966812,
+        "hitLog": -0.14730108584269047,
+        "hits": 1971,
+        "maxAbsLog": 2.39033897781739,
+        "rows": 13797,
+        "touched": 315,
+        "touchedHits": 39,
+        "worst": {
+          "archived": 0.003029444318327573,
+          "cell": 107122,
+          "census": 0.0002774929453153163,
+          "day": "2026-11-11",
+          "hit": false,
+          "logRatio": -2.39033897781739,
+          "removed": 0.0027519513674372797,
+          "row": 3352,
+          "sources": {
+            "nc75462637": 0.0027519513674372797
+          }
+        }
+      },
+      "checkedIssues": 355,
+      "days": 1,
+      "issues": 355,
+      "parents": 30,
+      "residual": {
+        "above1eMinus5": 15,
+        "expected": -1.6771451231441724e-05,
+        "hitLog": 5.9237832643719004e-05,
+        "hits": 1971,
+        "maxAbsLog": 1.2802404616415727e-05,
+        "rows": 13797,
+        "touched": 315,
+        "touchedHits": 39,
+        "worst": {
+          "archived": 0.016247242075311457,
+          "cell": 54895,
+          "census": 0.016247034072875977,
+          "day": "2026-08-15",
+          "hit": false,
+          "logRatio": -1.2802404616415727e-05,
+          "removed": 0,
+          "row": 11535,
+          "sources": {}
+        }
+      },
+      "start": 2026,
+      "threshold": {
+        "above1eMinus5": 238,
+        "expected": -0.24569158219843637,
+        "hitLog": -0.14736032367533378,
+        "hits": 1971,
+        "maxAbsLog": 2.390338957726872,
+        "rows": 13797,
+        "touched": 315,
+        "touchedHits": 39,
+        "worst": {
+          "archived": 0.003029444318327573,
+          "cell": 107122,
+          "day": "2026-11-11",
+          "hit": false,
+          "logRatio": -2.390338957726872,
+          "removed": 0.0027519513674372797,
+          "row": 3352,
+          "sources": {
+            "nc75462637": 0.0027519513674372797
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 0.2913108968581345,
+      "census": {
+        "above1eMinus5": 22,
+        "expected": -0.2803975036318749,
+        "hitLog": -0.08450914429682833,
+        "hits": 2838,
+        "maxAbsLog": 0.24415561632291458,
+        "rows": 19866,
+        "touched": 22,
+        "touchedHits": 2,
+        "worst": {
+          "archived": 0.01676043711766899,
+          "cell": 102040,
+          "census": 0.013129551894962788,
+          "day": "2000-01-15",
+          "hit": false,
+          "logRatio": -0.24415561632291458,
+          "removed": 0.0036309093008775675,
+          "row": 11189,
+          "sources": {
+            "ci2050647": 2.0143503143898093e-06,
+            "ci2052730": 2.033413902169215e-06,
+            "ci3031154": 1.2442936428795915e-06,
+            "ci3031243": 4.872910740808647e-06,
+            "ci3032166": 2.660843334826394e-06,
+            "ci3046661": 1.6836728371623837e-06,
+            "ci3172554": 2.8699500022133264e-05,
+            "ci3320847": 0.0024419958632049504,
+            "ci3321590": 0.001145704452878248
+          }
+        }
+      },
+      "checkedIssues": 104,
+      "days": 7,
+      "issues": 104,
+      "parents": 10,
+      "residual": {
+        "above1eMinus5": 0,
+        "expected": 2.8655531806564497e-05,
+        "hitLog": -0.00012551794305344332,
+        "hits": 2838,
+        "maxAbsLog": 9.831600091951421e-06,
+        "rows": 19866,
+        "touched": 22,
+        "touchedHits": 2,
+        "worst": {
+          "archived": 0.0003068340782623495,
+          "cell": 49835,
+          "census": 0.00030683106160722673,
+          "day": "2001-04-28",
+          "hit": false,
+          "logRatio": -9.831600091951421e-06,
+          "removed": 0,
+          "row": 19565,
+          "sources": {}
+        }
+      },
+      "start": 2000,
+      "threshold": {
+        "above1eMinus5": 22,
+        "expected": -0.2804261591636797,
+        "hitLog": -0.084383626353775,
+        "hits": 2838,
+        "maxAbsLog": 0.2441574502159246,
+        "rows": 19866,
+        "touched": 22,
+        "touchedHits": 2,
+        "worst": {
+          "archived": 0.01676043711766899,
+          "cell": 102040,
+          "day": "2000-01-15",
+          "hit": false,
+          "logRatio": -0.2441574502159246,
+          "removed": 0.0036309093008775675,
+          "row": 11189,
+          "sources": {
+            "ci2050647": 2.0143503143898093e-06,
+            "ci2052730": 2.033413902169215e-06,
+            "ci3031154": 1.2442936428795915e-06,
+            "ci3031243": 4.872910740808647e-06,
+            "ci3032166": 2.660843334826394e-06,
+            "ci3046661": 1.6836728371623837e-06,
+            "ci3172554": 2.8699500022133264e-05,
+            "ci3320847": 0.0024419958632049504,
+            "ci3321590": 0.001145704452878248
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 0.45273401705101934,
+      "census": {
+        "above1eMinus5": 25,
+        "expected": -0.25435048388268,
+        "hitLog": -0.07330548186740712,
+        "hits": 2665,
+        "maxAbsLog": 1.0024540823139905,
+        "rows": 18655,
+        "touched": 25,
+        "touchedHits": 1,
+        "worst": {
+          "archived": 0.0021202776150181834,
+          "cell": 101509,
+          "census": 0.0007780946907587349,
+          "day": "2003-04-15",
+          "hit": false,
+          "logRatio": -1.0024540823139905,
+          "removed": 0.001342183373667694,
+          "row": 6104,
+          "sources": {
+            "ci13935988": 0.0013395525624253259,
+            "ci3172554": 1.2742482465217133e-06,
+            "ci3320847": 9.133339618954346e-07,
+            "ci3321590": 4.432290339511381e-07
+          }
+        }
+      },
+      "checkedIssues": 104,
+      "days": 7,
+      "issues": 104,
+      "parents": 12,
+      "residual": {
+        "above1eMinus5": 0,
+        "expected": -4.1283079261637805e-05,
+        "hitLog": -7.28212720851602e-05,
+        "hits": 2665,
+        "maxAbsLog": 8.050651968184036e-06,
+        "rows": 18655,
+        "touched": 25,
+        "touchedHits": 1,
+        "worst": {
+          "archived": 0.0025843343136155387,
+          "cell": 57088,
+          "census": 0.0025843135081231594,
+          "day": "2003-07-08",
+          "hit": true,
+          "logRatio": -8.050651968184036e-06,
+          "removed": 0,
+          "row": 1910,
+          "sources": {}
+        }
+      },
+      "start": 2002,
+      "threshold": {
+        "above1eMinus5": 25,
+        "expected": -0.2543092008034183,
+        "hitLog": -0.07323266059532145,
+        "hits": 2665,
+        "maxAbsLog": 1.0024546598894204,
+        "rows": 18655,
+        "touched": 25,
+        "touchedHits": 1,
+        "worst": {
+          "archived": 0.0021202776150181834,
+          "cell": 101509,
+          "day": "2003-04-15",
+          "hit": false,
+          "logRatio": -1.0024546598894204,
+          "removed": 0.001342183373667694,
+          "row": 6104,
+          "sources": {
+            "ci13935988": 0.0013395525624253259,
+            "ci3172554": 1.2742482465217133e-06,
+            "ci3320847": 9.133339618954346e-07,
+            "ci3321590": 4.432290339511381e-07
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 0.3811012856196677,
+      "census": {
+        "above1eMinus5": 97,
+        "expected": -0.26965483250616445,
+        "hitLog": -0.0049126333428358634,
+        "hits": 3508,
+        "maxAbsLog": 3.5830813121155214,
+        "rows": 24556,
+        "touched": 25,
+        "touchedHits": 3,
+        "worst": {
+          "archived": 0.0013055485477462296,
+          "cell": 99898,
+          "census": 3.6281111533753574e-05,
+          "day": "2004-10-28",
+          "hit": false,
+          "logRatio": -3.5830813121155214,
+          "removed": 0.0012692674398204525,
+          "row": 20724,
+          "sources": {
+            "ci14065544": 0.0012692674398204525
+          }
+        }
+      },
+      "checkedIssues": 104,
+      "days": 7,
+      "issues": 104,
+      "parents": 8,
+      "residual": {
+        "above1eMinus5": 72,
+        "expected": -1.730892485652077e-05,
+        "hitLog": -0.00028321784895717555,
+        "hits": 3508,
+        "maxAbsLog": 2.455140659791508e-05,
+        "rows": 24556,
+        "touched": 25,
+        "touchedHits": 3,
+        "worst": {
+          "archived": 0.015692563429728013,
+          "cell": 70163,
+          "census": 0.015692178159952164,
+          "day": "2005-01-13",
+          "hit": false,
+          "logRatio": -2.455140659791508e-05,
+          "removed": 0,
+          "row": 4947,
+          "sources": {}
+        }
+      },
+      "start": 2004,
+      "threshold": {
+        "above1eMinus5": 25,
+        "expected": -0.2696375235813085,
+        "hitLog": -0.00462941549387875,
+        "hits": 3508,
+        "maxAbsLog": 3.583081411560565,
+        "rows": 24556,
+        "touched": 25,
+        "touchedHits": 3,
+        "worst": {
+          "archived": 0.0013055485477462296,
+          "cell": 99898,
+          "day": "2004-10-28",
+          "hit": false,
+          "logRatio": -3.583081411560565,
+          "removed": 0.0012692674398204525,
+          "row": 20724,
+          "sources": {
+            "ci14065544": 0.0012692674398204525
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 0.6074256637049373,
+      "census": {
+        "above1eMinus5": 49,
+        "expected": -0.7804928666966608,
+        "hitLog": -0.0779854332073055,
+        "hits": 4157,
+        "maxAbsLog": 2.6815973038088785,
+        "rows": 29099,
+        "touched": 49,
+        "touchedHits": 3,
+        "worst": {
+          "archived": 0.0012375580484464738,
+          "cell": 99898,
+          "census": 8.471545879729092e-05,
+          "day": "2006-01-29",
+          "hit": false,
+          "logRatio": -2.6815973038088785,
+          "removed": 0.0011528425941433745,
+          "row": 16795,
+          "sources": {
+            "ci10147909": 0.0007556050219590153,
+            "ci14065544": 0.00039723757218435924
+          }
+        }
+      },
+      "checkedIssues": 104,
+      "days": 7,
+      "issues": 104,
+      "parents": 8,
+      "residual": {
+        "above1eMinus5": 0,
+        "expected": -1.297877801296424e-06,
+        "hitLog": -4.569001770097031e-05,
+        "hits": 4157,
+        "maxAbsLog": 7.320315291034632e-06,
+        "rows": 29099,
+        "touched": 49,
+        "touchedHits": 3,
+        "worst": {
+          "archived": 0.05521022338222022,
+          "cell": 59940,
+          "census": 0.055209819227457047,
+          "day": "2007-09-16",
+          "hit": false,
+          "logRatio": -7.320315291034632e-06,
+          "removed": 0,
+          "row": 10974,
+          "sources": {}
+        }
+      },
+      "start": 2006,
+      "threshold": {
+        "above1eMinus5": 49,
+        "expected": -0.7804915688188528,
+        "hitLog": -0.07793974318960423,
+        "hits": 4157,
+        "maxAbsLog": 2.681597356859312,
+        "rows": 29099,
+        "touched": 49,
+        "touchedHits": 3,
+        "worst": {
+          "archived": 0.0012375580484464738,
+          "cell": 99898,
+          "day": "2006-01-29",
+          "hit": false,
+          "logRatio": -2.681597356859312,
+          "removed": 0.0011528425941433745,
+          "row": 16795,
+          "sources": {
+            "ci10147909": 0.0007556050219590153,
+            "ci14065544": 0.00039723757218435924
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 0.5410125714657006,
+      "census": {
+        "above1eMinus5": 55,
+        "expected": -0.4869007188507687,
+        "hitLog": -0.6649286618221902,
+        "hits": 4016,
+        "maxAbsLog": 0.6953287915272791,
+        "rows": 28112,
+        "touched": 56,
+        "touchedHits": 9,
+        "worst": {
+          "archived": 0.0018080150570527124,
+          "cell": 99901,
+          "census": 0.0009020374855026603,
+          "day": "2009-01-13",
+          "hit": false,
+          "logRatio": -0.6953287915272791,
+          "removed": 0.0009059761657488383,
+          "row": 8429,
+          "sources": {
+            "ci14348588": 0.00010552368090334937,
+            "ci14404512": 0.0007986398239108364,
+            "ci9886485": 1.812660934652569e-06
+          }
+        }
+      },
+      "checkedIssues": 104,
+      "days": 7,
+      "issues": 104,
+      "parents": 9,
+      "residual": {
+        "above1eMinus5": 0,
+        "expected": 3.1417523336435324e-06,
+        "hitLog": 4.518873843543164e-05,
+        "hits": 4016,
+        "maxAbsLog": 8.111600615017001e-06,
+        "rows": 28112,
+        "touched": 56,
+        "touchedHits": 9,
+        "worst": {
+          "archived": 0.003614628205480023,
+          "cell": 36746,
+          "census": 0.003614598885178566,
+          "day": "2008-01-08",
+          "hit": false,
+          "logRatio": -8.111600615017001e-06,
+          "removed": 0,
+          "row": 12129,
+          "sources": {}
+        }
+      },
+      "start": 2008,
+      "threshold": {
+        "above1eMinus5": 55,
+        "expected": -0.4869038606031014,
+        "hitLog": -0.6649738505606269,
+        "hits": 4016,
+        "maxAbsLog": 0.6953272330553298,
+        "rows": 28112,
+        "touched": 56,
+        "touchedHits": 9,
+        "worst": {
+          "archived": 0.0018080150570527124,
+          "cell": 99901,
+          "day": "2009-01-13",
+          "hit": false,
+          "logRatio": -0.6953272330553298,
+          "removed": 0.0009059761657488383,
+          "row": 8429,
+          "sources": {
+            "ci14348588": 0.00010552368090334937,
+            "ci14404512": 0.0007986398239108364,
+            "ci9886485": 1.812660934652569e-06
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 0.9174907435630621,
+      "census": {
+        "above1eMinus5": 201,
+        "expected": -0.7608275968293567,
+        "hitLog": -1.8261338562480356,
+        "hits": 5084,
+        "maxAbsLog": 1.1096296363555513,
+        "rows": 35588,
+        "touched": 199,
+        "touchedHits": 25,
+        "worst": {
+          "archived": 0.003561259448603,
+          "cell": 100441,
+          "census": 0.0011740797199308872,
+          "day": "2010-06-11",
+          "hit": true,
+          "logRatio": -1.1096296363555513,
+          "removed": 0.0023871785062384563,
+          "row": 1149,
+          "sources": {
+            "ci14348588": 7.525307098224372e-06,
+            "ci14404512": 8.168179069085523e-06,
+            "ci14609660": 0.0023714850200711466
+          }
+        }
+      },
+      "checkedIssues": 104,
+      "days": 7,
+      "issues": 104,
+      "parents": 10,
+      "residual": {
+        "above1eMinus5": 2,
+        "expected": -2.1437403682901016e-05,
+        "hitLog": 0.00023521024666685455,
+        "hits": 5084,
+        "maxAbsLog": 1.31259965960172e-05,
+        "rows": 35588,
+        "touched": 199,
+        "touchedHits": 25,
+        "worst": {
+          "archived": 9.439625650587758e-05,
+          "cell": 26508,
+          "census": 9.439749555895105e-05,
+          "day": "2010-06-11",
+          "hit": false,
+          "logRatio": 1.31259965960172e-05,
+          "removed": 0,
+          "row": 32498,
+          "sources": {}
+        }
+      },
+      "start": 2010,
+      "threshold": {
+        "above1eMinus5": 199,
+        "expected": -0.760806159425671,
+        "hitLog": -1.8263690664946985,
+        "hits": 5084,
+        "maxAbsLog": 1.1096285951715505,
+        "rows": 35588,
+        "touched": 199,
+        "touchedHits": 25,
+        "worst": {
+          "archived": 0.003561259448603,
+          "cell": 100441,
+          "day": "2010-06-11",
+          "hit": true,
+          "logRatio": -1.1096285951715505,
+          "removed": 0.0023871785062384563,
+          "row": 1149,
+          "sources": {
+            "ci14348588": 7.525307098224372e-06,
+            "ci14404512": 8.168179069085523e-06,
+            "ci14609660": 0.0023714850200711466
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 2.2738076968050756,
+      "census": {
+        "above1eMinus5": 260,
+        "expected": -2.603425362439946,
+        "hitLog": -1.4715288297026665,
+        "hits": 3293,
+        "maxAbsLog": 2.6723594757903384,
+        "rows": 23051,
+        "touched": 254,
+        "touchedHits": 42,
+        "worst": {
+          "archived": 0.03466029059781955,
+          "cell": 64356,
+          "census": 0.0023946454748511314,
+          "day": "2012-10-28",
+          "hit": false,
+          "logRatio": -2.6723594757903384,
+          "removed": 0.03226564488810611,
+          "row": 10132,
+          "sources": {
+            "iscgem601999428": 0.03226564488810611
+          }
+        }
+      },
+      "checkedIssues": 104,
+      "days": 7,
+      "issues": 104,
+      "parents": 17,
+      "residual": {
+        "above1eMinus5": 6,
+        "expected": 7.745048745753498e-06,
+        "hitLog": -2.1902435675402735e-05,
+        "hits": 3293,
+        "maxAbsLog": 1.9396165940033828e-05,
+        "rows": 23051,
+        "touched": 254,
+        "touchedHits": 42,
+        "worst": {
+          "archived": 0.08030763315843566,
+          "cell": 67601,
+          "census": 0.08030607551336288,
+          "day": "2012-04-15",
+          "hit": true,
+          "logRatio": -1.9396165940033828e-05,
+          "removed": 0,
+          "row": 629,
+          "sources": {}
+        }
+      },
+      "start": 2012,
+      "threshold": {
+        "above1eMinus5": 254,
+        "expected": -2.6034331074886827,
+        "hitLog": -1.4715069272669916,
+        "hits": 3293,
+        "maxAbsLog": 2.6723593777122328,
+        "rows": 23051,
+        "touched": 254,
+        "touchedHits": 42,
+        "worst": {
+          "archived": 0.03466029059781955,
+          "cell": 64356,
+          "day": "2012-10-28",
+          "hit": false,
+          "logRatio": -2.6723593777122328,
+          "removed": 0.03226564488810611,
+          "row": 10132,
+          "sources": {
+            "iscgem601999428": 0.03226564488810611
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 2.924333769020387,
+      "census": {
+        "above1eMinus5": 403,
+        "expected": -2.7001405112673367,
+        "hitLog": -6.431074327208127,
+        "hits": 3314,
+        "maxAbsLog": 2.984830573189552,
+        "rows": 23198,
+        "touched": 419,
+        "touchedHits": 59,
+        "worst": {
+          "archived": 0.131246323467137,
+          "cell": 61302,
+          "census": 0.0066342479549348354,
+          "day": "2014-05-28",
+          "hit": false,
+          "logRatio": -2.984830573189552,
+          "removed": 0.12461207413266466,
+          "row": 22586,
+          "sources": {
+            "iscgem604659063": 0.12461207413266466
+          }
+        }
+      },
+      "checkedIssues": 104,
+      "days": 7,
+      "issues": 104,
+      "parents": 25,
+      "residual": {
+        "above1eMinus5": 0,
+        "expected": 1.3699825778780087e-05,
+        "hitLog": -4.219691155723188e-05,
+        "hits": 3314,
+        "maxAbsLog": 6.50618955932446e-06,
+        "rows": 23198,
+        "touched": 419,
+        "touchedHits": 59,
+        "worst": {
+          "archived": 0.0008866357323444766,
+          "cell": 34727,
+          "census": 0.0008866415009833872,
+          "day": "2014-04-23",
+          "hit": false,
+          "logRatio": 6.50618955932446e-06,
+          "removed": 0,
+          "row": 4538,
+          "sources": {}
+        }
+      },
+      "start": 2014,
+      "threshold": {
+        "above1eMinus5": 403,
+        "expected": -2.700154211093117,
+        "hitLog": -6.431032130296586,
+        "hits": 3314,
+        "maxAbsLog": 2.984830365247768,
+        "rows": 23198,
+        "touched": 419,
+        "touchedHits": 59,
+        "worst": {
+          "archived": 0.131246323467137,
+          "cell": 61302,
+          "day": "2014-05-28",
+          "hit": false,
+          "logRatio": -2.984830365247768,
+          "removed": 0.12461207413266466,
+          "row": 22586,
+          "sources": {
+            "iscgem604659063": 0.12461207413266466
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 2.416131731664139,
+      "census": {
+        "above1eMinus5": 573,
+        "expected": -1.7587505489361277,
+        "hitLog": -0.9937655260091864,
+        "hits": 3260,
+        "maxAbsLog": 4.770220974125896,
+        "rows": 22820,
+        "touched": 593,
+        "touchedHits": 81,
+        "worst": {
+          "archived": 0.00312967418429947,
+          "cell": 43510,
+          "census": 2.6534962671576068e-05,
+          "day": "2016-08-12",
+          "hit": false,
+          "logRatio": -4.770220974125896,
+          "removed": 0.003103139221504272,
+          "row": 8788,
+          "sources": {
+            "iscgem609350343": 0.003103139221504272
+          }
+        }
+      },
+      "checkedIssues": 104,
+      "days": 7,
+      "issues": 104,
+      "parents": 32,
+      "residual": {
+        "above1eMinus5": 1,
+        "expected": 1.2607248727985082e-05,
+        "hitLog": 0.00011628161308387491,
+        "hits": 3260,
+        "maxAbsLog": 1.1304645802372623e-05,
+        "rows": 22820,
+        "touched": 593,
+        "touchedHits": 81,
+        "worst": {
+          "archived": 0.0009692126050295706,
+          "cell": 118656,
+          "census": 0.0009692235616967082,
+          "day": "2017-01-06",
+          "hit": false,
+          "logRatio": 1.1304645802372623e-05,
+          "removed": 0,
+          "row": 15694,
+          "sources": {}
+        }
+      },
+      "start": 2016,
+      "threshold": {
+        "above1eMinus5": 572,
+        "expected": -1.7587631561848442,
+        "hitLog": -0.993881807622268,
+        "hits": 3260,
+        "maxAbsLog": 4.77022096946706,
+        "rows": 22820,
+        "touched": 593,
+        "touchedHits": 81,
+        "worst": {
+          "archived": 0.00312967418429947,
+          "cell": 43510,
+          "day": "2016-08-12",
+          "hit": false,
+          "logRatio": -4.77022096946706,
+          "removed": 0.003103139221504272,
+          "row": 8788,
+          "sources": {
+            "iscgem609350343": 0.003103139221504272
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 3.6037128061662167,
+      "census": {
+        "above1eMinus5": 952,
+        "expected": -3.6434880940160173,
+        "hitLog": -4.790439252692829,
+        "hits": 3408,
+        "maxAbsLog": 3.735361331941225,
+        "rows": 23856,
+        "touched": 1063,
+        "touchedHits": 217,
+        "worst": {
+          "archived": 0.1000966495306701,
+          "cell": 64212,
+          "census": 0.002388761145994067,
+          "day": "2019-05-13",
+          "hit": false,
+          "logRatio": -3.735361331941225,
+          "removed": 0.09770788759549136,
+          "row": 22066,
+          "sources": {
+            "iscgem616310442": 0.09770788759549136
+          }
+        }
+      },
+      "checkedIssues": 104,
+      "days": 7,
+      "issues": 104,
+      "parents": 46,
+      "residual": {
+        "above1eMinus5": 2,
+        "expected": 1.0038898635641409e-05,
+        "hitLog": -6.531682666177972e-05,
+        "hits": 3408,
+        "maxAbsLog": 1.1858804484252612e-05,
+        "rows": 23856,
+        "touched": 1063,
+        "touchedHits": 217,
+        "worst": {
+          "archived": 0.015028417704253443,
+          "cell": 58354,
+          "census": 0.015028595924377441,
+          "day": "2019-07-15",
+          "hit": false,
+          "logRatio": 1.1858804484252612e-05,
+          "removed": 0,
+          "row": 8389,
+          "sources": {}
+        }
+      },
+      "start": 2018,
+      "threshold": {
+        "above1eMinus5": 957,
+        "expected": -3.6434981329146536,
+        "hitLog": -4.790373935866167,
+        "hits": 3408,
+        "maxAbsLog": 3.735361001567237,
+        "rows": 23856,
+        "touched": 1063,
+        "touchedHits": 217,
+        "worst": {
+          "archived": 0.1000966495306701,
+          "cell": 64212,
+          "day": "2019-05-13",
+          "hit": false,
+          "logRatio": -3.735361001567237,
+          "removed": 0.09770788759549136,
+          "row": 22066,
+          "sources": {
+            "iscgem616310442": 0.09770788759549136
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 1.7472310454822673,
+      "census": {
+        "above1eMinus5": 1052,
+        "expected": -2.193467717014714,
+        "hitLog": -3.541558373259789,
+        "hits": 3657,
+        "maxAbsLog": 3.3214010481206264,
+        "rows": 25599,
+        "touched": 1187,
+        "touchedHits": 167,
+        "worst": {
+          "archived": 0.0025982394041690676,
+          "cell": 10665,
+          "census": 9.38021985348314e-05,
+          "day": "2020-12-09",
+          "hit": false,
+          "logRatio": -3.3214010481206264,
+          "removed": 0.0025044369323758936,
+          "row": 17908,
+          "sources": {
+            "iscgem615327131": 1.5663977661337606e-07,
+            "iscgem619463498": 0.00250428029259928
+          }
+        }
+      },
+      "checkedIssues": 104,
+      "days": 7,
+      "issues": 104,
+      "parents": 48,
+      "residual": {
+        "above1eMinus5": 6,
+        "expected": -1.6228567102273383e-05,
+        "hitLog": -0.0003884299279853695,
+        "hits": 3657,
+        "maxAbsLog": 1.2117853500645018e-05,
+        "rows": 25599,
+        "touched": 1187,
+        "touchedHits": 167,
+        "worst": {
+          "archived": 0.002739463099658034,
+          "cell": 58354,
+          "census": 0.002739496296271682,
+          "day": "2020-07-01",
+          "hit": false,
+          "logRatio": 1.2117853500645018e-05,
+          "removed": 0,
+          "row": 23884,
+          "sources": {}
+        }
+      },
+      "start": 2020,
+      "threshold": {
+        "above1eMinus5": 1039,
+        "expected": -2.1934514884476,
+        "hitLog": -3.5411699433318082,
+        "hits": 3657,
+        "maxAbsLog": 3.3213981349912025,
+        "rows": 25599,
+        "touched": 1187,
+        "touchedHits": 167,
+        "worst": {
+          "archived": 0.0025982394041690676,
+          "cell": 10665,
+          "day": "2020-12-09",
+          "hit": false,
+          "logRatio": -3.3213981349912025,
+          "removed": 0.0025044369323758936,
+          "row": 17908,
+          "sources": {
+            "iscgem615327131": 1.5663977661337606e-07,
+            "iscgem619463498": 0.00250428029259928
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 1.051771167763232,
+      "census": {
+        "above1eMinus5": 948,
+        "expected": -1.6117207640970055,
+        "hitLog": -0.6407002235672996,
+        "hits": 3496,
+        "maxAbsLog": 6.770341795910262,
+        "rows": 24472,
+        "touched": 1066,
+        "touchedHits": 183,
+        "worst": {
+          "archived": 0.12117446497385859,
+          "cell": 107616,
+          "census": 0.0001390237594023347,
+          "day": "2023-09-09",
+          "hit": false,
+          "logRatio": -6.770341795910262,
+          "removed": 0.12103544117778814,
+          "row": 3933,
+          "sources": {
+            "nc73934641": 0.12103544117778814
+          }
+        }
+      },
+      "checkedIssues": 104,
+      "days": 7,
+      "issues": 104,
+      "parents": 46,
+      "residual": {
+        "above1eMinus5": 1,
+        "expected": 5.087630889007522e-06,
+        "hitLog": 6.46686875851807e-05,
+        "hits": 3496,
+        "maxAbsLog": 1.0205475366796317e-05,
+        "rows": 24472,
+        "touched": 1066,
+        "touchedHits": 183,
+        "worst": {
+          "archived": 0.003851114027638275,
+          "cell": 63557,
+          "census": 0.0038510747253894806,
+          "day": "2022-09-24",
+          "hit": false,
+          "logRatio": -1.0205475366796317e-05,
+          "removed": 0,
+          "row": 14857,
+          "sources": {}
+        }
+      },
+      "start": 2022,
+      "threshold": {
+        "above1eMinus5": 947,
+        "expected": -1.611725851727901,
+        "hitLog": -0.6407648922548818,
+        "hits": 3496,
+        "maxAbsLog": 6.7703415321560065,
+        "rows": 24472,
+        "touched": 1066,
+        "touchedHits": 183,
+        "worst": {
+          "archived": 0.12117446497385859,
+          "cell": 107616,
+          "day": "2023-09-09",
+          "hit": false,
+          "logRatio": -6.7703415321560065,
+          "removed": 0.12103544117778814,
+          "row": 3933,
+          "sources": {
+            "nc73934641": 0.12103544117778814
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 0.564511268300262,
+      "census": {
+        "above1eMinus5": 835,
+        "expected": -0.7741936369694485,
+        "hitLog": -0.25773302294664907,
+        "hits": 3626,
+        "maxAbsLog": 2.1877868350985925,
+        "rows": 25382,
+        "touched": 916,
+        "touchedHits": 117,
+        "worst": {
+          "archived": 0.0010107474929977355,
+          "cell": 107616,
+          "census": 0.000113370202598162,
+          "day": "2024-05-27",
+          "hit": false,
+          "logRatio": -2.1877868350985925,
+          "removed": 0.0008973772899906966,
+          "row": 6813,
+          "sources": {
+            "nc73934641": 0.0008973772899906966
+          }
+        }
+      },
+      "checkedIssues": 104,
+      "days": 7,
+      "issues": 104,
+      "parents": 39,
+      "residual": {
+        "above1eMinus5": 2,
+        "expected": 7.847797100328606e-06,
+        "hitLog": 5.9434200935413694e-05,
+        "hits": 3626,
+        "maxAbsLog": 1.5030646482964482e-05,
+        "rows": 25382,
+        "touched": 916,
+        "touchedHits": 117,
+        "worst": {
+          "archived": 0.021103384518693948,
+          "cell": 84896,
+          "census": 0.021103067323565483,
+          "day": "2025-02-10",
+          "hit": false,
+          "logRatio": -1.5030646482964482e-05,
+          "removed": 0,
+          "row": 6803,
+          "sources": {}
+        }
+      },
+      "start": 2024,
+      "threshold": {
+        "above1eMinus5": 833,
+        "expected": -0.7742014847665479,
+        "hitLog": -0.25779245714758414,
+        "hits": 3626,
+        "maxAbsLog": 2.187786831492028,
+        "rows": 25382,
+        "touched": 916,
+        "touchedHits": 117,
+        "worst": {
+          "archived": 0.0010107474929977355,
+          "cell": 107616,
+          "day": "2024-05-27",
+          "hit": false,
+          "logRatio": -2.187786831492028,
+          "removed": 0.0008973772899906966,
+          "row": 6813,
+          "sources": {
+            "nc73934641": 0.0008973772899906966
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 0.3469908275010297,
+      "census": {
+        "above1eMinus5": 330,
+        "expected": -0.2151760029713078,
+        "hitLog": -0.3225241227987226,
+        "hits": 1949,
+        "maxAbsLog": 0.2009758541167559,
+        "rows": 13643,
+        "touched": 330,
+        "touchedHits": 39,
+        "worst": {
+          "archived": 0.0006495505173154264,
+          "cell": 7414,
+          "census": 0.00053128827130422,
+          "day": "2026-03-19",
+          "hit": false,
+          "logRatio": -0.2009758541167559,
+          "removed": 0.00011826207953063871,
+          "row": 11728,
+          "sources": {
+            "iscgem617544356": 0.00011826207953063871
+          }
+        }
+      },
+      "checkedIssues": 50,
+      "days": 7,
+      "issues": 50,
+      "parents": 30,
+      "residual": {
+        "above1eMinus5": 5,
+        "expected": -1.7656131015365225e-05,
+        "hitLog": 6.248106380720187e-05,
+        "hits": 1949,
+        "maxAbsLog": 1.0333829347660799e-05,
+        "rows": 13643,
+        "touched": 330,
+        "touchedHits": 39,
+        "worst": {
+          "archived": 0.003350412170894721,
+          "cell": 77483,
+          "census": 0.0033503775484859943,
+          "day": "2026-09-10",
+          "hit": false,
+          "logRatio": -1.0333829347660799e-05,
+          "removed": 0,
+          "row": 3347,
+          "sources": {}
+        }
+      },
+      "start": 2026,
+      "threshold": {
+        "above1eMinus5": 325,
+        "expected": -0.21515834684029245,
+        "hitLog": -0.32258660386253024,
+        "hits": 1949,
+        "maxAbsLog": 0.20097554076419266,
+        "rows": 13643,
+        "touched": 330,
+        "touchedHits": 39,
+        "worst": {
+          "archived": 0.0006495505173154264,
+          "cell": 7414,
+          "day": "2026-03-19",
+          "hit": false,
+          "logRatio": -0.20097554076419266,
+          "removed": 0.00011826207953063871,
+          "row": 11728,
+          "sources": {
+            "iscgem617544356": 0.00011826207953063871
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 0.42776798384413967,
+      "census": {
+        "above1eMinus5": 34,
+        "expected": -0.589407700166358,
+        "hitLog": -0.14052642603548643,
+        "hits": 2817,
+        "maxAbsLog": 0.550746337331248,
+        "rows": 19719,
+        "touched": 32,
+        "touchedHits": 2,
+        "worst": {
+          "archived": 0.007061590850688627,
+          "cell": 102566,
+          "census": 0.004071143921464682,
+          "day": "2000-06-29",
+          "hit": false,
+          "logRatio": -0.550746337331248,
+          "removed": 0.0029904389859526574,
+          "row": 7191,
+          "sources": {
+            "ci3031154": 2.4227201045054176e-06,
+            "ci3031243": 2.7564634476151863e-06,
+            "ci3032166": 2.05761397074871e-06,
+            "ci3172554": 8.733140097277344e-06,
+            "ci3320847": 0.0001884713541872312,
+            "ci3321590": 0.0027859976941452796
+          }
+        }
+      },
+      "checkedIssues": 24,
+      "days": 30,
+      "issues": 24,
+      "parents": 10,
+      "residual": {
+        "above1eMinus5": 2,
+        "expected": 1.0182582462874546e-05,
+        "hitLog": -0.00010468326654936724,
+        "hits": 2817,
+        "maxAbsLog": 1.078121801409303e-05,
+        "rows": 19719,
+        "touched": 32,
+        "touchedHits": 2,
+        "worst": {
+          "archived": 0.00018138196344179012,
+          "cell": 47361,
+          "census": 0.0001813839189708233,
+          "day": "2000-06-29",
+          "hit": false,
+          "logRatio": 1.078121801409303e-05,
+          "removed": 0,
+          "row": 4784,
+          "sources": {}
+        }
+      },
+      "start": 2000,
+      "threshold": {
+        "above1eMinus5": 32,
+        "expected": -0.5894178827488201,
+        "hitLog": -0.14042174276893724,
+        "hits": 2817,
+        "maxAbsLog": 0.5507443862178285,
+        "rows": 19719,
+        "touched": 32,
+        "touchedHits": 2,
+        "worst": {
+          "archived": 0.007061590850688627,
+          "cell": 102566,
+          "day": "2000-06-29",
+          "hit": false,
+          "logRatio": -0.5507443862178285,
+          "removed": 0.0029904389859526574,
+          "row": 7191,
+          "sources": {
+            "ci3031154": 2.4227201045054176e-06,
+            "ci3031243": 2.7564634476151863e-06,
+            "ci3032166": 2.05761397074871e-06,
+            "ci3172554": 8.733140097277344e-06,
+            "ci3320847": 0.0001884713541872312,
+            "ci3321590": 0.0027859976941452796
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 0.5092662350665141,
+      "census": {
+        "above1eMinus5": 27,
+        "expected": -0.4889667782591119,
+        "hitLog": -0.081709321298378,
+        "hits": 2611,
+        "maxAbsLog": 2.363294271790501,
+        "rows": 18277,
+        "touched": 27,
+        "touchedHits": 1,
+        "worst": {
+          "archived": 0.06410795608948414,
+          "cell": 102039,
+          "census": 0.0060331798158586025,
+          "day": "2003-02-25",
+          "hit": false,
+          "logRatio": -2.363294271790501,
+          "removed": 0.0580747705875599,
+          "row": 3758,
+          "sources": {
+            "ci13935988": 0.05781293363514455,
+            "ci3172554": 4.607663568135449e-05,
+            "ci3320847": 6.511245387287088e-05,
+            "ci3321590": 0.00015064786286112574
+          }
+        }
+      },
+      "checkedIssues": 24,
+      "days": 30,
+      "issues": 24,
+      "parents": 12,
+      "residual": {
+        "above1eMinus5": 0,
+        "expected": 3.215507829727348e-05,
+        "hitLog": -4.2940247509119366e-05,
+        "hits": 2611,
+        "maxAbsLog": 9.1422446256237e-06,
+        "rows": 18277,
+        "touched": 27,
+        "touchedHits": 1,
+        "worst": {
+          "archived": 0.013765185255641401,
+          "cell": 57089,
+          "census": 0.013765059411525726,
+          "day": "2003-06-25",
+          "hit": false,
+          "logRatio": -9.1422446256237e-06,
+          "removed": 0,
+          "row": 12224,
+          "sources": {}
+        }
+      },
+      "start": 2002,
+      "threshold": {
+        "above1eMinus5": 27,
+        "expected": -0.4889989333374073,
+        "hitLog": -0.0816663810508688,
+        "hits": 2611,
+        "maxAbsLog": 2.363293329325147,
+        "rows": 18277,
+        "touched": 27,
+        "touchedHits": 1,
+        "worst": {
+          "archived": 0.06410795608948414,
+          "cell": 102039,
+          "day": "2003-02-25",
+          "hit": false,
+          "logRatio": -2.363293329325147,
+          "removed": 0.0580747705875599,
+          "row": 3758,
+          "sources": {
+            "ci13935988": 0.05781293363514455,
+            "ci3172554": 4.607663568135449e-05,
+            "ci3320847": 6.511245387287088e-05,
+            "ci3321590": 0.00015064786286112574
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 0.48812678424417033,
+      "census": {
+        "above1eMinus5": 34,
+        "expected": -0.21374684758593793,
+        "hitLog": -0.009573636966314449,
+        "hits": 3481,
+        "maxAbsLog": 0.45488810063901386,
+        "rows": 24367,
+        "touched": 33,
+        "touchedHits": 3,
+        "worst": {
+          "archived": 0.007844102556512193,
+          "cell": 99358,
+          "census": 0.0049772318452596664,
+          "day": "2004-03-01",
+          "hit": false,
+          "logRatio": -0.45488810063901386,
+          "removed": 0.0028668680197260253,
+          "row": 20009,
+          "sources": {
+            "ci9886485": 0.0028668680197260253
+          }
+        }
+      },
+      "checkedIssues": 24,
+      "days": 30,
+      "issues": 24,
+      "parents": 8,
+      "residual": {
+        "above1eMinus5": 1,
+        "expected": 3.172457213758069e-05,
+        "hitLog": -0.00025594904713940517,
+        "hits": 3481,
+        "maxAbsLog": 1.1622396870844193e-05,
+        "rows": 24367,
+        "touched": 33,
+        "touchedHits": 3,
+        "worst": {
+          "archived": 0.025853571143529347,
+          "cell": 70163,
+          "census": 0.025853270664811134,
+          "day": "2005-01-25",
+          "hit": true,
+          "logRatio": -1.1622396870844193e-05,
+          "removed": 0,
+          "row": 1993,
+          "sources": {}
+        }
+      },
+      "start": 2004,
+      "threshold": {
+        "above1eMinus5": 33,
+        "expected": -0.21377857215807622,
+        "hitLog": -0.009317687919174901,
+        "hits": 3481,
+        "maxAbsLog": 0.4548875598714032,
+        "rows": 24367,
+        "touched": 33,
+        "touchedHits": 3,
+        "worst": {
+          "archived": 0.007844102556512193,
+          "cell": 99358,
+          "day": "2004-03-01",
+          "hit": false,
+          "logRatio": -0.4548875598714032,
+          "removed": 0.0028668680197260253,
+          "row": 20009,
+          "sources": {
+            "ci9886485": 0.0028668680197260253
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 0.5415319879423599,
+      "census": {
+        "above1eMinus5": 43,
+        "expected": -0.2526501693336951,
+        "hitLog": -0.08497423932856674,
+        "hits": 4107,
+        "maxAbsLog": 0.6086525952732502,
+        "rows": 28749,
+        "touched": 43,
+        "touchedHits": 3,
+        "worst": {
+          "archived": 0.053589034911474015,
+          "cell": 108574,
+          "census": 0.02915690839290619,
+          "day": "2006-05-01",
+          "hit": false,
+          "logRatio": -0.6086525952732502,
+          "removed": 0.02443214028663963,
+          "row": 19521,
+          "sources": {
+            "iscgem10610584": 0.02443214028663963
+          }
+        }
+      },
+      "checkedIssues": 24,
+      "days": 30,
+      "issues": 24,
+      "parents": 8,
+      "residual": {
+        "above1eMinus5": 0,
+        "expected": -1.845274378935764e-05,
+        "hitLog": -0.00011567450059382593,
+        "hits": 4107,
+        "maxAbsLog": 7.955858464117683e-06,
+        "rows": 28749,
+        "touched": 43,
+        "touchedHits": 3,
+        "worst": {
+          "archived": 0.00017391524912460643,
+          "cell": 112167,
+          "census": 0.0001739166327752173,
+          "day": "2007-02-25",
+          "hit": false,
+          "logRatio": 7.955858464117683e-06,
+          "removed": 0,
+          "row": 22836,
+          "sources": {}
+        }
+      },
+      "start": 2006,
+      "threshold": {
+        "above1eMinus5": 43,
+        "expected": -0.25263171658990385,
+        "hitLog": -0.08485856482797267,
+        "hits": 4107,
+        "maxAbsLog": 0.6086530674795235,
+        "rows": 28749,
+        "touched": 43,
+        "touchedHits": 3,
+        "worst": {
+          "archived": 0.053589034911474015,
+          "cell": 108574,
+          "day": "2006-05-01",
+          "hit": false,
+          "logRatio": -0.6086530674795235,
+          "removed": 0.02443214028663963,
+          "row": 19521,
+          "sources": {
+            "iscgem10610584": 0.02443214028663963
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 0.839055075649485,
+      "census": {
+        "above1eMinus5": 63,
+        "expected": -0.964416089323446,
+        "hitLog": -0.3946763877399489,
+        "hits": 3981,
+        "maxAbsLog": 1.4694210064859332,
+        "rows": 27867,
+        "touched": 62,
+        "touchedHits": 9,
+        "worst": {
+          "archived": 0.0016850982747676462,
+          "cell": 99897,
+          "census": 0.00038767143269069493,
+          "day": "2008-04-30",
+          "hit": false,
+          "logRatio": -1.4694210064859332,
+          "removed": 0.0012974268245526039,
+          "row": 13755,
+          "sources": {
+            "ci10147909": 0.0011393666945547106,
+            "ci14065544": 0.00015806012999789324
+          }
+        }
+      },
+      "checkedIssues": 24,
+      "days": 30,
+      "issues": 24,
+      "parents": 9,
+      "residual": {
+        "above1eMinus5": 1,
+        "expected": 1.2858605162769955e-05,
+        "hitLog": 4.58951527609246e-05,
+        "hits": 3981,
+        "maxAbsLog": 1.157297728359145e-05,
+        "rows": 27867,
+        "touched": 62,
+        "touchedHits": 9,
+        "worst": {
+          "archived": 0.013844277740824383,
+          "cell": 118286,
+          "census": 0.013844117522239685,
+          "day": "2008-07-29",
+          "hit": false,
+          "logRatio": -1.157297728359145e-05,
+          "removed": 0,
+          "row": 27367,
+          "sources": {}
+        }
+      },
+      "start": 2008,
+      "threshold": {
+        "above1eMinus5": 62,
+        "expected": -0.9644289479286142,
+        "hitLog": -0.3947222828927092,
+        "hits": 3981,
+        "maxAbsLog": 1.4694209612818105,
+        "rows": 27867,
+        "touched": 62,
+        "touchedHits": 9,
+        "worst": {
+          "archived": 0.0016850982747676462,
+          "cell": 99897,
+          "day": "2008-04-30",
+          "hit": false,
+          "logRatio": -1.4694209612818105,
+          "removed": 0.0012974268245526039,
+          "row": 13755,
+          "sources": {
+            "ci10147909": 0.0011393666945547106,
+            "ci14065544": 0.00015806012999789324
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 0.8647262557650379,
+      "census": {
+        "above1eMinus5": 219,
+        "expected": -0.600769542713468,
+        "hitLog": -2.0735794070576663,
+        "hits": 5051,
+        "maxAbsLog": 1.1959170022879537,
+        "rows": 35357,
+        "touched": 218,
+        "touchedHits": 25,
+        "worst": {
+          "archived": 0.018965618369968382,
+          "cell": 100441,
+          "census": 0.005735705606639385,
+          "day": "2010-05-31",
+          "hit": true,
+          "logRatio": -1.1959170022879537,
+          "removed": 0.013229907865757007,
+          "row": 1149,
+          "sources": {
+            "ci14348588": 4.591957953298193e-05,
+            "ci14404512": 4.969619933975415e-05,
+            "ci14609660": 0.013134292086884271
+          }
+        }
+      },
+      "checkedIssues": 24,
+      "days": 30,
+      "issues": 24,
+      "parents": 10,
+      "residual": {
+        "above1eMinus5": 1,
+        "expected": 7.278129514582373e-06,
+        "hitLog": -5.917804048020632e-05,
+        "hits": 5051,
+        "maxAbsLog": 1.051947742343142e-05,
+        "rows": 35357,
+        "touched": 218,
+        "touchedHits": 25,
+        "worst": {
+          "archived": 0.0008729081743147405,
+          "cell": 27034,
+          "census": 0.0008729173569008708,
+          "day": "2010-03-02",
+          "hit": true,
+          "logRatio": 1.051947742343142e-05,
+          "removed": 0,
+          "row": 567,
+          "sources": {}
+        }
+      },
+      "start": 2010,
+      "threshold": {
+        "above1eMinus5": 218,
+        "expected": -0.6007768208429828,
+        "hitLog": -2.073520229017192,
+        "hits": 5051,
+        "maxAbsLog": 1.195916148413952,
+        "rows": 35357,
+        "touched": 218,
+        "touchedHits": 25,
+        "worst": {
+          "archived": 0.018965618369968382,
+          "cell": 100441,
+          "day": "2010-05-31",
+          "hit": true,
+          "logRatio": -1.195916148413952,
+          "removed": 0.013229907865757007,
+          "row": 1149,
+          "sources": {
+            "ci14348588": 4.591957953298193e-05,
+            "ci14404512": 4.969619933975415e-05,
+            "ci14609660": 0.013134292086884271
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 1.8504181430247317,
+      "census": {
+        "above1eMinus5": 269,
+        "expected": -1.981554187181052,
+        "hitLog": -1.4917870263737811,
+        "hits": 3264,
+        "maxAbsLog": 2.2681098336302865,
+        "rows": 22848,
+        "touched": 264,
+        "touchedHits": 40,
+        "worst": {
+          "archived": 0.015924220921932096,
+          "cell": 69467,
+          "census": 0.0016482785576954484,
+          "day": "2013-02-24",
+          "hit": false,
+          "logRatio": -2.2681098336302865,
+          "removed": 0.01427594260740878,
+          "row": 20369,
+          "sources": {
+            "iscgem602391775": 0.01427594260740878
+          }
+        }
+      },
+      "checkedIssues": 24,
+      "days": 30,
+      "issues": 24,
+      "parents": 17,
+      "residual": {
+        "above1eMinus5": 5,
+        "expected": -7.930576158065953e-06,
+        "hitLog": 1.6601045585382585e-05,
+        "hits": 3264,
+        "maxAbsLog": 1.5389536116045514e-05,
+        "rows": 22848,
+        "touched": 264,
+        "touchedHits": 40,
+        "worst": {
+          "archived": 0.06129317807452597,
+          "cell": 118655,
+          "census": 0.06129223480820656,
+          "day": "2013-05-25",
+          "hit": false,
+          "logRatio": -1.5389536116045514e-05,
+          "removed": 0,
+          "row": 20274,
+          "sources": {}
+        }
+      },
+      "start": 2012,
+      "threshold": {
+        "above1eMinus5": 264,
+        "expected": -1.9815462566048991,
+        "hitLog": -1.4918036274193638,
+        "hits": 3264,
+        "maxAbsLog": 2.268109981161266,
+        "rows": 22848,
+        "touched": 264,
+        "touchedHits": 40,
+        "worst": {
+          "archived": 0.015924220921932096,
+          "cell": 69467,
+          "day": "2013-02-24",
+          "hit": false,
+          "logRatio": -2.268109981161266,
+          "removed": 0.01427594260740878,
+          "row": 20369,
+          "sources": {
+            "iscgem602391775": 0.01427594260740878
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 3.091184949293332,
+      "census": {
+        "above1eMinus5": 368,
+        "expected": -2.9226594715803347,
+        "hitLog": -2.498168932203944,
+        "hits": 3290,
+        "maxAbsLog": 1.9815695036354126,
+        "rows": 23030,
+        "touched": 368,
+        "touchedHits": 54,
+        "worst": {
+          "archived": 0.005325813200928912,
+          "cell": 38003,
+          "census": 0.0007341777672991157,
+          "day": "2014-12-27",
+          "hit": false,
+          "logRatio": -1.9815695036354126,
+          "removed": 0.00459163551959411,
+          "row": 3550,
+          "sources": {
+            "iscgem604775622": 0.00459163551959411
+          }
+        }
+      },
+      "checkedIssues": 24,
+      "days": 30,
+      "issues": 24,
+      "parents": 25,
+      "residual": {
+        "above1eMinus5": 0,
+        "expected": 7.576409759850007e-06,
+        "hitLog": -1.3025215911218568e-05,
+        "hits": 3290,
+        "maxAbsLog": 9.739962401278653e-06,
+        "rows": 23030,
+        "touched": 368,
+        "touchedHits": 54,
+        "worst": {
+          "archived": 0.0010571129903667752,
+          "cell": 118655,
+          "census": 0.0010571026941761374,
+          "day": "2015-06-25",
+          "hit": false,
+          "logRatio": -9.739962401278653e-06,
+          "removed": 0,
+          "row": 6839,
+          "sources": {}
+        }
+      },
+      "start": 2014,
+      "threshold": {
+        "above1eMinus5": 368,
+        "expected": -2.9226670479901085,
+        "hitLog": -2.498155906988032,
+        "hits": 3290,
+        "maxAbsLog": 1.9815696207246554,
+        "rows": 23030,
+        "touched": 368,
+        "touchedHits": 54,
+        "worst": {
+          "archived": 0.005325813200928912,
+          "cell": 38003,
+          "day": "2014-12-27",
+          "hit": false,
+          "logRatio": -1.9815696207246554,
+          "removed": 0.00459163551959411,
+          "row": 3550,
+          "sources": {
+            "iscgem604775622": 0.00459163551959411
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 2.064430979722311,
+      "census": {
+        "above1eMinus5": 546,
+        "expected": -2.0341449019027786,
+        "hitLog": -1.0027016097503714,
+        "hits": 3234,
+        "maxAbsLog": 2.1896405362664697,
+        "rows": 22638,
+        "touched": 586,
+        "touchedHits": 80,
+        "worst": {
+          "archived": 0.22206956489641894,
+          "cell": 57335,
+          "census": 0.024862239137291908,
+          "day": "2016-01-01",
+          "hit": false,
+          "logRatio": -2.1896405362664697,
+          "removed": 0.19720732536103658,
+          "row": 7505,
+          "sources": {
+            "iscgem608186181": 0.19720732536103658
+          }
+        }
+      },
+      "checkedIssues": 24,
+      "days": 30,
+      "issues": 24,
+      "parents": 32,
+      "residual": {
+        "above1eMinus5": 0,
+        "expected": -6.47727444272107e-06,
+        "hitLog": -1.4982498981871395e-06,
+        "hits": 3234,
+        "maxAbsLog": 7.1587328032662956e-06,
+        "rows": 22638,
+        "touched": 586,
+        "touchedHits": 80,
+        "worst": {
+          "archived": 0.01597219218677398,
+          "cell": 59629,
+          "census": 0.0159720778465271,
+          "day": "2017-02-24",
+          "hit": false,
+          "logRatio": -7.1587328032662956e-06,
+          "removed": 0,
+          "row": 12206,
+          "sources": {}
+        }
+      },
+      "start": 2016,
+      "threshold": {
+        "above1eMinus5": 547,
+        "expected": -2.034138424628329,
+        "hitLog": -1.002700111500479,
+        "hits": 3234,
+        "maxAbsLog": 2.1896405202546196,
+        "rows": 22638,
+        "touched": 586,
+        "touchedHits": 80,
+        "worst": {
+          "archived": 0.22206956489641894,
+          "cell": 57335,
+          "day": "2016-01-01",
+          "hit": false,
+          "logRatio": -2.1896405202546196,
+          "removed": 0.19720732536103658,
+          "row": 7505,
+          "sources": {
+            "iscgem608186181": 0.19720732536103658
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 3.887482607181236,
+      "census": {
+        "above1eMinus5": 962,
+        "expected": -3.912776357658155,
+        "hitLog": -6.360616232766616,
+        "hits": 3365,
+        "maxAbsLog": 2.839445260360919,
+        "rows": 23555,
+        "touched": 1029,
+        "touchedHits": 212,
+        "worst": {
+          "archived": 0.023529929887705102,
+          "cell": 42140,
+          "census": 0.0013755146646872163,
+          "day": "2018-05-01",
+          "hit": false,
+          "logRatio": -2.839445260360919,
+          "removed": 0.02215441517102554,
+          "row": 15864,
+          "sources": {
+            "iscgem611805278": 0.02215441517102554
+          }
+        }
+      },
+      "checkedIssues": 24,
+      "days": 30,
+      "issues": 24,
+      "parents": 46,
+      "residual": {
+        "above1eMinus5": 3,
+        "expected": -1.2348453283884182e-05,
+        "hitLog": -0.00011627084333786303,
+        "hits": 3365,
+        "maxAbsLog": 1.9601578186495864e-05,
+        "rows": 23555,
+        "touched": 1029,
+        "touchedHits": 212,
+        "worst": {
+          "archived": 0.0298487806899048,
+          "cell": 62179,
+          "census": 0.029848195612430573,
+          "day": "2019-02-25",
+          "hit": true,
+          "logRatio": -1.9601578186495864e-05,
+          "removed": 0,
+          "row": 2124,
+          "sources": {}
+        }
+      },
+      "start": 2018,
+      "threshold": {
+        "above1eMinus5": 960,
+        "expected": -3.9127640092048703,
+        "hitLog": -6.360499961923262,
+        "hits": 3365,
+        "maxAbsLog": 2.8394452225624534,
+        "rows": 23555,
+        "touched": 1029,
+        "touchedHits": 212,
+        "worst": {
+          "archived": 0.023529929887705102,
+          "cell": 42140,
+          "day": "2018-05-01",
+          "hit": false,
+          "logRatio": -2.8394452225624534,
+          "removed": 0.02215441517102554,
+          "row": 15864,
+          "sources": {
+            "iscgem611805278": 0.02215441517102554
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 2.2837050383847197,
+      "census": {
+        "above1eMinus5": 1045,
+        "expected": -1.6592309702394665,
+        "hitLog": -5.302284686410189,
+        "hits": 3624,
+        "maxAbsLog": 2.81928993692367,
+        "rows": 25368,
+        "touched": 1112,
+        "touchedHits": 165,
+        "worst": {
+          "archived": 0.0034345575598795667,
+          "cell": 10665,
+          "census": 0.00020486545690800995,
+          "day": "2021-07-24",
+          "hit": true,
+          "logRatio": -2.81928993692367,
+          "removed": 0.0032296919414634344,
+          "row": 2812,
+          "sources": {
+            "iscgem615327131": 1.1592972040766498e-06,
+            "iscgem619463498": 0.0032285326442593578
+          }
+        }
+      },
+      "checkedIssues": 24,
+      "days": 30,
+      "issues": 24,
+      "parents": 48,
+      "residual": {
+        "above1eMinus5": 1,
+        "expected": -2.189790465258066e-05,
+        "hitLog": -8.716026356776197e-05,
+        "hits": 3624,
+        "maxAbsLog": 1.0079601086875359e-05,
+        "rows": 25368,
+        "touched": 1112,
+        "touchedHits": 165,
+        "worst": {
+          "archived": 0.0005275714419023265,
+          "cell": 59291,
+          "census": 0.0005275661242194474,
+          "day": "2020-01-01",
+          "hit": false,
+          "logRatio": -1.0079601086875359e-05,
+          "removed": 0,
+          "row": 17374,
+          "sources": {}
+        }
+      },
+      "start": 2020,
+      "threshold": {
+        "above1eMinus5": 1044,
+        "expected": -1.6592090723348158,
+        "hitLog": -5.302197526146618,
+        "hits": 3624,
+        "maxAbsLog": 2.8192891485620732,
+        "rows": 25368,
+        "touched": 1112,
+        "touchedHits": 165,
+        "worst": {
+          "archived": 0.0034345575598795667,
+          "cell": 10665,
+          "day": "2021-07-24",
+          "hit": true,
+          "logRatio": -2.8192891485620732,
+          "removed": 0.0032296919414634344,
+          "row": 2812,
+          "sources": {
+            "iscgem615327131": 1.1592972040766498e-06,
+            "iscgem619463498": 0.0032285326442593578
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 0.9812176784311651,
+      "census": {
+        "above1eMinus5": 978,
+        "expected": -0.8839653589996337,
+        "hitLog": -0.6280135585293086,
+        "hits": 3450,
+        "maxAbsLog": 0.4007432698818612,
+        "rows": 24150,
+        "touched": 1065,
+        "touchedHits": 178,
+        "worst": {
+          "archived": 0.002709255841842918,
+          "cell": 10665,
+          "census": 0.0018147191731259227,
+          "day": "2023-11-22",
+          "hit": false,
+          "logRatio": -0.4007432698818612,
+          "removed": 0.0008945375776318578,
+          "row": 5392,
+          "sources": {
+            "iscgem615327131": 7.061037639956252e-07,
+            "iscgem619463498": 0.0008938314738678621
+          }
+        }
+      },
+      "checkedIssues": 24,
+      "days": 30,
+      "issues": 24,
+      "parents": 46,
+      "residual": {
+        "above1eMinus5": 1,
+        "expected": 7.22103524615169e-06,
+        "hitLog": 0.0001402461551191771,
+        "hits": 3450,
+        "maxAbsLog": 1.1181839800632591e-05,
+        "rows": 24150,
+        "touched": 1065,
+        "touchedHits": 178,
+        "worst": {
+          "archived": 0.0011816733165341058,
+          "cell": 118656,
+          "census": 0.0011816865298897028,
+          "day": "2022-07-30",
+          "hit": false,
+          "logRatio": 1.1181839800632591e-05,
+          "removed": 0,
+          "row": 17909,
+          "sources": {}
+        }
+      },
+      "start": 2022,
+      "threshold": {
+        "above1eMinus5": 989,
+        "expected": -0.8839725800348777,
+        "hitLog": -0.6281538046844315,
+        "hits": 3450,
+        "maxAbsLog": 0.4007437707390204,
+        "rows": 24150,
+        "touched": 1065,
+        "touchedHits": 178,
+        "worst": {
+          "archived": 0.002709255841842918,
+          "cell": 10665,
+          "day": "2023-11-22",
+          "hit": false,
+          "logRatio": -0.4007437707390204,
+          "removed": 0.0008945375776318578,
+          "row": 5392,
+          "sources": {
+            "iscgem615327131": 7.061037639956252e-07,
+            "iscgem619463498": 0.0008938314738678621
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 0.7305648946116582,
+      "census": {
+        "above1eMinus5": 846,
+        "expected": -0.6218471839604717,
+        "hitLog": -0.30574133180602486,
+        "hits": 3587,
+        "maxAbsLog": 0.24462484398841297,
+        "rows": 25109,
+        "touched": 904,
+        "touchedHits": 118,
+        "worst": {
+          "archived": 0.00069815905704784,
+          "cell": 10666,
+          "census": 0.0005466573056764901,
+          "day": "2025-06-24",
+          "hit": false,
+          "logRatio": -0.24462484398841297,
+          "removed": 0.00015150118902161765,
+          "row": 18299,
+          "sources": {
+            "iscgem615327131": 1.65861078899713e-06,
+            "iscgem619463498": 0.00014984257823262052
+          }
+        }
+      },
+      "checkedIssues": 24,
+      "days": 30,
+      "issues": 24,
+      "parents": 39,
+      "residual": {
+        "above1eMinus5": 1,
+        "expected": 1.3166513063583103e-05,
+        "hitLog": -1.7194485268708055e-05,
+        "hits": 3587,
+        "maxAbsLog": 1.6207930636479235e-05,
+        "rows": 25109,
+        "touched": 904,
+        "touchedHits": 118,
+        "worst": {
+          "archived": 0.00293285403441192,
+          "cell": 84896,
+          "census": 0.0029328064993023872,
+          "day": "2025-02-24",
+          "hit": true,
+          "logRatio": -1.6207930636479235e-05,
+          "removed": 0,
+          "row": 1767,
+          "sources": {}
+        }
+      },
+      "start": 2024,
+      "threshold": {
+        "above1eMinus5": 845,
+        "expected": -0.6218603504735346,
+        "hitLog": -0.30572413732075593,
+        "hits": 3587,
+        "maxAbsLog": 0.24462381528279206,
+        "rows": 25109,
+        "touched": 904,
+        "touchedHits": 118,
+        "worst": {
+          "archived": 0.00069815905704784,
+          "cell": 10666,
+          "day": "2025-06-24",
+          "hit": false,
+          "logRatio": -0.24462381528279206,
+          "removed": 0.00015150118902161765,
+          "row": 18299,
+          "sources": {
+            "iscgem615327131": 1.65861078899713e-06,
+            "iscgem619463498": 0.00014984257823262052
+          }
+        }
+      }
+    },
+    {
+      "allCellsParentMass": 0.18053004684750168,
+      "census": {
+        "above1eMinus5": 296,
+        "expected": -0.11077418976567674,
+        "hitLog": -0.2941642584807972,
+        "hits": 1839,
+        "maxAbsLog": 0.12582014231729882,
+        "rows": 12873,
+        "touched": 320,
+        "touchedHits": 36,
+        "worst": {
+          "archived": 0.005956508056094563,
+          "cell": 103087,
+          "census": 0.005252290517091751,
+          "day": "2026-10-28",
+          "hit": false,
+          "logRatio": -0.12582014231729882,
+          "removed": 0.0007042250093020334,
+          "row": 12680,
+          "sources": {
+            "ci38457487": 0.0004794512906605299,
+            "ci38457703": 0.00022477371864150345
+          }
+        }
+      },
+      "checkedIssues": 11,
+      "days": 30,
+      "issues": 11,
+      "parents": 28,
+      "residual": {
+        "above1eMinus5": 0,
+        "expected": 3.56298925712712e-05,
+        "hitLog": 1.1434299454758182e-05,
+        "hits": 1839,
+        "maxAbsLog": 8.635013561741963e-06,
+        "rows": 12873,
+        "touched": 320,
+        "touchedHits": 36,
+        "worst": {
+          "archived": 0.0019441697754220152,
+          "cell": 101228,
+          "census": 0.00194415298756212,
+          "day": "2026-01-01",
+          "hit": false,
+          "logRatio": -8.635013561741963e-06,
+          "removed": 0,
+          "row": 6243,
+          "sources": {}
+        }
+      },
+      "start": 2026,
+      "threshold": {
+        "above1eMinus5": 292,
+        "expected": -0.11080981965824781,
+        "hitLog": -0.294175692780252,
+        "hits": 1839,
+        "maxAbsLog": 0.12582156461191663,
+        "rows": 12873,
+        "touched": 320,
+        "touchedHits": 36,
+        "worst": {
+          "archived": 0.005956508056094563,
+          "cell": 103087,
+          "day": "2026-10-28",
+          "hit": false,
+          "logRatio": -0.12582156461191663,
+          "removed": 0.0007042250093020334,
+          "row": 12680,
+          "sources": {
+            "ci38457487": 0.0004794512906605299,
+            "ci38457703": 0.00022477371864150345
+          }
+        }
+      }
+    }
+  ],
+  "parentRecords": 68
+}

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Where the count goes · Makoto Learn</title>
+    <style>
+      @@CSS@@
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="mast">
+        <svg
+          width="40"
+          height="40"
+          viewBox="-22 -22 44 44"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.25"
+          aria-hidden="true"
+        >
+          <circle r="20" />
+          <ellipse rx="19" ry="12" transform="rotate(-36)" />
+          <ellipse rx="19" ry="5" transform="rotate(-36)" />
+          <path d="M-12-16L12 16" /></svg
+        ><b>Seismic Atlas</b><span>Makoto Learn &nbsp; / &nbsp; Study 07</span>
+        <nav><a href="#capture">Capture</a><a href="#evidence">Scores</a></nav>
+      </div>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <small>Global M5+ &nbsp; / &nbsp; Historical replay</small>
+          <h1>Where the count goes</h1>
+        </div>
+        <div>
+          <label for="mode">Report history</label
+          ><select id="mode">
+            <option value="revised">Revised catalog</option>
+            <option value="delayed">Simulated delays</option>
+          </select>
+        </div>
+      </div>
+      <p class="dek">
+        Moving expected counts between nearby cells improved the weekly score in partial 2026. It lost ground in 2014–25. Explore all 50 weeks of the later replay.
+      </p>
+      <p class="note">
+        <b>Research only.</b> These are replayed estimates on previously
+        examined data. They cannot establish future event times or local hazard.
+      </p>
+      <section class="featured">
+        <div class="row">
+          <h2 id="when"></h2>
+          <div class="tabs" id="cases">
+            <button data-case="0">Largest loss</button
+            ><button data-case="24">Middle</button
+            ><button data-case="49">Largest gain</button>
+          </div>
+        </div>
+        <div class="row time">
+          <button id="prev" aria-label="Previous week">←</button>
+          <div class="stripe">
+            <div id="ticks" aria-hidden="true"></div>
+            <input
+              type="range"
+              id="week"
+              min="0"
+              max="49"
+              step="1"
+              aria-label="Weekly issue, 2026"
+            />
+          </div>
+          <button id="next" aria-label="Following week">→</button>
+        </div>
+        <div class="row strip">
+          <span id="weekLabel"></span
+          ><span
+            >Weekly score change worldwide &nbsp;<strong id="delta"></strong
+          ></span>
+        </div>
+        <p class="sub">
+          Bars above the slider show worldwide weekly gains in teal and losses
+          in rust. The selected week is dark.
+        </p>
+        <div class="row location">
+          <select id="site" aria-label="Map location">
+            <option value="-1">Most changed group</option>
+          </select>
+          <h3 id="position"></h3>
+          <span id="source"></span>
+        </div>
+        <div class="maps">
+          <figure>
+            <figcaption><b>Sequence</b><span id="left"></span></figcaption>
+            <canvas
+              width="520"
+              height="342"
+              id="before"
+              aria-label="Sequence mean by grid center. Use the cell list below."
+            ></canvas>
+          </figure>
+          <figure>
+            <figcaption>
+              <b>Makoto placement</b><span id="right"></span>
+            </figcaption>
+            <canvas
+              width="520"
+              height="342"
+              id="after"
+              aria-label="Redistributed mean by grid center. Use the cell list below."
+            ></canvas>
+          </figure>
+        </div>
+        <div class="row legend">
+          <span
+            ><i class="dot"></i>Mean count &nbsp; <i class="ring"></i> Selected
+            center &nbsp; <b>+</b> <span id="origin">Prior origin</span></span
+          ><label
+            ><input type="checkbox" id="reveal" /> Show recorded M5+
+            counts</label
+          >
+        </div>
+        <div class="row inspector">
+          <div>
+            <label for="cell">Inspect a center</label
+            ><select id="cell"></select>
+          </div>
+          <div>
+            <label>Expected M5+ count</label><strong id="mean"></strong>
+          </div>
+          <div><label>Chance of ≥1 M5+</label><strong id="prob"></strong></div>
+          <div><label>Global rank</label><strong id="rank"></strong></div>
+        </div>
+        <p id="explanation"></p>
+        <details>
+          <summary>How did this cell change?</summary>
+          <p id="formula"></p>
+          <p id="fields"></p>
+          <p>
+            An equal shift for every center disappears when the total is
+            restored. Several different shifts can also become equal at the
+            clipping limit. The model uses fourteen inputs rounded to eighths.
+            Makoto Learn searches for rectified functions and branching rules in
+            groups of four. A separate likelihood fit weights the learned terms
+            after removing the linear component. The probability conversion uses
+            earlier reports of clustering. It is tested separately below.
+          </p>
+        </details>
+        <p class="sub">
+          Dot area shows mean count on a common scale for the two maps. Tap a
+          dot or select a cell to compare. The scale resets with each view.
+        </p>
+        <p id="scope" class="sub"></p>
+      </section>
+      <section id="capture">
+        <div class="row">
+          <div>
+            <small>01 &nbsp; / &nbsp; All 50 weeks · 2026</small>
+            <h2>What did the top cells capture?</h2>
+          </div>
+          <select id="unit" aria-label="Count events or occupied cells">
+            <option value="events">All events</option>
+            <option value="places">Occupied cell-weeks</option>
+          </select>
+        </div>
+        <p>
+          Choose how much of the globe to include each week, ranked by expected
+          M5+ count. Every model has the same number of slots. Repeated events
+          in one cell count once in the occupied view.
+        </p>
+        <div class="row">
+          <label for="area" id="budget"></label>
+          <div class="tabs" id="presets">
+            <button data-area="130">0.1%</button
+            ><button data-area="1304">1%</button
+            ><button data-area="6520">5%</button
+            ><button data-area="13039">10%</button>
+          </div>
+        </div>
+        <input
+          id="area"
+          type="range"
+          min="1"
+          max="13039"
+          step="1"
+          value="1304"
+          aria-label="Cells per week"
+        />
+        <div id="bars" aria-live="polite"></div>
+        <p id="change"></p>
+      </section>
+      <section id="evidence">
+        <div class="row">
+          <div>
+            <small>02 &nbsp; / &nbsp; Complete grid</small>
+            <h2>Does the gain hold?</h2>
+          </div>
+          <div class="tabs">
+            <select id="era" aria-label="Evaluation period">
+              <option value="replay">2014–25</option>
+              <option value="extension">Partial 2026</option></select
+            ><select id="h" aria-label="Duration">
+              <option value="1">24 hours</option>
+              <option value="7" selected>7 days</option>
+              <option value="30">30 days</option>
+            </select>
+          </div>
+        </div>
+        <p id="census"></p>
+        <h3>What did each Makoto step add?</h3>
+        <p class="sub">The first step learns from the recent path of a forecast. The second moves weight among neighboring cells. Compare each step with ridge and CART given the same inputs at that step.</p>
+        <div class="wrap"><table id="steps"></table></div>
+        <p id="groups"></p>
+        <h3>Count scores <span class="sub">· nats per event</span></h3>
+        <div class="wrap"><table id="methods"></table></div>
+        <p class="sub">
+          Count gain in nats per M5+ event, higher is better. On narrow screens
+          scroll the table sideways. The last columns compare placement with
+          each row. Ranges resample region-quarters in pairs. All controls shown
+          below Sequence start from the same Sequence forecast.
+        </p>
+        <div class="split">
+          <div>
+            <h3>Occurrence calibration</h3>
+            <p id="brier"></p>
+            <p id="calibration" class="sub"></p>
+          </div>
+          <div>
+            <svg
+              id="plot"
+              viewBox="0 0 420 240"
+              role="img"
+              aria-label="Observed frequency versus mean chance by band, on log scales"
+            ></svg>
+          </div>
+        </div>
+        <details>
+          <summary>Inspect probability bands</summary>
+          <div class="wrap"><table id="bands"></table></div>
+        </details>
+        <p id="decision" class="note"></p>
+      </section>
+      <footer>
+        <b>Seismic Atlas · Makoto Learn</b>
+        <p>
+          Data from the archived USGS catalogs. Context from NOAA NCEI, ETOPO
+          2022, doi 10.25921/fd45-gt74. Relief is display only. The maps use an
+          azimuthal equidistant projection centered on a prior report or city.
+          Dots show cell centers. All times UTC.
+        </p>
+        <p>Offline edition · 30 December 2026 · Exploratory research</p>
+      </footer>
+    </main>
+    <script id="data" type="application/json">
+      @@JSON@@
+    </script>
+    <script>
+      @@JS@@
+    </script>
+  </body>
+</html>

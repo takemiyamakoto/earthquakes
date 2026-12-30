@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where forecast gains held up · Seismic Atlas</title>
+<link rel="icon" href="data:,">
+<style>/*CSS*/</style>
+</head>
+<body>
+<main>
+<header class="row">
+<div class="brand"><svg aria-hidden="true" width="36" height="31" viewBox="0 0 36 31" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m2 12 14-9 17 5-14 9-17-5Zm0 5 17 5 14-9M2 22l17 5 14-9"/></svg>Seismic Atlas</div>
+<small>Makoto Learn &nbsp; / &nbsp; Study 04</small>
+</header>
+<section>
+<div class="row"><div class="label">01 &nbsp; Two forecasting experiments</div><small>Global M5+ · Historical replay</small></div>
+<h1>Where forecast<br> gains held up</h1>
+<p class="lede">A Makoto model that separates first events from repeats beat Soon at 7 and 30 days in all 12 replay years. Its monthly lead over ridge disappeared in 2026.</p>
+<div class="row controls">
+<select id="study" aria-label="Forecast study"><option value="first">First events and repeats</option><option value="scale">Same-day forecast inputs</option></select>
+<div id="days" class="seg" role="group" aria-label="Forecast horizon"><button data-value="7">7 days</button><button data-value="30">30 days</button></div>
+<div id="scenario" class="seg" role="group" aria-label="Reporting assumption"><button data-value="revised">Revised</button><button data-value="delayed">Delayed</button></div>
+</div>
+<div class="row filters"><label for="ref">Compare Makoto with</label><select id="ref"><option value="noDaily">Refit without daily inputs</option><option value="Soon">Soon</option><option value="ridge">Matched ridge</option><option value="cart">Matched CART</option><option value="earlierRidge">Earlier ridge</option><option value="earlierCART">Earlier CART</option></select></div>
+<small id="meaning"></small><div class="row charttitle"><div><h2 id="won"></h2><small id="exposure"></small></div><div><strong id="gain"></strong><small>nats per event · 2014–25</small></div></div>
+<div class="plot" id="bars" role="group" aria-label="Annual gains. Use arrow keys for details"></div>
+<div class="legend row"><small><i></i>Makoto ahead &nbsp; <i class="loss"></i>Reference ahead</small><small>2026 is separate and partial</small></div>
+<div id="annual" class="row" aria-live="polite"></div>
+<p id="certainty"></p>
+<details id="extra"><summary>Which learner benefited most from the daily inputs?</summary>
+<p>Each learner was fitted twice. The last column shows how much the daily inputs added to its weekly score over Soon. These post hoc comparisons cover 2014–25.</p>
+<table><thead><tr><th>Learner</th><th>Without</th><th>With</th><th>Change</th></tr></thead><tbody id="increments"></tbody></table><p id="starting"></p></details>
+<small>Both forecasts use the same issue time. Delays simulate late and perturbed reports for the extra correction. The original forecasts and revised historical records remain fixed. None of these years is a fresh test.</small>
+</section>
+<section>
+<div class="row"><div class="label">02 &nbsp; Same-day forecast inputs</div><small id="mapMode"></small></div>
+<h2>Where did the forecast move?</h2>
+<p>This experiment compares the daily forecast with the average day in a longer forecast issued at the same midnight. The model keeps each region’s total fixed and changes the expected counts within it. Inspect both Makoto fits at the same location and time.</p>
+<div class="row controls"><select id="scene" aria-label="Illustrative issue"><option value="january">First issue of 2026</option><option value="best">Largest gain</option><option value="median">Median gain</option><option value="worst">Largest loss</option></select>
+<label class="slider"><strong id="date"></strong><input type="range" min="0" max="4" value="0" id="frame" aria-label="Issue date"></label>
+<button id="reset">Reset</button></div>
+<div class="maps"><div><h3>Without daily inputs</h3><div class="cells" id="reduced" role="group" aria-label="Reduced model"></div></div>
+<div><h3>With daily inputs</h3><div class="cells" id="complete" role="group" aria-label="Full model"></div></div></div>
+<div class="row"><small>Fewer <span class="scale"></span> More · 0.00001 to 1 event on a log scale</small><small><i class="hit"></i>Recorded M5+</small></div>
+<small>North is up. Select a cell or use the arrow keys. The maps show 99 cells from a 130,392-cell grid.</small>
+<div class="row region"><strong id="where"></strong><span id="actual"></span></div>
+<table><thead><tr><th>Expected</th><th>Soon</th><th>Ridge</th><th>CART</th><th>Without</th><th>With</th></tr></thead><tbody id="rates"></tbody></table>
+<p id="local" aria-live="polite"></p>
+<details><summary>How the examples were chosen</summary><p>For January 1, the selected cell has the largest absolute change in expected count from the daily inputs with simulated delays. The other examples are ranked by total worldwide change in score from the daily inputs with revised reports, then centered on the cell with the largest absolute contribution. These illustrations use outcomes after scoring. Moving the slider keeps the location fixed.</p></details>
+</section>
+<section>
+<div class="row"><div class="label">03 &nbsp; Inside ridge</div><small>Earlier study · 2014–25</small></div>
+<h2>Why did ridge earn 96%?</h2>
+<p id="share"></p>
+<p>Remove a group of inputs, then fit the linear correction again. Positive numbers show how much keeping that information helped. Groups overlap, so the rows do not add up.</p>
+<table><thead><tr><th>Information removed</th><th>Daily</th><th>Weekly</th><th>Monthly</th></tr></thead><tbody id="ablate"></tbody></table>
+<small>Entries are nats per M5+ event. Ridge saw engineered inputs, including a comparison with Outlook that already contained Makoto. The 96% measures the linear stage’s share of the combined gain.</small>
+</section>
+<section>
+<div class="row"><div class="label">04 &nbsp; Scores and calibration</div><small id="mode"></small></div>
+<h2>First events and repeats</h2>
+<p>A separate model learns where a cell records any event and how many more occur there. It uses a two-year spatial correction learned from previous forecasts. A second version fits one count directly.</p>
+<div class="row controls"><select id="period" aria-label="Study period"><option value="replay">2014–25</option><option value="extension">2026 to Dec 21</option></select>
+<div class="seg" id="span" role="group" aria-label="Recurrence horizon"><button data-value="1">1 day</button><button data-value="7">7 days</button><button data-value="30">30 days</button></div></div>
+<small id="sample"></small>
+<table><thead><tr><th>Forecast</th><th>Gain</th><th>Brier × 10⁶</th><th>Misses</th></tr></thead><tbody id="models"></tbody></table>
+<small>Count gain over Soon in nats per event. Lower Brier loss is better for the chance of one or more events. Misses count M5+ events outside each model’s highest-ranked 5% of cells at every issue.</small>
+<p id="decision"></p><p id="guard"></p>
+<details><summary>See probability bands for the selected model</summary>
+<p>Each line compares how often cells recorded at least one M5+ event with the mean chance assigned to them. Small samples can produce large gaps.</p>
+<div class="row"><small><i class="loss"></i>Fewer occupied than expected</small><small><i></i>More occupied than expected</small></div>
+<div id="calibration" role="img" aria-label="Observed minus forecast occupancy by probability band. Exact frequencies follow in the table."></div>
+<small id="extent"></small>
+<table><thead><tr><th>Chance (%)</th><th>Forecasts</th><th>Mean</th><th>Recorded</th></tr></thead><tbody id="bands"></tbody></table></details>
+<details id="worked"><summary>Follow one learned rule near Kamchatka</summary>
+<h3>30 days from January 1, 2026 · 52.59° N, 161.03° E</h3>
+<p>We picked the cell with the largest difference in expected count between Makoto and matched ridge on this first monthly issue with revised reports. The location stays fixed when you switch to delays.</p>
+<table><thead><tr><th>Forecast</th><th>Chance of any</th><th>Expected repeats</th><th>Expected total</th></tr></thead><tbody id="workedRates"></tbody></table>
+<p id="workedDiff"></p>
+<h3>How the repeat model reads the past</h3>
+<p>One Makoto Deep rule compares four standardized inputs. They describe the steady rate (A), older versus modern activity (B), the last four years versus the longer record (C) and the last year versus four years (D).</p>
+<p id="inputs"></p>
+<table><thead><tr><th>Learned operation</th><th>Output</th><th>Weight</th></tr></thead><tbody id="units"></tbody></table>
+<small>Each operation keeps positive values and replaces negative ones with zero. These outputs enter a joint fit with seven other groups of inputs. The fit subtracts the part already explained by the linear predictors and bounds the final change. The full set of rules determines the count.</small>
+</details>
+</section>
+<footer>Research only · USGS ComCat · Data through December 21, 2026 UTC. Historical scores do not establish physical causes or the time of a future earthquake. The operational forecast is unchanged.</footer>
+</main>
+<script>const study=/*DATA*/;</script><script>/*JS*/</script>
+</body></html>

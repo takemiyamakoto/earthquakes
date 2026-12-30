@@ -1,0 +1,50 @@
+{
+ "updating": {
+  "passed": true,
+  "checks": {
+   "prompt: at least 0.05": true,
+   "prompt: region-quarter range above zero": true,
+   "prompt: two-year range above zero": true,
+   "prompt: ahead in 2026": true,
+   "ideal: at least 0.05": true,
+   "ideal: region-quarter range above zero": true,
+   "ideal: two-year range above zero": true,
+   "ideal: ahead in 2026": true
+  }
+ },
+ "makoto": {
+  "passed": false,
+  "checks": {
+   "updated": {
+    "prompt: at least 0.005": true,
+    "prompt: region-quarter range above zero": true,
+    "prompt: two-year range above zero": true,
+    "prompt: ahead in 2026": true,
+    "ideal: at least 0.005": true,
+    "ideal: region-quarter range above zero": true,
+    "ideal: two-year range above zero": true,
+    "ideal: ahead in 2026": true
+   },
+   "ridge": {
+    "prompt: at least 0.005": false,
+    "prompt: region-quarter range above zero": true,
+    "prompt: two-year range above zero": true,
+    "prompt: ahead in 2026": true,
+    "ideal: at least 0.005": true,
+    "ideal: region-quarter range above zero": true,
+    "ideal: two-year range above zero": true,
+    "ideal: ahead in 2026": true
+   },
+   "cart": {
+    "prompt: at least 0.005": false,
+    "prompt: region-quarter range above zero": true,
+    "prompt: two-year range above zero": true,
+    "prompt: ahead in 2026": true,
+    "ideal: at least 0.005": true,
+    "ideal: region-quarter range above zero": true,
+    "ideal: two-year range above zero": true,
+    "ideal: ahead in 2026": false
+   }
+  }
+ }
+}

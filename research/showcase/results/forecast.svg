@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 870" role="img" aria-labelledby="name desc">
+<title id="name">Paired score gains over Soon, 2014–2025</title>
+<desc id="desc">The three panels share a horizontal scale. Yellow denotes the chosen model, blue the other fits. See summary.md for numerical ranges.</desc>
+<rect width="100%" height="100%" fill="#09141e"/>
+<text x="32" y="46" fill="#f2f7fa" font-size="28" font-family="system-ui, sans-serif" text-anchor="start">Which corrections improved on Soon?</text>
+<text x="32" y="77" fill="#acc3ce" font-size="16" font-family="system-ui, sans-serif" text-anchor="start">Exploratory replay  ·  2014–2025  ·  nats per M5+ event  ·  paired 95% block ranges</text>
+<text x="32" y="182" fill="#ffbf83" font-size="15" font-family="system-ui, sans-serif" text-anchor="start">History</text>
+<text x="32" y="217" fill="#f2f7fa" font-size="15" font-family="system-ui, sans-serif" text-anchor="start">History + physical</text>
+<path d="M32.0,229L1108.0,229" stroke="#283e50" stroke-width="1"/>
+<text x="32" y="252" fill="#f2f7fa" font-size="15" font-family="system-ui, sans-serif" text-anchor="start">Ridge + physical</text>
+<text x="32" y="287" fill="#f2f7fa" font-size="15" font-family="system-ui, sans-serif" text-anchor="start">Ridge, history</text>
+<text x="32" y="322" fill="#f2f7fa" font-size="15" font-family="system-ui, sans-serif" text-anchor="start">Makoto affine + physical</text>
+<text x="32" y="357" fill="#f2f7fa" font-size="15" font-family="system-ui, sans-serif" text-anchor="start">Makoto affine, history</text>
+<text x="32" y="392" fill="#f2f7fa" font-size="15" font-family="system-ui, sans-serif" text-anchor="start">Boost + physical</text>
+<text x="32" y="427" fill="#f2f7fa" font-size="15" font-family="system-ui, sans-serif" text-anchor="start">Boost, history</text>
+<path d="M32.0,439L1108.0,439" stroke="#283e50" stroke-width="1"/>
+<text x="32" y="462" fill="#f2f7fa" font-size="15" font-family="system-ui, sans-serif" text-anchor="start">Drop record proxies</text>
+<text x="32" y="497" fill="#f2f7fa" font-size="15" font-family="system-ui, sans-serif" text-anchor="start">Drop water</text>
+<text x="32" y="532" fill="#f2f7fa" font-size="15" font-family="system-ui, sans-serif" text-anchor="start">Drop delayed load</text>
+<text x="32" y="567" fill="#f2f7fa" font-size="15" font-family="system-ui, sans-serif" text-anchor="start">Shift clock</text>
+<text x="32" y="602" fill="#f2f7fa" font-size="15" font-family="system-ui, sans-serif" text-anchor="start">Shuffle tides</text>
+<text x="32" y="637" fill="#f2f7fa" font-size="15" font-family="system-ui, sans-serif" text-anchor="start">Shuffle history</text>
+<path d="M32.0,649L1108.0,649" stroke="#283e50" stroke-width="1"/>
+<text x="32" y="672" fill="#f2f7fa" font-size="15" font-family="system-ui, sans-serif" text-anchor="start">History, seed 1731</text>
+<text x="32" y="707" fill="#f2f7fa" font-size="15" font-family="system-ui, sans-serif" text-anchor="start">History, seed 2731</text>
+<text x="32" y="742" fill="#f2f7fa" font-size="15" font-family="system-ui, sans-serif" text-anchor="start">Physical, seed 1731</text>
+<text x="32" y="777" fill="#f2f7fa" font-size="15" font-family="system-ui, sans-serif" text-anchor="start">Physical, seed 2731</text>
+<text x="388" y="116" fill="#f2f7fa" font-size="17" font-family="system-ui, sans-serif" text-anchor="middle">24 hours</text>
+<text x="269" y="142" fill="#acc3ce" font-size="12" font-family="system-ui, sans-serif" text-anchor="middle">−0.008</text>
+<path d="M269.0,152L269.0,793" stroke="#283e50" stroke-width="1"/>
+<text x="388" y="142" fill="#acc3ce" font-size="12" font-family="system-ui, sans-serif" text-anchor="middle">0</text>
+<path d="M388.0,152L388.0,793" stroke="#acc3ce" stroke-width="1"/>
+<text x="507" y="142" fill="#acc3ce" font-size="12" font-family="system-ui, sans-serif" text-anchor="middle">+0.008</text>
+<path d="M507.0,152L507.0,793" stroke="#283e50" stroke-width="1"/>
+<path d="M387.2,177L412.5,177" stroke="#ffbf83" stroke-width="2"/>
+<circle cx="400.35" cy="177" r="5" fill="#ffbf83"/>
+<path d="M388.1,212L419.0,212" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="403.25" cy="212" r="5" fill="#89d4ec"/>
+<path d="M393.0,247L432.1,247" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="412.55" cy="247" r="5" fill="#89d4ec"/>
+<path d="M395.7,282L424.7,282" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="410.55" cy="282" r="5" fill="#89d4ec"/>
+<path d="M390.3,317L420.7,317" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="404.84" cy="317" r="5" fill="#89d4ec"/>
+<path d="M390.6,352L415.4,352" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="403.00" cy="352" r="5" fill="#89d4ec"/>
+<path d="M388.8,387L422.1,387" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="405.34" cy="387" r="5" fill="#89d4ec"/>
+<path d="M385.4,422L411.8,422" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="398.84" cy="422" r="5" fill="#89d4ec"/>
+<path d="M388.3,457L417.6,457" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="402.87" cy="457" r="5" fill="#89d4ec"/>
+<path d="M384.9,492L413.3,492" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="399.73" cy="492" r="5" fill="#89d4ec"/>
+<path d="M386.4,527L418.8,527" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="402.62" cy="527" r="5" fill="#89d4ec"/>
+<path d="M380.8,562L411.1,562" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="395.98" cy="562" r="5" fill="#89d4ec"/>
+<path d="M387.2,597L410.8,597" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="399.12" cy="597" r="5" fill="#89d4ec"/>
+<path d="M383.5,632L388.9,632" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="386.17" cy="632" r="5" fill="#89d4ec"/>
+<path d="M396.8,667L425.3,667" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="411.01" cy="667" r="5" fill="#89d4ec"/>
+<path d="M387.8,702L407.3,702" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="397.48" cy="702" r="5" fill="#89d4ec"/>
+<path d="M391.8,737L431.0,737" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="411.43" cy="737" r="5" fill="#89d4ec"/>
+<path d="M394.0,772L419.7,772" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="406.76" cy="772" r="5" fill="#89d4ec"/>
+<text x="683" y="116" fill="#f2f7fa" font-size="17" font-family="system-ui, sans-serif" text-anchor="middle">7 days</text>
+<text x="564" y="142" fill="#acc3ce" font-size="12" font-family="system-ui, sans-serif" text-anchor="middle">−0.008</text>
+<path d="M564.0,152L564.0,793" stroke="#283e50" stroke-width="1"/>
+<text x="683" y="142" fill="#acc3ce" font-size="12" font-family="system-ui, sans-serif" text-anchor="middle">0</text>
+<path d="M683.0,152L683.0,793" stroke="#acc3ce" stroke-width="1"/>
+<text x="802" y="142" fill="#acc3ce" font-size="12" font-family="system-ui, sans-serif" text-anchor="middle">+0.008</text>
+<path d="M802.0,152L802.0,793" stroke="#283e50" stroke-width="1"/>
+<path d="M578.9,177L671.5,177" stroke="#ffbf83" stroke-width="2"/>
+<circle cx="629.64" cy="177" r="5" fill="#ffbf83"/>
+<path d="M584.4,212L664.3,212" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="623.60" cy="212" r="5" fill="#89d4ec"/>
+<path d="M613.5,247L664.1,247" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="639.28" cy="247" r="5" fill="#89d4ec"/>
+<path d="M637.7,282L667.8,282" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="653.22" cy="282" r="5" fill="#89d4ec"/>
+<path d="M603.1,317L672.3,317" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="637.90" cy="317" r="5" fill="#89d4ec"/>
+<path d="M653.8,352L682.7,352" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="668.34" cy="352" r="5" fill="#89d4ec"/>
+<path d="M639.4,387L677.3,387" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="658.13" cy="387" r="5" fill="#89d4ec"/>
+<path d="M627.5,422L665.6,422" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="647.21" cy="422" r="5" fill="#89d4ec"/>
+<path d="M610.7,457L676.6,457" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="643.05" cy="457" r="5" fill="#89d4ec"/>
+<path d="M570.6,492L672.3,492" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="625.03" cy="492" r="5" fill="#89d4ec"/>
+<path d="M614.8,527L678.3,527" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="646.48" cy="527" r="5" fill="#89d4ec"/>
+<path d="M627.6,562L690.4,562" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="657.96" cy="562" r="5" fill="#89d4ec"/>
+<path d="M602.5,597L688.5,597" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="651.70" cy="597" r="5" fill="#89d4ec"/>
+<path d="M674.1,632L693.1,632" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="683.44" cy="632" r="5" fill="#89d4ec"/>
+<path d="M600.8,667L673.0,667" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="641.41" cy="667" r="5" fill="#89d4ec"/>
+<path d="M644.0,702L681.7,702" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="663.23" cy="702" r="5" fill="#89d4ec"/>
+<path d="M621.6,737L673.8,737" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="648.33" cy="737" r="5" fill="#89d4ec"/>
+<path d="M647.1,772L686.5,772" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="666.48" cy="772" r="5" fill="#89d4ec"/>
+<text x="978" y="116" fill="#f2f7fa" font-size="17" font-family="system-ui, sans-serif" text-anchor="middle">30 days</text>
+<text x="859" y="142" fill="#acc3ce" font-size="12" font-family="system-ui, sans-serif" text-anchor="middle">−0.008</text>
+<path d="M859.0,152L859.0,793" stroke="#283e50" stroke-width="1"/>
+<text x="978" y="142" fill="#acc3ce" font-size="12" font-family="system-ui, sans-serif" text-anchor="middle">0</text>
+<path d="M978.0,152L978.0,793" stroke="#acc3ce" stroke-width="1"/>
+<text x="1097" y="142" fill="#acc3ce" font-size="12" font-family="system-ui, sans-serif" text-anchor="middle">+0.008</text>
+<path d="M1097.0,152L1097.0,793" stroke="#283e50" stroke-width="1"/>
+<path d="M899.4,177L982.6,177" stroke="#ffbf83" stroke-width="2"/>
+<circle cx="947.46" cy="177" r="5" fill="#ffbf83"/>
+<path d="M887.6,212L982.2,212" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="941.28" cy="212" r="5" fill="#89d4ec"/>
+<path d="M914.3,247L988.9,247" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="951.02" cy="247" r="5" fill="#89d4ec"/>
+<path d="M937.8,282L982.6,282" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="959.64" cy="282" r="5" fill="#89d4ec"/>
+<path d="M924.6,317L995.0,317" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="958.46" cy="317" r="5" fill="#89d4ec"/>
+<path d="M959.0,352L996.3,352" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="976.87" cy="352" r="5" fill="#89d4ec"/>
+<path d="M899.9,387L997.1,387" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="947.65" cy="387" r="5" fill="#89d4ec"/>
+<path d="M933.1,422L993.0,422" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="963.39" cy="422" r="5" fill="#89d4ec"/>
+<path d="M891.9,457L984.6,457" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="944.38" cy="457" r="5" fill="#89d4ec"/>
+<path d="M884.5,492L996.4,492" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="948.03" cy="492" r="5" fill="#89d4ec"/>
+<path d="M895.6,527L987.6,527" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="947.77" cy="527" r="5" fill="#89d4ec"/>
+<path d="M883.8,562L988.3,562" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="941.51" cy="562" r="5" fill="#89d4ec"/>
+<path d="M891.6,597L978.6,597" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="940.32" cy="597" r="5" fill="#89d4ec"/>
+<path d="M969.2,632L983.8,632" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="976.24" cy="632" r="5" fill="#89d4ec"/>
+<path d="M924.0,667L984.1,667" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="953.58" cy="667" r="5" fill="#89d4ec"/>
+<path d="M917.0,702L983.5,702" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="953.06" cy="702" r="5" fill="#89d4ec"/>
+<path d="M917.2,737L987.1,737" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="951.45" cy="737" r="5" fill="#89d4ec"/>
+<path d="M940.3,772L995.6,772" stroke="#89d4ec" stroke-width="2"/>
+<circle cx="966.77" cy="772" r="5" fill="#89d4ec"/>
+<text x="32" y="838" fill="#acc3ce" font-size="16" font-family="system-ui, sans-serif" text-anchor="start">Right of zero favors the correction. The locked design is highlighted. All methods include empty cells.</text>
+</svg>

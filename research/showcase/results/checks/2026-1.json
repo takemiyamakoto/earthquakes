@@ -1,0 +1,70 @@
+{
+  "days": 1,
+  "events": 1971,
+  "onStoredFeatures": {
+    "Next": {
+      "above_1e_5": 0,
+      "extra_expected": 2.8270935929736673e-15,
+      "gain_per_event": 1.1295761929758937e-17,
+      "hit_term": 2.5091040356528535e-14,
+      "max_log": 6.661338147750941e-16,
+      "sum_abs_log": 8.908429549592256e-13,
+      "worst_cell": 93244,
+      "worst_day": 20511
+    },
+    "Soon": {
+      "above_1e_5": 0,
+      "extra_expected": 4.1168080492869205e-15,
+      "gain_per_event": 1.3063516647960316e-17,
+      "hit_term": 2.9864999362416705e-14,
+      "max_log": 4.440892098500627e-16,
+      "sum_abs_log": 9.547918011776346e-13,
+      "worst_cell": 46893,
+      "worst_day": 20716
+    }
+  },
+  "reconstructed": {
+    "ETAS": {
+      "above_1e_5": 256,
+      "extra_expected": -0.24570835364966784,
+      "gain_per_event": 0.000049927583869598243,
+      "hit_term": -0.1473010858426897,
+      "max_log": 2.39033897781739,
+      "sum_abs_log": 3.2739184568233344,
+      "worst_cell": 107122,
+      "worst_day": 20768
+    },
+    "Next": {
+      "above_1e_5": 182,
+      "extra_expected": -0.002923413548195283,
+      "gain_per_event": 1.781779423390445e-6,
+      "hit_term": 0.0005884736953072837,
+      "max_log": 0.013219132405083671,
+      "sum_abs_log": 0.045383943443696104,
+      "worst_cell": 45237,
+      "worst_day": 20457
+    },
+    "Outlook": {
+      "above_1e_5": 0,
+      "extra_expected": 5.847415303511553e-7,
+      "gain_per_event": -1.2626320414133237e-9,
+      "hit_term": -1.903906223274506e-6,
+      "max_log": 5.907307512976871e-8,
+      "sum_abs_log": 0.00029735960715558923,
+      "worst_cell": 18332,
+      "worst_day": 20586
+    },
+    "Soon": {
+      "above_1e_5": 0,
+      "extra_expected": -1.6699116637554644e-6,
+      "gain_per_event": -7.767498587356933e-10,
+      "hit_term": -3.200885635323516e-6,
+      "max_log": 1.0923430962677583e-7,
+      "sum_abs_log": 0.00039552961233304266,
+      "worst_cell": 126662,
+      "worst_day": 20524
+    }
+  },
+  "rows": 13797,
+  "start": 2026
+}

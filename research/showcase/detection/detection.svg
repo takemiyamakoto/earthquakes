@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" role="img" aria-labelledby="title desc">
+<title id="title">Recovery of injected arrivals and sensitivity of five case labels</title>
+<desc id="desc">Paired station restrictions in recorded background noise and simulated fractions of targets retaining a small neighbor under catalog perturbations.</desc>
+<rect width="1060" height="500" fill="#f7f8f4"/>
+<g font-family="system-ui, sans-serif">
+<text x="30" y="40" font-size="24" text-anchor="start" fill="#132d3c" font-weight="650">What the network can recover</text>
+<text x="30" y="71" font-size="16" text-anchor="start" fill="#132d3c" font-weight="650">Injected P arrivals in recent recordings</text>
+<text x="30" y="93" font-size="14" text-anchor="start" fill="#49616b" font-weight="400">Share detected at the central amplitude scale</text>
+<text x="557" y="71" font-size="16" text-anchor="start" fill="#132d3c" font-weight="650">How often each case keeps its M4 label</text>
+<text x="557" y="93" font-size="14" text-anchor="start" fill="#49616b" font-weight="400">Fraction of 4,096 location and magnitude perturbations</text>
+<path d="M81 365 L459 365" stroke="#cbd7d5" stroke-width="1"/>
+<text x="69" y="370" font-size="13" text-anchor="end" fill="#49616b" font-weight="400">0%</text>
+<path d="M627 129 L627 365" stroke="#cbd7d5" stroke-width="1"/>
+<text x="627" y="389" font-size="13" text-anchor="middle" fill="#49616b" font-weight="400">0%</text>
+<path d="M81 310 L459 310" stroke="#cbd7d5" stroke-width="1"/>
+<text x="69" y="315" font-size="13" text-anchor="end" fill="#49616b" font-weight="400">25%</text>
+<path d="M721 129 L721 365" stroke="#cbd7d5" stroke-width="1"/>
+<text x="721" y="389" font-size="13" text-anchor="middle" fill="#49616b" font-weight="400">25%</text>
+<path d="M81 255 L459 255" stroke="#cbd7d5" stroke-width="1"/>
+<text x="69" y="260" font-size="13" text-anchor="end" fill="#49616b" font-weight="400">50%</text>
+<path d="M815 129 L815 365" stroke="#cbd7d5" stroke-width="1"/>
+<text x="815" y="389" font-size="13" text-anchor="middle" fill="#49616b" font-weight="400">50%</text>
+<path d="M81 200 L459 200" stroke="#cbd7d5" stroke-width="1"/>
+<text x="69" y="205" font-size="13" text-anchor="end" fill="#49616b" font-weight="400">75%</text>
+<path d="M909 129 L909 365" stroke="#cbd7d5" stroke-width="1"/>
+<text x="909" y="389" font-size="13" text-anchor="middle" fill="#49616b" font-weight="400">75%</text>
+<path d="M81 145 L459 145" stroke="#cbd7d5" stroke-width="1"/>
+<text x="69" y="150" font-size="13" text-anchor="end" fill="#49616b" font-weight="400">100%</text>
+<path d="M1003 129 L1003 365" stroke="#cbd7d5" stroke-width="1"/>
+<text x="1003" y="389" font-size="13" text-anchor="middle" fill="#49616b" font-weight="400">100%</text>
+<text x="100" y="389" font-size="13" text-anchor="middle" fill="#49616b" font-weight="400">M4.0</text>
+<text x="212" y="389" font-size="13" text-anchor="middle" fill="#49616b" font-weight="400">M4.3</text>
+<text x="324" y="389" font-size="13" text-anchor="middle" fill="#49616b" font-weight="400">M4.6</text>
+<text x="436" y="389" font-size="13" text-anchor="middle" fill="#49616b" font-weight="400">M5.0</text>
+<path d="M53 421 L74 421" stroke="#00695c" stroke-width="3"/>
+<text x="80" y="426" font-size="14" text-anchor="start" fill="#00695c" font-weight="400">All usable</text>
+<circle cx="100" cy="268.91" r="5" fill="#00695c" stroke="white"/>
+<path d="M100 268.91 L212 169.59" stroke="#00695c" stroke-width="2.5"/>
+<circle cx="212" cy="169.59" r="5" fill="#00695c" stroke="white"/>
+<path d="M212 169.59 L324 149.85" stroke="#00695c" stroke-width="2.5"/>
+<circle cx="324" cy="149.85" r="5" fill="#00695c" stroke="white"/>
+<path d="M324 149.85 L436 146.62" stroke="#00695c" stroke-width="2.5"/>
+<circle cx="436" cy="146.62" r="5" fill="#00695c" stroke="white"/>
+<path d="M202 421 L223 421" stroke="#274f92" stroke-width="3"/>
+<text x="229" y="426" font-size="14" text-anchor="start" fill="#274f92" font-weight="400">1995 sites</text>
+<circle cx="100" cy="360.47" r="5" fill="#274f92" stroke="white"/>
+<path d="M100 360.47 L212 302.88" stroke="#274f92" stroke-width="2.5"/>
+<circle cx="212" cy="302.88" r="5" fill="#274f92" stroke="white"/>
+<path d="M212 302.88 L324 195.79" stroke="#274f92" stroke-width="2.5"/>
+<circle cx="324" cy="195.79" r="5" fill="#274f92" stroke="white"/>
+<path d="M324 195.79 L436 146.94" stroke="#274f92" stroke-width="2.5"/>
+<circle cx="436" cy="146.94" r="5" fill="#274f92" stroke="white"/>
+<path d="M351 421 L372 421" stroke="#9f4f13" stroke-width="3"/>
+<text x="378" y="426" font-size="14" text-anchor="start" fill="#9f4f13" font-weight="400">1993 sites</text>
+<circle cx="100" cy="362.09" r="5" fill="#9f4f13" stroke="white"/>
+<path d="M100 362.09 L212 314.53" stroke="#9f4f13" stroke-width="2.5"/>
+<circle cx="212" cy="314.53" r="5" fill="#9f4f13" stroke="white"/>
+<path d="M212 314.53 L324 221.03" stroke="#9f4f13" stroke-width="2.5"/>
+<circle cx="324" cy="221.03" r="5" fill="#9f4f13" stroke="white"/>
+<path d="M324 221.03 L436 153.41" stroke="#9f4f13" stroke-width="2.5"/>
+<circle cx="436" cy="153.41" r="5" fill="#9f4f13" stroke="white"/>
+<text x="575" y="152" font-size="15" text-anchor="start" fill="#132d3c" font-weight="650">A</text>
+<path d="M627 142 L738.26 142" stroke="#00695c" stroke-width="3"/>
+<circle cx="738.26" cy="142" r="5" fill="#00695c" stroke="white"/>
+<path d="M627 154 L722.01 154" stroke="#9f4f13" stroke-width="3"/>
+<circle cx="722.01" cy="154" r="5" fill="#9f4f13" stroke="white"/>
+<text x="575" y="202" font-size="15" text-anchor="start" fill="#132d3c" font-weight="650">B</text>
+<path d="M627 192 L738.35 192" stroke="#00695c" stroke-width="3"/>
+<circle cx="738.35" cy="192" r="5" fill="#00695c" stroke="white"/>
+<path d="M627 204 L805.45 204" stroke="#9f4f13" stroke-width="3"/>
+<circle cx="805.45" cy="204" r="5" fill="#9f4f13" stroke="white"/>
+<text x="575" y="252" font-size="15" text-anchor="start" fill="#132d3c" font-weight="650">C</text>
+<path d="M627 242 L922.77 242" stroke="#00695c" stroke-width="3"/>
+<circle cx="922.77" cy="242" r="5" fill="#00695c" stroke="white"/>
+<path d="M627 254 L951.13 254" stroke="#9f4f13" stroke-width="3"/>
+<circle cx="951.13" cy="254" r="5" fill="#9f4f13" stroke="white"/>
+<text x="575" y="302" font-size="15" text-anchor="start" fill="#132d3c" font-weight="650">E</text>
+<path d="M627 292 L851.17 292" stroke="#00695c" stroke-width="3"/>
+<circle cx="851.17" cy="292" r="5" fill="#00695c" stroke="white"/>
+<path d="M627 304 L830.7 304" stroke="#9f4f13" stroke-width="3"/>
+<circle cx="830.7" cy="304" r="5" fill="#9f4f13" stroke="white"/>
+<text x="575" y="352" font-size="15" text-anchor="start" fill="#132d3c" font-weight="650">F</text>
+<path d="M627 342 L1001.16 342" stroke="#00695c" stroke-width="3"/>
+<circle cx="1001.16" cy="342" r="5" fill="#00695c" stroke="white"/>
+<path d="M627 354 L999.42 354" stroke="#9f4f13" stroke-width="3"/>
+<circle cx="999.42" cy="354" r="5" fill="#9f4f13" stroke="white"/>
+<circle cx="565" cy="421" r="5" fill="#00695c" stroke="white"/>
+<text x="579" y="426" font-size="14" text-anchor="start" fill="#00695c" font-weight="400">Fixed centroid</text>
+<circle cx="762" cy="421" r="5" fill="#9f4f13" stroke="white"/>
+<text x="776" y="426" font-size="14" text-anchor="start" fill="#9f4f13" font-weight="400">Two USGS origins</text>
+<path d="M30 449 L1025 449" stroke="#cbd7d5" stroke-width="1"/>
+<text x="30" y="477" font-size="15" text-anchor="start" fill="#49616b" font-weight="400">These are conditional simulations. They cannot establish historical catalog completeness or tidal triggering.</text>
+</g></svg>

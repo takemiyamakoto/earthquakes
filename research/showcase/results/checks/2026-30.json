@@ -1,0 +1,70 @@
+{
+  "days": 30,
+  "events": 1839,
+  "onStoredFeatures": {
+    "Next": {
+      "above_1e_5": 0,
+      "extra_expected": -9.560209261775093e-15,
+      "gain_per_event": 1.141680609864829e-17,
+      "hit_term": 1.143529715363911e-14,
+      "max_log": 6.661338147750937e-16,
+      "sum_abs_log": 7.756018050031344e-13,
+      "worst_cell": 38005,
+      "worst_day": 20724
+    },
+    "Soon": {
+      "above_1e_5": 0,
+      "extra_expected": -1.0309297348951837e-15,
+      "gain_per_event": 2.9754332971157197e-18,
+      "hit_term": 4.4408920985006246e-15,
+      "max_log": 6.661338147750937e-16,
+      "sum_abs_log": 2.431388423929093e-13,
+      "worst_cell": 78548,
+      "worst_day": 20514
+    }
+  },
+  "reconstructed": {
+    "ETAS": {
+      "above_1e_5": 296,
+      "extra_expected": -0.11077418976567772,
+      "gain_per_event": -0.00009972271273252567,
+      "hit_term": -0.2941642584807924,
+      "max_log": 0.12582014231729882,
+      "sum_abs_log": 1.043006848227254,
+      "worst_cell": 103087,
+      "worst_day": 20754
+    },
+    "Next": {
+      "above_1e_5": 3455,
+      "extra_expected": -0.04527860887003386,
+      "gain_per_event": -9.435595223711504e-6,
+      "hit_term": -0.06263066848643932,
+      "max_log": 0.014946459937566488,
+      "sum_abs_log": 0.27505574991197124,
+      "worst_cell": 33345,
+      "worst_day": 20664
+    },
+    "Outlook": {
+      "above_1e_5": 0,
+      "extra_expected": 1.0979896218789794e-7,
+      "gain_per_event": -2.110629058046278e-9,
+      "hit_term": -3.7716478755592075e-6,
+      "max_log": 5.912605779912947e-8,
+      "sum_abs_log": 0.000276543436078907,
+      "worst_cell": 102773,
+      "worst_day": 20724
+    },
+    "Soon": {
+      "above_1e_5": 0,
+      "extra_expected": 1.0384103016398572e-6,
+      "gain_per_event": -2.5689229519498272e-9,
+      "hit_term": -3.685839006995875e-6,
+      "max_log": 1.116994485583373e-7,
+      "sum_abs_log": 0.000362780308133607,
+      "worst_cell": 83038,
+      "worst_day": 20754
+    }
+  },
+  "rows": 12873,
+  "start": 2026
+}

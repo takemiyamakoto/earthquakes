@@ -1,0 +1,57 @@
+{
+  "status": "post hoc equivalent split, original tree unavailable",
+  "days": 30,
+  "date": "2007-02-25",
+  "cell": 105405,
+  "row": 5261,
+  "controlWeight": 36.735616817866756,
+  "zeroBased": {
+    "forest": 2,
+    "tree": 99,
+    "node": 7,
+    "leaves": [
+      15,
+      16
+    ]
+  },
+  "rebuiltLeft": "feature 8 <= edge 39",
+  "alternateLeft": "feature 9 > 0",
+  "ageDays": 1097.3481248842602,
+  "rebuiltCutDays": 1097.6217322916675,
+  "alternateCutDays": 1095,
+  "seed": 26006,
+  "offeredFeatures": [
+    1,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    15,
+    17,
+    18
+  ],
+  "priorRows": 95872,
+  "priorAtNode": 688,
+  "priorDisagreements": 0,
+  "sampledAtNodeByLeaf": [
+    290,
+    121
+  ],
+  "scoredRows": 28749,
+  "scoredAtNode": 1948,
+  "scoredDisagreements": 1,
+  "raw": 0.0019757741923835366,
+  "archived": 0.0025010735396256358,
+  "rebuilt": 0.0025220234377004856,
+  "alternate": 0.0025010735396256358,
+  "logRatio": 0.008341475246897937,
+  "leafDeltaOverFour": 0.008341475246897788,
+  "residual": 0.0,
+  "extraExpected": 0.0007696074280510493
+}

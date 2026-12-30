@@ -1,0 +1,61 @@
+{
+  "cases": [
+    {
+      "days": 1,
+      "delayed": false,
+      "differences": 0,
+      "eligible": 1554,
+      "forecastsChecked": 27972,
+      "nontrivial": 27972,
+      "removedLabels": 2
+    },
+    {
+      "days": 1,
+      "delayed": true,
+      "differences": 0,
+      "eligible": 1415,
+      "forecastsChecked": 25470,
+      "nontrivial": 25470,
+      "removedLabels": 2
+    },
+    {
+      "days": 7,
+      "delayed": false,
+      "differences": 0,
+      "eligible": 1554,
+      "forecastsChecked": 27972,
+      "nontrivial": 27972,
+      "removedLabels": 31
+    },
+    {
+      "days": 7,
+      "delayed": true,
+      "differences": 0,
+      "eligible": 1415,
+      "forecastsChecked": 25470,
+      "nontrivial": 25470,
+      "removedLabels": 31
+    },
+    {
+      "days": 30,
+      "delayed": false,
+      "differences": 0,
+      "eligible": 1554,
+      "forecastsChecked": 27972,
+      "nontrivial": 27972,
+      "removedLabels": 112
+    },
+    {
+      "days": 30,
+      "delayed": true,
+      "differences": 0,
+      "eligible": 1415,
+      "forecastsChecked": 25470,
+      "nontrivial": 25470,
+      "removedLabels": 112
+    }
+  ],
+  "issue": "2014-01-01T00:00:00Z",
+  "removedReceivers": 25238,
+  "scope": "Correction and chance conversion at fixed prior baseline, ledger and rules"
+}

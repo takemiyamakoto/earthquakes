@@ -1,0 +1,13 @@
+[workspace]
+
+[package]
+name = "directions"
+description = "Two-dimensional residual basis search for the Seismic Atlas replay"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+makoto-learn = { path = "../../../.cache/showcase/v1/pin/.deps/makoto/crates/makoto-learn" }
+serde_json = { version = "1", features = ["float_roundtrip"] }

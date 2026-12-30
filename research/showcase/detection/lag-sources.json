@@ -1,0 +1,47 @@
+{
+  "data": "Supplemental MiniSEED counts in UTC, BHZ. Historical only. No issue-time availability assumed.",
+  "files": {
+    "target-95-ES3.mseed": {
+      "bytes": 548864,
+      "canonical_sha256": "b7f239e1fd1395f57bdb7d699f045f3f45e4ac7c9ae509c2cbca6812781955df",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "14bc31aa38b28177e0e29ca579646320c66a75a9a5a63e228925275daf6b2d58",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=II,IU&sta=WRAB,KAPI,ERM,GUMO,TATO,PMG,CHTO,CTAO,DAV,MAJO&cha=BHZ&starttime=1995-04-23T08:25:11&endtime=1995-04-23T09:00:11"
+    },
+    "target-A-ES3.mseed": {
+      "bytes": 2917376,
+      "canonical_sha256": "bc0619bb9070930534d8a4f75b9db7e80a8bfa6dee2dcbdf58e050dec014bc7b",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "7aaab8dd21c03da72262e73a46ed1d3cf109e48aecf31d9f0c30853c942cb2bc",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=II,IU&sta=WRAB,KAPI,ERM,GUMO,TATO,PMG,CHTO,CTAO,DAV,MAJO&cha=BHZ&starttime=2016-04-18T04:30:11&endtime=2016-04-18T05:05:11"
+    },
+    "target-A-GE3.mseed": {
+      "bytes": 70656,
+      "canonical_sha256": "3980ef3ffdc8c4dc4a331f5deadb8ec8e1fe8dd1db6ad896c734ed50b84bfcc9",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "426a583c8d67bd2fc4e1261911febbad41759a25880c7f20c0e239f9ca40ca45",
+      "status": 200,
+      "url": "https://geofon.gfz.de/fdsnws/dataselect/1/query?net=GE&sta=TNTI&cha=BHZ&starttime=2016-04-18T04:30:11&endtime=2016-04-18T05:05:11"
+    },
+    "target-C-ES3.mseed": {
+      "bytes": 2365440,
+      "canonical_sha256": "9a248c78e504c35f60e8c054624ead4694cf1ae6853c322e62744a2bc5c9c838",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "c58fa44f7f8ece2d35f96298c9784bbb9cb66cf65104318bc6bb41c87d071b4c",
+      "status": 200,
+      "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=II,IU&sta=WRAB,KAPI,ERM,GUMO,TATO,PMG,CHTO,CTAO,DAV,MAJO&cha=BHZ&starttime=2016-10-12T14:26:26&endtime=2016-10-12T15:01:26"
+    },
+    "target-C-GE3.mseed": {
+      "bytes": 54784,
+      "canonical_sha256": "f433358c20c8768e931d8f006f6ce6a873a30d9397db7b502cff6a508eef5133",
+      "retrieved_utc": "2026-12-29",
+      "sha256": "32a7c881f9177d1465942f31da943bfcda2d5e57c101459c91ee6c820ead6896",
+      "status": 200,
+      "url": "https://geofon.gfz.de/fdsnws/dataselect/1/query?net=GE&sta=TNTI&cha=BHZ&starttime=2016-10-12T14:26:26&endtime=2016-10-12T15:01:26"
+    }
+  },
+  "license": "EarthScope open GSN IU/II and GEOFON GE CC BY 4.0. See reproducibility.md.",
+  "plan": "0422c0855ccd7b5aa8242afde01a7b3bcb1c33655ad539157550585beffbd5f0"
+}

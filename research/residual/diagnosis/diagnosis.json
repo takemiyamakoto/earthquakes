@@ -1,0 +1,3779 @@
+{
+  "plan": "69318eb9bbee204c79d5951e3d3675a836492480ec0123619afea297f088d766",
+  "sourceManifest": "611411581727357f0830e3a00f87e7ddb4f87d6d7a1b2892b4d3c0dd3b38b836",
+  "replay": {
+    "1": {
+      "events": 20821,
+      "verifiedGainPerEvent": {
+        "ridge-history": 0.0015160438143411645,
+        "affine-history": 0.0010087039144991245,
+        "history": 0.0008302987811560493,
+        "history-1731": 0.0015470222899600997,
+        "history-2731": 0.0006372080837206045
+      },
+      "ridgeMinusMakotoNats": {
+        "issued": {
+          "total": 14.277897335947278,
+          "globalCount": 1.3480837662295833,
+          "gateShare": 3.3639626430044824,
+          "insideGate": 9.565850926713251,
+          "firstLog": 17.17171980715086,
+          "repeatLog": -10.15934467887913,
+          "penalty": 7.265522207675595,
+          "ridgeMinusAffine": 10.563324054611112,
+          "affineMinusRectified": 3.714573281336166
+        },
+        "half": {
+          "total": 12.760628619313588,
+          "globalCount": -0.2809581537049013,
+          "gateShare": 2.5078553310066125,
+          "insideGate": 10.533731442011954,
+          "firstLog": 11.80249086148649,
+          "repeatLog": -14.720530510407546,
+          "penalty": 15.67866826823473,
+          "ridgeMinusAffine": 11.02860279000474,
+          "affineMinusRectified": 1.732025829308848
+        },
+        "full": {
+          "total": 12.65600206548138,
+          "globalCount": -4.280923571744294,
+          "gateShare": 4.027037273672736,
+          "insideGate": 12.90988836355288,
+          "firstLog": 23.60498172297298,
+          "repeatLog": -29.44106102081509,
+          "penalty": 18.49208136332346,
+          "ridgeMinusAffine": 7.408359422948535,
+          "affineMinusRectified": 5.247642642532845
+        }
+      },
+      "archivedGapRangePerEvent": [
+        9.001000355811534e-05,
+        0.0012681207304605167
+      ],
+      "bySoonOverNext": {
+        "belowHalf": {
+          "events": 190,
+          "expected": 161.11084339718087,
+          "gap": 0.8143205743178068
+        },
+        "halfToOne": {
+          "events": 4470,
+          "expected": 4131.7027074027155,
+          "gap": 5.874731794090212
+        },
+        "oneToTwo": {
+          "events": 4161,
+          "expected": 4196.769370116124,
+          "gap": 4.919704507841664
+        },
+        "twoOrMore": {
+          "events": 1125,
+          "expected": 1377.6124009704429,
+          "gap": 2.6691404596975965
+        }
+      },
+      "projectionMeans": {
+        "affine-history": 0.710452405961351,
+        "history": 0.7531582204479315
+      },
+      "adjacentSlopeCosineMeans": {
+        "ridge-history": 0.9827502359519099,
+        "history": 0.2057946019460887
+      },
+      "alternateSeedCosineMean": 0.6693535773449711,
+      "trainingBlocksRidgeAhead": 5,
+      "issuedBlocksRidgeAhead": 5,
+      "blocks": [
+        {
+          "start": 2014,
+          "events": 3320,
+          "issues": 730,
+          "eligible": 1684,
+          "eligibleRows": 1066953,
+          "expected": 3292.172251053767,
+          "fits": {
+            "ridge-history": {
+              "priorEvents": 11223,
+              "trainingObjective": 69.57546246703949,
+              "trainingRaw": 72.21061790530364,
+              "strength": 0.5,
+              "slopesAndHinges": 12,
+              "gain": {
+                "issued": 0.3431489933397969,
+                "half": 0.3431489933397969,
+                "full": -5.020584374084679
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 1.0,
+              "ridgeProjection": 0.9999999999999986
+            },
+            "affine-history": {
+              "priorEvents": 11223,
+              "trainingObjective": 35.3971724956318,
+              "trainingRaw": 36.38883092149904,
+              "strength": 0.5,
+              "slopesAndHinges": 2,
+              "gain": {
+                "issued": -0.7657240372660963,
+                "half": -0.7657240372660963,
+                "full": -4.192648871670501
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 0.7403079025795448,
+              "ridgeProjection": 0.531231007858648
+            },
+            "history": {
+              "priorEvents": 11223,
+              "trainingObjective": 37.0812884973898,
+              "trainingRaw": 38.17998287830495,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": -0.44341260644804903,
+                "half": -0.44341260644804903,
+                "full": -3.6060555749128036
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 0.7219014397234674,
+              "ridgeProjection": 0.541255486507644
+            },
+            "history-1731": {
+              "priorEvents": 11223,
+              "trainingObjective": 73.79912765920896,
+              "trainingRaw": 79.46773053052976,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": 2.150381041455105,
+                "half": 2.150381041455105,
+                "full": -1.2867375685146762
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 0.893027482818613,
+              "ridgeProjection": 0.8509669411382565
+            },
+            "history-2731": {
+              "priorEvents": 11223,
+              "trainingObjective": 51.03702434992735,
+              "trainingRaw": 55.10455017061551,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": -2.9237404896636856,
+                "half": -2.9237404896636856,
+                "full": -10.843666993893834
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 0.8816416579503467,
+              "ridgeProjection": 0.7732840653351079
+            }
+          },
+          "ridgeMinusMakoto": {
+            "issued": {
+              "total": 0.7865615997878487,
+              "globalCount": 0.4442958308114944,
+              "gateShare": -0.5124243401107482,
+              "insideGate": 0.8546901090871168,
+              "firstLog": 11.601267083693894,
+              "repeatLog": -4.474585818899698,
+              "penalty": -6.340119665006332,
+              "ridgeMinusAffine": 1.1088730306058932,
+              "affineMinusRectified": -0.3223114308180445
+            },
+            "half": {
+              "total": 0.7865615997878487,
+              "globalCount": 0.4442958308114944,
+              "gateShare": -0.5124243401107482,
+              "insideGate": 0.8546901090871168,
+              "firstLog": 11.601267083693894,
+              "repeatLog": -4.474585818899698,
+              "penalty": -6.340119665006332,
+              "ridgeMinusAffine": 1.1088730306058932,
+              "affineMinusRectified": -0.3223114308180445
+            },
+            "full": {
+              "total": -1.4145287991718771,
+              "globalCount": -0.16152464396136512,
+              "gateShare": -1.0936253213068532,
+              "insideGate": -0.15937883390366814,
+              "firstLog": 23.20253416738779,
+              "repeatLog": -8.949171637799395,
+              "penalty": -15.66789132876028,
+              "ridgeMinusAffine": -0.8279355024141779,
+              "affineMinusRectified": -0.5865932967576992
+            }
+          },
+          "bySoonOverNext": {
+            "belowHalf": {
+              "events": 20,
+              "expected": 12.905657014367574,
+              "gap": 0.006036686360678532
+            },
+            "halfToOne": {
+              "events": 807,
+              "expected": 690.1103155978345,
+              "gap": 0.5507916650737078
+            },
+            "oneToTwo": {
+              "events": 664,
+              "expected": 669.8493637201589,
+              "gap": 0.8917869754711902
+            },
+            "twoOrMore": {
+              "events": 193,
+              "expected": 195.20728093387763,
+              "gap": -0.6620537271177287
+            }
+          },
+          "seedCorrectionCosines": [
+            0.7373918889856587,
+            0.5787698444889263
+          ]
+        },
+        {
+          "start": 2016,
+          "events": 3272,
+          "issues": 731,
+          "eligible": 1465,
+          "eligibleRows": 980836,
+          "expected": 3144.703205770766,
+          "fits": {
+            "ridge-history": {
+              "priorEvents": 12907,
+              "trainingObjective": 68.66219595160189,
+              "trainingRaw": 71.16293127959061,
+              "strength": 0.5,
+              "slopesAndHinges": 12,
+              "gain": {
+                "issued": 0.27831550163209845,
+                "half": 0.27831550163209845,
+                "full": -2.274181702096117
+              },
+              "adjacentSlopeCosines": [
+                0.9549019308518409
+              ],
+              "correctionCosineWithRidge": 1.0,
+              "ridgeProjection": 1.000000000000001
+            },
+            "affine-history": {
+              "priorEvents": 12907,
+              "trainingObjective": 36.9501943508092,
+              "trainingRaw": 38.13539764096078,
+              "strength": 0.5,
+              "slopesAndHinges": 2,
+              "gain": {
+                "issued": 2.521278812462074,
+                "half": 2.521278812462074,
+                "full": 3.342822933413916
+              },
+              "adjacentSlopeCosines": [
+                0.13126615137197722,
+                0.287931168418122
+              ],
+              "correctionCosineWithRidge": 0.737300302047483,
+              "ridgeProjection": 0.5332024504154338
+            },
+            "history": {
+              "priorEvents": 12907,
+              "trainingObjective": 40.63335373177256,
+              "trainingRaw": 41.693488026409035,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": 2.315770358097557,
+                "half": 2.315770358097557,
+                "full": 2.8143314744274996
+              },
+              "adjacentSlopeCosines": [
+                0.13126615137197722,
+                0.2879311684181221
+              ],
+              "correctionCosineWithRidge": 0.7342454609232691,
+              "ridgeProjection": 0.5509142730941134
+            },
+            "history-1731": {
+              "priorEvents": 12907,
+              "trainingObjective": 45.40351993439098,
+              "trainingRaw": 47.39900093295818,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": -2.866679054120976,
+                "half": -2.866679054120976,
+                "full": -7.508507779173655
+              },
+              "adjacentSlopeCosines": [
+                0.5084092534910273,
+                -0.011158458508245116
+              ],
+              "correctionCosineWithRidge": 0.7790245847100309,
+              "ridgeProjection": 0.6315069874147081
+            },
+            "history-2731": {
+              "priorEvents": 12907,
+              "trainingObjective": 32.62360606828612,
+              "trainingRaw": 35.09329106608599,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": -3.153008488356151,
+                "half": -3.153008488356151,
+                "full": -7.710824914018105
+              },
+              "adjacentSlopeCosines": [
+                -0.2650583538983997,
+                0.34468002885675636
+              ],
+              "correctionCosineWithRidge": 0.6631513948064819,
+              "ridgeProjection": 0.4559291263748131
+            }
+          },
+          "ridgeMinusMakoto": {
+            "issued": {
+              "total": -2.0374548564654593,
+              "globalCount": -0.33785680485984537,
+              "gateShare": 0.1264350009397644,
+              "insideGate": -1.8260330525453794,
+              "firstLog": -7.026947897114589,
+              "repeatLog": -0.9383729448411117,
+              "penalty": 5.927865985490237,
+              "ridgeMinusAffine": -2.2429633108299756,
+              "affineMinusRectified": 0.20550845436451626
+            },
+            "half": {
+              "total": -2.0374548564654593,
+              "globalCount": -0.33785680485984537,
+              "gateShare": 0.1264350009397644,
+              "insideGate": -1.8260330525453794,
+              "firstLog": -7.026947897114589,
+              "repeatLog": -0.9383729448411117,
+              "penalty": 5.927865985490237,
+              "ridgeMinusAffine": -2.2429633108299756,
+              "affineMinusRectified": 0.20550845436451626
+            },
+            "full": {
+              "total": -5.088513176523613,
+              "globalCount": -0.6030675938711454,
+              "gateShare": 0.17998434030942323,
+              "insideGate": -4.665429922961907,
+              "firstLog": -14.053895794229177,
+              "repeatLog": -1.8767458896822233,
+              "penalty": 10.84212850738777,
+              "ridgeMinusAffine": -5.617004635510033,
+              "affineMinusRectified": 0.5284914589864194
+            }
+          },
+          "bySoonOverNext": {
+            "belowHalf": {
+              "events": 31,
+              "expected": 22.854959908706356,
+              "gap": 0.2666755687135438
+            },
+            "halfToOne": {
+              "events": 722,
+              "expected": 650.9812802089583,
+              "gap": 1.0024103140491136
+            },
+            "oneToTwo": {
+              "events": 587,
+              "expected": 579.1518929462801,
+              "gap": -1.3927445466938266
+            },
+            "twoOrMore": {
+              "events": 125,
+              "expected": 123.21335600866087,
+              "gap": -1.9137961925342903
+            }
+          },
+          "seedCorrectionCosines": [
+            0.6446161822541503,
+            0.28421688542769963
+          ]
+        },
+        {
+          "start": 2018,
+          "events": 3413,
+          "issues": 730,
+          "eligible": 1524,
+          "eligibleRows": 967928,
+          "expected": 3263.9928867374592,
+          "fits": {
+            "ridge-history": {
+              "priorEvents": 14372,
+              "trainingObjective": 69.05313522910517,
+              "trainingRaw": 71.45205101788042,
+              "strength": 0.5,
+              "slopesAndHinges": 12,
+              "gain": {
+                "issued": 2.718905238138767,
+                "half": 2.718905238138767,
+                "full": 2.17965870149035
+              },
+              "adjacentSlopeCosines": [
+                0.9883194358601252
+              ],
+              "correctionCosineWithRidge": 1.0,
+              "ridgeProjection": 0.999999999999998
+            },
+            "affine-history": {
+              "priorEvents": 14372,
+              "trainingObjective": 50.7973226270741,
+              "trainingRaw": 52.239238354477564,
+              "strength": 1.0,
+              "slopesAndHinges": 2,
+              "gain": {
+                "issued": 1.2163871549457284,
+                "half": 1.7410542446730028,
+                "full": 1.2163871549457284
+              },
+              "adjacentSlopeCosines": [
+                0.6704081190199376,
+                0.26417369154084414
+              ],
+              "correctionCosineWithRidge": 0.8897929182573313,
+              "ridgeProjection": 0.8017055634524395
+            },
+            "history": {
+              "priorEvents": 14372,
+              "trainingObjective": 54.04916181411939,
+              "trainingRaw": 57.8238702860288,
+              "strength": 1.0,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": 1.4559507589492362,
+                "half": 1.8925724216009303,
+                "full": 1.4559507589492362
+              },
+              "adjacentSlopeCosines": [
+                0.6704081190199378,
+                0.2641736915408441
+              ],
+              "correctionCosineWithRidge": 0.8908562751196623,
+              "ridgeProjection": 0.8028962234183481
+            },
+            "history-1731": {
+              "priorEvents": 14372,
+              "trainingObjective": 38.34304476392164,
+              "trainingRaw": 39.971688827691196,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": 3.7147198533321415,
+                "half": 3.7147198533321415,
+                "full": 5.591554765825604
+              },
+              "adjacentSlopeCosines": [
+                0.3933100048097391,
+                0.0444087083017615
+              ],
+              "correctionCosineWithRidge": 0.7455609505627685,
+              "ridgeProjection": 0.5567453851377105
+            },
+            "history-2731": {
+              "priorEvents": 14372,
+              "trainingObjective": 40.750780770994105,
+              "trainingRaw": 42.9663557644553,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": 4.82558943953515,
+                "half": 4.82558943953515,
+                "full": 7.526848493780082
+              },
+              "adjacentSlopeCosines": [
+                0.2104806418366428,
+                -0.027537468720757144
+              ],
+              "correctionCosineWithRidge": 0.7235547449211236,
+              "ridgeProjection": 0.5733031456143632
+            }
+          },
+          "ridgeMinusMakoto": {
+            "issued": {
+              "total": 1.262954479189531,
+              "globalCount": 2.0690798299150215,
+              "gateShare": 0.641365766594741,
+              "insideGate": -1.4474911173202223,
+              "firstLog": 17.222528334485265,
+              "repeatLog": 4.725574872376042,
+              "penalty": -20.685148727671777,
+              "ridgeMinusAffine": 1.5025180831930385,
+              "affineMinusRectified": -0.2395636040035074
+            },
+            "half": {
+              "total": 0.8263328165378369,
+              "globalCount": 0.7348274323552495,
+              "gateShare": 0.18136324772840645,
+              "insideGate": -0.08985786354581915,
+              "firstLog": 5.664873615134095,
+              "repeatLog": 0.6767322965989269,
+              "penalty": -5.515273095195188,
+              "ridgeMinusAffine": 0.977850993465764,
+              "affineMinusRectified": -0.15151817692792713
+            },
+            "full": {
+              "total": 0.7237079425411105,
+              "globalCount": 1.440003559119268,
+              "gateShare": 0.4230425272695517,
+              "insideGate": -1.1393381438477093,
+              "firstLog": 11.32974723026819,
+              "repeatLog": 1.3534645931978537,
+              "penalty": -11.959503880924936,
+              "ridgeMinusAffine": 0.9632715465446218,
+              "affineMinusRectified": -0.2395636040035113
+            }
+          },
+          "bySoonOverNext": {
+            "belowHalf": {
+              "events": 46,
+              "expected": 39.55031584014847,
+              "gap": 0.5851204995956849
+            },
+            "halfToOne": {
+              "events": 717,
+              "expected": 644.9904523559393,
+              "gap": 1.6149028358720208
+            },
+            "oneToTwo": {
+              "events": 620,
+              "expected": 603.9810005825937,
+              "gap": 0.7652103918039334
+            },
+            "twoOrMore": {
+              "events": 141,
+              "expected": 179.8426543803168,
+              "gap": -1.7022792480821078
+            }
+          },
+          "seedCorrectionCosines": [
+            0.8507673399421105,
+            0.6038131388062917
+          ]
+        },
+        {
+          "start": 2020,
+          "events": 3676,
+          "issues": 731,
+          "eligible": 1860,
+          "eligibleRows": 1028903,
+          "expected": 3644.657083625384,
+          "fits": {
+            "ridge-history": {
+              "priorEvents": 15896,
+              "trainingObjective": 73.92842991257173,
+              "trainingRaw": 75.95884908085576,
+              "strength": 0.5,
+              "slopesAndHinges": 12,
+              "gain": {
+                "issued": 8.999275904835157,
+                "half": 8.999275904835157,
+                "full": 14.047560419882169
+              },
+              "adjacentSlopeCosines": [
+                0.9803058797677037
+              ],
+              "correctionCosineWithRidge": 1.0,
+              "ridgeProjection": 1.000000000000002
+            },
+            "affine-history": {
+              "priorEvents": 15896,
+              "trainingObjective": 52.80513793624494,
+              "trainingRaw": 55.03164140412604,
+              "strength": 0.5,
+              "slopesAndHinges": 2,
+              "gain": {
+                "issued": 5.225275804263107,
+                "half": 5.225275804263107,
+                "full": 7.739255685562156
+              },
+              "adjacentSlopeCosines": [
+                0.32212296215666997,
+                -0.0704498562015056
+              ],
+              "correctionCosineWithRidge": 0.8704938465417623,
+              "ridgeProjection": 0.7605358464536723
+            },
+            "history": {
+              "priorEvents": 15896,
+              "trainingObjective": 57.98832585037998,
+              "trainingRaw": 60.55595832471994,
+              "strength": 0.5,
+              "slopesAndHinges": 5,
+              "gain": {
+                "issued": 5.870382189311037,
+                "half": 5.870382189311037,
+                "full": 8.702252983468439
+              },
+              "adjacentSlopeCosines": [
+                0.3221229621566701,
+                -0.07044985620150558
+              ],
+              "correctionCosineWithRidge": 0.9094004060681481,
+              "ridgeProjection": 0.9090697555467515
+            },
+            "history-1731": {
+              "priorEvents": 15896,
+              "trainingObjective": 56.60629985086981,
+              "trainingRaw": 58.110301101561056,
+              "strength": 1.0,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": 13.488659875678605,
+                "half": 8.446933657260121,
+                "full": 13.488659875678605
+              },
+              "adjacentSlopeCosines": [
+                0.6817365270764871,
+                0.6521513166602344
+              ],
+              "correctionCosineWithRidge": 0.8588110524096618,
+              "ridgeProjection": 0.7778465757495002
+            },
+            "history-2731": {
+              "priorEvents": 15896,
+              "trainingObjective": 24.070328869890627,
+              "trainingRaw": 24.814923628476073,
+              "strength": 1.0,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": 0.9695534386903731,
+                "half": 1.0915703854344874,
+                "full": 0.9695534386903731
+              },
+              "adjacentSlopeCosines": [
+                -0.14230495342317517,
+                0.3135536448468836
+              ],
+              "correctionCosineWithRidge": 0.5733765624519013,
+              "ridgeProjection": 0.41511410595575005
+            }
+          },
+          "ridgeMinusMakoto": {
+            "issued": {
+              "total": 3.1288937155241165,
+              "globalCount": 0.06855934406776965,
+              "gateShare": 0.2897802093886151,
+              "insideGate": 2.7705541620677416,
+              "firstLog": 3.798956412333414,
+              "repeatLog": 0.7922226980096345,
+              "penalty": -1.4622853948189158,
+              "ridgeMinusAffine": 3.7740001005720503,
+              "affineMinusRectified": -0.6451063850479337
+            },
+            "half": {
+              "total": 3.1288937155241165,
+              "globalCount": 0.06855934406776965,
+              "gateShare": 0.2897802093886151,
+              "insideGate": 2.7705541620677416,
+              "firstLog": 3.798956412333414,
+              "repeatLog": 0.7922226980096345,
+              "penalty": -1.4622853948189158,
+              "ridgeMinusAffine": 3.7740001005720503,
+              "affineMinusRectified": -0.6451063850479337
+            },
+            "full": {
+              "total": 5.345307436413725,
+              "globalCount": -0.05326185270036232,
+              "gateShare": 0.4882172511809213,
+              "insideGate": 4.910352037933165,
+              "firstLog": 7.597912824666828,
+              "repeatLog": 1.584445396019269,
+              "penalty": -3.837050784272371,
+              "ridgeMinusAffine": 6.3083047343200125,
+              "affineMinusRectified": -0.9629972979062877
+            }
+          },
+          "bySoonOverNext": {
+            "belowHalf": {
+              "events": 24,
+              "expected": 20.598713098329853,
+              "gap": 0.041678571615062665
+            },
+            "halfToOne": {
+              "events": 815,
+              "expected": 711.7192399570396,
+              "gap": 0.67846255913167
+            },
+            "oneToTwo": {
+              "events": 839,
+              "expected": 849.8219690897855,
+              "gap": 1.493198812437749
+            },
+            "twoOrMore": {
+              "events": 182,
+              "expected": 239.44763999507825,
+              "gap": 0.915553772339634
+            }
+          },
+          "seedCorrectionCosines": [
+            0.6879709024121081,
+            0.5594496379470569
+          ]
+        },
+        {
+          "start": 2022,
+          "events": 3505,
+          "issues": 730,
+          "eligible": 1605,
+          "eligibleRows": 1042605,
+          "expected": 3510.743531809645,
+          "fits": {
+            "ridge-history": {
+              "priorEvents": 17756,
+              "trainingObjective": 89.30184754528204,
+              "trainingRaw": 91.51217622216947,
+              "strength": 1.0,
+              "slopesAndHinges": 12,
+              "gain": {
+                "issued": -1.9057257789386275,
+                "half": 1.231310263505641,
+                "full": -1.9057257789386275
+              },
+              "adjacentSlopeCosines": [
+                0.9951781160063484
+              ],
+              "correctionCosineWithRidge": 1.0,
+              "ridgeProjection": 1.000000000000002
+            },
+            "affine-history": {
+              "priorEvents": 17756,
+              "trainingObjective": 73.23127222663446,
+              "trainingRaw": 74.95944546908362,
+              "strength": 1.0,
+              "slopesAndHinges": 2,
+              "gain": {
+                "issued": -1.3529888919350532,
+                "half": 0.794101325388314,
+                "full": -1.3529888919350532
+              },
+              "adjacentSlopeCosines": [
+                -0.2546898642775282,
+                0.03479715804522964
+              ],
+              "correctionCosineWithRidge": 0.9033591178988988,
+              "ridgeProjection": 0.8256726468953501
+            },
+            "history": {
+              "priorEvents": 17756,
+              "trainingObjective": 92.60268289659582,
+              "trainingRaw": 96.1987106260351,
+              "strength": 1.0,
+              "slopesAndHinges": 5,
+              "gain": {
+                "issued": -4.975244105534067,
+                "half": -0.7575610091078019,
+                "full": -4.975244105534067
+              },
+              "adjacentSlopeCosines": [
+                -0.2546898642775283,
+                0.03479715804522964
+              ],
+              "correctionCosineWithRidge": 0.8896914548028177,
+              "ridgeProjection": 0.866442291375628
+            },
+            "history-1731": {
+              "priorEvents": 17756,
+              "trainingObjective": 78.26046899448811,
+              "trainingRaw": 80.22959271276201,
+              "strength": 1.0,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": -1.9743312750515012,
+                "half": 1.1521428245100513,
+                "full": -1.9743312750515012
+              },
+              "adjacentSlopeCosines": [
+                0.6898515066644516,
+                0.6833438788449328
+              ],
+              "correctionCosineWithRidge": 0.8894821666347271,
+              "ridgeProjection": 0.8892582627531109
+            },
+            "history-2731": {
+              "priorEvents": 17756,
+              "trainingObjective": 63.92381862835452,
+              "trainingRaw": 65.2616714601292,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": 0.3021265741374719,
+                "half": 0.3021265741374719,
+                "full": -2.357786342680475
+              },
+              "adjacentSlopeCosines": [
+                0.3310913614419586,
+                -0.6815186980769518
+              ],
+              "correctionCosineWithRidge": 0.7893170798673027,
+              "ridgeProjection": 0.6713225210565423
+            }
+          },
+          "ridgeMinusMakoto": {
+            "issued": {
+              "total": 3.0695183265954396,
+              "globalCount": 0.6411598521352728,
+              "gateShare": 0.8451222914469005,
+              "insideGate": 1.5832361830132449,
+              "firstLog": -12.376851547373597,
+              "repeatLog": 1.0246865115026056,
+              "penalty": 14.421683362466421,
+              "ridgeMinusAffine": -0.5527368870035743,
+              "affineMinusRectified": 3.622255213599014
+            },
+            "half": {
+              "total": 1.9888712726134425,
+              "globalCount": 0.3463703297605596,
+              "gateShare": 0.4490174983153652,
+              "insideGate": 1.1934834445375442,
+              "firstLog": -6.188425773686799,
+              "repeatLog": 0.5123432557513028,
+              "penalty": 7.664953790548969,
+              "ridgeMinusAffine": 0.437208938117327,
+              "affineMinusRectified": 1.5516623344961156
+            },
+            "full": {
+              "total": 3.0695183265954396,
+              "globalCount": 0.6411598521352728,
+              "gateShare": 0.8451222914469005,
+              "insideGate": 1.5832361830132449,
+              "firstLog": -12.376851547373597,
+              "repeatLog": 1.0246865115026056,
+              "penalty": 14.421683362466421,
+              "ridgeMinusAffine": -0.5527368870035743,
+              "affineMinusRectified": 3.622255213599014
+            }
+          },
+          "bySoonOverNext": {
+            "belowHalf": {
+              "events": 24,
+              "expected": 24.50292233904852,
+              "gap": 0.053628128319594875
+            },
+            "halfToOne": {
+              "events": 647,
+              "expected": 662.2349544405138,
+              "gap": 0.4879941876567549
+            },
+            "oneToTwo": {
+              "events": 710,
+              "expected": 763.42310853765,
+              "gap": 3.1121762290598203
+            },
+            "twoOrMore": {
+              "events": 224,
+              "expected": 256.4445402832017,
+              "gap": -0.5842802184407306
+            }
+          },
+          "seedCorrectionCosines": [
+            0.7200640724614178,
+            0.7335661074328491
+          ]
+        },
+        {
+          "start": 2024,
+          "events": 3635,
+          "issues": 731,
+          "eligible": 1808,
+          "eligibleRows": 1024052,
+          "expected": 3656.0855973156204,
+          "fits": {
+            "ridge-history": {
+              "priorEvents": 19361,
+              "trainingObjective": 89.3326063195189,
+              "trainingRaw": 91.38778494651993,
+              "strength": 0.5,
+              "slopesAndHinges": 12,
+              "gain": {
+                "issued": 21.131628399390195,
+                "half": 21.131628399390195,
+                "full": 29.8972894011889
+              },
+              "adjacentSlopeCosines": [
+                0.9950458172735316
+              ],
+              "correctionCosineWithRidge": 1.0,
+              "ridgeProjection": 1.0000000000000007
+            },
+            "affine-history": {
+              "priorEvents": 19361,
+              "trainingObjective": 53.521305531669356,
+              "trainingRaw": 54.2280567764281,
+              "strength": 0.5,
+              "slopesAndHinges": 2,
+              "gain": {
+                "issued": 14.157995361316514,
+                "half": 14.157995361316514,
+                "full": 22.762829234177214
+              },
+              "adjacentSlopeCosines": [
+                0.3126409456585232,
+                0.35974554372861683
+              ],
+              "correctionCosineWithRidge": 0.9036662838504242,
+              "ridgeProjection": 0.8103669206925619
+            },
+            "history": {
+              "priorEvents": 19361,
+              "trainingObjective": 64.04299110500386,
+              "trainingRaw": 68.87539446599136,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": 13.064204328074386,
+                "half": 13.064204328074386,
+                "full": 19.8767790655623
+              },
+              "adjacentSlopeCosines": [
+                0.3126409456585232,
+                0.35974554372861683
+              ],
+              "correctionCosineWithRidge": 0.8320836003605334,
+              "ridgeProjection": 0.8483712927451037
+            },
+            "history-1731": {
+              "priorEvents": 19361,
+              "trainingObjective": 76.24100778991738,
+              "trainingRaw": 80.79207459858249,
+              "strength": 0.5,
+              "slopesAndHinges": 9,
+              "gain": {
+                "issued": 17.697800657965857,
+                "half": 17.697800657965857,
+                "full": 25.618593070004675
+              },
+              "adjacentSlopeCosines": [
+                0.6223435022953483,
+                0.43001978524814727
+              ],
+              "correctionCosineWithRidge": 0.924243632283967,
+              "ridgeProjection": 0.8880387121200625
+            },
+            "history-2731": {
+              "priorEvents": 19361,
+              "trainingObjective": 59.03374294381229,
+              "trainingRaw": 60.079692724582216,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": 13.246789036803545,
+                "half": 13.246789036803545,
+                "full": 18.297678564330894
+              },
+              "adjacentSlopeCosines": [
+                0.4930953899766725,
+                0.4633025294049968
+              ],
+              "correctionCosineWithRidge": 0.9258125829305975,
+              "ridgeProjection": 0.852498156622288
+            }
+          },
+          "ridgeMinusMakoto": {
+            "issued": {
+              "total": 8.067424071315802,
+              "globalCount": -1.537154285840129,
+              "gateShare": 1.9736837147452095,
+              "insideGate": 7.63089464241075,
+              "firstLog": 3.9527674211264734,
+              "repeatLog": -11.288869997026602,
+              "penalty": 15.403526647215962,
+              "ridgeMinusAffine": 6.973633038073681,
+              "affineMinusRectified": 1.0937910332421215
+            },
+            "half": {
+              "total": 8.067424071315802,
+              "globalCount": -1.537154285840129,
+              "gateShare": 1.9736837147452095,
+              "insideGate": 7.63089464241075,
+              "firstLog": 3.9527674211264734,
+              "repeatLog": -11.288869997026602,
+              "penalty": 15.403526647215962,
+              "ridgeMinusAffine": 6.973633038073681,
+              "affineMinusRectified": 1.0937910332421215
+            },
+            "full": {
+              "total": 10.020510335626595,
+              "globalCount": -5.5442328924659625,
+              "gateShare": 3.184296184772793,
+              "insideGate": 12.380447043319755,
+              "firstLog": 7.905534842252947,
+              "repeatLog": -22.577739994053204,
+              "penalty": 24.69271548742686,
+              "ridgeMinusAffine": 7.134460167011685,
+              "affineMinusRectified": 2.8860501686149096
+            }
+          },
+          "bySoonOverNext": {
+            "belowHalf": {
+              "events": 45,
+              "expected": 40.698275196580084,
+              "gap": -0.13881888028675798
+            },
+            "halfToOne": {
+              "events": 762,
+              "expected": 771.6664648424306,
+              "gap": 1.540170232306945
+            },
+            "oneToTwo": {
+              "events": 741,
+              "expected": 730.5420352396563,
+              "gap": 0.050076645762797356
+            },
+            "twoOrMore": {
+              "events": 260,
+              "expected": 383.4569293693076,
+              "gap": 6.61599607353282
+            }
+          },
+          "seedCorrectionCosines": [
+            0.8069474199921437,
+            0.8246695079892411
+          ]
+        }
+      ]
+    },
+    "7": {
+      "events": 20761,
+      "verifiedGainPerEvent": {
+        "ridge-history": -0.002001739180343086,
+        "affine-history": -0.000985573404438502,
+        "history": -0.003587010578422842,
+        "history-1731": -0.0027958662805208567,
+        "history-2731": -0.0013291430855789674
+      },
+      "ridgeMinusMakotoNats": {
+        "issued": {
+          "total": 32.91181949553384,
+          "globalCount": -1.781813719828329,
+          "gateShare": 5.055637358679039,
+          "insideGate": 29.63799585668304,
+          "firstLog": -43.28170737037861,
+          "repeatLog": 46.578614241711605,
+          "penalty": 29.614912624200752,
+          "ridgeMinusAffine": -21.096617673555073,
+          "affineMinusRectified": 54.008437169088914
+        },
+        "half": {
+          "total": -6.112330128893991,
+          "globalCount": -1.0103650438453764,
+          "gateShare": -0.37102485732981316,
+          "insideGate": -4.73094022771887,
+          "firstLog": -41.93042492446713,
+          "repeatLog": 11.952243231299061,
+          "penalty": 23.865851564274013,
+          "ridgeMinusAffine": -17.16253198551666,
+          "affineMinusRectified": 11.050201856622671
+        },
+        "full": {
+          "total": -7.8653784348221425,
+          "globalCount": -1.4708772328824757,
+          "gateShare": -0.6768117878444924,
+          "insideGate": -5.717689414095176,
+          "firstLog": -83.86084984893427,
+          "repeatLog": 23.904486462598122,
+          "penalty": 52.09098495151398,
+          "ridgeMinusAffine": -38.51083435066418,
+          "affineMinusRectified": 30.645455915842042
+        }
+      },
+      "archivedGapRangePerEvent": [
+        -0.0009246416352601233,
+        0.0049570243319265305
+      ],
+      "bySoonOverNext": {
+        "belowHalf": {
+          "events": 48,
+          "expected": 62.29021998142254,
+          "gap": 0.3517965709247654
+        },
+        "halfToOne": {
+          "events": 3968,
+          "expected": 3516.780630357898,
+          "gap": 35.26308336670955
+        },
+        "oneToTwo": {
+          "events": 4138,
+          "expected": 4090.5780693633337,
+          "gap": 3.334459995840236
+        },
+        "twoOrMore": {
+          "events": 498,
+          "expected": 451.38147116461266,
+          "gap": -6.0375204379407315
+        }
+      },
+      "projectionMeans": {
+        "affine-history": 0.6052627510488466,
+        "history": 0.6517169673251707
+      },
+      "adjacentSlopeCosineMeans": {
+        "ridge-history": 0.8866047973638375,
+        "history": 0.5336824285109025
+      },
+      "alternateSeedCosineMean": 0.5057338094529741,
+      "trainingBlocksRidgeAhead": 2,
+      "issuedBlocksRidgeAhead": 3,
+      "blocks": [
+        {
+          "start": 2014,
+          "events": 3314,
+          "issues": 104,
+          "eligible": 1478,
+          "eligibleRows": 152128,
+          "expected": 3179.0365107205853,
+          "fits": {
+            "ridge-history": {
+              "priorEvents": 9267,
+              "trainingObjective": 92.37065168984664,
+              "trainingRaw": 97.18997577160783,
+              "strength": 0.5,
+              "slopesAndHinges": 12,
+              "gain": {
+                "issued": -19.90632400029383,
+                "half": -19.90632400029383,
+                "full": -45.941101749464984
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 1.0,
+              "ridgeProjection": 1.0000000000000004
+            },
+            "affine-history": {
+              "priorEvents": 9267,
+              "trainingObjective": 75.30485374590636,
+              "trainingRaw": 80.5984691953926,
+              "strength": 0.5,
+              "slopesAndHinges": 2,
+              "gain": {
+                "issued": -19.166706125830242,
+                "half": -19.166706125830242,
+                "full": -44.26906971629255
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 0.8680874433122514,
+              "ridgeProjection": 0.7194932742021498
+            },
+            "history": {
+              "priorEvents": 9267,
+              "trainingObjective": 98.69770524943155,
+              "trainingRaw": 112.74494385904453,
+              "strength": 1.0,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": -45.01572594970623,
+                "half": -19.173439725236,
+                "full": -45.01572594970623
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 0.8494200928999647,
+              "ridgeProjection": 0.7335606255441034
+            },
+            "history-1731": {
+              "priorEvents": 9267,
+              "trainingObjective": 95.34831396932204,
+              "trainingRaw": 118.35712302690159,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": -21.810180450278626,
+                "half": -21.810180450278626,
+                "full": -49.94408261395674
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 0.9201769568610327,
+              "ridgeProjection": 0.9020240536096185
+            },
+            "history-2731": {
+              "priorEvents": 9267,
+              "trainingObjective": 105.09198403962054,
+              "trainingRaw": 112.62324324063638,
+              "strength": 0.5,
+              "slopesAndHinges": 5,
+              "gain": {
+                "issued": -15.89571872799974,
+                "half": -15.89571872799974,
+                "full": -38.908772372942416
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 0.8275039506188793,
+              "ridgeProjection": 0.8282386101967026
+            }
+          },
+          "ridgeMinusMakoto": {
+            "issued": {
+              "total": 25.109401949412437,
+              "globalCount": -1.9946933962250242,
+              "gateShare": 5.441869623860395,
+              "insideGate": 21.662225721777062,
+              "firstLog": -11.701735380524898,
+              "repeatLog": 16.400961659851337,
+              "penalty": 20.410175670085984,
+              "ridgeMinusAffine": -0.7396178744635868,
+              "affineMinusRectified": 25.849019823876024
+            },
+            "half": {
+              "total": -0.732884275057822,
+              "globalCount": -0.7579607843526706,
+              "gateShare": 1.2683392773656637,
+              "insideGate": -1.2432627680708013,
+              "firstLog": -12.241204715914153,
+              "repeatLog": 0.6890177898446195,
+              "penalty": 10.819302651011732,
+              "ridgeMinusAffine": -0.7396178744635868,
+              "affineMinusRectified": 0.00673359940576479
+            },
+            "full": {
+              "total": -0.9253757997587272,
+              "globalCount": -1.4978751377380526,
+              "gateShare": 2.377350768856842,
+              "insideGate": -1.8048514308775303,
+              "firstLog": -24.482409431828305,
+              "repeatLog": 1.378035579689239,
+              "penalty": 22.178998052380333,
+              "ridgeMinusAffine": -1.6720320331724352,
+              "affineMinusRectified": 0.746656233413708
+            }
+          },
+          "bySoonOverNext": {
+            "belowHalf": {
+              "events": 7,
+              "expected": 5.929290831275962,
+              "gap": 0.2193690469067317
+            },
+            "halfToOne": {
+              "events": 637,
+              "expected": 550.2513324972163,
+              "gap": 14.56542269709557
+            },
+            "oneToTwo": {
+              "events": 740,
+              "expected": 682.2559309293468,
+              "gap": 12.548103098931596
+            },
+            "twoOrMore": {
+              "events": 94,
+              "expected": 89.33548426715885,
+              "gap": -2.2234928935214686
+            }
+          },
+          "seedCorrectionCosines": [
+            0.8958373080541345,
+            0.6973180738818052
+          ]
+        },
+        {
+          "start": 2016,
+          "events": 3260,
+          "issues": 104,
+          "eligible": 1304,
+          "eligibleRows": 139383,
+          "expected": 3183.2949027851055,
+          "fits": {
+            "ridge-history": {
+              "priorEvents": 10745,
+              "trainingObjective": 77.3589473490677,
+              "trainingRaw": 82.33133557051653,
+              "strength": 0.5,
+              "slopesAndHinges": 12,
+              "gain": {
+                "issued": -2.138298383967195,
+                "half": -2.138298383967195,
+                "full": -7.326748303085555
+              },
+              "adjacentSlopeCosines": [
+                0.4823642775082222
+              ],
+              "correctionCosineWithRidge": 1.0,
+              "ridgeProjection": 1.000000000000003
+            },
+            "affine-history": {
+              "priorEvents": 10745,
+              "trainingObjective": 61.33626847312892,
+              "trainingRaw": 63.184541278133274,
+              "strength": 0.5,
+              "slopesAndHinges": 2,
+              "gain": {
+                "issued": 0.03528556576925332,
+                "half": 0.03528556576925332,
+                "full": -2.6457131247788155
+              },
+              "adjacentSlopeCosines": [
+                0.04245732013153768,
+                0.5711900269988274
+              ],
+              "correctionCosineWithRidge": 0.8829146462095252,
+              "ridgeProjection": 0.7779984781916183
+            },
+            "history": {
+              "priorEvents": 10745,
+              "trainingObjective": 90.2508931669102,
+              "trainingRaw": 97.0219956361582,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": 1.8886159420667639,
+                "half": 1.8886159420667639,
+                "full": -0.0336762122954947
+              },
+              "adjacentSlopeCosines": [
+                0.042457320131537774,
+                0.5711900269988276
+              ],
+              "correctionCosineWithRidge": 0.8508603057933851,
+              "ridgeProjection": 0.788892718762989
+            },
+            "history-1731": {
+              "priorEvents": 10745,
+              "trainingObjective": 79.5534314921215,
+              "trainingRaw": 89.58544741369384,
+              "strength": 0.5,
+              "slopesAndHinges": 5,
+              "gain": {
+                "issued": -0.6517638321479726,
+                "half": -0.6517638321479726,
+                "full": -4.036210270092099
+              },
+              "adjacentSlopeCosines": [
+                0.9008545725959455,
+                0.411399520798434
+              ],
+              "correctionCosineWithRidge": 0.900529190221395,
+              "ridgeProjection": 0.8145553992603005
+            },
+            "history-2731": {
+              "priorEvents": 10745,
+              "trainingObjective": 165.5782708192676,
+              "trainingRaw": 200.24318683508014,
+              "strength": 0.5,
+              "slopesAndHinges": 7,
+              "gain": {
+                "issued": 1.2611488084748914,
+                "half": 1.2611488084748914,
+                "full": -4.198366420726345
+              },
+              "adjacentSlopeCosines": [
+                0.6058552316929492,
+                0.8332465740199826
+              ],
+              "correctionCosineWithRidge": 0.7692273682498372,
+              "ridgeProjection": 0.8220254776567061
+            }
+          },
+          "ridgeMinusMakoto": {
+            "issued": {
+              "total": -4.02691432603396,
+              "globalCount": -0.12317724411936837,
+              "gateShare": -0.8565234256362608,
+              "insideGate": -3.047213656278366,
+              "firstLog": -12.977539313010421,
+              "repeatLog": -3.861976046677114,
+              "penalty": 12.81260103365355,
+              "ridgeMinusAffine": -2.1735839497364484,
+              "affineMinusRectified": -1.853330376297512
+            },
+            "half": {
+              "total": -4.02691432603396,
+              "globalCount": -0.12317724411936837,
+              "gateShare": -0.8565234256362608,
+              "insideGate": -3.047213656278366,
+              "firstLog": -12.977539313010421,
+              "repeatLog": -3.861976046677114,
+              "penalty": 12.81260103365355,
+              "ridgeMinusAffine": -2.1735839497364484,
+              "affineMinusRectified": -1.853330376297512
+            },
+            "full": {
+              "total": -7.293072090790067,
+              "globalCount": -0.17830283998054242,
+              "gateShare": -1.6938397788980535,
+              "insideGate": -5.420929471911464,
+              "firstLog": -25.955078626020843,
+              "repeatLog": -7.723952093354228,
+              "penalty": 26.38595862858501,
+              "ridgeMinusAffine": -4.68103517830674,
+              "affineMinusRectified": -2.612036912483327
+            }
+          },
+          "bySoonOverNext": {
+            "belowHalf": {
+              "events": 9,
+              "expected": 6.101069417334243,
+              "gap": -0.02698491030916643
+            },
+            "halfToOne": {
+              "events": 603,
+              "expected": 554.7273262203825,
+              "gap": -2.433332961679665
+            },
+            "oneToTwo": {
+              "events": 640,
+              "expected": 597.6151287207897,
+              "gap": -1.0275117013777222
+            },
+            "twoOrMore": {
+              "events": 52,
+              "expected": 40.02534004732315,
+              "gap": -0.5390847526674071
+            }
+          },
+          "seedCorrectionCosines": [
+            0.6913580044185729,
+            0.7691695496642003
+          ]
+        },
+        {
+          "start": 2018,
+          "events": 3408,
+          "issues": 104,
+          "eligible": 1347,
+          "eligibleRows": 138381,
+          "expected": 3275.5866307910387,
+          "fits": {
+            "ridge-history": {
+              "priorEvents": 12049,
+              "trainingObjective": 72.88727435542462,
+              "trainingRaw": 77.59251571212744,
+              "strength": 0.5,
+              "slopesAndHinges": 12,
+              "gain": {
+                "issued": -7.87336387091561,
+                "half": -7.87336387091561,
+                "full": -18.997481003811817
+              },
+              "adjacentSlopeCosines": [
+                0.9928342352698027
+              ],
+              "correctionCosineWithRidge": 1.0,
+              "ridgeProjection": 0.9999999999999983
+            },
+            "affine-history": {
+              "priorEvents": 12049,
+              "trainingObjective": 54.88050135357592,
+              "trainingRaw": 55.97764576598893,
+              "strength": 0.5,
+              "slopesAndHinges": 2,
+              "gain": {
+                "issued": -5.338684082663042,
+                "half": -5.338684082663042,
+                "full": -13.37339639032816
+              },
+              "adjacentSlopeCosines": [
+                0.669812248986269,
+                0.8739579638693274
+              ],
+              "correctionCosineWithRidge": 0.8900706567896184,
+              "ridgeProjection": 0.7954975563514606
+            },
+            "history": {
+              "priorEvents": 12049,
+              "trainingObjective": 103.0844737447024,
+              "trainingRaw": 118.59837397030864,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": -6.490916922068967,
+                "half": -6.490916922068967,
+                "full": -17.119236492484294
+              },
+              "adjacentSlopeCosines": [
+                0.669812248986269,
+                0.8739579638693276
+              ],
+              "correctionCosineWithRidge": 0.7968936765865351,
+              "ridgeProjection": 0.8028804811272248
+            },
+            "history-1731": {
+              "priorEvents": 12049,
+              "trainingObjective": 53.615059650121815,
+              "trainingRaw": 57.156323735969245,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": -4.146641747678539,
+                "half": -4.146641747678539,
+                "full": -10.636486160283605
+              },
+              "adjacentSlopeCosines": [
+                0.7408762958182316,
+                0.6203872520493677
+              ],
+              "correctionCosineWithRidge": 0.65327181563131,
+              "ridgeProjection": 0.4748023125841043
+            },
+            "history-2731": {
+              "priorEvents": 12049,
+              "trainingObjective": 106.68659419116601,
+              "trainingRaw": 118.38821395679298,
+              "strength": 0.5,
+              "slopesAndHinges": 7,
+              "gain": {
+                "issued": -6.374376425423487,
+                "half": -6.374376425423487,
+                "full": -16.732829169362773
+              },
+              "adjacentSlopeCosines": [
+                0.8240297987188919,
+                0.49953378689630235
+              ],
+              "correctionCosineWithRidge": 0.7363327009165307,
+              "ridgeProjection": 0.7930692774409316
+            }
+          },
+          "ridgeMinusMakoto": {
+            "issued": {
+              "total": -1.3824469488466402,
+              "globalCount": 0.4697708581164495,
+              "gateShare": -0.21958293794524456,
+              "insideGate": -1.632634869017851,
+              "firstLog": -2.4145404055781583,
+              "repeatLog": -0.5638094472978779,
+              "penalty": 1.5959029040293888,
+              "ridgeMinusAffine": -2.534679788252568,
+              "affineMinusRectified": 1.1522328394059276
+            },
+            "half": {
+              "total": -1.3824469488466402,
+              "globalCount": 0.4697708581164495,
+              "gateShare": -0.21958293794524456,
+              "insideGate": -1.632634869017851,
+              "firstLog": -2.4145404055781583,
+              "repeatLog": -0.5638094472978779,
+              "penalty": 1.5959029040293888,
+              "ridgeMinusAffine": -2.534679788252568,
+              "affineMinusRectified": 1.1522328394059276
+            },
+            "full": {
+              "total": -1.878244511327524,
+              "globalCount": 0.9132220245356208,
+              "gateShare": -0.45185498170634647,
+              "insideGate": -2.339611554156803,
+              "firstLog": -4.829080811156317,
+              "repeatLog": -1.1276188945957557,
+              "penalty": 4.078455194424542,
+              "ridgeMinusAffine": -5.624084613483657,
+              "affineMinusRectified": 3.7458401021561327
+            }
+          },
+          "bySoonOverNext": {
+            "belowHalf": {
+              "events": 3,
+              "expected": 12.115862754315586,
+              "gap": -0.3302315773211386
+            },
+            "halfToOne": {
+              "events": 601,
+              "expected": 552.9305831637915,
+              "gap": 1.8246422970937954
+            },
+            "oneToTwo": {
+              "events": 652,
+              "expected": 604.5210683967504,
+              "gap": -2.878681316647134
+            },
+            "twoOrMore": {
+              "events": 91,
+              "expected": 79.0934226457247,
+              "gap": 0.0018236480278364664
+            }
+          },
+          "seedCorrectionCosines": [
+            0.5764910876176443,
+            0.7097402124679333
+          ]
+        },
+        {
+          "start": 2020,
+          "events": 3657,
+          "issues": 104,
+          "eligible": 1546,
+          "eligibleRows": 146144,
+          "expected": 3526.6964081771607,
+          "fits": {
+            "ridge-history": {
+              "priorEvents": 13396,
+              "trainingObjective": 57.70541441929987,
+              "trainingRaw": 61.01242899296401,
+              "strength": 0.5,
+              "slopesAndHinges": 12,
+              "gain": {
+                "issued": 2.8223747003267516,
+                "half": 2.8223747003267516,
+                "full": 3.2465011845893437
+              },
+              "adjacentSlopeCosines": [
+                0.9856694791713358
+              ],
+              "correctionCosineWithRidge": 1.0,
+              "ridgeProjection": 0.9999999999999992
+            },
+            "affine-history": {
+              "priorEvents": 13396,
+              "trainingObjective": 38.68859990561075,
+              "trainingRaw": 40.23901597038565,
+              "strength": 0.5,
+              "slopesAndHinges": 2,
+              "gain": {
+                "issued": 4.088394870932522,
+                "half": 4.088394870932522,
+                "full": 6.3163762895822995
+              },
+              "adjacentSlopeCosines": [
+                0.662527347940691,
+                0.7217171090578592
+              ],
+              "correctionCosineWithRidge": 0.7974393809514659,
+              "ridgeProjection": 0.6325539395912098
+            },
+            "history": {
+              "priorEvents": 13396,
+              "trainingObjective": 93.6791477522331,
+              "trainingRaw": 107.339968290601,
+              "strength": 0.5,
+              "slopesAndHinges": 9,
+              "gain": {
+                "issued": 2.567377625234797,
+                "half": 2.567377625234797,
+                "full": 1.2391319380522388
+              },
+              "adjacentSlopeCosines": [
+                0.662527347940691,
+                0.7217171090578591
+              ],
+              "correctionCosineWithRidge": 0.6171466925756309,
+              "ridgeProjection": 0.711573647462487
+            },
+            "history-1731": {
+              "priorEvents": 13396,
+              "trainingObjective": 55.72110428829547,
+              "trainingRaw": 61.44166957601655,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": 1.19193836315788,
+                "half": 1.19193836315788,
+                "full": -0.09915879633622915
+              },
+              "adjacentSlopeCosines": [
+                0.7000441721408975,
+                0.7198821720565939
+              ],
+              "correctionCosineWithRidge": 0.8335859845585533,
+              "ridgeProjection": 0.8228363153442669
+            },
+            "history-2731": {
+              "priorEvents": 13396,
+              "trainingObjective": 57.63840205678459,
+              "trainingRaw": 65.31656376493342,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": 4.644670900684811,
+                "half": 4.644670900684811,
+                "full": 7.788815891391367
+              },
+              "adjacentSlopeCosines": [
+                0.662182062473984,
+                0.6353487908446146
+              ],
+              "correctionCosineWithRidge": 0.5778873840351086,
+              "ridgeProjection": 0.48476617339254
+            }
+          },
+          "ridgeMinusMakoto": {
+            "issued": {
+              "total": 0.25499707509195874,
+              "globalCount": 0.9940841064076098,
+              "gateShare": -0.817044713959391,
+              "insideGate": 0.07795768264374958,
+              "firstLog": 2.2688849439538834,
+              "repeatLog": -3.7425657318658354,
+              "penalty": 1.7286778630039095,
+              "ridgeMinusAffine": -1.26602017060577,
+              "affineMinusRectified": 1.521017245697729
+            },
+            "half": {
+              "total": 0.25499707509195874,
+              "globalCount": 0.9940841064076098,
+              "gateShare": -0.817044713959391,
+              "insideGate": 0.07795768264374958,
+              "firstLog": 2.2688849439538834,
+              "repeatLog": -3.7425657318658354,
+              "penalty": 1.7286778630039095,
+              "ridgeMinusAffine": -1.26602017060577,
+              "affineMinusRectified": 1.521017245697729
+            },
+            "full": {
+              "total": 2.007369246537107,
+              "globalCount": 2.5268925512735887,
+              "gateShare": -1.3819285135988502,
+              "insideGate": 0.862405208862397,
+              "firstLog": 4.537769887907767,
+              "repeatLog": -7.485131463731671,
+              "penalty": 4.95473082236103,
+              "ridgeMinusAffine": -3.069875104992956,
+              "affineMinusRectified": 5.077244351530062
+            }
+          },
+          "bySoonOverNext": {
+            "belowHalf": {
+              "events": 8,
+              "expected": 12.537382500963517,
+              "gap": 0.37083983297206613
+            },
+            "halfToOne": {
+              "events": 756,
+              "expected": 594.9786038190828,
+              "gap": 0.4074571817432884
+            },
+            "oneToTwo": {
+              "events": 704,
+              "expected": 748.1781082648032,
+              "gap": -0.6648865937881566
+            },
+            "twoOrMore": {
+              "events": 78,
+              "expected": 92.3611704106483,
+              "gap": 0.14158665416475896
+            }
+          },
+          "seedCorrectionCosines": [
+            0.5500024588908086,
+            0.052200213749200246
+          ]
+        },
+        {
+          "start": 2022,
+          "events": 3496,
+          "issues": 104,
+          "eligible": 1392,
+          "eligibleRows": 148611,
+          "expected": 3535.861181618593,
+          "fits": {
+            "ridge-history": {
+              "priorEvents": 14942,
+              "trainingObjective": 66.4956111595377,
+              "trainingRaw": 69.99871154946585,
+              "strength": 1.0,
+              "slopesAndHinges": 12,
+              "gain": {
+                "issued": -6.127363044638198,
+                "half": -1.8568193414907117,
+                "full": -6.127363044638198
+              },
+              "adjacentSlopeCosines": [
+                0.9771566152997021
+              ],
+              "correctionCosineWithRidge": 1.0,
+              "ridgeProjection": 1.0000000000000002
+            },
+            "affine-history": {
+              "priorEvents": 14942,
+              "trainingObjective": 44.21619646853457,
+              "trainingRaw": 45.76696477584988,
+              "strength": 1.0,
+              "slopesAndHinges": 2,
+              "gain": {
+                "issued": 1.3756325325316403,
+                "half": 1.7120905476407169,
+                "full": 1.3756325325316403
+              },
+              "adjacentSlopeCosines": [
+                0.3200603290839623,
+                0.6788603814505831
+              ],
+              "correctionCosineWithRidge": 0.8098496695396414,
+              "ridgeProjection": 0.6619826056168154
+            },
+            "history": {
+              "priorEvents": 14942,
+              "trainingObjective": 61.227964678958756,
+              "trainingRaw": 67.8826908351802,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": 4.359162219616661,
+                "half": 4.359162219616661,
+                "full": 6.002644502211787
+              },
+              "adjacentSlopeCosines": [
+                0.32006032908396226,
+                0.6788603814505831
+              ],
+              "correctionCosineWithRidge": 0.6294379065277126,
+              "ridgeProjection": 0.7309765551903565
+            },
+            "history-1731": {
+              "priorEvents": 14942,
+              "trainingObjective": 51.68845669126543,
+              "trainingRaw": 55.75285996130665,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": 3.215281583831839,
+                "half": 3.215281583831839,
+                "full": 4.1673124236003325
+              },
+              "adjacentSlopeCosines": [
+                0.27812535099621194,
+                0.7463332733401745
+              ],
+              "correctionCosineWithRidge": 0.5850162782565512,
+              "ridgeProjection": 0.6018003468995594
+            },
+            "history-2731": {
+              "priorEvents": 14942,
+              "trainingObjective": 48.250731750095056,
+              "trainingRaw": 50.983668750612,
+              "strength": 1.0,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": -2.356649424823949,
+                "half": -0.148654929346986,
+                "full": -2.356649424823949
+              },
+              "adjacentSlopeCosines": [
+                -0.07427713167385126,
+                -0.039356719986955856
+              ],
+              "correctionCosineWithRidge": 0.7611844152252292,
+              "ridgeProjection": 0.6711721213176
+            }
+          },
+          "ridgeMinusMakoto": {
+            "issued": {
+              "total": -10.48652526425486,
+              "globalCount": -1.0636436839268129,
+              "gateShare": -0.7484479961828822,
+              "insideGate": -8.67443358414519,
+              "firstLog": -9.238555781965427,
+              "repeatLog": -0.2170749869314149,
+              "penalty": -1.0308944953580408,
+              "ridgeMinusAffine": -7.5029955771698384,
+              "affineMinusRectified": -2.9835296870850216
+            },
+            "half": {
+              "total": -6.215981561107371,
+              "globalCount": -0.6819511262096416,
+              "gateShare": -0.4350482578823094,
+              "insideGate": -5.098982177015454,
+              "firstLog": -10.93741834662583,
+              "repeatLog": -0.5143242986359722,
+              "penalty": 5.235761084154399,
+              "ridgeMinusAffine": -3.5689098891314286,
+              "affineMinusRectified": -2.647071671975943
+            },
+            "full": {
+              "total": -12.130007546849985,
+              "globalCount": -1.2222402421539993,
+              "gateShare": -0.7195433759408834,
+              "insideGate": -10.1882239287551,
+              "firstLog": -21.87483669325166,
+              "repeatLog": -1.0286485972719444,
+              "penalty": 10.773477743673611,
+              "ridgeMinusAffine": -7.5029955771698384,
+              "affineMinusRectified": -4.627011969680146
+            }
+          },
+          "bySoonOverNext": {
+            "belowHalf": {
+              "events": 8,
+              "expected": 11.313157416622543,
+              "gap": 0.01034551458466021
+            },
+            "halfToOne": {
+              "events": 606,
+              "expected": 606.4570114196495,
+              "gap": -4.596586374526403
+            },
+            "oneToTwo": {
+              "events": 691,
+              "expected": 768.6517063728325,
+              "gap": -4.82147961185587
+            },
+            "twoOrMore": {
+              "events": 87,
+              "expected": 94.24683544511788,
+              "gap": -1.078804792457248
+            }
+          },
+          "seedCorrectionCosines": [
+            0.6184302534928813,
+            0.404083797908513
+          ]
+        },
+        {
+          "start": 2024,
+          "events": 3626,
+          "issues": 104,
+          "eligible": 1585,
+          "eligibleRows": 145714,
+          "expected": 3493.5734694739476,
+          "fits": {
+            "ridge-history": {
+              "priorEvents": 16334,
+              "trainingObjective": 62.90521491421654,
+              "trainingRaw": 66.18746113677516,
+              "strength": 0.5,
+              "slopesAndHinges": 12,
+              "gain": {
+                "issued": -8.335132523614732,
+                "half": -8.335132523614732,
+                "full": -19.424487266412584
+              },
+              "adjacentSlopeCosines": [
+                0.9949993795701243
+              ],
+              "correctionCosineWithRidge": 1.0,
+              "ridgeProjection": 0.9999999999999986
+            },
+            "affine-history": {
+              "priorEvents": 16334,
+              "trainingObjective": 12.02525663418858,
+              "trainingRaw": 12.64916643596158,
+              "strength": 0.5,
+              "slopesAndHinges": 2,
+              "gain": {
+                "issued": -1.4554122102878717,
+                "half": -1.4554122102878717,
+                "full": -3.463675422874025
+              },
+              "adjacentSlopeCosines": [
+                0.36406768030212866,
+                0.4321738772878386
+              ],
+              "correctionCosineWithRidge": 0.22936159953381696,
+              "ridgeProjection": 0.04405065233982575
+            },
+            "history": {
+              "priorEvents": 16334,
+              "trainingObjective": 33.610249776039076,
+              "trainingRaw": 36.94180575841696,
+              "strength": 1.0,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": -31.778439533779643,
+                "half": -14.326032430674582,
+                "full": -31.778439533779643
+              },
+              "adjacentSlopeCosines": [
+                0.36406768030212866,
+                0.4321738772878388
+              ],
+              "correctionCosineWithRidge": -0.21509020864674802,
+              "ridgeProjection": 0.1424177758638635
+            },
+            "history-1731": {
+              "priorEvents": 16334,
+              "trainingObjective": 59.360222763272674,
+              "trainingRaw": 63.29153263817472,
+              "strength": 1.0,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": -35.84361376677809,
+                "half": -16.75397073744869,
+                "full": -35.84361376677809
+              },
+              "adjacentSlopeCosines": [
+                0.5525916752840796,
+                0.6295021467157166
+              ],
+              "correctionCosineWithRidge": 0.5827112753876427,
+              "ridgeProjection": 0.5688226845629323
+            },
+            "history-2731": {
+              "priorEvents": 16334,
+              "trainingObjective": 46.39221356724883,
+              "trainingRaw": 51.71501157474562,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": -8.873414730617469,
+                "half": -8.873414730617469,
+                "full": -20.13313456778632
+              },
+              "adjacentSlopeCosines": [
+                -0.6923842195760457,
+                0.764079682234062
+              ],
+              "correctionCosineWithRidge": 0.8041948386517629,
+              "ridgeProjection": 0.7053960259425094
+            }
+          },
+          "ridgeMinusMakoto": {
+            "issued": {
+              "total": 23.443307010164908,
+              "globalCount": -0.06415436008118292,
+              "gateShare": 2.2553668085424237,
+              "insideGate": 21.252094561703636,
+              "firstLog": -9.218221433253587,
+              "repeatLog": 38.56307879463251,
+              "penalty": -5.901550351214038,
+              "ridgeMinusAffine": -6.87972031332686,
+              "affineMinusRectified": 30.323027323491768
+            },
+            "half": {
+              "total": 5.990899907059845,
+              "globalCount": -0.9111308536877551,
+              "gateShare": 0.688835200727729,
+              "insideGate": 6.213195560019853,
+              "firstLog": -5.628607087292454,
+              "repeatLog": 19.94590096593124,
+              "penalty": -8.326393971578963,
+              "ridgeMinusAffine": -6.87972031332686,
+              "affineMinusRectified": 12.870620220386705
+            },
+            "full": {
+              "total": 12.353952267367054,
+              "globalCount": -2.012573588819091,
+              "gateShare": 1.193004093442799,
+              "insideGate": 13.173521762743327,
+              "firstLog": -11.257214174584908,
+              "repeatLog": 39.89180193186248,
+              "penalty": -16.280635489910544,
+              "ridgeMinusAffine": -15.960811843538558,
+              "affineMinusRectified": 28.314764110905614
+            }
+          },
+          "bySoonOverNext": {
+            "belowHalf": {
+              "events": 13,
+              "expected": 14.293457060910685,
+              "gap": 0.10845866409161241
+            },
+            "halfToOne": {
+              "events": 765,
+              "expected": 657.4357732377757,
+              "gap": 25.495480526982966
+            },
+            "oneToTwo": {
+              "events": 711,
+              "expected": 689.3561266788116,
+              "gap": 0.17891612057752243
+            },
+            "twoOrMore": {
+              "events": 96,
+              "expected": 56.31921834863978,
+              "gap": -2.339548301487204
+            }
+          },
+          "seedCorrectionCosines": [
+            0.09294927584387576,
+            0.011225477446119856
+          ]
+        }
+      ]
+    },
+    "30": {
+      "events": 20550,
+      "verifiedGainPerEvent": {
+        "ridge-history": -0.0012340878172725795,
+        "affine-history": -7.621363438985515e-05,
+        "history": -0.00205278033327843,
+        "history-1731": -0.0016418705458882336,
+        "history-2731": -0.001676405938065732
+      },
+      "ridgeMinusMakotoNats": {
+        "issued": {
+          "total": 16.824131203920224,
+          "globalCount": 3.645103174144495,
+          "gateShare": -1.0288262505634385,
+          "insideGate": 14.207854280339047,
+          "firstLog": -23.729667840702685,
+          "repeatLog": 17.121193786124405,
+          "penalty": 23.43260525849839,
+          "ridgeMinusAffine": -23.79431445823998,
+          "affineMinusRectified": 40.618445662160205
+        },
+        "half": {
+          "total": 20.59674595015647,
+          "globalCount": 2.9984153519845265,
+          "gateShare": -0.3059064240314804,
+          "insideGate": 17.904237022203368,
+          "firstLog": -35.04687034543042,
+          "repeatLog": 17.800969246051444,
+          "penalty": 37.84264704953538,
+          "ridgeMinusAffine": -20.32784233392761,
+          "affineMinusRectified": 40.92458828408408
+        },
+        "full": {
+          "total": 48.750727980360054,
+          "globalCount": 5.640963238552114,
+          "gateShare": 0.3083332528363183,
+          "insideGate": 42.801431488971645,
+          "firstLog": -70.09374069086084,
+          "repeatLog": 35.60193849210289,
+          "penalty": 83.24253017911806,
+          "ridgeMinusAffine": -46.20154373844269,
+          "affineMinusRectified": 94.95227171880273
+        }
+      },
+      "archivedGapRangePerEvent": [
+        -0.0007098235725628008,
+        0.002913334330389012
+      ],
+      "bySoonOverNext": {
+        "belowHalf": {
+          "events": 16,
+          "expected": 23.56255026476855,
+          "gap": -0.083384187913901
+        },
+        "halfToOne": {
+          "events": 3056,
+          "expected": 2804.808109520929,
+          "gap": 3.8542688173561004
+        },
+        "oneToTwo": {
+          "events": 4148,
+          "expected": 3960.9298109681613,
+          "gap": 9.160133280499313
+        },
+        "twoOrMore": {
+          "events": 313,
+          "expected": 214.3373146760921,
+          "gap": 3.893113293978715
+        }
+      },
+      "projectionMeans": {
+        "affine-history": 0.6882544564220395,
+        "history": 0.7796185687345142
+      },
+      "adjacentSlopeCosineMeans": {
+        "ridge-history": 0.9754775554103672,
+        "history": 0.2584390784244703
+      },
+      "alternateSeedCosineMean": 0.6395861295110619,
+      "trainingBlocksRidgeAhead": 0,
+      "issuedBlocksRidgeAhead": 3,
+      "blocks": [
+        {
+          "start": 2014,
+          "events": 3290,
+          "issues": 24,
+          "eligible": 1336,
+          "eligibleRows": 34789,
+          "expected": 3180.7441777312597,
+          "fits": {
+            "ridge-history": {
+              "priorEvents": 8484,
+              "trainingObjective": 79.6235194286375,
+              "trainingRaw": 81.97372616846319,
+              "strength": 0.5,
+              "slopesAndHinges": 12,
+              "gain": {
+                "issued": -8.806004712968361,
+                "half": -8.806004712968361,
+                "full": -21.51564201467384
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 1.0,
+              "ridgeProjection": 1.0000000000000002
+            },
+            "affine-history": {
+              "priorEvents": 8484,
+              "trainingObjective": 52.87724588222355,
+              "trainingRaw": 57.33562321052547,
+              "strength": 0.5,
+              "slopesAndHinges": 2,
+              "gain": {
+                "issued": 0.10254656048214639,
+                "half": 0.10254656048214639,
+                "full": -2.4443890938905266
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 0.8053492765229433,
+              "ridgeProjection": 0.6919915050696184
+            },
+            "history": {
+              "priorEvents": 8484,
+              "trainingObjective": 99.8072641969195,
+              "trainingRaw": 110.47560267249146,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": -3.5339080620096,
+                "half": -3.5339080620096,
+                "full": -11.283101745368889
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 0.733311449336706,
+              "ridgeProjection": 0.8297671900552959
+            },
+            "history-1731": {
+              "priorEvents": 8484,
+              "trainingObjective": 97.10632727939084,
+              "trainingRaw": 100.73567392845338,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": -12.10119544117105,
+                "half": -12.10119544117105,
+                "full": -29.6055972669503
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 0.8474583397852522,
+              "ridgeProjection": 0.7569336072376025
+            },
+            "history-2731": {
+              "priorEvents": 8484,
+              "trainingObjective": 129.6043834266506,
+              "trainingRaw": 158.0668444559917,
+              "strength": 0.5,
+              "slopesAndHinges": 5,
+              "gain": {
+                "issued": -2.920188388833001,
+                "half": -2.920188388833001,
+                "full": -10.805059982704789
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 0.668641527049407,
+              "ridgeProjection": 0.7530914855093299
+            }
+          },
+          "ridgeMinusMakoto": {
+            "issued": {
+              "total": -5.272096650958762,
+              "globalCount": 0.7821610584923775,
+              "gateShare": -1.2064415838391387,
+              "insideGate": -4.847816125611999,
+              "firstLog": -13.088215919297948,
+              "repeatLog": -8.471073335093012,
+              "penalty": 16.28719260343218,
+              "ridgeMinusAffine": -8.908551273450508,
+              "affineMinusRectified": 3.636454622491746
+            },
+            "half": {
+              "total": -5.272096650958762,
+              "globalCount": 0.7821610584923775,
+              "gateShare": -1.2064415838391387,
+              "insideGate": -4.847816125611999,
+              "firstLog": -13.088215919297948,
+              "repeatLog": -8.471073335093012,
+              "penalty": 16.28719260343218,
+              "ridgeMinusAffine": -8.908551273450508,
+              "affineMinusRectified": 3.636454622491746
+            },
+            "full": {
+              "total": -10.232540269304952,
+              "globalCount": 1.669199495352231,
+              "gateShare": -2.057080846512886,
+              "insideGate": -9.844658918144297,
+              "firstLog": -26.176431838595896,
+              "repeatLog": -16.942146670186023,
+              "penalty": 32.886038239476974,
+              "ridgeMinusAffine": -19.071252920783316,
+              "affineMinusRectified": 8.838712651478364
+            }
+          },
+          "bySoonOverNext": {
+            "belowHalf": {
+              "events": 1,
+              "expected": 4.754291914360742,
+              "gap": -0.04431955403798711
+            },
+            "halfToOne": {
+              "events": 526,
+              "expected": 476.7658643258221,
+              "gap": -3.0382763497209786
+            },
+            "oneToTwo": {
+              "events": 753,
+              "expected": 634.5045715432237,
+              "gap": -1.7762774235553422
+            },
+            "twoOrMore": {
+              "events": 56,
+              "expected": 37.61597949585412,
+              "gap": -0.4132233236444548
+            }
+          },
+          "seedCorrectionCosines": [
+            0.7694854493347802,
+            0.7206114830111997
+          ]
+        },
+        {
+          "start": 2016,
+          "events": 3234,
+          "issues": 24,
+          "eligible": 1048,
+          "eligibleRows": 32529,
+          "expected": 3165.3414703803337,
+          "fits": {
+            "ridge-history": {
+              "priorEvents": 9820,
+              "trainingObjective": 69.70503018830313,
+              "trainingRaw": 72.72250703536311,
+              "strength": 0.5,
+              "slopesAndHinges": 12,
+              "gain": {
+                "issued": 0.0007289271322103164,
+                "half": 0.0007289271322103164,
+                "full": -2.8602151051764455
+              },
+              "adjacentSlopeCosines": [
+                0.9338757233753198
+              ],
+              "correctionCosineWithRidge": 1.0,
+              "ridgeProjection": 0.9999999999999993
+            },
+            "affine-history": {
+              "priorEvents": 9820,
+              "trainingObjective": 56.1666901029992,
+              "trainingRaw": 59.59114520726568,
+              "strength": 0.5,
+              "slopesAndHinges": 2,
+              "gain": {
+                "issued": 0.9864266592286453,
+                "half": 0.9864266592286453,
+                "full": -0.35546087865117104
+              },
+              "adjacentSlopeCosines": [
+                0.5956040716647965,
+                0.9296139624987756
+              ],
+              "correctionCosineWithRidge": 0.8766798291053658,
+              "ridgeProjection": 0.7889305256632292
+            },
+            "history": {
+              "priorEvents": 9820,
+              "trainingObjective": 77.49962485309212,
+              "trainingRaw": 83.17536166974806,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": 1.6378133343736887,
+                "half": 1.6378133343736887,
+                "full": 0.542855699199229
+              },
+              "adjacentSlopeCosines": [
+                0.5956040716647963,
+                0.9296139624987755
+              ],
+              "correctionCosineWithRidge": 0.7299744058352955,
+              "ridgeProjection": 0.8066577256325002
+            },
+            "history-1731": {
+              "priorEvents": 9820,
+              "trainingObjective": 138.6003897008421,
+              "trainingRaw": 158.48870335807257,
+              "strength": 0.5,
+              "slopesAndHinges": 6,
+              "gain": {
+                "issued": -0.844905901255218,
+                "half": -0.844905901255218,
+                "full": -6.131575328289797
+              },
+              "adjacentSlopeCosines": [
+                0.15718481462415196,
+                -0.48112070180244104
+              ],
+              "correctionCosineWithRidge": 0.8405172747837073,
+              "ridgeProjection": 0.9446688890308227
+            },
+            "history-2731": {
+              "priorEvents": 9820,
+              "trainingObjective": 125.93661315744106,
+              "trainingRaw": 143.53698605420527,
+              "strength": 0.5,
+              "slopesAndHinges": 5,
+              "gain": {
+                "issued": 1.5037827837648812,
+                "half": 1.5037827837648812,
+                "full": -1.7257251364378323
+              },
+              "adjacentSlopeCosines": [
+                0.8894515531139374,
+                0.6112497921326002
+              ],
+              "correctionCosineWithRidge": 0.7059510212798581,
+              "ridgeProjection": 0.8301584051174604
+            }
+          },
+          "ridgeMinusMakoto": {
+            "issued": {
+              "total": -1.637084407241478,
+              "globalCount": 0.13216061314896876,
+              "gateShare": 0.46961077219290437,
+              "insideGate": -2.2388557925833865,
+              "firstLog": -6.300346332325098,
+              "repeatLog": -4.242570552656569,
+              "penalty": 8.905832477740155,
+              "ridgeMinusAffine": -0.985697732096435,
+              "affineMinusRectified": -0.6513866751450431
+            },
+            "half": {
+              "total": -1.637084407241478,
+              "globalCount": 0.13216061314896876,
+              "gateShare": 0.46961077219290437,
+              "insideGate": -2.2388557925833865,
+              "firstLog": -6.300346332325098,
+              "repeatLog": -4.242570552656569,
+              "penalty": 8.905832477740155,
+              "ridgeMinusAffine": -0.985697732096435,
+              "affineMinusRectified": -0.6513866751450431
+            },
+            "full": {
+              "total": -3.403070804375676,
+              "globalCount": 0.3694364806107657,
+              "gateShare": 1.1230942513956466,
+              "insideGate": -4.8956015363820455,
+              "firstLog": -12.600692664650197,
+              "repeatLog": -8.485141105313138,
+              "penalty": 17.682762965587685,
+              "ridgeMinusAffine": -2.5047542265252742,
+              "affineMinusRectified": -0.8983165778504016
+            }
+          },
+          "bySoonOverNext": {
+            "belowHalf": {
+              "events": 2,
+              "expected": 2.2879437531363283,
+              "gap": 0.01289053616093103
+            },
+            "halfToOne": {
+              "events": 350,
+              "expected": 380.0483170913551,
+              "gap": -0.1398196034381427
+            },
+            "oneToTwo": {
+              "events": 677,
+              "expected": 679.3440545185215,
+              "gap": -1.2445833061012008
+            },
+            "twoOrMore": {
+              "events": 19,
+              "expected": 17.47052095400617,
+              "gap": -0.2655720338630654
+            }
+          },
+          "seedCorrectionCosines": [
+            0.5915238142756954,
+            0.5242538023568596
+          ]
+        },
+        {
+          "start": 2018,
+          "events": 3365,
+          "issues": 24,
+          "eligible": 1235,
+          "eligibleRows": 31513,
+          "expected": 3183.2438498586457,
+          "fits": {
+            "ridge-history": {
+              "priorEvents": 10868,
+              "trainingObjective": 68.62236942589661,
+              "trainingRaw": 71.13644940638976,
+              "strength": 0.5,
+              "slopesAndHinges": 12,
+              "gain": {
+                "issued": -7.102662455176319,
+                "half": -7.102662455176319,
+                "full": -16.507657324972076
+              },
+              "adjacentSlopeCosines": [
+                0.9898822230671308
+              ],
+              "correctionCosineWithRidge": 1.0,
+              "ridgeProjection": 1.0000000000000002
+            },
+            "affine-history": {
+              "priorEvents": 10868,
+              "trainingObjective": 38.924766367751474,
+              "trainingRaw": 41.14423571167671,
+              "strength": 0.5,
+              "slopesAndHinges": 2,
+              "gain": {
+                "issued": -3.4207799655566307,
+                "half": -3.4207799655566307,
+                "full": -8.344388352747139
+              },
+              "adjacentSlopeCosines": [
+                -0.46753355701772786,
+                0.20625758794414908
+              ],
+              "correctionCosineWithRidge": 0.7481102169014823,
+              "ridgeProjection": 0.5670599868221022
+            },
+            "history": {
+              "priorEvents": 10868,
+              "trainingObjective": 83.3548519031932,
+              "trainingRaw": 90.84811701702876,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": -3.573583452959415,
+                "half": -3.573583452959415,
+                "full": -9.935234501676701
+              },
+              "adjacentSlopeCosines": [
+                -0.46753355701772764,
+                0.20625758794414897
+              ],
+              "correctionCosineWithRidge": 0.6806099595284235,
+              "ridgeProjection": 0.6549700353749693
+            },
+            "history-1731": {
+              "priorEvents": 10868,
+              "trainingObjective": 134.0422255624388,
+              "trainingRaw": 149.62786146890718,
+              "strength": 0.5,
+              "slopesAndHinges": 5,
+              "gain": {
+                "issued": 4.590861296602695,
+                "half": 4.590861296602695,
+                "full": 6.918257739464523
+              },
+              "adjacentSlopeCosines": [
+                -0.5737258677614763,
+                0.3573292193697352
+              ],
+              "correctionCosineWithRidge": 0.39014013795067665,
+              "ridgeProjection": 0.6474648986530465
+            },
+            "history-2731": {
+              "priorEvents": 10868,
+              "trainingObjective": 92.40786692283544,
+              "trainingRaw": 97.44806554125452,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": -8.420079092824029,
+                "half": -8.420079092824029,
+                "full": -19.664918602462638
+              },
+              "adjacentSlopeCosines": [
+                -0.04653479948925665,
+                0.740326773652328
+              ],
+              "correctionCosineWithRidge": 0.8073589984338597,
+              "ridgeProjection": 0.8248564409365905
+            }
+          },
+          "ridgeMinusMakoto": {
+            "issued": {
+              "total": -3.5290790022169074,
+              "globalCount": -1.1879600886424342,
+              "gateShare": -2.0014716234547105,
+              "insideGate": -0.3396472901197427,
+              "firstLog": -11.500410453523005,
+              "repeatLog": -5.89156228468102,
+              "penalty": 13.86289373598714,
+              "ridgeMinusAffine": -3.6818824896196887,
+              "affineMinusRectified": 0.15280348740278127
+            },
+            "half": {
+              "total": -3.5290790022169074,
+              "globalCount": -1.1879600886424342,
+              "gateShare": -2.0014716234547105,
+              "insideGate": -0.3396472901197427,
+              "firstLog": -11.500410453523005,
+              "repeatLog": -5.89156228468102,
+              "penalty": 13.86289373598714,
+              "ridgeMinusAffine": -3.6818824896196887,
+              "affineMinusRectified": 0.15280348740278127
+            },
+            "full": {
+              "total": -6.57242282329538,
+              "globalCount": -2.2047976815884276,
+              "gateShare": -3.562758779278892,
+              "insideGate": -0.8048663624280294,
+              "firstLog": -23.00082090704601,
+              "repeatLog": -11.78312456936204,
+              "penalty": 28.211522653112702,
+              "ridgeMinusAffine": -8.163268972224937,
+              "affineMinusRectified": 1.5908461489295576
+            }
+          },
+          "bySoonOverNext": {
+            "belowHalf": {
+              "events": 4,
+              "expected": 2.7559395668821844,
+              "gap": 0.031181959343614993
+            },
+            "halfToOne": {
+              "events": 614,
+              "expected": 486.6841824465215,
+              "gap": -2.462791410364129
+            },
+            "oneToTwo": {
+              "events": 593,
+              "expected": 516.2041045426777,
+              "gap": -0.5968956202274669
+            },
+            "twoOrMore": {
+              "events": 24,
+              "expected": 17.317224693218492,
+              "gap": -0.5005739309689264
+            }
+          },
+          "seedCorrectionCosines": [
+            0.5956909830038284,
+            0.5528644629227516
+          ]
+        },
+        {
+          "start": 2020,
+          "events": 3624,
+          "issues": 24,
+          "eligible": 1256,
+          "eligibleRows": 33794,
+          "expected": 3437.373400392247,
+          "fits": {
+            "ridge-history": {
+              "priorEvents": 12103,
+              "trainingObjective": 58.064459782608296,
+              "trainingRaw": 60.02834425023797,
+              "strength": 0.5,
+              "slopesAndHinges": 12,
+              "gain": {
+                "issued": 8.44801187563909,
+                "half": 8.44801187563909,
+                "full": 14.555140510852103
+              },
+              "adjacentSlopeCosines": [
+                0.9848768391770454
+              ],
+              "correctionCosineWithRidge": 1.0,
+              "ridgeProjection": 0.9999999999999998
+            },
+            "affine-history": {
+              "priorEvents": 12103,
+              "trainingObjective": 30.86158662239536,
+              "trainingRaw": 32.11711332833028,
+              "strength": 0.5,
+              "slopesAndHinges": 2,
+              "gain": {
+                "issued": 9.489488551188277,
+                "half": 9.489488551188277,
+                "full": 17.5653810449524
+              },
+              "adjacentSlopeCosines": [
+                0.6293721764941688,
+                0.29758012889559443
+              ],
+              "correctionCosineWithRidge": 0.7521844765030338,
+              "ridgeProjection": 0.5401077914825091
+            },
+            "history": {
+              "priorEvents": 12103,
+              "trainingObjective": 112.70271136735815,
+              "trainingRaw": 119.66708075266105,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": 0.08136704922747662,
+                "half": 0.08136704922747662,
+                "full": -4.4883804887610355
+              },
+              "adjacentSlopeCosines": [
+                0.6293721764941687,
+                -0.2975801288955945
+              ],
+              "correctionCosineWithRidge": 0.7175763089751813,
+              "ridgeProjection": 0.7677628296180012
+            },
+            "history-1731": {
+              "priorEvents": 12103,
+              "trainingObjective": 111.58938563013889,
+              "trainingRaw": 125.28807978818305,
+              "strength": 1.0,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": -14.06277884632,
+                "half": -4.603197110568462,
+                "full": -14.06277884632
+              },
+              "adjacentSlopeCosines": [
+                -0.5810056117074041,
+                0.5557865214980583
+              ],
+              "correctionCosineWithRidge": 0.5080327663195827,
+              "ridgeProjection": 0.5566799008009795
+            },
+            "history-2731": {
+              "priorEvents": 12103,
+              "trainingObjective": 112.44247152706946,
+              "trainingRaw": 134.49842533011008,
+              "strength": 0.5,
+              "slopesAndHinges": 5,
+              "gain": {
+                "issued": 0.23843299342287497,
+                "half": 0.23843299342287497,
+                "full": -2.35992977531946
+              },
+              "adjacentSlopeCosines": [
+                0.30595433039544145,
+                0.8223252246514005
+              ],
+              "correctionCosineWithRidge": 0.7000557294833921,
+              "ridgeProjection": 0.7563670921658505
+            }
+          },
+          "ridgeMinusMakoto": {
+            "issued": {
+              "total": 8.36664482641161,
+              "globalCount": -0.20956632579427037,
+              "gateShare": -1.0505517674890261,
+              "insideGate": 9.626762919694883,
+              "firstLog": -1.868659447195451,
+              "repeatLog": 9.751491477796778,
+              "penalty": 0.48381279581026604,
+              "ridgeMinusAffine": -1.0414766755491875,
+              "affineMinusRectified": 9.408121501960798
+            },
+            "half": {
+              "total": 8.36664482641161,
+              "globalCount": -0.20956632579427037,
+              "gateShare": -1.0505517674890261,
+              "insideGate": 9.626762919694883,
+              "firstLog": -1.868659447195451,
+              "repeatLog": 9.751491477796778,
+              "penalty": 0.48381279581026604,
+              "ridgeMinusAffine": -1.0414766755491875,
+              "affineMinusRectified": 9.408121501960798
+            },
+            "full": {
+              "total": 19.043520999613143,
+              "globalCount": -0.18506382174597036,
+              "gateShare": -1.4467779372774934,
+              "insideGate": 20.675362758636595,
+              "firstLog": -3.737318894390902,
+              "repeatLog": 19.502982955593556,
+              "penalty": 3.277856938410494,
+              "ridgeMinusAffine": -3.010240534100296,
+              "affineMinusRectified": 22.05376153371344
+            }
+          },
+          "bySoonOverNext": {
+            "belowHalf": {
+              "events": 2,
+              "expected": 3.6577368152934415,
+              "gap": -0.029548950537293204
+            },
+            "halfToOne": {
+              "events": 509,
+              "expected": 485.6102270937105,
+              "gap": 1.980069877561328
+            },
+            "oneToTwo": {
+              "events": 651,
+              "expected": 711.0303728085,
+              "gap": 3.662199828145992
+            },
+            "twoOrMore": {
+              "events": 94,
+              "expected": 44.14314839250884,
+              "gap": 2.7539240712415856
+            }
+          },
+          "seedCorrectionCosines": [
+            0.8070391677812226,
+            0.7340998493069139
+          ]
+        },
+        {
+          "start": 2022,
+          "events": 3450,
+          "issues": 24,
+          "eligible": 1184,
+          "eligibleRows": 33583,
+          "expected": 3551.992570946545,
+          "fits": {
+            "ridge-history": {
+              "priorEvents": 13359,
+              "trainingObjective": 79.45178484072217,
+              "trainingRaw": 82.01659323091434,
+              "strength": 1.0,
+              "slopesAndHinges": 12,
+              "gain": {
+                "issued": -4.25828372933799,
+                "half": -0.4856689831017413,
+                "full": -4.25828372933799
+              },
+              "adjacentSlopeCosines": [
+                0.9744429756755935
+              ],
+              "correctionCosineWithRidge": 1.0,
+              "ridgeProjection": 0.9999999999999989
+            },
+            "affine-history": {
+              "priorEvents": 13359,
+              "trainingObjective": 56.50208772051496,
+              "trainingRaw": 58.743436393098136,
+              "strength": 1.0,
+              "slopesAndHinges": 2,
+              "gain": {
+                "issued": 1.5367715855416952,
+                "half": 1.8429142074655716,
+                "full": 1.5367715855416952
+              },
+              "adjacentSlopeCosines": [
+                -0.005173275052081378,
+                -0.03757407633734533
+              ],
+              "correctionCosineWithRidge": 0.8420954951464417,
+              "ridgeProjection": 0.7080118497077058
+            },
+            "history": {
+              "priorEvents": 13359,
+              "trainingObjective": 115.04806660640813,
+              "trainingRaw": 127.12368807352587,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": -4.911126837020802,
+                "half": -4.911126837020802,
+                "full": -14.464050796558876
+              },
+              "adjacentSlopeCosines": [
+                0.005173275052081402,
+                0.03757407633734523
+              ],
+              "correctionCosineWithRidge": 0.6585250158428589,
+              "ridgeProjection": 0.755230836737387
+            },
+            "history-1731": {
+              "priorEvents": 13359,
+              "trainingObjective": 97.51910899227657,
+              "trainingRaw": 105.14301231847577,
+              "strength": 0.5,
+              "slopesAndHinges": 5,
+              "gain": {
+                "issued": -1.9357262501689947,
+                "half": -1.9357262501689947,
+                "full": -6.8378766055247375
+              },
+              "adjacentSlopeCosines": [
+                0.8021551270208207,
+                0.29803485408961095
+              ],
+              "correctionCosineWithRidge": 0.7583719191274351,
+              "ridgeProjection": 0.7162251364282674
+            },
+            "history-2731": {
+              "priorEvents": 13359,
+              "trainingObjective": 25.57428048408738,
+              "trainingRaw": 27.551182710669494,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": -0.8743897352553827,
+                "half": -0.8743897352553827,
+                "full": -2.8289570177502905
+              },
+              "adjacentSlopeCosines": [
+                0.5582755832255527,
+                -0.8859226630170617
+              ],
+              "correctionCosineWithRidge": 0.523644399370487,
+              "ridgeProjection": 0.5301623222185172
+            }
+          },
+          "ridgeMinusMakoto": {
+            "issued": {
+              "total": 0.6528431076828141,
+              "globalCount": 0.3870405798954124,
+              "gateShare": -0.9120199291575458,
+              "insideGate": 1.1778224569449076,
+              "firstLog": 13.240417560572636,
+              "repeatLog": 2.8546742983527005,
+              "penalty": -15.442248751242545,
+              "ridgeMinusAffine": -5.795055314879685,
+              "affineMinusRectified": 6.447898422562499
+            },
+            "half": {
+              "total": 4.4254578539190605,
+              "globalCount": -0.25964724226455616,
+              "gateShare": -0.18910010262558766,
+              "insideGate": 4.874205198809228,
+              "firstLog": 1.9232150558448993,
+              "repeatLog": 3.534449758279738,
+              "penalty": -1.0322069602055564,
+              "ridgeMinusAffine": -2.3285831905673127,
+              "affineMinusRectified": 6.754041044486373
+            },
+            "full": {
+              "total": 10.20576706722089,
+              "globalCount": -0.40458078762723204,
+              "gateShare": -0.31050245887068517,
+              "insideGate": 10.920850313718741,
+              "firstLog": 3.8464301116897985,
+              "repeatLog": 7.068899516559476,
+              "penalty": -0.7095625610284557,
+              "ridgeMinusAffine": -5.795055314879685,
+              "affineMinusRectified": 16.000822382100573
+            }
+          },
+          "bySoonOverNext": {
+            "belowHalf": {
+              "events": 1,
+              "expected": 3.5539750252016615,
+              "gap": -0.04670563682224321
+            },
+            "halfToOne": {
+              "events": 450,
+              "expected": 440.9678273151542,
+              "gap": 0.6355678109797755
+            },
+            "oneToTwo": {
+              "events": 696,
+              "expected": 748.4192573946664,
+              "gap": 0.43601242833731946
+            },
+            "twoOrMore": {
+              "events": 37,
+              "expected": 58.43699910235303,
+              "gap": -0.3720314948120383
+            }
+          },
+          "seedCorrectionCosines": [
+            0.641105616534182,
+            0.3899085077845705
+          ]
+        },
+        {
+          "start": 2024,
+          "events": 3587,
+          "issues": 24,
+          "eligible": 1474,
+          "eligibleRows": 33908,
+          "expected": 3432.6360199828846,
+          "fits": {
+            "ridge-history": {
+              "priorEvents": 14543,
+              "trainingObjective": 76.82806911499318,
+              "trainingRaw": 79.0766291969437,
+              "strength": 0.5,
+              "slopesAndHinges": 12,
+              "gain": {
+                "issued": -13.642294550240136,
+                "half": -13.642294550240136,
+                "full": -30.306757836546254
+              },
+              "adjacentSlopeCosines": [
+                0.9943100157567466
+              ],
+              "correctionCosineWithRidge": 1.0,
+              "ridgeProjection": 0.9999999999999997
+            },
+            "affine-history": {
+              "priorEvents": 14543,
+              "trainingObjective": 63.732722397716245,
+              "trainingRaw": 68.70930967848487,
+              "strength": 0.5,
+              "slopesAndHinges": 2,
+              "gain": {
+                "issued": -10.260643577595657,
+                "half": -10.260643577595657,
+                "full": -22.649786066617075
+              },
+              "adjacentSlopeCosines": [
+                -0.1446872706590766,
+                0.8012220495076324
+              ],
+              "correctionCosineWithRidge": 0.9065362250534477,
+              "ridgeProjection": 0.8334250797870723
+            },
+            "history": {
+              "priorEvents": 14543,
+              "trainingObjective": 119.79893348796325,
+              "trainingRaw": 131.50820760215612,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": -31.885197880483084,
+                "half": -31.885197880483084,
+                "full": -70.01623164704829
+              },
+              "adjacentSlopeCosines": [
+                0.14468727065907666,
+                0.8012220495076324
+              ],
+              "correctionCosineWithRidge": 0.700786791418592,
+              "ridgeProjection": 0.8633227949889314
+            },
+            "history-1731": {
+              "priorEvents": 14543,
+              "trainingObjective": 113.1252363978233,
+              "trainingRaw": 131.50563351122688,
+              "strength": 0.5,
+              "slopesAndHinges": 7,
+              "gain": {
+                "issued": -9.38669457569063,
+                "half": -9.38669457569063,
+                "full": -22.966073212392203
+              },
+              "adjacentSlopeCosines": [
+                0.912670513556856,
+                0.5262552097584273
+              ],
+              "correctionCosineWithRidge": 0.6372914598901879,
+              "ridgeProjection": 0.6558853716711559
+            },
+            "history-2731": {
+              "priorEvents": 14543,
+              "trainingObjective": 112.41582008188286,
+              "trainingRaw": 121.24973186536198,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": -23.977700587526133,
+                "half": -23.977700587526133,
+                "full": -51.34533206947112
+              },
+              "adjacentSlopeCosines": [
+                0.7746042452406351,
+                0.8932251759332996
+              ],
+              "correctionCosineWithRidge": 0.6518233768347975,
+              "ridgeProjection": 0.7457915163255524
+            }
+          },
+          "ridgeMinusMakoto": {
+            "issued": {
+              "total": 18.242903330242946,
+              "globalCount": 3.741267337044441,
+              "gateShare": 3.672047881184078,
+              "insideGate": 10.829588112014385,
+              "firstLog": -4.212453248933823,
+              "repeatLog": 23.120234182405525,
+              "penalty": -0.6648776032288097,
+              "ridgeMinusAffine": -3.3816509726444792,
+              "affineMinusRectified": 21.624554302887425
+            },
+            "half": {
+              "total": 18.242903330242946,
+              "globalCount": 3.741267337044441,
+              "gateShare": 3.672047881184078,
+              "insideGate": 10.829588112014385,
+              "firstLog": -4.212453248933823,
+              "repeatLog": 23.120234182405525,
+              "penalty": -0.6648776032288097,
+              "ridgeMinusAffine": -3.3816509726444792,
+              "affineMinusRectified": 21.624554302887425
+            },
+            "full": {
+              "total": 39.70947381050203,
+              "globalCount": 6.396769553550747,
+              "gateShare": 6.562359023380628,
+              "insideGate": 26.750345233570684,
+              "firstLog": -8.424906497867646,
+              "repeatLog": 46.24046836481105,
+              "penalty": 1.8939119435586562,
+              "ridgeMinusAffine": -7.656971769929179,
+              "affineMinusRectified": 47.36644558043121
+            }
+          },
+          "bySoonOverNext": {
+            "belowHalf": {
+              "events": 6,
+              "expected": 6.552663189894194,
+              "gap": -0.0068825420209234905
+            },
+            "halfToOne": {
+              "events": 607,
+              "expected": 534.7316912483656,
+              "gap": 6.879518492338247
+            },
+            "oneToTwo": {
+              "events": 778,
+              "expected": 671.4274501605721,
+              "gap": 8.679677373900011
+            },
+            "twoOrMore": {
+              "events": 83,
+              "expected": 39.35344203815146,
+              "gap": 2.6905900060256145
+            }
+          },
+          "seedCorrectionCosines": [
+            0.5554130837399737,
+            0.7930373340807645
+          ]
+        }
+      ]
+    }
+  },
+  "extension": {
+    "1": {
+      "events": 1971,
+      "verifiedGainPerEvent": {
+        "ridge-history": 0.012212284894448592,
+        "affine-history": 0.00767606204994755,
+        "history": 0.009152221601118745,
+        "history-1731": 0.008655349740070557,
+        "history-2731": 0.01105830574816762
+      },
+      "ridgeMinusMakotoNats": {
+        "issued": {
+          "total": 6.031384751153144,
+          "globalCount": 0.5039012906409934,
+          "gateShare": 0.6732317084530312,
+          "insideGate": 4.854251752059118,
+          "firstLog": 2.1521051971360956,
+          "repeatLog": 6.163003853198033,
+          "penalty": -2.283724299180987,
+          "ridgeMinusAffine": 8.940895226511552,
+          "affineMinusRectified": -2.909510475358408
+        },
+        "half": {
+          "total": 3.8898659705313627,
+          "globalCount": 0.18932397250650923,
+          "gateShare": 0.45145266009614005,
+          "insideGate": 3.249089337928719,
+          "firstLog": 1.0760525985680478,
+          "repeatLog": 3.0815019265990164,
+          "penalty": -0.26768855463569974,
+          "ridgeMinusAffine": 5.958366671998551,
+          "affineMinusRectified": -2.068500701467188
+        },
+        "full": {
+          "total": 6.031384751153144,
+          "globalCount": 0.5039012906409934,
+          "gateShare": 0.6732317084530312,
+          "insideGate": 4.854251752059118,
+          "firstLog": 2.1521051971360956,
+          "repeatLog": 6.163003853198033,
+          "penalty": -2.283724299180987,
+          "ridgeMinusAffine": 8.940895226511552,
+          "affineMinusRectified": -2.909510475358408
+        }
+      },
+      "archivedGapRangePerEvent": [
+        -0.0001284582397926148,
+        0.006243153867169719
+      ],
+      "bySoonOverNext": {
+        "belowHalf": {
+          "events": 12,
+          "expected": 18.79011888866107,
+          "gap": -0.4319618498258525
+        },
+        "halfToOne": {
+          "events": 438,
+          "expected": 421.1203923051999,
+          "gap": -0.9933006154929366
+        },
+        "oneToTwo": {
+          "events": 435,
+          "expected": 399.6038112890813,
+          "gap": 2.528474125027511
+        },
+        "twoOrMore": {
+          "events": 112,
+          "expected": 170.39188794251478,
+          "gap": 4.928173091444421
+        }
+      },
+      "projectionMeans": {
+        "affine-history": 0.799571209895893,
+        "history": 0.8063395835913884
+      },
+      "adjacentSlopeCosineMeans": null,
+      "alternateSeedCosineMean": 0.8835090462391806,
+      "trainingBlocksRidgeAhead": 1,
+      "issuedBlocksRidgeAhead": 1,
+      "blocks": [
+        {
+          "start": 2026,
+          "events": 1971,
+          "issues": 355,
+          "eligible": 997,
+          "eligibleRows": 496295,
+          "expected": 1931.3462269911852,
+          "fits": {
+            "ridge-history": {
+              "priorEvents": 21169,
+              "trainingObjective": 126.48376752420097,
+              "trainingRaw": 128.86023203950833,
+              "strength": 1.0,
+              "slopesAndHinges": 12,
+              "gain": {
+                "issued": 24.070413526958173,
+                "half": 14.957814720449443,
+                "full": 24.070413526958173
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 1.0,
+              "ridgeProjection": 1.0000000000000013
+            },
+            "affine-history": {
+              "priorEvents": 21169,
+              "trainingObjective": 82.02950005889042,
+              "trainingRaw": 83.64859379015007,
+              "strength": 1.0,
+              "slopesAndHinges": 2,
+              "gain": {
+                "issued": 15.129518300446621,
+                "half": 8.999448048450892,
+                "full": 15.129518300446621
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 0.9002314208331224,
+              "ridgeProjection": 0.799571209895893
+            },
+            "history": {
+              "priorEvents": 21169,
+              "trainingObjective": 95.5099259188685,
+              "trainingRaw": 98.67299509835182,
+              "strength": 1.0,
+              "slopesAndHinges": 5,
+              "gain": {
+                "issued": 18.039028775805047,
+                "half": 11.067948749918079,
+                "full": 18.039028775805047
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 0.8765037187819392,
+              "ridgeProjection": 0.8063395835913884
+            },
+            "history-1731": {
+              "priorEvents": 21169,
+              "trainingObjective": 100.83791769020958,
+              "trainingRaw": 103.03623580094806,
+              "strength": 1.0,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": 17.059694337679066,
+                "half": 10.43506246333609,
+                "full": 17.059694337679066
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 0.9342760120249831,
+              "ridgeProjection": 0.8766422531405192
+            },
+            "history-2731": {
+              "priorEvents": 21169,
+              "trainingObjective": 102.23708257516664,
+              "trainingRaw": 103.96546709495146,
+              "strength": 1.0,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": 21.79592062963838,
+                "half": 13.00802959948293,
+                "full": 21.79592062963838
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 0.9511783335625836,
+              "ridgeProjection": 0.9019765546845331
+            }
+          },
+          "ridgeMinusMakoto": {
+            "issued": {
+              "total": 6.031384751153144,
+              "globalCount": 0.5039012906409934,
+              "gateShare": 0.6732317084530312,
+              "insideGate": 4.854251752059118,
+              "firstLog": 2.1521051971360956,
+              "repeatLog": 6.163003853198033,
+              "penalty": -2.283724299180987,
+              "ridgeMinusAffine": 8.940895226511552,
+              "affineMinusRectified": -2.909510475358408
+            },
+            "half": {
+              "total": 3.8898659705313627,
+              "globalCount": 0.18932397250650923,
+              "gateShare": 0.45145266009614005,
+              "insideGate": 3.249089337928719,
+              "firstLog": 1.0760525985680478,
+              "repeatLog": 3.0815019265990164,
+              "penalty": -0.26768855463569974,
+              "ridgeMinusAffine": 5.958366671998551,
+              "affineMinusRectified": -2.068500701467188
+            },
+            "full": {
+              "total": 6.031384751153144,
+              "globalCount": 0.5039012906409934,
+              "gateShare": 0.6732317084530312,
+              "insideGate": 4.854251752059118,
+              "firstLog": 2.1521051971360956,
+              "repeatLog": 6.163003853198033,
+              "penalty": -2.283724299180987,
+              "ridgeMinusAffine": 8.940895226511552,
+              "affineMinusRectified": -2.909510475358408
+            }
+          },
+          "bySoonOverNext": {
+            "belowHalf": {
+              "events": 12,
+              "expected": 18.79011888866107,
+              "gap": -0.4319618498258525
+            },
+            "halfToOne": {
+              "events": 438,
+              "expected": 421.1203923051999,
+              "gap": -0.9933006154929366
+            },
+            "oneToTwo": {
+              "events": 435,
+              "expected": 399.6038112890813,
+              "gap": 2.528474125027511
+            },
+            "twoOrMore": {
+              "events": 112,
+              "expected": 170.39188794251478,
+              "gap": 4.928173091444421
+            }
+          },
+          "seedCorrectionCosines": [
+            0.9022008137664622,
+            0.8648172787118991
+          ]
+        }
+      ]
+    },
+    "7": {
+      "events": 1949,
+      "verifiedGainPerEvent": {
+        "ridge-history": -0.0011232438754421204,
+        "affine-history": -0.0002233646509767022,
+        "history": -0.00018328876232122121,
+        "history-1731": -0.00011547156182859213,
+        "history-2731": -0.000348488840123175
+      },
+      "ridgeMinusMakotoNats": {
+        "issued": {
+          "total": -1.831972515472631,
+          "globalCount": -0.4950829857941521,
+          "gateShare": 0.12994318408342836,
+          "insideGate": -1.4668327137619115,
+          "firstLog": -4.468162134436328,
+          "repeatLog": 0.9624201345976293,
+          "penalty": 1.673769484366062,
+          "ridgeMinusAffine": -1.7538646084831,
+          "affineMinusRectified": -0.07810790698953096
+        },
+        "half": {
+          "total": -1.831972515472631,
+          "globalCount": -0.4950829857941521,
+          "gateShare": 0.12994318408342836,
+          "insideGate": -1.4668327137619115,
+          "firstLog": -4.468162134436328,
+          "repeatLog": 0.9624201345976293,
+          "penalty": 1.673769484366062,
+          "ridgeMinusAffine": -1.7538646084831,
+          "affineMinusRectified": -0.07810790698953096
+        },
+        "full": {
+          "total": -4.67680851642427,
+          "globalCount": -1.2438138066897366,
+          "gateShare": 0.20599168672513096,
+          "insideGate": -3.6389863964596483,
+          "firstLog": -8.936324268872657,
+          "repeatLog": 1.9248402691952586,
+          "penalty": 2.3346754832531538,
+          "ridgeMinusAffine": -4.52478309145835,
+          "affineMinusRectified": -0.1520254249659203
+        }
+      },
+      "archivedGapRangePerEvent": [
+        -0.001953148742028176,
+        5.633945157229414e-05
+      ],
+      "bySoonOverNext": {
+        "belowHalf": {
+          "events": 2,
+          "expected": 4.531649286112847,
+          "gap": -0.03310997012743689
+        },
+        "halfToOne": {
+          "events": 342,
+          "expected": 356.32143901053064,
+          "gap": -0.487198976015599
+        },
+        "oneToTwo": {
+          "events": 453,
+          "expected": 439.5675330647585,
+          "gap": -1.3703520184627795
+        },
+        "twoOrMore": {
+          "events": 43,
+          "expected": 37.207731394514845,
+          "gap": 0.058688449133184245
+        }
+      },
+      "projectionMeans": {
+        "affine-history": 0.5127502666964707,
+        "history": 0.5385684008978942
+      },
+      "adjacentSlopeCosineMeans": null,
+      "alternateSeedCosineMean": 0.5296059374143713,
+      "trainingBlocksRidgeAhead": 1,
+      "issuedBlocksRidgeAhead": 0,
+      "blocks": [
+        {
+          "start": 2026,
+          "events": 1949,
+          "issues": 50,
+          "eligible": 840,
+          "eligibleRows": 70410,
+          "expected": 1965.23224260902,
+          "fits": {
+            "ridge-history": {
+              "priorEvents": 17919,
+              "trainingObjective": 58.32218442488734,
+              "trainingRaw": 61.36958142187784,
+              "strength": 0.5,
+              "slopesAndHinges": 12,
+              "gain": {
+                "issued": -2.1892023132366925,
+                "half": -2.1892023132366925,
+                "full": -5.977563790474203
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 1.0,
+              "ridgeProjection": 1.0000000000000033
+            },
+            "affine-history": {
+              "priorEvents": 17919,
+              "trainingObjective": 24.958562640706848,
+              "trainingRaw": 25.401468752244888,
+              "strength": 0.5,
+              "slopesAndHinges": 2,
+              "gain": {
+                "issued": -0.43533770475359257,
+                "half": -0.43533770475359257,
+                "full": -1.452780699015854
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 0.6961710103193324,
+              "ridgeProjection": 0.5127502666964707
+            },
+            "history": {
+              "priorEvents": 17919,
+              "trainingObjective": 25.730025478580583,
+              "trainingRaw": 26.27893641389173,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": -0.35722979776406016,
+                "half": -0.35722979776406016,
+                "full": -1.3007552740499329
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 0.7072228693514466,
+              "ridgeProjection": 0.5385684008978942
+            },
+            "history-1731": {
+              "priorEvents": 17919,
+              "trainingObjective": 71.3266401089104,
+              "trainingRaw": 80.97604125206198,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": -0.22505407400392607,
+                "half": -0.22505407400392607,
+                "full": -1.5707988709631384
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 0.643428790016604,
+              "ridgeProjection": 0.631183678117684
+            },
+            "history-2731": {
+              "priorEvents": 17919,
+              "trainingObjective": 70.93781184081146,
+              "trainingRaw": 86.60068005959985,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": -0.6792047494000681,
+                "half": -0.6792047494000681,
+                "full": -2.4588276611729922
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 0.6067431745485911,
+              "ridgeProjection": 0.6710048130121564
+            }
+          },
+          "ridgeMinusMakoto": {
+            "issued": {
+              "total": -1.831972515472631,
+              "globalCount": -0.4950829857941521,
+              "gateShare": 0.12994318408342836,
+              "insideGate": -1.4668327137619115,
+              "firstLog": -4.468162134436328,
+              "repeatLog": 0.9624201345976293,
+              "penalty": 1.673769484366062,
+              "ridgeMinusAffine": -1.7538646084831,
+              "affineMinusRectified": -0.07810790698953096
+            },
+            "half": {
+              "total": -1.831972515472631,
+              "globalCount": -0.4950829857941521,
+              "gateShare": 0.12994318408342836,
+              "insideGate": -1.4668327137619115,
+              "firstLog": -4.468162134436328,
+              "repeatLog": 0.9624201345976293,
+              "penalty": 1.673769484366062,
+              "ridgeMinusAffine": -1.7538646084831,
+              "affineMinusRectified": -0.07810790698953096
+            },
+            "full": {
+              "total": -4.67680851642427,
+              "globalCount": -1.2438138066897366,
+              "gateShare": 0.20599168672513096,
+              "insideGate": -3.6389863964596483,
+              "firstLog": -8.936324268872657,
+              "repeatLog": 1.9248402691952586,
+              "penalty": 2.3346754832531538,
+              "ridgeMinusAffine": -4.52478309145835,
+              "affineMinusRectified": -0.1520254249659203
+            }
+          },
+          "bySoonOverNext": {
+            "belowHalf": {
+              "events": 2,
+              "expected": 4.531649286112847,
+              "gap": -0.03310997012743689
+            },
+            "halfToOne": {
+              "events": 342,
+              "expected": 356.32143901053064,
+              "gap": -0.487198976015599
+            },
+            "oneToTwo": {
+              "events": 453,
+              "expected": 439.5675330647585,
+              "gap": -1.3703520184627795
+            },
+            "twoOrMore": {
+              "events": 43,
+              "expected": 37.207731394514845,
+              "gap": 0.058688449133184245
+            }
+          },
+          "seedCorrectionCosines": [
+            0.6531823657619641,
+            0.4060295090667786
+          ]
+        }
+      ]
+    },
+    "30": {
+      "events": 1839,
+      "verifiedGainPerEvent": {
+        "ridge-history": -0.0006576709144322858,
+        "affine-history": -0.0005572032699136754,
+        "history": -0.0005300574151858255,
+        "history-1731": 0.0004020967431268722,
+        "history-2731": -0.001594066671457224
+      },
+      "ridgeMinusMakotoNats": {
+        "issued": {
+          "total": -0.23468122511424183,
+          "globalCount": -0.050150363007468,
+          "gateShare": 0.03165169226898834,
+          "insideGate": -0.21618255437575046,
+          "firstLog": 0.038665858571251904,
+          "repeatLog": 0.3956204183831353,
+          "penalty": -0.6689675020686252,
+          "ridgeMinusAffine": -0.18475999826972456,
+          "affineMinusRectified": -0.049921226844517275
+        },
+        "half": {
+          "total": -0.23468122511424183,
+          "globalCount": -0.050150363007468,
+          "gateShare": 0.03165169226898834,
+          "insideGate": -0.21618255437575046,
+          "firstLog": 0.038665858571251904,
+          "repeatLog": 0.3956204183831353,
+          "penalty": -0.6689675020686252,
+          "ridgeMinusAffine": -0.18475999826972456,
+          "affineMinusRectified": -0.049921226844517275
+        },
+        "full": {
+          "total": -0.4190676569368512,
+          "globalCount": -0.10178818413277213,
+          "gateShare": 0.06786415838039872,
+          "insideGate": -0.38514363118453365,
+          "firstLog": 0.07733171714250381,
+          "repeatLog": 0.7912408367662705,
+          "penalty": -1.287640210845666,
+          "ridgeMinusAffine": -0.5572718111813924,
+          "affineMinusRectified": 0.13820415424454113
+        }
+      },
+      "archivedGapRangePerEvent": [
+        -0.0009136200779350826,
+        0.0006777400619357359
+      ],
+      "bySoonOverNext": {
+        "belowHalf": {
+          "events": 5,
+          "expected": 11.938299024423559,
+          "gap": 0.2092805495884014
+        },
+        "halfToOne": {
+          "events": 255,
+          "expected": 259.03245446552603,
+          "gap": -0.5137010692267592
+        },
+        "oneToTwo": {
+          "events": 362,
+          "expected": 449.59248395901216,
+          "gap": 0.5880517772408409
+        },
+        "twoOrMore": {
+          "events": 22,
+          "expected": 44.78430246099364,
+          "gap": -0.5183124827167251
+        }
+      },
+      "projectionMeans": {
+        "affine-history": 0.7517966751725795,
+        "history": 0.8455443561770449
+      },
+      "adjacentSlopeCosineMeans": null,
+      "alternateSeedCosineMean": 0.6025265908392594,
+      "trainingBlocksRidgeAhead": 0,
+      "issuedBlocksRidgeAhead": 0,
+      "blocks": [
+        {
+          "start": 2026,
+          "events": 1839,
+          "issues": 11,
+          "eligible": 644,
+          "eligibleRows": 15481,
+          "expected": 1940.8178008524455,
+          "fits": {
+            "ridge-history": {
+              "priorEvents": 16017,
+              "trainingObjective": 65.74484045231993,
+              "trainingRaw": 68.13902839023831,
+              "strength": 0.5,
+              "slopesAndHinges": 12,
+              "gain": {
+                "issued": -1.2094568116409736,
+                "half": -1.2094568116409736,
+                "full": -3.68913769657941
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 1.0,
+              "ridgeProjection": 1.0
+            },
+            "affine-history": {
+              "priorEvents": 16017,
+              "trainingObjective": 49.78224396926813,
+              "trainingRaw": 51.98329877232538,
+              "strength": 0.5,
+              "slopesAndHinges": 2,
+              "gain": {
+                "issued": -1.024696813371249,
+                "half": -1.024696813371249,
+                "full": -3.1318658853980175
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 0.8618752865827931,
+              "ridgeProjection": 0.7517966751725795
+            },
+            "history": {
+              "priorEvents": 16017,
+              "trainingObjective": 66.87402324991103,
+              "trainingRaw": 70.21707660502052,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": -0.974775586526733,
+                "half": -0.974775586526733,
+                "full": -3.2700700396425573
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 0.8766941125265869,
+              "ridgeProjection": 0.8455443561770449
+            },
+            "history-1731": {
+              "priorEvents": 16017,
+              "trainingObjective": 45.387874008375825,
+              "trainingRaw": 50.01300720419908,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": 0.739455910610318,
+                "half": 0.739455910610318,
+                "full": 0.6714559981689785
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 0.39601782626450943,
+              "ridgeProjection": 0.39560287260735894
+            },
+            "history-2731": {
+              "priorEvents": 16017,
+              "trainingObjective": 92.6440559143767,
+              "trainingRaw": 96.79029519550157,
+              "strength": 0.5,
+              "slopesAndHinges": 4,
+              "gain": {
+                "issued": -2.931488608809835,
+                "half": -2.931488608809835,
+                "full": -8.00639929663586
+              },
+              "adjacentSlopeCosines": null,
+              "correctionCosineWithRidge": 0.6883686663129265,
+              "ridgeProjection": 0.7771819841094597
+            }
+          },
+          "ridgeMinusMakoto": {
+            "issued": {
+              "total": -0.23468122511424183,
+              "globalCount": -0.050150363007468,
+              "gateShare": 0.03165169226898834,
+              "insideGate": -0.21618255437575046,
+              "firstLog": 0.038665858571251904,
+              "repeatLog": 0.3956204183831353,
+              "penalty": -0.6689675020686252,
+              "ridgeMinusAffine": -0.18475999826972456,
+              "affineMinusRectified": -0.049921226844517275
+            },
+            "half": {
+              "total": -0.23468122511424183,
+              "globalCount": -0.050150363007468,
+              "gateShare": 0.03165169226898834,
+              "insideGate": -0.21618255437575046,
+              "firstLog": 0.038665858571251904,
+              "repeatLog": 0.3956204183831353,
+              "penalty": -0.6689675020686252,
+              "ridgeMinusAffine": -0.18475999826972456,
+              "affineMinusRectified": -0.049921226844517275
+            },
+            "full": {
+              "total": -0.4190676569368512,
+              "globalCount": -0.10178818413277213,
+              "gateShare": 0.06786415838039872,
+              "insideGate": -0.38514363118453365,
+              "firstLog": 0.07733171714250381,
+              "repeatLog": 0.7912408367662705,
+              "penalty": -1.287640210845666,
+              "ridgeMinusAffine": -0.5572718111813924,
+              "affineMinusRectified": 0.13820415424454113
+            }
+          },
+          "bySoonOverNext": {
+            "belowHalf": {
+              "events": 5,
+              "expected": 11.938299024423559,
+              "gap": 0.2092805495884014
+            },
+            "halfToOne": {
+              "events": 255,
+              "expected": 259.03245446552603,
+              "gap": -0.5137010692267592
+            },
+            "oneToTwo": {
+              "events": 362,
+              "expected": 449.59248395901216,
+              "gap": 0.5880517772408409
+            },
+            "twoOrMore": {
+              "events": 22,
+              "expected": 44.78430246099364,
+              "gap": -0.5183124827167251
+            }
+          },
+          "seedCorrectionCosines": [
+            0.462610173049353,
+            0.7424430086291658
+          ]
+        }
+      ]
+    }
+  }
+}

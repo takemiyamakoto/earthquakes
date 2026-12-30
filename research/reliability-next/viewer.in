@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>How much did one sequence matter? · Seismic Atlas</title>
+<link rel="icon" href="data:,"><style>/*STYLE*/</style></head>
+<body><main>
+<header class="row"><strong><svg width="35" height="29" viewBox="0 0 34 28" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12L10 9 17 2 31 6 17 17Z M2 17L17 22 31 11 M2 22L17 27 31 16"/></svg>Seismic Atlas</strong><small>Makoto Learn &nbsp; / &nbsp; Study 03</small></header>
+<section>
+<div class="row top"><span class="kicker">01 &nbsp; The 2026 reversal</span><span class="notice">Historical research · M5+</span></div>
+<h1>How much did one<br class="wide"> sequence matter?</h1>
+<p class="lede">A conventional regression tree (CART) edged past Makoto Deep in 2026. One cell in July accounted for most of the difference. Explore the earlier forecasts week by week.</p>
+<div class="row controls">
+<div class="switch" role="group" aria-label="Earlier model inputs" id="earlier"><button data-value="ordinary">Revised</button><button data-value="delayed">Delayed</button></div>
+<label class="check"><input type="checkbox" id="omit"> Omit the July 17 cell</label>
+</div>
+<div class="row baseline"><h2 id="leader"></h2><span id="edge"></span></div>
+<div class="plot"><div id="bars" role="group" aria-label="Weekly CART minus Deep in total nats"></div>
+<div class="row months"><span>Jan 1</span><span>March</span><span>May</span><span>July</span><span>Sept</span><span>Nov</span><span>Dec 21</span></div></div>
+<div class="row legend"><small><i></i>CART ahead &nbsp; <i class="purple"></i>Deep ahead</small><small>Total nats per week · Axis centered at zero</small></div>
+<div class="row selected"><div><strong id="week"></strong><small id="weekTotal" aria-live="polite"></small></div><button id="july">Find July 17</button></div>
+<div id="days"></div>
+<p id="interpretation"></p>
+<details id="cell"><summary>The two fitted rules at 14.34° N, 93.19° W</summary>
+<p id="story"></p>
+<table><thead><tr><th>Daily expected counts</th><th>Soon</th><th>Ridge</th><th>CART</th><th>Deep</th></tr></thead><tbody id="trace"></tbody></table>
+<p id="chain"></p>
+<small>Selected after inspection for its influence on the difference. The omission above removes one cell on one day. It leaves all model parameters fixed.</small></details>
+</section>
+<section>
+<span class="kicker">02 &nbsp; New forecasts</span>
+<h2>Do the learned rules travel?</h2>
+<p>The new model keeps the full ridge fit. Makoto learns residual corrections on pairs of features. Three searches supply smooth bends, chained units and oblique partitions. The blend was chosen on 2004–13. It beat Soon on the main daily replay. Its smaller gains over ridge and CART remained uncertain.</p>
+<div class="controls row"><select id="period" aria-label="Replay period"></select>
+<div class="switch" role="group" id="scenario" aria-label="New model inputs"><button data-value="revised">Revised</button><button data-value="delayed">Delayed</button></div>
+<div class="switch" role="group" id="horizon" aria-label="Horizon"><button data-value="1">24h</button><button data-value="7">7d</button><button data-value="30">30d</button></div></div>
+<small class="note">Delays affect the extra correction only. All upstream historical forecasts stay fixed. The replays use previously examined years.</small>
+<div class="row baseline"><h3>Makoto mix minus each reference</h3><small id="denominator"></small></div>
+<div id="contrasts" aria-live="polite"></div>
+<small>Points show nats per recorded event. Positive favors the mix. Lines span paired 95% ranges from resampling region-quarters, with zero in the center.</small>
+<p id="test"></p>
+<details><summary>All six designs and earlier forecasts</summary>
+<table><thead><tr><th>Model</th><th>Gain over Soon</th><th>Dynamic</th><th>Fixed</th></tr></thead><tbody id="designs"></tbody></table>
+<small>The two parts divide by the same global event count. Dashes mark earlier models that used a different split.</small></details>
+<details id="transfer"><summary>Can earlier performance set the weights?</summary><p id="learned"></p>
+<table><thead><tr><th>Daily reference</th><th>Transfer gain</th><th>95% range</th></tr></thead><tbody id="transferRows"></tbody></table>
+<small>Daily supplementary experiment. The ranges pair regions with fitting periods. Transfer beat matched CART in all six 2014–25 windows but trailed in 2026.</small></details>
+</section>
+<section>
+<span class="kicker">03 &nbsp; Calibration</span><h2>How often did raised odds hold up?</h2>
+<p id="probabilityTitle"></p>
+<div id="frequencies"></div><p id="frequencyText"></p>
+<table><thead><tr><th>Conversion</th><th>Brier × 10⁶</th><th>Band error</th><th>Log score</th></tr></thead><tbody id="loss"></tbody></table>
+<small>Lower Brier loss and band error are better. Higher log scores are better. The two rows for the mix use identical expected counts.</small>
+<details><summary>Check all ten probability bands</summary><table><thead><tr><th>Chance</th><th>Cells</th><th>Mean</th><th>Recorded</th></tr></thead><tbody id="bands"></tbody></table></details>
+<h3 id="oldCurveTitle"></h3><p id="oldCurve"></p>
+<small>The separate daily curve learns how quickly chances rise with expected counts. It keeps the earlier Deep forecast fixed. Historical probabilities cannot establish future event times.</small>
+</section>
+<section id="replay">
+<div class="row top"><span class="kicker">04 &nbsp; Daily replay</span><span class="notice">2026 · Delayed · 24 hours</span></div>
+<h2>Inside a forecast cell</h2>
+<p>These days rank first, in the middle and last by the worldwide gain of the Makoto mix over matched CART. Each map starts at the cell that moved the score most on that day. The July example follows the earlier comparison.</p>
+<div class="row controls"><select id="scene" aria-label="Day selected by score">
+<option value="best">Largest gain · Jan 28</option><option value="median">Median · Nov 8</option><option value="worst">Largest loss · Aug 14</option><option value="july">Earlier example · Jul 17</option>
+</select><label for="moveDay" class="scrub"><strong id="sceneDay"></strong><input aria-label="Issue day" type="range" id="moveDay" min="0" max="6" value="3"></label></div>
+<div class="row"><strong id="sceneGain"></strong><button id="recenter">Reset view</button></div>
+<div class="maps">
+<div><h3>Soon</h3><div class="local" role="group" aria-label="Soon daily expected count" id="baseGrid"></div></div>
+<div><h3>Makoto mix</h3><div class="local" role="group" aria-label="Mix daily expected count" id="mixGrid"></div></div></div>
+<div class="row"><small>Lower <i class="scale"></i> Higher · Same log scale from 0.000001 to 1 expected event</small><small>Green marks recorded M5+ events</small></div>
+<small>Each map shows 99 adjacent cells, north up. Select a cell or use the arrow keys to inspect both forecasts.</small>
+<div class="row baseline"><h3 id="position"></h3><span id="observed"></span></div>
+<table><thead><tr><th>Expected count</th><th>Soon</th><th>Ridge</th><th>CART</th><th>Mix</th></tr></thead><tbody id="sceneRates"></tbody></table>
+<p id="localGain" aria-live="polite"></p><p id="explanation"></p>
+<small>Case selection used outcomes after scoring. Dates and inputs here stay fixed when the controls above change. These examples illustrate model behavior and cannot establish a physical cause.</small>
+</section>
+<footer>Source &nbsp; USGS ComCat · Historical rolling forecasts · Global 130,392-cell grid · Through December 21, 2026 UTC</footer>
+</main>
+<script>const evidence=/*DATA*/;</script><script>/*PAGE*/</script>
+</body></html>

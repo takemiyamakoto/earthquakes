@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A fresher forecast</title>
+<meta name="claude:search" content="An offline replay of six days of earthquakes, hour by hour. Two maps compare a forecast issued once at midnight with one updated each hour. Below them are scores for 2014 to 2026 by update interval and by learner.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#0b1d21);--ink:light-dark(#12292f,#eaf1ee);--soft:light-dark(#4c6267,#a4b8b8);--line:light-dark(#d9ddd6,#24413f);--deep:light-dark(#0e3138,#071417);--panel:light-dark(#fff,#10272c);--odds:light-dark(#c4420c,#ff8a4c);--old:light-dark(#5b6f86,#9db0c8);--seen:light-dark(#0c7a4f,#4fd39a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Avenir Next","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,44px);padding-inline:max(5vw,16px)}.in{max-width:1180px;margin:auto}
+header{background:var(--deep);color:#f2f6f3}header p{max-width:64ch;color:#cfdedb;margin:10px 0 0}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}h3{font-size:17px;margin:0}
+p{margin:0 0 12px;max-width:70ch}.soft{color:var(--soft)}a{color:inherit}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select,button{font:inherit;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);padding:6px 14px;cursor:pointer;max-width:100%}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}:focus-visible{outline:3px solid var(--odds);outline-offset:2px}
+.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+figure{margin:0}figcaption{display:flex;justify-content:space-between;gap:10px;align-items:end;margin-bottom:8px}figcaption b{font-size:clamp(22px,3vw,34px);line-height:1}
+.maps svg{width:100%;height:auto;display:block;border-radius:10px;background:#8fa6a8}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--odds)}
+#line{width:100%;height:210px;display:block;cursor:pointer}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft)}.key i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px}
+.ramp{width:120px!important;border-radius:3px!important;background:linear-gradient(90deg,#ffe9cf,#ffb066,#e8590c,#8a1c00)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:8px 0}.bar span{display:block;height:22px;background:var(--odds);border-radius:0 4px 4px 0}.bar.quiet span{background:var(--old)}.bar b{text-align:right}
+.alt{background:light-dark(#eef1ea,#0f2529)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left;white-space:normal}
+ul{padding-left:1.1em;margin:0;max-width:72ch}li{margin:0 0 8px}
+label.check{display:inline-flex;gap:8px;align-items:center;min-height:44px}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}.maps{gap:10px}figcaption{display:block}th,td{padding:8px 6px}table{font-size:13px}.bar{grid-template-columns:7.5em minmax(0,1fr) 4em}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>What hourly updates are worth</h1>
+<p>Issued once at midnight, a forecast misses the sequence that starts at noon. Updating it each hour gave <b id="lead"></b> more probability to the M5+ earthquakes of 2014–25, even with reports an hour late. Nearly all of that is aftershocks. Pick a day and move through it.</p>
+</div></header>
+<main>
+<section class="band"><div class="in">
+<div class="row"><label for="day">Day</label><select id="day"></select><button id="play" type="button">Play</button>
+<label class="check"><input type="checkbox" id="next" checked> Show what came in that hour</label></div>
+<p id="about" style="margin-top:12px"></p>
+<label for="hour" id="when"></label><input id="hour" type="range" min="0" max="23" step="1">
+<div class="maps">
+<figure><figcaption><h3>Issued at midnight</h3><div><b id="na"></b><div class="soft">expected this hour</div></div></figcaption><svg id="a" role="img" aria-label="Midnight forecast"></svg></figure>
+<figure><figcaption><h3>Updated with Makoto Learn</h3><div><b id="nb"></b><div class="soft">expected this hour</div></div></figcaption><svg id="b" role="img" aria-label="Updated forecast"></svg></figure>
+</div>
+<div class="key" style="margin:12px 0"><span><i class="ramp"></i>M5+ expected per cell in the hour, 0.00001 to 1</span><span><i style="background:var(--seen)"></i>recorded earlier that day</span><span><i style="border:3px solid var(--seen)"></i>recorded in this hour</span></div>
+<svg id="line" role="img" aria-label="Expected M5+ earthquakes each hour within 400 km"></svg>
+<p class="soft" style="font-size:14px;margin-top:8px">M5+ expected each hour within 400 km of the map center, on a log scale. Green dots are recorded earthquakes. These days were <a href="DISPLAY.md">chosen by outcome</a>, so they show how the forecast behaves and not how often it is right.</p>
+</div></section>
+<section class="band alt"><div class="in two">
+<div><h2>Each step closer to now adds more</h2><p class="soft">Gain over the midnight forecast in 2014–25, in nats per M5+ earthquake. Each interval has its own fit to earlier years.</p>
+<h3>Reports one hour late, M5+ only</h3><div id="prompt"></div><h3 style="margin-top:18px">Every M4+ at once, an upper bound</h3><div id="ideal"></div></div>
+<div><h2>Makoto leads, by a little</h2><p class="soft">Gain over hourly physics from a learned correction, on the same inputs, rows and penalties.</p>
+<h3>Reports one hour late, M5+ only</h3><div id="lp"></div><h3 style="margin-top:18px">Every M4+ at once</h3><div id="li"></div>
+<p id="gate" style="margin-top:16px"></p></div>
+</div></section>
+<section class="band"><div class="in"><h2>Scores on every cell and hour</h2>
+<div class="scroll"><table id="table"></table></div>
+<p class="soft" style="font-size:14px;margin-top:10px">Nats per event. Brackets hold 95% ranges from resampling regions by quarter. “Reports” says what the forecast could read since midnight.</p>
+</div></section>
+<section class="band alt"><div class="in"><h2>What this cannot do</h2><ul id="limits"></ul></div></section>
+</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>{
+const D=JSON.parse(document.getElementById('data').textContent),$=id=>document.getElementById(id),C=D.cases,NS='http://www.w3.org/2000/svg'
+const signed=(v,n=3)=>(v<0?'−':'+')+Math.abs(v).toFixed(n),count=v=>v>=10?v.toFixed(1):v>=.1?v.toFixed(2):v>=.001?v.toFixed(4):'<0.001'
+const stops=[[255,233,207],[255,176,102],[232,89,12],[138,28,0]]
+const shade=v=>{const t=Math.max(0,Math.min(1,(Math.log10(v)+5)/5))*3,i=Math.min(2,Math.floor(t)),f=t-i;return[`rgb(${stops[i].map((q,j)=>Math.round(q+f*(stops[i+1][j]-q)))})`,v<1e-5?0:.25+.65*t/3]}
+const make=(tag,at,to)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);to&&to.append(e);return e}
+let c,hour=0,timer=0,cells={},sums
+function ground(c){const s=c.side,k=document.createElement('canvas');k.width=k.height=s;const x=k.getContext('2d'),im=x.createImageData(s,s),raw=atob(c.relief)
+for(let i=0;i<s*s;i++){const h=raw.charCodeAt(i)-128,land=h>=0,l=land?205-Math.min(70,h*1.3):188+Math.max(-75,h*.7);im.data.set(land?[l+14,l+10,l-8,255]:[l-52,l-16,l-4,255],i*4)}
+x.putImageData(im,0,0);return k.toDataURL()}
+function open(i){c=C[i];const w=c.span,url=ground(c)
+for(const id of['a','b']){const s=$(id);s.replaceChildren();s.setAttribute('viewBox',`${-w} ${-w} ${2*w} ${2*w}`)
+make('image',{href:url,x:-w,y:-w,width:2*w,height:2*w,preserveAspectRatio:'none'},s)
+cells[id]=c.cells.map(([x,y,a,b])=>make('rect',{x:x-a,y:-y-b,width:2*a,height:2*b},s));make('g',{class:'dots'},s)
+make('path',{d:`M${-w*.92} ${w*.9}h100`,stroke:'#0e2a30','stroke-width':6},s);const t=make('text',{x:-w*.92+112,y:w*.925,'font-size':30,fill:'#0e2a30'},s);t.textContent='100 km'}
+sums=['midnight','updated'].map(k=>Array.from({length:24},(_,h)=>c[k].reduce((s,r)=>s+r[h],0)))
+const big=c.largest,where=big.place||`${Math.abs(big.lat).toFixed(1)}° ${big.lat<0?'S':'N'}, ${Math.abs(big.lon).toFixed(1)}° ${big.lon<0?'W':'E'}`
+$('about').textContent=`${c.name} of ${c.among.toLocaleString('en')} days in ${c.period}: the updated forecast changed the worldwide score by ${signed(c.change,c.change>10||c.change<-10?0:2)} nats. Largest nearby that day: M${big.mag.toFixed(1)} at ${big.time.slice(11,16)} UTC, ${where}. Worldwide, ${c.world.events} M5+ were recorded. Midnight expected ${c.world.midnight.toFixed(1)}, hourly updates ${c.world.updated.toFixed(1)}.`
+const first=c.known.find(k=>k<24);hour=first??12;draw()}
+function draw(){$('hour').value=hour;const two=n=>String(n).padStart(2,'0');$('when').textContent=`Forecast for ${two(hour)}:00 to ${two(hour+1)}:00 UTC on ${c.day}`;$('hour').setAttribute('aria-valuetext',$('when').textContent)
+for(const[id,k,n]of[['a','midnight',0],['b','updated',1]]){c[k].forEach((r,i)=>{const[f,o]=shade(r[hour]);cells[id][i].setAttribute('fill',f);cells[id][i].setAttribute('fill-opacity',o)})
+$('n'+id).textContent=count(sums[n][hour]);const g=$(id).querySelector('.dots');g.replaceChildren()
+for(const e of c.events){const now=Math.floor(e.hour)===hour;if(e.hour>=hour+1||now&&!$('next').checked)continue
+make('circle',{cx:e.x,cy:-e.y,r:5+4*(e.mag-4.5)**1.3,fill:now?'none':'#0c7a4f','fill-opacity':.75,stroke:now?'#0c7a4f':'#fff','stroke-width':now?6:1.5},g)}}
+line()}
+function line(){const s=$('line'),W=s.clientWidth||600,H=210,L=52,B=28,T=30,all=sums.flat(),lo=Math.floor(Math.log10(Math.min(...all))),hi=Math.max(lo+1,Math.ceil(Math.log10(Math.max(...all))))
+const X=h=>L+(W-L-8)*h/24,Y=v=>T+(H-T-B)*(1-(Math.log10(v)-lo)/(hi-lo));s.replaceChildren();s.setAttribute('viewBox',`0 0 ${W} ${H}`)
+make('rect',{x:X(hour),y:T-22,width:X(1)-X(0),height:H-T-B+22,fill:'var(--odds)','fill-opacity':.16},s)
+const say=(x,y,t,a='middle',f='var(--soft)')=>{const e=make('text',{x,y,'text-anchor':a,'font-size':13,fill:f},s);e.textContent=t}
+for(let p=lo;p<=hi;p++){const y=Y(10**p);make('path',{d:`M${L} ${y}H${W-8}`,stroke:'var(--line)'},s);say(L-8,y+4,p>=0?10**p:(10**p).toFixed(-p),'end')}
+for(let h=0;h<=24;h+=W<500?6:3)say(X(h),H-8,String(h).padStart(2,'0'))
+sums.forEach((v,n)=>make('path',{d:v.map((q,h)=>`${h?'L':'M'}${X(h)} ${Y(q)}H${X(h+1)}`).join(''),fill:'none',stroke:n?'var(--odds)':'var(--old)','stroke-width':n?3:2.5},s))
+for(const e of c.events)if(e.hour<hour||$('next').checked)make('circle',{cx:X(e.hour),cy:T-12,r:4,fill:'var(--seen)','fill-opacity':.7},s)
+const end=sums.map(v=>Y(v[23])),apart=Math.abs(end[0]-end[1])<16;say(W-10,end[1]-8,'updated','end','var(--odds)');say(W-10,end[0]+(apart||end[0]>end[1]?16:-8),'midnight','end','var(--old)')}
+C.forEach((q,i)=>$('day').append(new Option(`${q.period}: ${q.name.toLowerCase()}, ${q.day}`,i)))
+$('day').onchange=e=>{stop();open(+e.target.value)};$('hour').oninput=e=>{stop();hour=+e.target.value;draw()};$('next').onchange=draw
+const stop=()=>{clearInterval(timer);timer=0;$('play').textContent='Play'}
+$('play').onclick=()=>{if(timer)return stop();$('play').textContent='Pause';if(hour>22)hour=-1;const go=()=>{if(hour>22)return stop();hour++;draw()};go();timer=setInterval(go,900)}
+$('line').onclick=e=>{const r=$('line').getBoundingClientRect(),h=Math.floor((e.clientX-r.left-52)/(r.width-60)*24);if(h>=0&&h<24){stop();hour=h;draw()}}
+const R=D.replay,E=D.extension,bars=(id,rows,max,digits)=>rows.forEach(([n,v,q])=>{const d=document.createElement('div');d.className='bar'+(q?' quiet':'');const a=document.createElement('div'),b=document.createElement('div'),s=document.createElement('span'),t=document.createElement('b');a.textContent=n;s.style.width=Math.max(.5,100*v/max)+'%';b.append(s);t.textContent=signed(v,digits);d.append(a,b,t);$(id).append(d)})
+for(const m of['prompt','ideal'])bars(m,[12,6,3,1].map(h=>[h>1?`Every ${h} hours`:'Every hour',D.cadence[m]['2014-25'][h],h>1]),D.cadence.ideal['2014-25'][1],3)
+const top=R.ideal.pairs['makoto - updated'].gain;for(const[id,m]of[['lp','prompt'],['li','ideal']])bars(id,[['Ridge','ridge'],['CART','cart'],['Makoto','makoto']].map(([n,k])=>[n,R[m].pairs[`${k} - updated`].gain,k!=='makoto']),top,4)
+$('lead').textContent=Math.round(100*(Math.exp(R.prompt.gain.updated)-1))+'%'
+$('gate').textContent=`Makoto beat ridge by ${signed(R.prompt.pairs['makoto - ridge'].gain,4)} and CART by ${signed(R.prompt.pairs['makoto - cart'].gain,4)} with late reports. Both ranges lie above zero, and both miss the +0.005 set in advance as the least that matters. In partial 2026 CART was level with it.`
+const range=v=>`[${signed(v[0])}, ${signed(v[1])}]`,cell=(tr,t,tag='td')=>{const e=document.createElement(tag);e.textContent=t;tr.append(e)}
+const head=document.createElement('tr');['Comparison','Reports','2014–25','Range','Years ahead','2026','Range'].forEach(t=>cell(head,t,'th'));$('table').append(head)
+for(const[n,k]of[['Hourly physics over midnight','updated - midnight'],['Makoto over midnight','makoto - midnight'],['Makoto over hourly physics','makoto - updated'],['Makoto over ridge','makoto - ridge'],['Makoto over CART','makoto - cart']])for(const m of['prompt','ideal']){const tr=document.createElement('tr'),a=R[m].pairs[k],b=E[m].pairs[k],y=Object.values(a.years);[n,m==='prompt'?'late, M5+':'all M4+',signed(a.gain,4),range(a.region_quarter),`${y.filter(v=>v>0).length} of ${y.length}`,signed(b.gain,4),range(b.region_quarter)].forEach(t=>cell(tr,t));$('table').append(tr)}
+const g=R.prompt.groups,quiet=g['no report nearby since midnight'],big=g['M6 and above, no report nearby'],six=g['M6 and above'],re=D.reissued
+const limits=[`It does not see the first earthquake of a sequence coming. ${quiet.events.toLocaleString('en')} of ${R.prompt.events.toLocaleString('en')} M5+ earthquakes in 2014–25, and ${big.events.toLocaleString('en')} of ${six.events.toLocaleString('en')} of M6 and above, had no report nearby since midnight. For those the updated rate was about 9% lower than the midnight one.`,
+'It raises odds for aftershocks. Raised odds are not a warning, and most cells with raised odds record nothing.',
+'Late reports are simulated. The archive holds corrected records, not what USGS had published at each hour.',
+'These years had been studied before, so every score here is exploratory. The frozen 2027 tests are untouched.']
+if(re)limits.splice(2,0,`Soon, the project’s strongest forecast, gains ${signed(re.gain,2)} when its own code is run every six hours in 2026. The simple updates here gain ${signed(D.cadence.ideal['2026'][6],2)} at that interval on the same reports.`)
+limits.forEach(t=>{const li=document.createElement('li');li.textContent=t;$('limits').append(li)})
+const watch=new ResizeObserver(()=>c&&line());watch.observe($('line'));open(0)
+}</script>
+</body></html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Tides at 127° E · Seismic Atlas</title>
+<style>
+:root{color-scheme:dark;--bg:#071722;--line:#284452;--quiet:#acc3cc;--ink:#f2f6f4;--mint:#78dfcf;--orange:#ffb486}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body{margin:0 auto;width:min(1160px,91vw)}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:.9em;padding:20px 0;border-bottom:1px solid var(--line)}
+header div{display:flex;align-items:center;gap:12px;font-weight:640;letter-spacing:-.02em}
+header svg{width:32px;height:32px;color:var(--mint)}
+header span,.eyebrow,footer{font-size:.73rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--quiet)}
+.eyebrow{color:var(--mint);margin:0 0 10px}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:400;line-height:1.08}
+h1{font-size:clamp(2.65rem,5.1vw,4.6rem)}
+h2{font-size:clamp(1.7rem,3.5vw,2.65rem)}
+h3{font-size:1.08rem;font-weight:540}
+p{color:var(--quiet)}
+.intro{display:grid;grid-template-columns:1.05fr .95fr;align-items:end;gap:4%;padding:38px 0 27px}
+.intro p{font-size:1.02rem;line-height:1.5}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:5%;border-block:1px solid var(--line);padding:30px 0 32px}
+figure{margin:0}
+figcaption,#detail{font-size:.93rem;line-height:1.48;color:var(--quiet)}
+#dial{width:100%;display:block;margin:-8px auto 0;max-width:530px;overflow:visible}
+#dial text{font-size:13px;fill:var(--quiet);font-variant-numeric:tabular-nums}
+#dial text.axis{font-size:14px}
+#dial .mark{cursor:pointer}
+#dial .mark circle{transition:opacity .2s,stroke-width .2s}
+#dial .mark text{font-weight:770;font-size:13px;fill:var(--bg);pointer-events:none}
+#dial .mark:hover .halo,#dial .mark:focus-visible .halo{stroke:var(--ink);opacity:1}
+#dial .halo{fill:none;stroke:var(--ink);stroke-width:1.5;opacity:0}
+#dial .selected .halo{opacity:1;stroke-width:2}
+#dial .excluded circle.dot{fill:#425563}
+#dial .excluded text{fill:#e4e8eb}
+#dial .mark:focus{outline:none}
+#dial .guide{fill:none;stroke:var(--line)}
+strong{color:var(--ink);font-weight:590}
+#boundary{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.choices{display:flex;flex-shrink:0;gap:1px;padding:3px;border:1px solid #365363;border-radius:7px}
+button,select{font:inherit;color:inherit;background:none;cursor:pointer;border-radius:4px;border:0}
+button{padding:9px 14px;min-width:43px;transition:background-color .16s,color .16s;font-weight:570}
+button:hover{background:#203b48}button[aria-pressed=true]{color:var(--bg);background:var(--mint)}
+select{padding:9px 12px;border:1px solid #486779;background:#0c2432;max-width:100%}
+:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+#caseBox{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0}
+#caseBox label{font-size:.96rem;font-weight:620}
+#detail{color:var(--quiet);font-size:.95rem;min-height:2.95em}
+#interpret{margin:18px 0 2px;font-size:1.02rem;color:var(--ink);min-height:3em}
+.note{font-size:.9rem;line-height:1.48}
+.caution{color:var(--orange)}
+.details{padding:18px 0 6px;border-top:1px solid var(--line);margin-top:21px}
+.keyline{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+#range{width:100%;display:block;margin:8px auto 0}
+#range text{font-size:15px;fill:var(--ink)}
+#range .tick{font-size:13px;fill:var(--quiet)}
+#range .point{transition:transform .3s}
+#paired{min-height:2.9em}
+.exposure{display:grid;grid-template-columns:1fr 1fr;gap:5%;padding:40px 0;border-bottom:1px solid var(--line)}
+.exposure p{margin-top:16px;max-width:56ch}
+.barline{display:grid;grid-template-columns:102px 1fr 60px;align-items:center;gap:12px;font-size:.88rem;margin-top:24px}
+.track{height:17px;background:#173341;position:relative}
+.track:after{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;border-left:1px solid #abbeca}
+.fill{height:100%;position:absolute;transition:width .25s,left .25s;background:var(--mint)}
+#control{background:var(--orange)}
+output{text-align:right;letter-spacing:.02em}
+.end{padding:26px 0}
+.end p{max-width:92ch;margin-top:10px}
+footer{border-top:1px solid var(--line);border-bottom:0;letter-spacing:.06em;font-size:.68rem}
+@media(max-width:840px){body{width:min(590px,90vw)}.intro,.workspace,.exposure{display:block}.intro{padding:24px 0}.intro p{margin-top:13px}.workspace{padding:18px 0}.workspace aside,.exposure figure{margin-top:28px}.exposure{padding:26px 0}#dial{margin-top:0}#range{max-width:580px}#detail{min-height:0}header span{font-size:.64rem;text-align:right}header,footer{padding:14px 0}header div{white-space:nowrap}footer{display:block}footer span{display:block;margin-top:7px}}
+@media(max-width:480px){html{font-size:15px}#boundary{display:block}.choices{margin-top:10px;width:max-content}#dial text.axis{font-size:16px}#dial text{font-size:15px}button{min-width:53px}#range text{font-size:17px}#range text.tick{font-size:15px}.barline{grid-template-columns:86px 1fr 54px;gap:8px}.keyline{display:block}.keyline select{margin-top:10px}#caseBox{padding-top:0}#interpret{margin-bottom:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header><div><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="16" cy="16" r="14"/><path d="M3 15H10L13 21L17 7L20 23L23 15H29"/></g></svg>Seismic Atlas</div><span>Retrospective study &nbsp;·&nbsp; <span style="white-space:nowrap">1990–2025</span></span></header>
+<main>
+<section class="intro">
+<div><div class="eyebrow">Deep earthquakes &nbsp;/&nbsp; Tidal loading</div><h1>Tides at 127° E</h1></div>
+<p>Two early earthquakes shape the northern result. One sits just 9.1° from the boundary between reinforcing and opposing tides. This study of past events cannot establish a cause or predict event times.</p>
+</section>
+<div class="workspace">
+<figure>
+<div id="caseBox"><label for="event">Inspect a case</label><select id="event"></select></div>
+<svg id="dial" viewBox="0 0 520 436" role="group" aria-label="Modeled lunar phases for seven selected local earthquakes"></svg>
+<p id="detail" aria-live="polite"></p>
+<figcaption style="margin-top:10px">Angle gives the phase of lunar stress (M2). Distance from the center shows how far the lunar and solar phases were apart. The inner circle marks 90° and the outer circle 180°.</figcaption>
+</figure>
+<aside>
+<div class="eyebrow">01 &nbsp; / &nbsp; Boundary sensitivity</div>
+<div id="boundary"><h3 id="widthLabel">Exclude within 90° ±</h3><div id="steps" class="choices" role="group" aria-labelledby="widthLabel"></div></div>
+<p id="interpret" aria-live="polite"></p>
+<p class="note">The 80 targets are deep Mw 5+ events in two one-degree cells. On the dial, 93 and 95 mark the two early northern cases in opposition. The letters mark five later local cases with a nearby M4.0–4.7 event in the previous week.</p>
+<div class="details"><h3>Change in lunar phase cosine</h3>
+<p class="note">1990–99 to 2014–25 in reinforcement, minus the change in opposition. Positive values indicate a greater fall in opposition.</p>
+<svg id="range" viewBox="0 0 480 205" role="img" aria-label="Contrasts and paired year resampling ranges"></svg>
+<p id="paired" class="note"></p>
+</div>
+</aside>
+</div>
+<section class="exposure">
+<div><div class="eyebrow">02 &nbsp; / &nbsp; Replication</div><h2>Did the pattern travel?</h2>
+<p>All seven selected cases across the original eleven cells had negative lunar cosines. On other slabs, 13 of 27 did. These groups always use the original 90° boundary.</p>
+<p class="note">Controls keep the same receiver and calendar month. Each alternative time must still have a qualifying neighbor and opposing phases. A cosine of −1 means minimum modeled lunar stress.</p></div>
+<figure>
+<div class="keyline"><label for="sample">Compare cases</label><select id="sample"><option value="local">Five at 127° E</option><option value="eleven">Seven in eleven cells</option><option value="external" selected>27 on other slabs</option></select></div>
+<div class="choices" style="margin-top:16px;width:max-content" role="group" aria-label="Control clocks">
+<button data-clock="0" aria-pressed="true">Every 3 hours</button><button data-clock="1" aria-pressed="false">Same solar hour</button></div>
+<div class="barline">Observed<div class="track"><div id="actual" class="fill"></div></div><output id="actualValue"></output></div>
+<div class="barline">Other times<div class="track"><div id="control" class="fill"></div></div><output id="controlValue"></output></div>
+<p class="note" id="replication" aria-live="polite"></p>
+</figure>
+</section>
+<section class="end"><h3>Why the result remains uncertain</h3><p>A 14-minute shift in the pooled opposing direction is smaller than its uncertainty. Most of the change in mean cosine reflects a stronger concentration of phases. Earlier work already examined the sites and dates. The timing model lost 0.012 nats per target against a neighbor-only comparison on 1,630 earthquakes. It improved in two of 14 other slab grids.</p></section>
+</main>
+<footer>Exploratory &nbsp;·&nbsp; Global CMT, USGS ComCat, Slab2 and GOT5.5 <span>Seismic Atlas &nbsp;/&nbsp; 29 Dec 2026</span></footer>
+<noscript>JavaScript is needed for the local controls.</noscript>
+<script>
+const study=__SUMMARY__;
+const el=id=>document.getElementById(id);
+const color=v=>v.case==='early'?'#ffb486':'#78dfcf';
+const signed=(v,d=3)=>(v<0?'−':'+')+Math.abs(v).toFixed(d);
+const label=v=>v.case==='early'?v.date.slice(2,4):v.case;
+let selected=1,margin=0,clock=0;
+const dial=el('dial');
+const x0=260,y0=216;
+let grid='<circle cx="260" cy="216" r="176" fill="#0b2431"/>';
+for(let i=0;i<360;i+=5){
+ const rad=i*Math.PI/180,large=i%30===0,r=large?185:181;
+ grid+=`<path d="M${x0+176*Math.cos(rad)} ${y0+176*Math.sin(rad)}L${x0+r*Math.cos(rad)} ${y0+r*Math.sin(rad)}" stroke="${large?'#81a6b2':'#395869'}"/>`;
+}
+grid+='<circle id="marginRing" cx="260" cy="216" r="72" fill="#322d30"/>';
+for(const r of [72,107,141,176])grid+=`<circle class="guide" cx="260" cy="216" r="${r}"/>`;
+grid+='<circle cx="260" cy="216" r="72" fill="#071722"/><path d="M84 216H436M260 40V392" stroke="#345260" stroke-dasharray="3 5"/>';
+grid+=`<g text-anchor="middle"><text class="axis" x="260" y="19">+90°</text><text class="axis" x="260" y="423">−90°</text>
+<text class="axis" x="39" y="210">Low</text><text x="39" y="231">−1</text><text class="axis" x="479" y="210">High</text><text x="479" y="231">+1</text></g>
+<path id="ray" fill="none" stroke-width="1.7"/><circle cx="260" cy="216" r="69" fill="#071722"/>
+<g text-anchor="middle"><text x="260" y="196">Separation</text><text id="angle" x="260" y="230" style="font:30px Georgia;fill:#f2f6f4"></text><text id="keep" x="260" y="252"></text></g>`;
+study.cases.forEach((v,i)=>{
+ const r=72+(v.separation_deg-90)*104/90;
+ v.cx=x0+r*v.m2_cos;v.cy=y0-r*v.m2_sin;
+ const name=`${v.date} · ${v.center[0]}° N`;
+ el('event').add(new Option(name,i));
+ grid+=`<g transform="translate(${v.cx} ${v.cy})" class="mark" role="button" tabindex="0" data-point="${i}" aria-label="Inspect ${name}"><circle class="halo" r="18"/><circle class="dot" r="14" fill="${color(v)}"/><text y="4.5" text-anchor="middle">${label(v)}</text></g>`;
+});
+dial.innerHTML=grid;
+study.gaps.forEach((g,i)=>{
+ const b=document.createElement('button');b.textContent=g.width+'°';b.onclick=()=>{margin=i;draw()};el('steps').appendChild(b);
+});
+function choose(i){selected=i;draw()}
+el('event').onchange=e=>choose(Number(e.target.value));
+const marks=[...document.querySelectorAll('.mark')];
+marks.forEach((n,i)=>{
+ n.onclick=()=>choose(i);
+ n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(i)}};
+});
+function draw(){
+ const g=study.gaps[margin],v=study.cases[selected],excluded=q=>q.separation_deg<=90+g.width;
+ el('event').value=selected;
+ el('marginRing').setAttribute('r',72+g.width*104/90);
+ el('marginRing').setAttribute('stroke',margin?'#ca8065':'none');
+ marks.forEach((n,i)=>{n.classList.toggle('excluded',excluded(study.cases[i]));n.classList.toggle('selected',i===selected);n.setAttribute('aria-pressed',i===selected)});
+ [...el('steps').children].forEach((n,i)=>n.setAttribute('aria-pressed',i===margin));
+ el('angle').textContent=v.separation_deg.toFixed(1)+'°';
+ el('keep').textContent=excluded(v)?'Excluded':'Included';
+ el('ray').setAttribute('d',`M260 216L${v.cx} ${v.cy}`);el('ray').setAttribute('stroke',color(v));
+ el('detail').innerHTML=`<strong>${v.date} · ${v.center[0]}° N</strong> &nbsp; Lunar cosine <strong>${signed(v.m2_cos)}</strong>. Modeled M2 stress was ${Math.abs(v.excess_pa).toFixed(0)} Pa ${v.excess_pa<0?'below':'above'} the annual reference mean.`;
+ const north=g.counts[10][0][1];
+ el('interpret').innerHTML=`<strong>${g.n} of 80</strong> events remain. ${north===2?'Both early northern events still count toward the opposing mean.':'Of the two early northern cases in opposition, only 8 October 1993 remains.'}`;
+ const x=z=>146+(z+1.7)*65;
+ let graph='';
+ for(const i of [-1,0,1,2])graph+=`<path stroke="${i?'#284452':'#8096a1'}" d="M${x(i)} 8V171"/><text class="tick" text-anchor="middle" x="${x(i)}" y="194">${i===0?'0':signed(i,0)}</text>`;
+ const names=['6° N','2° N','North − south','Both pooled'];
+ g.rows.forEach(([value,low,high],i)=>{
+ const y=26+42*i,hue=i===0?'#ffb486':i===1?'#78dfcf':'#dce9ec';
+ graph+=`<g><title>${names[i]} · ${signed(value)} · ${signed(low)} to ${signed(high)}</title><text x="0" y="${y+5}">${names[i]}</text><path d="M${x(low)} ${y} H${x(high)}" stroke="${hue}" stroke-width="2.5" opacity=".8"/><circle cx="${x(value)}" cy="${y}" r="6" fill="${hue}" stroke="#071722" stroke-width="2"/><text x="478" y="${y+5}" text-anchor="end" style="fill:${hue}">${signed(value)}</text></g>`;
+ });
+ el('range').innerHTML=graph;
+ const [,lo,hi,support]=g.rows[2];
+ el('paired').textContent=`The paired 95% range spans ${signed(lo,2)} to ${signed(hi,2)}. Only ${support.toLocaleString('en-US')} of 1,999 year draws represented both halves at both endpoints in both cells.`;
+}
+function control(){
+ const [n,a,b]=study.samples[el('sample').value][clock];
+ for(const [id,v] of [['actual',a],['control',b]]){
+ el(id).style.left=Math.min(50,50+50*v)+'%';el(id).style.width=Math.abs(50*v)+'%';el(id+'Value').textContent=signed(v);
+ }
+ el('replication').textContent=`Mean lunar cosine, from −1 to +1. ${n} cases had at least one alternative time. The center mark is zero.`;
+ document.querySelectorAll('[data-clock]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.clock)===clock));
+}
+document.querySelectorAll('[data-clock]').forEach(b=>b.onclick=()=>{clock=Number(b.dataset.clock);control()});
+el('sample').onchange=control;
+draw();control();
+</script>
+</html>

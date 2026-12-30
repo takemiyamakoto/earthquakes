@@ -1,0 +1,23 @@
+[workspace]
+
+[package]
+name = "showcase"
+description = "Offline rolling rate and probability studies"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+curved-patches = { path = "../../.cache/showcase/v1/pin/research/patches" }
+makoto-learn = { path = "../../.cache/showcase/v1/pin/.deps/makoto/crates/makoto-learn" }
+csv = "1.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Matrix code reads better with explicit indices.
+[lints.clippy]
+needless_range_loop = "allow"
+
+[profile.release]
+debug = 0

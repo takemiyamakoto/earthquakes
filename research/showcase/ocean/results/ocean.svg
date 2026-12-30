@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="650" viewBox="0 0 1040 650" role="img">
+<title>Ocean timing changes and modeled M2 stress sensitivity</title>
+<desc>Neither change in relative M2 gauge delay excludes zero. Fault pressure changes the earthquake phase contrast much more than the water model.</desc>
+<rect width="1040" height="650" fill="#f7faf9"/>
+<g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="38.00" y="38" text-anchor="start" fill="#00766c" font-size="15" font-weight="700">01    WATER LEVELS    /    1990–99 TO 2014–25</text>
+<text x="38.00" y="76" text-anchor="start" fill="#132f3e" font-size="29" font-weight="700">Small changes in M2 timing at two coastal gauges</text>
+<text x="38.00" y="106" text-anchor="start" fill="#496575" font-size="17" font-weight="400">Delay relative to Malakal, in minutes. Positive means later. Bars span 95% of paired year resamples.</text>
+<path d="M287.00,130.00 L287.00,205.00" stroke="#c3d5dc" stroke-width="1" stroke-linecap="round"/>
+<text x="287.00" y="228" text-anchor="middle" fill="#496575" font-size="15" font-weight="400">−6</text>
+<path d="M383.00,130.00 L383.00,205.00" stroke="#c3d5dc" stroke-width="1" stroke-linecap="round"/>
+<text x="383.00" y="228" text-anchor="middle" fill="#496575" font-size="15" font-weight="400">−4</text>
+<path d="M479.00,130.00 L479.00,205.00" stroke="#c3d5dc" stroke-width="1" stroke-linecap="round"/>
+<text x="479.00" y="228" text-anchor="middle" fill="#496575" font-size="15" font-weight="400">−2</text>
+<path d="M575.00,130.00 L575.00,205.00" stroke="#496575" stroke-width="1.5" stroke-linecap="round"/>
+<text x="575.00" y="228" text-anchor="middle" fill="#496575" font-size="15" font-weight="400">0</text>
+<path d="M671.00,130.00 L671.00,205.00" stroke="#c3d5dc" stroke-width="1" stroke-linecap="round"/>
+<text x="671.00" y="228" text-anchor="middle" fill="#496575" font-size="15" font-weight="400">2</text>
+<path d="M767.00,130.00 L767.00,205.00" stroke="#c3d5dc" stroke-width="1" stroke-linecap="round"/>
+<text x="767.00" y="228" text-anchor="middle" fill="#496575" font-size="15" font-weight="400">4</text>
+<path d="M863.00,130.00 L863.00,205.00" stroke="#c3d5dc" stroke-width="1" stroke-linecap="round"/>
+<text x="863.00" y="228" text-anchor="middle" fill="#496575" font-size="15" font-weight="400">6</text>
+<text x="38.00" y="157" text-anchor="start" fill="#132f3e" font-size="19" font-weight="600">Bitung</text>
+<path d="M360.39,151.00 L808.68,151.00" stroke="#00766c" stroke-width="4" stroke-linecap="round"/>
+<circle cx="624.46" cy="151" r="7" fill="#00766c"/>
+<text x="994.00" y="157" text-anchor="end" fill="#00766c" font-size="19" font-weight="700">+1.0 min</text>
+<text x="38.00" y="193" text-anchor="start" fill="#132f3e" font-size="19" font-weight="600">Davao</text>
+<path d="M537.54,187.00 L705.16,187.00" stroke="#00766c" stroke-width="4" stroke-linecap="round"/>
+<circle cx="620.53" cy="187" r="7" fill="#00766c"/>
+<text x="994.00" y="193" text-anchor="end" fill="#00766c" font-size="19" font-weight="700">+0.9 min</text>
+<text x="38.00" y="258" text-anchor="start" fill="#496575" font-size="16" font-weight="400">Station moves and timing errors lie outside these bars. Davao’s archive flags a possible 12-minute offset.</text>
+<path d="M38.00,282.00 L1002.00,282.00" stroke="#c3d5dc" stroke-width="1" stroke-linecap="round"/>
+<text x="38.00" y="315" text-anchor="start" fill="#634ca3" font-size="15" font-weight="700">02    STRESS MODEL    /    80 INSPECTED EARTHQUAKES</text>
+<text x="38.00" y="352" text-anchor="start" fill="#132f3e" font-size="28" font-weight="700">Fault pressure can change the sign of the contrast</text>
+<text x="38.00" y="382" text-anchor="start" fill="#496575" font-size="17" font-weight="400">Change in mean M2 cosine during reinforcement minus the change during opposition, both cells pooled.</text>
+<path d="M294.00,402.00 L294.00,554.00" stroke="#c3d5dc" stroke-width="1" stroke-linecap="round"/>
+<text x="294.00" y="578" text-anchor="middle" fill="#496575" font-size="15" font-weight="400">−0.1</text>
+<path d="M394.00,402.00 L394.00,554.00" stroke="#496575" stroke-width="1.5" stroke-linecap="round"/>
+<text x="394.00" y="578" text-anchor="middle" fill="#496575" font-size="15" font-weight="400">0.0</text>
+<path d="M494.00,402.00 L494.00,554.00" stroke="#c3d5dc" stroke-width="1" stroke-linecap="round"/>
+<text x="494.00" y="578" text-anchor="middle" fill="#496575" font-size="15" font-weight="400">0.1</text>
+<path d="M594.00,402.00 L594.00,554.00" stroke="#c3d5dc" stroke-width="1" stroke-linecap="round"/>
+<text x="594.00" y="578" text-anchor="middle" fill="#496575" font-size="15" font-weight="400">0.2</text>
+<path d="M694.00,402.00 L694.00,554.00" stroke="#c3d5dc" stroke-width="1" stroke-linecap="round"/>
+<text x="694.00" y="578" text-anchor="middle" fill="#496575" font-size="15" font-weight="400">0.3</text>
+<path d="M794.00,402.00 L794.00,554.00" stroke="#c3d5dc" stroke-width="1" stroke-linecap="round"/>
+<text x="794.00" y="578" text-anchor="middle" fill="#496575" font-size="15" font-weight="400">0.4</text>
+<path d="M894.00,402.00 L894.00,554.00" stroke="#c3d5dc" stroke-width="1" stroke-linecap="round"/>
+<text x="894.00" y="578" text-anchor="middle" fill="#496575" font-size="15" font-weight="400">0.5</text>
+<text x="38.00" y="424" text-anchor="start" fill="#132f3e" font-size="17" font-weight="500">Disk mean</text>
+<path d="M394.00,418.00 L462.45,418.00" stroke="#00766c" stroke-width="3" stroke-linecap="round"/>
+<circle cx="462.45" cy="418" r="6" fill="#00766c"/>
+<text x="995.00" y="424" text-anchor="end" fill="#00766c" font-size="18" font-weight="700">+0.068</text>
+<text x="38.00" y="454" text-anchor="start" fill="#132f3e" font-size="17" font-weight="500">Spatial pressure</text>
+<path d="M394.00,448.00 L456.98,448.00" stroke="#00766c" stroke-width="3" stroke-linecap="round"/>
+<circle cx="456.98" cy="448" r="6" fill="#00766c"/>
+<text x="995.00" y="454" text-anchor="end" fill="#00766c" font-size="18" font-weight="700">+0.063</text>
+<text x="38.00" y="484" text-anchor="start" fill="#132f3e" font-size="17" font-weight="500">Local fluid   ·   3 × 10⁻¹⁶ m²</text>
+<path d="M394.00,478.00 L448.29,478.00" stroke="#634ca3" stroke-width="3" stroke-linecap="round"/>
+<circle cx="448.29" cy="478" r="6" fill="#634ca3"/>
+<text x="995.00" y="484" text-anchor="end" fill="#634ca3" font-size="18" font-weight="700">+0.054</text>
+<text x="38.00" y="514" text-anchor="start" fill="#132f3e" font-size="17" font-weight="500">Local fluid   ·   3 × 10⁻¹⁷ m²</text>
+<path d="M394.00,508.00 L345.48,508.00" stroke="#634ca3" stroke-width="3" stroke-linecap="round"/>
+<circle cx="345.48" cy="508" r="6" fill="#634ca3"/>
+<text x="995.00" y="514" text-anchor="end" fill="#634ca3" font-size="18" font-weight="700">−0.049</text>
+<text x="38.00" y="544" text-anchor="start" fill="#132f3e" font-size="17" font-weight="500">Local fluid   ·   3 × 10⁻¹⁸ m²</text>
+<path d="M394.00,538.00 L838.15,538.00" stroke="#634ca3" stroke-width="3" stroke-linecap="round"/>
+<circle cx="838.15" cy="538" r="6" fill="#634ca3"/>
+<text x="995.00" y="544" text-anchor="end" fill="#634ca3" font-size="18" font-weight="700">+0.444</text>
+<text x="38.00" y="619" text-anchor="start" fill="#496575" font-size="17" font-weight="400">Permeability scenarios are hypothetical. The earthquake phases do not identify a mechanism.</text>
+</g></svg>

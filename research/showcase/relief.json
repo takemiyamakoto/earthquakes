@@ -1,0 +1,12 @@
+{
+  "citation": "National Geophysical Data Center, 1993. 5-minute Gridded Global Relief Data (ETOPO5)",
+  "reference": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.dem%3A3141",
+  "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO5/TOPO/ETOPO5/ETOPO5.DAT",
+  "metadata": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO5/TOPO/ETOPO5/ETOPO5.txt",
+  "sha256": "471d3dd534144aa9a6551fe3e76320a06a45dade6fd8d45f7d6ad981d59f93c3",
+  "bytes": 18662400,
+  "license": "NOAA public access, credit NGDC. Superseded historical data, no warranty, not for navigation.",
+  "units": "Metres of elevation, signed big-endian i16. Starts at 90 N 0 E. 2160 rows by 4320, eastward then southward.",
+  "retrieved_utc": "2026-12-29",
+  "availability": "Static 1993 release predates 2000. Original DAT rather than corrected DOS grid. Negative elevation proxies ocean, including some inland basins. No observations of subsequent tides."
+}
