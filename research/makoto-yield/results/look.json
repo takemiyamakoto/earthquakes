@@ -1,0 +1,2068 @@
+{
+ "prompt": {
+  "fifths": {
+   "ridge": [
+    {
+     "reports": 4526.0,
+     "one_law": 381.9,
+     "regional": 105.4,
+     "attributed": 75.9
+    },
+    {
+     "reports": 5744.0,
+     "one_law": 382.2,
+     "regional": 290.0,
+     "attributed": 264.1
+    },
+    {
+     "reports": 5596.0,
+     "one_law": 382.0,
+     "regional": 401.2,
+     "attributed": 352.2
+    },
+    {
+     "reports": 5555.0,
+     "one_law": 378.8,
+     "regional": 527.3,
+     "attributed": 502.9
+    },
+    {
+     "reports": 5305.0,
+     "one_law": 385.3,
+     "regional": 808.4,
+     "attributed": 547.7
+    }
+   ],
+   "makoto": [
+    {
+     "reports": 4011.0,
+     "one_law": 381.9,
+     "regional": 80.5,
+     "attributed": 62.8
+    },
+    {
+     "reports": 5154.0,
+     "one_law": 382.1,
+     "regional": 248.4,
+     "attributed": 263.5
+    },
+    {
+     "reports": 5154.0,
+     "one_law": 382.0,
+     "regional": 379.0,
+     "attributed": 372.7
+    },
+    {
+     "reports": 6074.0,
+     "one_law": 382.1,
+     "regional": 511.1,
+     "attributed": 494.3
+    },
+    {
+     "reports": 6333.0,
+     "one_law": 382.0,
+     "regional": 785.4,
+     "attributed": 549.4
+    }
+   ]
+  },
+  "fifths_shallower_than_70_km": {
+   "ridge": [
+    {
+     "reports": 4647.0,
+     "one_law": 303.2,
+     "regional": 201.2,
+     "attributed": 224.8
+    },
+    {
+     "reports": 4386.0,
+     "one_law": 298.5,
+     "regional": 285.0,
+     "attributed": 292.9
+    },
+    {
+     "reports": 4312.0,
+     "one_law": 307.8,
+     "regional": 371.6,
+     "attributed": 332.5
+    },
+    {
+     "reports": 4774.0,
+     "one_law": 303.1,
+     "regional": 463.5,
+     "attributed": 405.6
+    },
+    {
+     "reports": 3876.0,
+     "one_law": 303.3,
+     "regional": 671.2,
+     "attributed": 438.5
+    }
+   ],
+   "makoto": [
+    {
+     "reports": 3809.0,
+     "one_law": 303.2,
+     "regional": 162.5,
+     "attributed": 201.5
+    },
+    {
+     "reports": 3826.0,
+     "one_law": 303.0,
+     "regional": 268.1,
+     "attributed": 282.2
+    },
+    {
+     "reports": 4263.0,
+     "one_law": 303.3,
+     "regional": 351.0,
+     "attributed": 369.6
+    },
+    {
+     "reports": 5210.0,
+     "one_law": 303.2,
+     "regional": 445.3,
+     "attributed": 388.1
+    },
+    {
+     "reports": 4887.0,
+     "one_law": 303.2,
+     "regional": 658.2,
+     "attributed": 453.1
+    }
+   ]
+  },
+  "M7.5 and above": [
+   {
+    "date": "2014-04-01",
+    "latitude": -19.7,
+    "longitude": -70.8,
+    "depth": 25,
+    "magnitude": 8.0,
+    "one_law": 0.0,
+    "ridge": 0.0,
+    "makoto": 0.0,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2014-04-03",
+    "latitude": -20.7,
+    "longitude": -70.5,
+    "depth": 22,
+    "magnitude": 7.5,
+    "one_law": 3.0,
+    "ridge": 4.0,
+    "makoto": 3.1,
+    "attributed": 4.8,
+    "nearby": 7
+   },
+   {
+    "date": "2014-04-13",
+    "latitude": -11.6,
+    "longitude": 162.1,
+    "depth": 39,
+    "magnitude": 7.6,
+    "one_law": 2.8,
+    "ridge": 2.6,
+    "makoto": 2.4,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2014-04-19",
+    "latitude": -6.8,
+    "longitude": 155.0,
+    "depth": 43,
+    "magnitude": 7.7,
+    "one_law": 3.0,
+    "ridge": 3.0,
+    "makoto": 2.2,
+    "attributed": 4.8,
+    "nearby": 8
+   },
+   {
+    "date": "2014-06-23",
+    "latitude": 51.9,
+    "longitude": 178.7,
+    "depth": 109,
+    "magnitude": 7.7,
+    "one_law": 1.8,
+    "ridge": 1.4,
+    "makoto": 1.4,
+    "attributed": 2.0,
+    "nearby": 2
+   },
+   {
+    "date": "2015-03-29",
+    "latitude": -4.8,
+    "longitude": 152.6,
+    "depth": 41,
+    "magnitude": 7.7,
+    "one_law": 0.0,
+    "ridge": 0.0,
+    "makoto": 0.0,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2015-04-25",
+    "latitude": 28.3,
+    "longitude": 84.7,
+    "depth": 8,
+    "magnitude": 8.0,
+    "one_law": 5.7,
+    "ridge": 7.7,
+    "makoto": 6.5,
+    "attributed": 4.5,
+    "nearby": 6
+   },
+   {
+    "date": "2015-05-05",
+    "latitude": -5.4,
+    "longitude": 151.9,
+    "depth": 55,
+    "magnitude": 7.7,
+    "one_law": 4.3,
+    "ridge": 3.9,
+    "makoto": 3.0,
+    "attributed": 3.2,
+    "nearby": 5
+   },
+   {
+    "date": "2015-05-30",
+    "latitude": 27.9,
+    "longitude": 140.5,
+    "depth": 664,
+    "magnitude": 7.6,
+    "one_law": 2.7,
+    "ridge": 0.4,
+    "makoto": 0.4,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2015-09-16",
+    "latitude": -31.7,
+    "longitude": -71.7,
+    "depth": 22,
+    "magnitude": 8.1,
+    "one_law": 0.0,
+    "ridge": 0.0,
+    "makoto": 0.0,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2015-10-26",
+    "latitude": 36.4,
+    "longitude": 70.4,
+    "depth": 231,
+    "magnitude": 7.7,
+    "one_law": 3.2,
+    "ridge": 0.8,
+    "makoto": 0.4,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2015-11-24",
+    "latitude": -10.0,
+    "longitude": -71.0,
+    "depth": 621,
+    "magnitude": 7.8,
+    "one_law": 0.0,
+    "ridge": 0.0,
+    "makoto": 0.0,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2016-03-02",
+    "latitude": -4.9,
+    "longitude": 94.3,
+    "depth": 24,
+    "magnitude": 7.6,
+    "one_law": 2.9,
+    "ridge": 3.3,
+    "makoto": 3.2,
+    "attributed": 1.0,
+    "nearby": 1
+   },
+   {
+    "date": "2016-04-16",
+    "latitude": 0.3,
+    "longitude": -79.9,
+    "depth": 21,
+    "magnitude": 8.0,
+    "one_law": 0.0,
+    "ridge": 0.0,
+    "makoto": 0.0,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2016-07-29",
+    "latitude": 18.5,
+    "longitude": 145.5,
+    "depth": 196,
+    "magnitude": 7.5,
+    "one_law": 0.6,
+    "ridge": 0.1,
+    "makoto": 0.1,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2016-11-13",
+    "latitude": -42.6,
+    "longitude": 173.1,
+    "depth": 15,
+    "magnitude": 7.6,
+    "one_law": 2.4,
+    "ridge": 3.1,
+    "makoto": 2.5,
+    "attributed": 3.5,
+    "nearby": 10
+   },
+   {
+    "date": "2016-12-08",
+    "latitude": -10.6,
+    "longitude": 161.3,
+    "depth": 40,
+    "magnitude": 7.6,
+    "one_law": 2.1,
+    "ridge": 2.5,
+    "makoto": 2.7,
+    "attributed": 10.7,
+    "nearby": 13
+   },
+   {
+    "date": "2016-12-17",
+    "latitude": -4.6,
+    "longitude": 153.5,
+    "depth": 95,
+    "magnitude": 7.7,
+    "one_law": 3.7,
+    "ridge": 2.5,
+    "makoto": 1.4,
+    "attributed": 5.4,
+    "nearby": 16
+   },
+   {
+    "date": "2016-12-25",
+    "latitude": -43.5,
+    "longitude": -73.9,
+    "depth": 38,
+    "magnitude": 7.8,
+    "one_law": 3.2,
+    "ridge": 3.1,
+    "makoto": 2.5,
+    "attributed": 1.0,
+    "nearby": 1
+   },
+   {
+    "date": "2017-01-22",
+    "latitude": -6.3,
+    "longitude": 155.2,
+    "depth": 135,
+    "magnitude": 8.1,
+    "one_law": 7.4,
+    "ridge": 2.2,
+    "makoto": 1.9,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2017-07-17",
+    "latitude": 54.5,
+    "longitude": 168.9,
+    "depth": 10,
+    "magnitude": 7.5,
+    "one_law": 0.0,
+    "ridge": 0.0,
+    "makoto": 0.0,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2017-09-08",
+    "latitude": 14.9,
+    "longitude": -93.9,
+    "depth": 47,
+    "magnitude": 8.4,
+    "one_law": 13.7,
+    "ridge": 8.0,
+    "makoto": 11.1,
+    "attributed": 6.8,
+    "nearby": 10
+   },
+   {
+    "date": "2017-11-12",
+    "latitude": 34.8,
+    "longitude": 46.0,
+    "depth": 19,
+    "magnitude": 7.5,
+    "one_law": 1.4,
+    "ridge": 1.2,
+    "makoto": 0.8,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2018-01-23",
+    "latitude": 55.9,
+    "longitude": -149.2,
+    "depth": 14,
+    "magnitude": 7.7,
+    "one_law": 3.3,
+    "ridge": 4.1,
+    "makoto": 4.0,
+    "attributed": 2.9,
+    "nearby": 3
+   },
+   {
+    "date": "2018-08-19",
+    "latitude": -18.2,
+    "longitude": -178.2,
+    "depth": 600,
+    "magnitude": 8.0,
+    "one_law": 6.1,
+    "ridge": 0.8,
+    "makoto": 0.8,
+    "attributed": 6.6,
+    "nearby": 8
+   },
+   {
+    "date": "2018-08-21",
+    "latitude": 10.9,
+    "longitude": -62.9,
+    "depth": 147,
+    "magnitude": 7.5,
+    "one_law": 0.6,
+    "ridge": 0.1,
+    "makoto": 0.1,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2018-09-06",
+    "latitude": -18.6,
+    "longitude": 179.4,
+    "depth": 671,
+    "magnitude": 7.7,
+    "one_law": 3.0,
+    "ridge": 0.4,
+    "makoto": 0.4,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2018-12-05",
+    "latitude": -21.9,
+    "longitude": 169.4,
+    "depth": 10,
+    "magnitude": 7.7,
+    "one_law": 3.5,
+    "ridge": 6.7,
+    "makoto": 5.3,
+    "attributed": 10.3,
+    "nearby": 20
+   },
+   {
+    "date": "2018-12-20",
+    "latitude": 55.0,
+    "longitude": 164.7,
+    "depth": 17,
+    "magnitude": 7.5,
+    "one_law": 1.4,
+    "ridge": 2.6,
+    "makoto": 2.9,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2019-02-22",
+    "latitude": -2.1,
+    "longitude": -77.1,
+    "depth": 145,
+    "magnitude": 7.7,
+    "one_law": 3.0,
+    "ridge": 0.4,
+    "makoto": 0.4,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2019-05-26",
+    "latitude": -5.9,
+    "longitude": -75.3,
+    "depth": 123,
+    "magnitude": 7.8,
+    "one_law": 4.3,
+    "ridge": 1.2,
+    "makoto": 0.8,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2019-06-24",
+    "latitude": -6.3,
+    "longitude": 129.2,
+    "depth": 212,
+    "magnitude": 7.5,
+    "one_law": 3.0,
+    "ridge": 0.4,
+    "makoto": 0.4,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2020-01-28",
+    "latitude": 19.3,
+    "longitude": -78.8,
+    "depth": 15,
+    "magnitude": 7.5,
+    "one_law": 1.1,
+    "ridge": 1.1,
+    "makoto": 0.8,
+    "attributed": 2.0,
+    "nearby": 2
+   },
+   {
+    "date": "2020-03-25",
+    "latitude": 48.9,
+    "longitude": 157.7,
+    "depth": 58,
+    "magnitude": 7.7,
+    "one_law": 4.1,
+    "ridge": 4.1,
+    "makoto": 4.9,
+    "attributed": 1.0,
+    "nearby": 1
+   },
+   {
+    "date": "2020-06-18",
+    "latitude": -33.2,
+    "longitude": -177.9,
+    "depth": 10,
+    "magnitude": 7.6,
+    "one_law": 2.8,
+    "ridge": 4.0,
+    "makoto": 3.6,
+    "attributed": 3.8,
+    "nearby": 4
+   },
+   {
+    "date": "2020-06-23",
+    "latitude": 16.0,
+    "longitude": -96.0,
+    "depth": 20,
+    "magnitude": 7.6,
+    "one_law": 2.2,
+    "ridge": 1.9,
+    "makoto": 1.8,
+    "attributed": 1.0,
+    "nearby": 1
+   },
+   {
+    "date": "2020-07-22",
+    "latitude": 55.0,
+    "longitude": -158.6,
+    "depth": 28,
+    "magnitude": 8.0,
+    "one_law": 5.3,
+    "ridge": 6.6,
+    "makoto": 6.3,
+    "attributed": 1.6,
+    "nearby": 2
+   },
+   {
+    "date": "2020-10-19",
+    "latitude": 54.5,
+    "longitude": -159.6,
+    "depth": 28,
+    "magnitude": 7.8,
+    "one_law": 2.0,
+    "ridge": 2.3,
+    "makoto": 1.9,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2021-02-10",
+    "latitude": -23.0,
+    "longitude": 171.7,
+    "depth": 10,
+    "magnitude": 7.5,
+    "one_law": 1.9,
+    "ridge": 3.1,
+    "makoto": 2.8,
+    "attributed": 13.7,
+    "nearby": 30
+   },
+   {
+    "date": "2021-03-04",
+    "latitude": -37.6,
+    "longitude": 179.5,
+    "depth": 10,
+    "magnitude": 7.5,
+    "one_law": 2.0,
+    "ridge": 4.4,
+    "makoto": 2.6,
+    "attributed": 4.7,
+    "nearby": 6
+   },
+   {
+    "date": "2021-03-04",
+    "latitude": -29.8,
+    "longitude": -177.8,
+    "depth": 43,
+    "magnitude": 7.6,
+    "one_law": 2.0,
+    "ridge": 3.1,
+    "makoto": 2.1,
+    "attributed": 14.5,
+    "nearby": 34
+   },
+   {
+    "date": "2021-03-04",
+    "latitude": -29.8,
+    "longitude": -177.3,
+    "depth": 29,
+    "magnitude": 8.3,
+    "one_law": 4.6,
+    "ridge": 8.9,
+    "makoto": 5.5,
+    "attributed": 8.9,
+    "nearby": 18
+   },
+   {
+    "date": "2021-05-21",
+    "latitude": 34.7,
+    "longitude": 98.3,
+    "depth": 10,
+    "magnitude": 7.5,
+    "one_law": 1.2,
+    "ridge": 1.0,
+    "makoto": 0.9,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2021-07-29",
+    "latitude": 55.3,
+    "longitude": -157.9,
+    "depth": 35,
+    "magnitude": 8.4,
+    "one_law": 10.6,
+    "ridge": 11.5,
+    "makoto": 10.8,
+    "attributed": 1.9,
+    "nearby": 3
+   },
+   {
+    "date": "2021-08-12",
+    "latitude": -58.5,
+    "longitude": -25.3,
+    "depth": 23,
+    "magnitude": 8.3,
+    "one_law": 5.6,
+    "ridge": 8.5,
+    "makoto": 11.6,
+    "attributed": 17.0,
+    "nearby": 32
+   },
+   {
+    "date": "2021-11-28",
+    "latitude": -4.6,
+    "longitude": -76.8,
+    "depth": 126,
+    "magnitude": 7.7,
+    "one_law": 3.6,
+    "ridge": 0.8,
+    "makoto": 0.5,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2021-12-14",
+    "latitude": -7.5,
+    "longitude": 122.2,
+    "depth": 14,
+    "magnitude": 7.5,
+    "one_law": 2.5,
+    "ridge": 5.7,
+    "makoto": 5.9,
+    "attributed": 1.8,
+    "nearby": 2
+   },
+   {
+    "date": "2021-12-29",
+    "latitude": -7.5,
+    "longitude": 127.6,
+    "depth": 165,
+    "magnitude": 7.5,
+    "one_law": 1.4,
+    "ridge": 0.2,
+    "makoto": 0.2,
+    "attributed": 1.0,
+    "nearby": 1
+   },
+   {
+    "date": "2022-03-16",
+    "latitude": 37.6,
+    "longitude": 141.6,
+    "depth": 41,
+    "magnitude": 7.5,
+    "one_law": 2.0,
+    "ridge": 2.9,
+    "makoto": 2.1,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2022-09-10",
+    "latitude": -6.2,
+    "longitude": 146.5,
+    "depth": 116,
+    "magnitude": 7.8,
+    "one_law": 0.0,
+    "ridge": 0.0,
+    "makoto": 0.0,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2022-09-19",
+    "latitude": 18.5,
+    "longitude": -103.0,
+    "depth": 27,
+    "magnitude": 7.8,
+    "one_law": 2.0,
+    "ridge": 1.3,
+    "makoto": 0.8,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2023-01-09",
+    "latitude": -7.1,
+    "longitude": 130.0,
+    "depth": 105,
+    "magnitude": 7.8,
+    "one_law": 3.0,
+    "ridge": 1.9,
+    "makoto": 1.0,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2023-02-06",
+    "latitude": 37.3,
+    "longitude": 37.0,
+    "depth": 10,
+    "magnitude": 7.6,
+    "one_law": 3.0,
+    "ridge": 3.5,
+    "makoto": 2.8,
+    "attributed": 4.5,
+    "nearby": 15
+   },
+   {
+    "date": "2023-02-06",
+    "latitude": 37.9,
+    "longitude": 37.2,
+    "depth": 7,
+    "magnitude": 7.7,
+    "one_law": 3.1,
+    "ridge": 3.9,
+    "makoto": 3.2,
+    "attributed": 4.0,
+    "nearby": 8
+   },
+   {
+    "date": "2023-05-19",
+    "latitude": -23.3,
+    "longitude": 170.7,
+    "depth": 18,
+    "magnitude": 7.9,
+    "one_law": 6.0,
+    "ridge": 12.9,
+    "makoto": 13.8,
+    "attributed": 15.5,
+    "nearby": 19
+   },
+   {
+    "date": "2024-04-02",
+    "latitude": 23.9,
+    "longitude": 121.6,
+    "depth": 40,
+    "magnitude": 7.6,
+    "one_law": 0.0,
+    "ridge": 0.0,
+    "makoto": 0.0,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2024-07-19",
+    "latitude": -23.2,
+    "longitude": -67.8,
+    "depth": 127,
+    "magnitude": 7.6,
+    "one_law": 3.5,
+    "ridge": 0.7,
+    "makoto": 0.5,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2025-03-28",
+    "latitude": 21.9,
+    "longitude": 95.9,
+    "depth": 10,
+    "magnitude": 7.5,
+    "one_law": 2.4,
+    "ridge": 1.9,
+    "makoto": 1.7,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2025-05-02",
+    "latitude": -56.7,
+    "longitude": -68.1,
+    "depth": 10,
+    "magnitude": 7.6,
+    "one_law": 3.0,
+    "ridge": 2.5,
+    "makoto": 2.9,
+    "attributed": 2.7,
+    "nearby": 8
+   },
+   {
+    "date": "2025-07-29",
+    "latitude": 52.6,
+    "longitude": 160.2,
+    "depth": 35,
+    "magnitude": 8.6,
+    "one_law": 0.0,
+    "ridge": 0.0,
+    "makoto": 0.0,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2025-08-22",
+    "latitude": -60.2,
+    "longitude": -61.9,
+    "depth": 10,
+    "magnitude": 7.7,
+    "one_law": 3.5,
+    "ridge": 5.6,
+    "makoto": 3.1,
+    "attributed": 0.9,
+    "nearby": 1
+   },
+   {
+    "date": "2025-09-13",
+    "latitude": 53.1,
+    "longitude": 160.2,
+    "depth": 58,
+    "magnitude": 7.6,
+    "one_law": 3.2,
+    "ridge": 4.1,
+    "makoto": 2.4,
+    "attributed": 1.2,
+    "nearby": 2
+   },
+   {
+    "date": "2025-09-18",
+    "latitude": 53.1,
+    "longitude": 160.7,
+    "depth": 27,
+    "magnitude": 7.6,
+    "one_law": 2.1,
+    "ridge": 3.9,
+    "makoto": 3.9,
+    "attributed": 8.4,
+    "nearby": 10
+   },
+   {
+    "date": "2025-10-10",
+    "latitude": 7.4,
+    "longitude": 126.7,
+    "depth": 59,
+    "magnitude": 7.6,
+    "one_law": 3.4,
+    "ridge": 3.6,
+    "makoto": 3.2,
+    "attributed": 4.8,
+    "nearby": 10
+   },
+   {
+    "date": "2026-03-24",
+    "latitude": -18.4,
+    "longitude": -175.5,
+    "depth": 234,
+    "magnitude": 7.7,
+    "one_law": 3.7,
+    "ridge": 0.5,
+    "makoto": 0.5,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2026-03-30",
+    "latitude": -15.2,
+    "longitude": 167.6,
+    "depth": 121,
+    "magnitude": 7.5,
+    "one_law": 2.5,
+    "ridge": 2.0,
+    "makoto": 1.5,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2026-06-07",
+    "latitude": 5.7,
+    "longitude": 125.1,
+    "depth": 57,
+    "magnitude": 8.0,
+    "one_law": 0.0,
+    "ridge": 0.0,
+    "makoto": 0.0,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2026-08-10",
+    "latitude": 4.8,
+    "longitude": -76.3,
+    "depth": 116,
+    "magnitude": 7.6,
+    "one_law": 2.5,
+    "ridge": 0.8,
+    "makoto": 0.4,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2026-08-14",
+    "latitude": -8.2,
+    "longitude": 121.3,
+    "depth": 10,
+    "magnitude": 8.0,
+    "one_law": 1.8,
+    "ridge": 1.2,
+    "makoto": 0.9,
+    "attributed": 2.0,
+    "nearby": 2
+   },
+   {
+    "date": "2026-10-09",
+    "latitude": 7.7,
+    "longitude": -80.8,
+    "depth": 10,
+    "magnitude": 7.5,
+    "one_law": 1.9,
+    "ridge": 1.5,
+    "makoto": 1.0,
+    "attributed": 6.5,
+    "nearby": 11
+   },
+   {
+    "date": "2026-11-30",
+    "latitude": 51.8,
+    "longitude": 176.9,
+    "depth": 10,
+    "magnitude": 7.6,
+    "one_law": 2.7,
+    "ridge": 3.8,
+    "makoto": 4.1,
+    "attributed": 5.3,
+    "nearby": 6
+   }
+  ]
+ },
+ "ideal": {
+  "fifths": {
+   "ridge": [
+    {
+     "reports": 50495.0,
+     "one_law": 730.6,
+     "regional": 179.4,
+     "attributed": 175.1
+    },
+    {
+     "reports": 40964.0,
+     "one_law": 737.6,
+     "regional": 564.4,
+     "attributed": 598.3
+    },
+    {
+     "reports": 37666.0,
+     "one_law": 743.2,
+     "regional": 790.4,
+     "attributed": 779.7
+    },
+    {
+     "reports": 38340.0,
+     "one_law": 737.1,
+     "regional": 997.6,
+     "attributed": 874.8
+    },
+    {
+     "reports": 33585.0,
+     "one_law": 737.2,
+     "regional": 1408.7,
+     "attributed": 1080.4
+    }
+   ],
+   "makoto": [
+    {
+     "reports": 48461.0,
+     "one_law": 737.2,
+     "regional": 153.5,
+     "attributed": 188.1
+    },
+    {
+     "reports": 41283.0,
+     "one_law": 731.5,
+     "regional": 486.7,
+     "attributed": 512.4
+    },
+    {
+     "reports": 36948.0,
+     "one_law": 742.9,
+     "regional": 728.6,
+     "attributed": 764.9
+    },
+    {
+     "reports": 35550.0,
+     "one_law": 737.2,
+     "regional": 974.9,
+     "attributed": 917.7
+    },
+    {
+     "reports": 38808.0,
+     "one_law": 737.2,
+     "regional": 1438.9,
+     "attributed": 1125.2
+    }
+   ]
+  },
+  "fifths_shallower_than_70_km": {
+   "ridge": [
+    {
+     "reports": 30999.0,
+     "one_law": 565.0,
+     "regional": 403.7,
+     "attributed": 541.6
+    },
+    {
+     "reports": 27379.0,
+     "one_law": 565.0,
+     "regional": 570.5,
+     "attributed": 601.0
+    },
+    {
+     "reports": 28829.0,
+     "one_law": 565.0,
+     "regional": 692.3,
+     "attributed": 626.5
+    },
+    {
+     "reports": 30030.0,
+     "one_law": 564.8,
+     "regional": 830.4,
+     "attributed": 739.6
+    },
+    {
+     "reports": 24496.0,
+     "one_law": 565.1,
+     "regional": 1139.1,
+     "attributed": 839.9
+    }
+   ],
+   "makoto": [
+    {
+     "reports": 28374.0,
+     "one_law": 564.9,
+     "regional": 342.9,
+     "attributed": 463.3
+    },
+    {
+     "reports": 29697.0,
+     "one_law": 564.8,
+     "regional": 513.9,
+     "attributed": 581.7
+    },
+    {
+     "reports": 26516.0,
+     "one_law": 565.2,
+     "regional": 658.6,
+     "attributed": 645.6
+    },
+    {
+     "reports": 27154.0,
+     "one_law": 565.0,
+     "regional": 825.0,
+     "attributed": 755.7
+    },
+    {
+     "reports": 29992.0,
+     "one_law": 565.0,
+     "regional": 1167.8,
+     "attributed": 902.3
+    }
+   ]
+  },
+  "M7.5 and above": [
+   {
+    "date": "2014-04-01",
+    "latitude": -19.6,
+    "longitude": -70.8,
+    "depth": 25,
+    "magnitude": 8.2,
+    "one_law": 0.0,
+    "ridge": 0.0,
+    "makoto": 0.0,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2014-04-03",
+    "latitude": -20.6,
+    "longitude": -70.5,
+    "depth": 22,
+    "magnitude": 7.7,
+    "one_law": 5.3,
+    "ridge": 6.5,
+    "makoto": 5.1,
+    "attributed": 6.4,
+    "nearby": 9
+   },
+   {
+    "date": "2014-04-12",
+    "latitude": -11.3,
+    "longitude": 162.1,
+    "depth": 23,
+    "magnitude": 7.6,
+    "one_law": 1.8,
+    "ridge": 3.1,
+    "makoto": 3.3,
+    "attributed": 2.2,
+    "nearby": 3
+   },
+   {
+    "date": "2014-04-19",
+    "latitude": -6.8,
+    "longitude": 155.0,
+    "depth": 43,
+    "magnitude": 7.5,
+    "one_law": 2.7,
+    "ridge": 2.5,
+    "makoto": 3.2,
+    "attributed": 3.3,
+    "nearby": 8
+   },
+   {
+    "date": "2014-06-23",
+    "latitude": 51.8,
+    "longitude": 178.7,
+    "depth": 109,
+    "magnitude": 7.9,
+    "one_law": 5.1,
+    "ridge": 3.6,
+    "makoto": 3.7,
+    "attributed": 6.4,
+    "nearby": 7
+   },
+   {
+    "date": "2015-03-29",
+    "latitude": -4.7,
+    "longitude": 152.6,
+    "depth": 41,
+    "magnitude": 7.5,
+    "one_law": 0.0,
+    "ridge": 0.0,
+    "makoto": 0.0,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2015-04-25",
+    "latitude": 28.2,
+    "longitude": 84.7,
+    "depth": 8,
+    "magnitude": 7.8,
+    "one_law": 4.6,
+    "ridge": 4.8,
+    "makoto": 4.0,
+    "attributed": 4.3,
+    "nearby": 7
+   },
+   {
+    "date": "2015-05-05",
+    "latitude": -5.5,
+    "longitude": 151.9,
+    "depth": 55,
+    "magnitude": 7.5,
+    "one_law": 3.9,
+    "ridge": 3.3,
+    "makoto": 3.3,
+    "attributed": 4.6,
+    "nearby": 7
+   },
+   {
+    "date": "2015-05-30",
+    "latitude": 27.8,
+    "longitude": 140.5,
+    "depth": 664,
+    "magnitude": 7.8,
+    "one_law": 4.6,
+    "ridge": 0.6,
+    "makoto": 0.6,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2015-09-16",
+    "latitude": -31.6,
+    "longitude": -71.7,
+    "depth": 22,
+    "magnitude": 8.3,
+    "one_law": 6.4,
+    "ridge": 6.5,
+    "makoto": 8.5,
+    "attributed": 16.1,
+    "nearby": 17
+   },
+   {
+    "date": "2015-10-26",
+    "latitude": 36.5,
+    "longitude": 70.4,
+    "depth": 231,
+    "magnitude": 7.5,
+    "one_law": 2.6,
+    "ridge": 0.6,
+    "makoto": 0.4,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2015-11-24",
+    "latitude": -10.5,
+    "longitude": -70.9,
+    "depth": 606,
+    "magnitude": 7.6,
+    "one_law": 1.6,
+    "ridge": 0.2,
+    "makoto": 0.2,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2015-11-24",
+    "latitude": -10.1,
+    "longitude": -71.0,
+    "depth": 621,
+    "magnitude": 7.6,
+    "one_law": 1.8,
+    "ridge": 0.2,
+    "makoto": 0.2,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2016-03-02",
+    "latitude": -5.0,
+    "longitude": 94.3,
+    "depth": 24,
+    "magnitude": 7.8,
+    "one_law": 5.9,
+    "ridge": 7.7,
+    "makoto": 9.3,
+    "attributed": 1.0,
+    "nearby": 1
+   },
+   {
+    "date": "2016-04-16",
+    "latitude": 0.4,
+    "longitude": -79.9,
+    "depth": 21,
+    "magnitude": 7.8,
+    "one_law": 0.0,
+    "ridge": 0.0,
+    "makoto": 0.0,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2016-07-29",
+    "latitude": 18.5,
+    "longitude": 145.5,
+    "depth": 196,
+    "magnitude": 7.7,
+    "one_law": 1.8,
+    "ridge": 0.4,
+    "makoto": 0.2,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2016-11-13",
+    "latitude": -42.7,
+    "longitude": 173.1,
+    "depth": 15,
+    "magnitude": 7.8,
+    "one_law": 3.9,
+    "ridge": 5.2,
+    "makoto": 5.2,
+    "attributed": 6.6,
+    "nearby": 19
+   },
+   {
+    "date": "2016-12-08",
+    "latitude": -10.7,
+    "longitude": 161.3,
+    "depth": 40,
+    "magnitude": 7.8,
+    "one_law": 4.3,
+    "ridge": 4.7,
+    "makoto": 4.8,
+    "attributed": 11.4,
+    "nearby": 16
+   },
+   {
+    "date": "2016-12-17",
+    "latitude": -4.5,
+    "longitude": 153.5,
+    "depth": 95,
+    "magnitude": 7.9,
+    "one_law": 7.4,
+    "ridge": 4.5,
+    "makoto": 3.3,
+    "attributed": 8.5,
+    "nearby": 22
+   },
+   {
+    "date": "2016-12-25",
+    "latitude": -43.4,
+    "longitude": -73.9,
+    "depth": 38,
+    "magnitude": 7.6,
+    "one_law": 3.0,
+    "ridge": 2.3,
+    "makoto": 1.8,
+    "attributed": 0.9,
+    "nearby": 1
+   },
+   {
+    "date": "2017-01-22",
+    "latitude": -6.2,
+    "longitude": 155.2,
+    "depth": 135,
+    "magnitude": 7.9,
+    "one_law": 6.5,
+    "ridge": 2.1,
+    "makoto": 2.5,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2017-07-17",
+    "latitude": 54.4,
+    "longitude": 168.9,
+    "depth": 10,
+    "magnitude": 7.7,
+    "one_law": 0.0,
+    "ridge": 0.0,
+    "makoto": 0.0,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2017-09-08",
+    "latitude": 15.0,
+    "longitude": -93.9,
+    "depth": 47,
+    "magnitude": 8.2,
+    "one_law": 13.0,
+    "ridge": 7.2,
+    "makoto": 10.9,
+    "attributed": 11.1,
+    "nearby": 16
+   },
+   {
+    "date": "2018-01-10",
+    "latitude": 17.5,
+    "longitude": -83.5,
+    "depth": 19,
+    "magnitude": 7.5,
+    "one_law": 4.2,
+    "ridge": 3.1,
+    "makoto": 1.0,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2018-01-23",
+    "latitude": 56.0,
+    "longitude": -149.2,
+    "depth": 14,
+    "magnitude": 7.9,
+    "one_law": 5.9,
+    "ridge": 8.1,
+    "makoto": 5.7,
+    "attributed": 3.6,
+    "nearby": 4
+   },
+   {
+    "date": "2018-02-25",
+    "latitude": -6.1,
+    "longitude": 142.8,
+    "depth": 25,
+    "magnitude": 7.5,
+    "one_law": 2.8,
+    "ridge": 2.3,
+    "makoto": 2.9,
+    "attributed": 12.0,
+    "nearby": 16
+   },
+   {
+    "date": "2018-08-19",
+    "latitude": -18.1,
+    "longitude": -178.2,
+    "depth": 600,
+    "magnitude": 8.2,
+    "one_law": 10.2,
+    "ridge": 1.4,
+    "makoto": 1.4,
+    "attributed": 6.0,
+    "nearby": 8
+   },
+   {
+    "date": "2018-09-06",
+    "latitude": -18.5,
+    "longitude": 179.4,
+    "depth": 671,
+    "magnitude": 7.9,
+    "one_law": 6.4,
+    "ridge": 0.9,
+    "makoto": 0.9,
+    "attributed": 7.4,
+    "nearby": 8
+   },
+   {
+    "date": "2018-09-28",
+    "latitude": -0.3,
+    "longitude": 119.8,
+    "depth": 20,
+    "magnitude": 7.5,
+    "one_law": 2.4,
+    "ridge": 2.4,
+    "makoto": 4.0,
+    "attributed": 2.2,
+    "nearby": 7
+   },
+   {
+    "date": "2018-12-05",
+    "latitude": -21.9,
+    "longitude": 169.4,
+    "depth": 10,
+    "magnitude": 7.5,
+    "one_law": 2.9,
+    "ridge": 4.3,
+    "makoto": 4.1,
+    "attributed": 8.0,
+    "nearby": 21
+   },
+   {
+    "date": "2019-02-22",
+    "latitude": -2.2,
+    "longitude": -77.1,
+    "depth": 145,
+    "magnitude": 7.5,
+    "one_law": 2.6,
+    "ridge": 0.4,
+    "makoto": 0.4,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2019-05-14",
+    "latitude": -4.1,
+    "longitude": 152.6,
+    "depth": 10,
+    "magnitude": 7.6,
+    "one_law": 5.0,
+    "ridge": 4.1,
+    "makoto": 3.2,
+    "attributed": 1.9,
+    "nearby": 2
+   },
+   {
+    "date": "2019-05-26",
+    "latitude": -5.8,
+    "longitude": -75.3,
+    "depth": 123,
+    "magnitude": 8.0,
+    "one_law": 8.0,
+    "ridge": 1.9,
+    "makoto": 1.2,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2020-01-28",
+    "latitude": 19.4,
+    "longitude": -78.8,
+    "depth": 15,
+    "magnitude": 7.7,
+    "one_law": 2.2,
+    "ridge": 2.6,
+    "makoto": 1.4,
+    "attributed": 0.3,
+    "nearby": 2
+   },
+   {
+    "date": "2020-03-25",
+    "latitude": 49.0,
+    "longitude": 157.7,
+    "depth": 58,
+    "magnitude": 7.5,
+    "one_law": 4.0,
+    "ridge": 3.8,
+    "makoto": 3.9,
+    "attributed": 0.9,
+    "nearby": 1
+   },
+   {
+    "date": "2020-07-22",
+    "latitude": 55.1,
+    "longitude": -158.6,
+    "depth": 28,
+    "magnitude": 7.8,
+    "one_law": 4.6,
+    "ridge": 4.3,
+    "makoto": 4.6,
+    "attributed": 1.5,
+    "nearby": 2
+   },
+   {
+    "date": "2020-10-19",
+    "latitude": 54.6,
+    "longitude": -159.6,
+    "depth": 28,
+    "magnitude": 7.6,
+    "one_law": 3.3,
+    "ridge": 3.4,
+    "makoto": 3.6,
+    "attributed": 7.0,
+    "nearby": 7
+   },
+   {
+    "date": "2021-02-10",
+    "latitude": -23.1,
+    "longitude": 171.7,
+    "depth": 10,
+    "magnitude": 7.7,
+    "one_law": 3.5,
+    "ridge": 4.6,
+    "makoto": 5.7,
+    "attributed": 13.6,
+    "nearby": 35
+   },
+   {
+    "date": "2021-03-04",
+    "latitude": -29.7,
+    "longitude": -177.3,
+    "depth": 29,
+    "magnitude": 8.1,
+    "one_law": 5.3,
+    "ridge": 9.1,
+    "makoto": 7.8,
+    "attributed": 12.0,
+    "nearby": 25
+   },
+   {
+    "date": "2021-07-29",
+    "latitude": 55.4,
+    "longitude": -157.9,
+    "depth": 35,
+    "magnitude": 8.2,
+    "one_law": 9.2,
+    "ridge": 8.6,
+    "makoto": 9.7,
+    "attributed": 1.6,
+    "nearby": 3
+   },
+   {
+    "date": "2021-08-12",
+    "latitude": -57.6,
+    "longitude": -25.0,
+    "depth": 47,
+    "magnitude": 7.5,
+    "one_law": 2.2,
+    "ridge": 2.2,
+    "makoto": 2.5,
+    "attributed": 3.9,
+    "nearby": 31
+   },
+   {
+    "date": "2021-08-12",
+    "latitude": -58.4,
+    "longitude": -25.3,
+    "depth": 23,
+    "magnitude": 8.1,
+    "one_law": 6.3,
+    "ridge": 9.5,
+    "makoto": 9.8,
+    "attributed": 15.3,
+    "nearby": 44
+   },
+   {
+    "date": "2021-11-28",
+    "latitude": -4.5,
+    "longitude": -76.8,
+    "depth": 126,
+    "magnitude": 7.5,
+    "one_law": 3.8,
+    "ridge": 0.8,
+    "makoto": 0.5,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2022-09-10",
+    "latitude": -6.3,
+    "longitude": 146.5,
+    "depth": 116,
+    "magnitude": 7.6,
+    "one_law": 0.0,
+    "ridge": 0.0,
+    "makoto": 0.0,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2022-09-19",
+    "latitude": 18.5,
+    "longitude": -103.0,
+    "depth": 27,
+    "magnitude": 7.6,
+    "one_law": 2.0,
+    "ridge": 1.3,
+    "makoto": 1.2,
+    "attributed": 1.0,
+    "nearby": 1
+   },
+   {
+    "date": "2023-01-09",
+    "latitude": -7.1,
+    "longitude": 130.0,
+    "depth": 105,
+    "magnitude": 7.6,
+    "one_law": 3.5,
+    "ridge": 1.9,
+    "makoto": 1.3,
+    "attributed": 1.0,
+    "nearby": 1
+   },
+   {
+    "date": "2023-02-06",
+    "latitude": 37.2,
+    "longitude": 37.0,
+    "depth": 10,
+    "magnitude": 7.8,
+    "one_law": 5.0,
+    "ridge": 5.7,
+    "makoto": 5.7,
+    "attributed": 5.1,
+    "nearby": 18
+   },
+   {
+    "date": "2023-02-06",
+    "latitude": 38.0,
+    "longitude": 37.2,
+    "depth": 7,
+    "magnitude": 7.5,
+    "one_law": 2.8,
+    "ridge": 3.4,
+    "makoto": 3.4,
+    "attributed": 3.2,
+    "nearby": 9
+   },
+   {
+    "date": "2023-05-10",
+    "latitude": -15.6,
+    "longitude": -174.5,
+    "depth": 210,
+    "magnitude": 7.6,
+    "one_law": 2.2,
+    "ridge": 0.4,
+    "makoto": 0.3,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2023-05-19",
+    "latitude": -23.2,
+    "longitude": 170.7,
+    "depth": 18,
+    "magnitude": 7.7,
+    "one_law": 6.5,
+    "ridge": 13.5,
+    "makoto": 12.1,
+    "attributed": 17.7,
+    "nearby": 25
+   },
+   {
+    "date": "2023-12-02",
+    "latitude": 8.5,
+    "longitude": 126.4,
+    "depth": 40,
+    "magnitude": 7.6,
+    "one_law": 3.4,
+    "ridge": 3.9,
+    "makoto": 3.4,
+    "attributed": 15.6,
+    "nearby": 48
+   },
+   {
+    "date": "2024-01-01",
+    "latitude": 37.5,
+    "longitude": 137.3,
+    "depth": 10,
+    "magnitude": 7.5,
+    "one_law": 2.7,
+    "ridge": 3.2,
+    "makoto": 3.1,
+    "attributed": 4.3,
+    "nearby": 7
+   },
+   {
+    "date": "2025-02-08",
+    "latitude": 17.7,
+    "longitude": -82.4,
+    "depth": 14,
+    "magnitude": 7.6,
+    "one_law": 0.0,
+    "ridge": 0.0,
+    "makoto": 0.0,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2025-03-28",
+    "latitude": 22.0,
+    "longitude": 95.9,
+    "depth": 10,
+    "magnitude": 7.7,
+    "one_law": 4.1,
+    "ridge": 3.4,
+    "makoto": 3.7,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2025-07-29",
+    "latitude": 52.5,
+    "longitude": 160.2,
+    "depth": 35,
+    "magnitude": 8.8,
+    "one_law": 0.0,
+    "ridge": 0.0,
+    "makoto": 0.0,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2025-08-22",
+    "latitude": -60.3,
+    "longitude": -61.9,
+    "depth": 10,
+    "magnitude": 7.5,
+    "one_law": 3.0,
+    "ridge": 5.1,
+    "makoto": 3.1,
+    "attributed": 1.9,
+    "nearby": 2
+   },
+   {
+    "date": "2025-09-18",
+    "latitude": 53.1,
+    "longitude": 160.7,
+    "depth": 27,
+    "magnitude": 7.8,
+    "one_law": 6.1,
+    "ridge": 9.2,
+    "makoto": 8.6,
+    "attributed": 11.4,
+    "nearby": 16
+   },
+   {
+    "date": "2025-10-10",
+    "latitude": -60.2,
+    "longitude": -61.8,
+    "depth": 6,
+    "magnitude": 7.6,
+    "one_law": 2.1,
+    "ridge": 4.2,
+    "makoto": 2.7,
+    "attributed": 3.0,
+    "nearby": 3
+   },
+   {
+    "date": "2025-12-08",
+    "latitude": 41.0,
+    "longitude": 142.2,
+    "depth": 41,
+    "magnitude": 7.6,
+    "one_law": 2.7,
+    "ridge": 3.6,
+    "makoto": 4.7,
+    "attributed": 2.2,
+    "nearby": 6
+   },
+   {
+    "date": "2026-03-24",
+    "latitude": -18.5,
+    "longitude": -175.5,
+    "depth": 234,
+    "magnitude": 7.5,
+    "one_law": 3.5,
+    "ridge": 0.6,
+    "makoto": 0.5,
+    "attributed": 1.8,
+    "nearby": 2
+   },
+   {
+    "date": "2026-06-07",
+    "latitude": 5.6,
+    "longitude": 125.1,
+    "depth": 57,
+    "magnitude": 7.8,
+    "one_law": 0.0,
+    "ridge": 0.0,
+    "makoto": 0.0,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2026-06-24",
+    "latitude": 10.6,
+    "longitude": -67.2,
+    "depth": 10,
+    "magnitude": 7.5,
+    "one_law": 0.7,
+    "ridge": 0.7,
+    "makoto": 0.4,
+    "attributed": 0.0,
+    "nearby": 0
+   },
+   {
+    "date": "2026-08-14",
+    "latitude": -8.3,
+    "longitude": 121.3,
+    "depth": 10,
+    "magnitude": 7.8,
+    "one_law": 4.9,
+    "ridge": 2.7,
+    "makoto": 2.0,
+    "attributed": 12.2,
+    "nearby": 13
+   },
+   {
+    "date": "2026-10-09",
+    "latitude": 7.6,
+    "longitude": -80.8,
+    "depth": 10,
+    "magnitude": 7.7,
+    "one_law": 5.1,
+    "ridge": 4.6,
+    "makoto": 3.0,
+    "attributed": 12.6,
+    "nearby": 19
+   }
+  ]
+ },
+ "weights": {
+  "prompt": {
+   "2014": {
+    "level": -0.003,
+    "base": -0.251,
+    "size": -0.048,
+    "own depth": -0.589,
+    "typical depth": -0.007,
+    "on a slab": 0.186,
+    "crust thickness": -0.194,
+    "local share of M5.3+": -0.067,
+    "record within 300 km": 0.02,
+    "record 300 to 2,500 km": 0.463
+   },
+   "2016": {
+    "level": -0.002,
+    "base": -0.229,
+    "size": -0.03,
+    "own depth": -0.578,
+    "typical depth": 0.009,
+    "on a slab": 0.181,
+    "crust thickness": -0.193,
+    "local share of M5.3+": -0.054,
+    "record within 300 km": 0.047,
+    "record 300 to 2,500 km": 0.415
+   },
+   "2018": {
+    "level": -0.002,
+    "base": -0.237,
+    "size": -0.001,
+    "own depth": -0.558,
+    "typical depth": 0.014,
+    "on a slab": 0.151,
+    "crust thickness": -0.195,
+    "local share of M5.3+": -0.032,
+    "record within 300 km": 0.083,
+    "record 300 to 2,500 km": 0.427
+   },
+   "2020": {
+    "level": -0.002,
+    "base": -0.243,
+    "size": 0.014,
+    "own depth": -0.556,
+    "typical depth": 0.023,
+    "on a slab": 0.116,
+    "crust thickness": -0.183,
+    "local share of M5.3+": -0.032,
+    "record within 300 km": 0.099,
+    "record 300 to 2,500 km": 0.428
+   },
+   "2022": {
+    "level": -0.002,
+    "base": -0.244,
+    "size": 0.016,
+    "own depth": -0.544,
+    "typical depth": 0.025,
+    "on a slab": 0.126,
+    "crust thickness": -0.219,
+    "local share of M5.3+": -0.011,
+    "record within 300 km": 0.136,
+    "record 300 to 2,500 km": 0.408
+   },
+   "2024": {
+    "level": -0.002,
+    "base": -0.241,
+    "size": 0.019,
+    "own depth": -0.514,
+    "typical depth": -0.0,
+    "on a slab": 0.128,
+    "crust thickness": -0.217,
+    "local share of M5.3+": -0.025,
+    "record within 300 km": 0.145,
+    "record 300 to 2,500 km": 0.403
+   },
+   "2026": {
+    "level": -0.002,
+    "base": -0.232,
+    "size": 0.015,
+    "own depth": -0.497,
+    "typical depth": 0.016,
+    "on a slab": 0.111,
+    "crust thickness": -0.209,
+    "local share of M5.3+": -0.016,
+    "record within 300 km": 0.162,
+    "record 300 to 2,500 km": 0.398
+   }
+  },
+  "ideal": {
+   "2014": {
+    "level": -0.004,
+    "base": -0.196,
+    "size": -0.051,
+    "own depth": -0.535,
+    "typical depth": 0.016,
+    "on a slab": 0.08,
+    "crust thickness": -0.235,
+    "local share of M5.3+": -0.027,
+    "record within 300 km": 0.061,
+    "record 300 to 2,500 km": 0.318
+   },
+   "2016": {
+    "level": -0.003,
+    "base": -0.196,
+    "size": -0.04,
+    "own depth": -0.547,
+    "typical depth": 0.018,
+    "on a slab": 0.087,
+    "crust thickness": -0.235,
+    "local share of M5.3+": -0.018,
+    "record within 300 km": 0.083,
+    "record 300 to 2,500 km": 0.283
+   },
+   "2018": {
+    "level": -0.003,
+    "base": -0.208,
+    "size": -0.03,
+    "own depth": -0.571,
+    "typical depth": 0.033,
+    "on a slab": 0.083,
+    "crust thickness": -0.232,
+    "local share of M5.3+": -0.011,
+    "record within 300 km": 0.105,
+    "record 300 to 2,500 km": 0.277
+   },
+   "2020": {
+    "level": -0.003,
+    "base": -0.214,
+    "size": -0.023,
+    "own depth": -0.592,
+    "typical depth": 0.065,
+    "on a slab": 0.053,
+    "crust thickness": -0.219,
+    "local share of M5.3+": -0.014,
+    "record within 300 km": 0.112,
+    "record 300 to 2,500 km": 0.275
+   },
+   "2022": {
+    "level": -0.003,
+    "base": -0.218,
+    "size": -0.026,
+    "own depth": -0.595,
+    "typical depth": 0.074,
+    "on a slab": 0.058,
+    "crust thickness": -0.242,
+    "local share of M5.3+": 0.006,
+    "record within 300 km": 0.13,
+    "record 300 to 2,500 km": 0.271
+   },
+   "2024": {
+    "level": -0.003,
+    "base": -0.215,
+    "size": -0.023,
+    "own depth": -0.569,
+    "typical depth": 0.064,
+    "on a slab": 0.049,
+    "crust thickness": -0.242,
+    "local share of M5.3+": -0.005,
+    "record within 300 km": 0.137,
+    "record 300 to 2,500 km": 0.271
+   },
+   "2026": {
+    "level": -0.003,
+    "base": -0.211,
+    "size": -0.024,
+    "own depth": -0.57,
+    "typical depth": 0.08,
+    "on a slab": 0.036,
+    "crust thickness": -0.232,
+    "local share of M5.3+": 0.002,
+    "record within 300 km": 0.153,
+    "record 300 to 2,500 km": 0.264
+   }
+  }
+ }
+}

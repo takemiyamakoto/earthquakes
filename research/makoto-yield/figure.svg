@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 834" role="img" aria-labelledby="t d">
+<title id="t">Regional aftershock yields in the hourly forecast</title>
+<desc id="d">Above, aftershocks forecast and recorded against one law for every place, in five groups. Below, what regional yields add to two hourly forecasts.</desc>
+<rect width="900" height="834" fill="white"/><g font-family="system-ui,sans-serif">
+<text x="24.0" y="38.0" font-size="21" fill="#191919" font-weight="650" text-anchor="start">Same-day aftershocks, against one law for every place</text>
+<text x="24.0" y="64.0" font-size="15" fill="#666666" font-weight="400" text-anchor="start">26,726 reports, 2014–26, in five groups ranked by Makoto’s yield. Each group has the same count under one law.</text>
+<text x="24.0" y="85.0" font-size="15" fill="#666666" font-weight="400" text-anchor="start">Reports arrive an hour late. Every forecast used earlier years only.</text>
+<circle cx="30.0" cy="111.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="44.0" y="116.0" font-size="14" fill="#191919" font-weight="400" text-anchor="start">Recorded</text>
+<circle cx="130.0" cy="111.0" r="6" fill="#f47230" stroke="white" stroke-width="2"/>
+<text x="144.0" y="116.0" font-size="14" fill="#191919" font-weight="400" text-anchor="start">Forecast with Makoto’s yields</text>
+<path d="M170.0 148.0L170.0 364.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="170.0" y="384.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">0×</text>
+<path d="M323.3 148.0L323.3 364.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="323.3" y="384.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">0.5×</text>
+<path d="M476.7 148.0L476.7 364.0" stroke="#9c9c9c" stroke-width="1.0"/>
+<text x="476.7" y="384.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">1×</text>
+<path d="M630.0 148.0L630.0 364.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="630.0" y="384.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">1.5×</text>
+<path d="M783.3 148.0L783.3 364.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="783.3" y="384.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">2×</text>
+<text x="24.0" y="173.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">Lowest fifth</text>
+<path d="M220.4 168.0L234.6 168.0" stroke="#c4c4c4" stroke-width="2"/>
+<circle cx="234.6" cy="168.0" r="6" fill="#f47230" stroke="white" stroke-width="2"/>
+<circle cx="220.4" cy="168.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="247.6" y="173.0" font-size="14" fill="#191919" font-weight="600" text-anchor="start">0.16×</text>
+<text x="24.0" y="217.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">Second</text>
+<path d="M381.5 212.0L369.4 212.0" stroke="#c4c4c4" stroke-width="2"/>
+<circle cx="369.4" cy="212.0" r="6" fill="#f47230" stroke="white" stroke-width="2"/>
+<circle cx="381.5" cy="212.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="394.5" y="217.0" font-size="14" fill="#191919" font-weight="600" text-anchor="start">0.69×</text>
+<text x="24.0" y="261.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">Middle</text>
+<path d="M469.2 256.0L474.3 256.0" stroke="#c4c4c4" stroke-width="2"/>
+<circle cx="474.3" cy="256.0" r="6" fill="#f47230" stroke="white" stroke-width="2"/>
+<circle cx="469.2" cy="256.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="456.2" y="261.0" font-size="14" fill="#191919" font-weight="600" text-anchor="end">0.98×</text>
+<text x="24.0" y="305.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">Fourth</text>
+<path d="M566.7 300.0L580.2 300.0" stroke="#c4c4c4" stroke-width="2"/>
+<circle cx="580.2" cy="300.0" r="6" fill="#f47230" stroke="white" stroke-width="2"/>
+<circle cx="566.7" cy="300.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="553.7" y="305.0" font-size="14" fill="#191919" font-weight="600" text-anchor="end">1.29×</text>
+<text x="24.0" y="349.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">Highest fifth</text>
+<path d="M611.1 344.0L800.5 344.0" stroke="#c4c4c4" stroke-width="2"/>
+<circle cx="800.5" cy="344.0" r="6" fill="#f47230" stroke="white" stroke-width="2"/>
+<circle cx="611.1" cy="344.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="598.1" y="349.0" font-size="14" fill="#191919" font-weight="600" text-anchor="end">1.44×</text>
+<text x="24.0" y="438.0" font-size="21" fill="#191919" font-weight="650" text-anchor="start">What regional yields add</text>
+<text x="24.0" y="464.0" font-size="15" fill="#666666" font-weight="400" text-anchor="start">Nats per M5+ earthquake in 2014–25. Lines hold 95% of resamples. At least 0.005 was asked for in advance.</text>
+<path d="M303.0 522.0L303.0 756.0" stroke="#9c9c9c" stroke-width="1.0"/>
+<text x="303.0" y="778.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">0</text>
+<path d="M435.5 522.0L435.5 756.0" stroke="#9c9c9c" stroke-width="1.0"/>
+<text x="435.5" y="778.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">+0.005</text>
+<path d="M568.0 522.0L568.0 756.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="568.0" y="778.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">+0.01</text>
+<path d="M700.5 522.0L700.5 756.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="700.5" y="778.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">+0.015</text>
+<rect x="20" y="492.0" width="860" height="28" fill="white"/>
+<text x="24.0" y="511.0" font-size="15" fill="#191919" font-weight="650" text-anchor="start">Added to the simple hourly forecast</text>
+<text x="40.0" y="545.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">Depth only</text>
+<path d="M378.3 540.0L489.5 540.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="433.3" cy="540.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="876.0" y="545.0" font-size="14" fill="#191919" font-weight="600" text-anchor="end">+0.0049</text>
+<text x="40.0" y="579.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">Straight lines</text>
+<path d="M492.2 574.0L676.1 574.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="580.0" cy="574.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="876.0" y="579.0" font-size="14" fill="#191919" font-weight="600" text-anchor="end">+0.0105</text>
+<text x="40.0" y="613.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">CART</text>
+<path d="M528.0 608.0L710.3 608.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="615.1" cy="608.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="876.0" y="613.0" font-size="14" fill="#191919" font-weight="600" text-anchor="end">+0.0118</text>
+<text x="40.0" y="647.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">Makoto Learn</text>
+<path d="M555.5 642.0L745.7 642.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="647.4" cy="642.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="876.0" y="647.0" font-size="14" fill="#191919" font-weight="600" text-anchor="end">+0.0130</text>
+<rect x="20" y="662.0" width="860" height="28" fill="white"/>
+<text x="24.0" y="681.0" font-size="15" fill="#191919" font-weight="650" text-anchor="start">Added to the best hourly forecast</text>
+<text x="40.0" y="715.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">Makoto Learn</text>
+<path d="M337.7 710.0L467.1 710.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="401.1" cy="710.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="876.0" y="715.0" font-size="14" fill="#191919" font-weight="600" text-anchor="end">+0.0037</text>
+<text x="40.0" y="749.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">Lines, then Makoto</text>
+<path d="M289.5 744.0L422.3 744.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="350.8" cy="744.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="876.0" y="749.0" font-size="14" fill="#191919" font-weight="600" text-anchor="end">+0.0018</text>
+<text x="24.0" y="808.0" font-size="13" fill="#666666" font-weight="400" text-anchor="start">Exploratory: all these years had been studied before. Aftershocks are assigned to reports by the one law’s own shares.</text>
+</g></svg>
