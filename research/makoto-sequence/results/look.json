@@ -1,0 +1,2132 @@
+{
+ "groups": {
+  "all": {
+   "makoto": {
+    "forecasts": 5305,
+    "none_followed": 0.749,
+    "spoke": 1906,
+    "right": 0.952,
+    "yes": [
+     129,
+     135
+    ],
+    "no": [
+     1686,
+     1771
+    ],
+    "no_then_M6": 11
+   },
+   "size": {
+    "forecasts": 5305,
+    "none_followed": 0.749,
+    "spoke": 809,
+    "right": 0.925,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     748,
+     809
+    ],
+    "no_then_M6": 6
+   }
+  },
+  "shallower than 70 km": {
+   "makoto": {
+    "forecasts": 3859,
+    "none_followed": 0.678,
+    "spoke": 921,
+    "right": 0.931,
+    "yes": [
+     122,
+     128
+    ],
+    "no": [
+     735,
+     793
+    ],
+    "no_then_M6": 4
+   },
+   "size": {
+    "forecasts": 3859,
+    "none_followed": 0.678,
+    "spoke": 628,
+    "right": 0.903,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     567,
+     628
+    ],
+    "no_then_M6": 6
+   }
+  },
+  "70 to 300 km": {
+   "makoto": {
+    "forecasts": 948,
+    "none_followed": 0.941,
+    "spoke": 553,
+    "right": 0.987,
+    "yes": [
+     5,
+     5
+    ],
+    "no": [
+     541,
+     548
+    ],
+    "no_then_M6": 0
+   },
+   "size": {
+    "forecasts": 948,
+    "none_followed": 0.941,
+    "spoke": 95,
+    "right": 1.0,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     95,
+     95
+    ],
+    "no_then_M6": 0
+   }
+  },
+  "deeper than 300 km": {
+   "makoto": {
+    "forecasts": 498,
+    "none_followed": 0.934,
+    "spoke": 432,
+    "right": 0.954,
+    "yes": [
+     2,
+     2
+    ],
+    "no": [
+     410,
+     430
+    ],
+    "no_then_M6": 7
+   },
+   "size": {
+    "forecasts": 498,
+    "none_followed": 0.934,
+    "spoke": 86,
+    "right": 1.0,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     86,
+     86
+    ],
+    "no_then_M6": 0
+   }
+  },
+  "shallow, M6.0-6.4": {
+   "makoto": {
+    "forecasts": 2607,
+    "none_followed": 0.774,
+    "spoke": 714,
+    "right": 0.93,
+    "yes": [
+     2,
+     2
+    ],
+    "no": [
+     662,
+     712
+    ],
+    "no_then_M6": 4
+   },
+   "size": {
+    "forecasts": 2607,
+    "none_followed": 0.774,
+    "spoke": 616,
+    "right": 0.903,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     556,
+     616
+    ],
+    "no_then_M6": 6
+   }
+  },
+  "shallow, M6.5-6.9": {
+   "makoto": {
+    "forecasts": 790,
+    "none_followed": 0.618,
+    "spoke": 97,
+    "right": 0.918,
+    "yes": [
+     18,
+     20
+    ],
+    "no": [
+     71,
+     77
+    ],
+    "no_then_M6": 0
+   },
+   "size": {
+    "forecasts": 790,
+    "none_followed": 0.618,
+    "spoke": 12,
+    "right": 0.917,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     11,
+     12
+    ],
+    "no_then_M6": 0
+   }
+  },
+  "shallow, M7 and above": {
+   "makoto": {
+    "forecasts": 462,
+    "none_followed": 0.238,
+    "spoke": 110,
+    "right": 0.945,
+    "yes": [
+     102,
+     106
+    ],
+    "no": [
+     2,
+     4
+    ],
+    "no_then_M6": 0
+   },
+   "size": {
+    "forecasts": 462,
+    "none_followed": 0.238,
+    "spoke": 0,
+    "right": 0.0,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     0,
+     0
+    ],
+    "no_then_M6": 0
+   }
+  },
+  "1 h": {
+   "makoto": {
+    "forecasts": 1351,
+    "none_followed": 0.658,
+    "spoke": 209,
+    "right": 0.947,
+    "yes": [
+     2,
+     2
+    ],
+    "no": [
+     196,
+     207
+    ],
+    "no_then_M6": 1
+   },
+   "size": {
+    "forecasts": 1351,
+    "none_followed": 0.658,
+    "spoke": 0,
+    "right": 0.0,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     0,
+     0
+    ],
+    "no_then_M6": 0
+   }
+  },
+  "6 h": {
+   "makoto": {
+    "forecasts": 1330,
+    "none_followed": 0.711,
+    "spoke": 354,
+    "right": 0.952,
+    "yes": [
+     54,
+     55
+    ],
+    "no": [
+     283,
+     299
+    ],
+    "no_then_M6": 4
+   },
+   "size": {
+    "forecasts": 1330,
+    "none_followed": 0.711,
+    "spoke": 18,
+    "right": 0.833,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     15,
+     18
+    ],
+    "no_then_M6": 0
+   }
+  },
+  "24 h": {
+   "makoto": {
+    "forecasts": 1318,
+    "none_followed": 0.779,
+    "spoke": 553,
+    "right": 0.94,
+    "yes": [
+     41,
+     43
+    ],
+    "no": [
+     479,
+     510
+    ],
+    "no_then_M6": 4
+   },
+   "size": {
+    "forecasts": 1318,
+    "none_followed": 0.779,
+    "spoke": 263,
+    "right": 0.905,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     238,
+     263
+    ],
+    "no_then_M6": 3
+   }
+  },
+  "72 h": {
+   "makoto": {
+    "forecasts": 1306,
+    "none_followed": 0.851,
+    "spoke": 790,
+    "right": 0.962,
+    "yes": [
+     32,
+     35
+    ],
+    "no": [
+     728,
+     755
+    ],
+    "no_then_M6": 2
+   },
+   "size": {
+    "forecasts": 1306,
+    "none_followed": 0.851,
+    "spoke": 528,
+    "right": 0.938,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     495,
+     528
+    ],
+    "no_then_M6": 3
+   }
+  },
+  "shallow, 1 h": {
+   "makoto": {
+    "forecasts": 988,
+    "none_followed": 0.565,
+    "spoke": 24,
+    "right": 0.792,
+    "yes": [
+     2,
+     2
+    ],
+    "no": [
+     17,
+     22
+    ],
+    "no_then_M6": 0
+   },
+   "size": {
+    "forecasts": 988,
+    "none_followed": 0.565,
+    "spoke": 0,
+    "right": 0.0,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     0,
+     0
+    ],
+    "no_then_M6": 0
+   }
+  },
+  "shallow, 6 h": {
+   "makoto": {
+    "forecasts": 969,
+    "none_followed": 0.627,
+    "spoke": 139,
+    "right": 0.935,
+    "yes": [
+     51,
+     52
+    ],
+    "no": [
+     79,
+     87
+    ],
+    "no_then_M6": 2
+   },
+   "size": {
+    "forecasts": 969,
+    "none_followed": 0.627,
+    "spoke": 16,
+    "right": 0.812,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     13,
+     16
+    ],
+    "no_then_M6": 0
+   }
+  },
+  "shallow, 24 h": {
+   "makoto": {
+    "forecasts": 957,
+    "none_followed": 0.716,
+    "spoke": 281,
+    "right": 0.911,
+    "yes": [
+     38,
+     40
+    ],
+    "no": [
+     218,
+     241
+    ],
+    "no_then_M6": 2
+   },
+   "size": {
+    "forecasts": 957,
+    "none_followed": 0.716,
+    "spoke": 204,
+    "right": 0.877,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     179,
+     204
+    ],
+    "no_then_M6": 3
+   }
+  },
+  "shallow, 72 h": {
+   "makoto": {
+    "forecasts": 945,
+    "none_followed": 0.808,
+    "spoke": 477,
+    "right": 0.948,
+    "yes": [
+     31,
+     34
+    ],
+    "no": [
+     421,
+     443
+    ],
+    "no_then_M6": 0
+   },
+   "size": {
+    "forecasts": 945,
+    "none_followed": 0.808,
+    "spoke": 408,
+    "right": 0.919,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     375,
+     408
+    ],
+    "no_then_M6": 3
+   }
+  },
+  "2014": {
+   "makoto": {
+    "forecasts": 462,
+    "none_followed": 0.768,
+    "spoke": 183,
+    "right": 0.967,
+    "yes": [
+     18,
+     18
+    ],
+    "no": [
+     159,
+     165
+    ],
+    "no_then_M6": 2
+   },
+   "size": {
+    "forecasts": 462,
+    "none_followed": 0.768,
+    "spoke": 94,
+    "right": 0.894,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     84,
+     94
+    ],
+    "no_then_M6": 2
+   }
+  },
+  "2015": {
+   "makoto": {
+    "forecasts": 362,
+    "none_followed": 0.713,
+    "spoke": 121,
+    "right": 0.95,
+    "yes": [
+     6,
+     8
+    ],
+    "no": [
+     109,
+     113
+    ],
+    "no_then_M6": 0
+   },
+   "size": {
+    "forecasts": 362,
+    "none_followed": 0.713,
+    "spoke": 61,
+    "right": 0.902,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     55,
+     61
+    ],
+    "no_then_M6": 0
+   }
+  },
+  "2016": {
+   "makoto": {
+    "forecasts": 442,
+    "none_followed": 0.753,
+    "spoke": 171,
+    "right": 0.982,
+    "yes": [
+     16,
+     16
+    ],
+    "no": [
+     152,
+     155
+    ],
+    "no_then_M6": 1
+   },
+   "size": {
+    "forecasts": 442,
+    "none_followed": 0.753,
+    "spoke": 85,
+    "right": 0.929,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     79,
+     85
+    ],
+    "no_then_M6": 1
+   }
+  },
+  "2017": {
+   "makoto": {
+    "forecasts": 358,
+    "none_followed": 0.709,
+    "spoke": 118,
+    "right": 0.898,
+    "yes": [
+     6,
+     7
+    ],
+    "no": [
+     100,
+     111
+    ],
+    "no_then_M6": 0
+   },
+   "size": {
+    "forecasts": 358,
+    "none_followed": 0.709,
+    "spoke": 68,
+    "right": 0.838,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     57,
+     68
+    ],
+    "no_then_M6": 0
+   }
+  },
+  "2018": {
+   "makoto": {
+    "forecasts": 409,
+    "none_followed": 0.658,
+    "spoke": 129,
+    "right": 0.946,
+    "yes": [
+     10,
+     10
+    ],
+    "no": [
+     112,
+     119
+    ],
+    "no_then_M6": 0
+   },
+   "size": {
+    "forecasts": 409,
+    "none_followed": 0.658,
+    "spoke": 51,
+    "right": 0.882,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     45,
+     51
+    ],
+    "no_then_M6": 1
+   }
+  },
+  "2019": {
+   "makoto": {
+    "forecasts": 467,
+    "none_followed": 0.747,
+    "spoke": 168,
+    "right": 0.958,
+    "yes": [
+     5,
+     5
+    ],
+    "no": [
+     156,
+     163
+    ],
+    "no_then_M6": 0
+   },
+   "size": {
+    "forecasts": 467,
+    "none_followed": 0.747,
+    "spoke": 67,
+    "right": 0.97,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     65,
+     67
+    ],
+    "no_then_M6": 0
+   }
+  },
+  "2020": {
+   "makoto": {
+    "forecasts": 437,
+    "none_followed": 0.838,
+    "spoke": 157,
+    "right": 0.994,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     156,
+     157
+    ],
+    "no_then_M6": 0
+   },
+   "size": {
+    "forecasts": 437,
+    "none_followed": 0.838,
+    "spoke": 68,
+    "right": 0.956,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     65,
+     68
+    ],
+    "no_then_M6": 0
+   }
+  },
+  "2021": {
+   "makoto": {
+    "forecasts": 424,
+    "none_followed": 0.769,
+    "spoke": 135,
+    "right": 0.941,
+    "yes": [
+     13,
+     14
+    ],
+    "no": [
+     114,
+     121
+    ],
+    "no_then_M6": 3
+   },
+   "size": {
+    "forecasts": 424,
+    "none_followed": 0.769,
+    "spoke": 64,
+    "right": 0.953,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     61,
+     64
+    ],
+    "no_then_M6": 0
+   }
+  },
+  "2022": {
+   "makoto": {
+    "forecasts": 405,
+    "none_followed": 0.768,
+    "spoke": 136,
+    "right": 0.963,
+    "yes": [
+     3,
+     3
+    ],
+    "no": [
+     128,
+     133
+    ],
+    "no_then_M6": 0
+   },
+   "size": {
+    "forecasts": 405,
+    "none_followed": 0.768,
+    "spoke": 53,
+    "right": 0.943,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     50,
+     53
+    ],
+    "no_then_M6": 0
+   }
+  },
+  "2023": {
+   "makoto": {
+    "forecasts": 434,
+    "none_followed": 0.751,
+    "spoke": 174,
+    "right": 0.925,
+    "yes": [
+     11,
+     12
+    ],
+    "no": [
+     150,
+     162
+    ],
+    "no_then_M6": 4
+   },
+   "size": {
+    "forecasts": 434,
+    "none_followed": 0.751,
+    "spoke": 59,
+    "right": 0.966,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     57,
+     59
+    ],
+    "no_then_M6": 1
+   }
+  },
+  "2024": {
+   "makoto": {
+    "forecasts": 305,
+    "none_followed": 0.816,
+    "spoke": 126,
+    "right": 0.976,
+    "yes": [
+     4,
+     4
+    ],
+    "no": [
+     119,
+     122
+    ],
+    "no_then_M6": 0
+   },
+   "size": {
+    "forecasts": 305,
+    "none_followed": 0.816,
+    "spoke": 36,
+    "right": 0.972,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     35,
+     36
+    ],
+    "no_then_M6": 0
+   }
+  },
+  "2025": {
+   "makoto": {
+    "forecasts": 393,
+    "none_followed": 0.725,
+    "spoke": 134,
+    "right": 0.955,
+    "yes": [
+     19,
+     19
+    ],
+    "no": [
+     109,
+     115
+    ],
+    "no_then_M6": 1
+   },
+   "size": {
+    "forecasts": 393,
+    "none_followed": 0.725,
+    "spoke": 51,
+    "right": 0.922,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     47,
+     51
+    ],
+    "no_then_M6": 0
+   }
+  },
+  "2026": {
+   "makoto": {
+    "forecasts": 407,
+    "none_followed": 0.715,
+    "spoke": 154,
+    "right": 0.909,
+    "yes": [
+     18,
+     19
+    ],
+    "no": [
+     122,
+     135
+    ],
+    "no_then_M6": 0
+   },
+   "size": {
+    "forecasts": 407,
+    "none_followed": 0.715,
+    "spoke": 52,
+    "right": 0.923,
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     48,
+     52
+    ],
+    "no_then_M6": 1
+   }
+  }
+ },
+ "levels": {
+  "0.8": {
+   "yes": [
+    206,
+    225
+   ],
+   "no": [
+    2644,
+    2903
+   ],
+   "share": 0.59
+  },
+  "0.9": {
+   "yes": [
+    129,
+    135
+   ],
+   "no": [
+    1686,
+    1771
+   ],
+   "share": 0.359
+  },
+  "0.95": {
+   "yes": [
+    92,
+    97
+   ],
+   "no": [
+    919,
+    941
+   ],
+   "share": 0.196
+  },
+  "0.98": {
+   "yes": [
+    66,
+    68
+   ],
+   "no": [
+    374,
+    378
+   ],
+   "share": 0.084
+  }
+ },
+ "six": [
+  {
+   "low": 0.0,
+   "high": 0.02,
+   "n": 2694,
+   "stated": 0.008257017127596005,
+   "came_true": 0.009651076466221232
+  },
+  {
+   "low": 0.02,
+   "high": 0.05,
+   "n": 1170,
+   "stated": 0.03221352210956935,
+   "came_true": 0.035897435897435895
+  },
+  {
+   "low": 0.05,
+   "high": 0.1,
+   "n": 672,
+   "stated": 0.07082074635440191,
+   "came_true": 0.05654761904761905
+  },
+  {
+   "low": 0.1,
+   "high": 0.2,
+   "n": 429,
+   "stated": 0.1396227639835415,
+   "came_true": 0.11188811188811189
+  },
+  {
+   "low": 0.2,
+   "high": 0.3,
+   "n": 133,
+   "stated": 0.24736060162933915,
+   "came_true": 0.22556390977443608
+  },
+  {
+   "low": 0.3,
+   "high": 0.5,
+   "n": 135,
+   "stated": 0.3810623473921629,
+   "came_true": 0.4
+  },
+  {
+   "low": 0.5,
+   "high": 0.7,
+   "n": 43,
+   "stated": 0.594521103121784,
+   "came_true": 0.4883720930232558
+  },
+  {
+   "low": 0.7,
+   "high": 0.9,
+   "n": 17,
+   "stated": 0.8078609141649609,
+   "came_true": 0.7058823529411765
+  },
+  {
+   "low": 0.9,
+   "high": 1.0,
+   "n": 12,
+   "stated": 0.9654799786637427,
+   "came_true": 0.9166666666666666
+  }
+ ],
+ "counts": {
+  "n": 260,
+  "inside": 0.8653846153846154,
+  "median_width": 17.0,
+  "by_issue": {
+   "1 h": {
+    "n": 105,
+    "inside": 0.9428571428571428,
+    "width": 29.0
+   },
+   "6 h": {
+    "n": 86,
+    "inside": 0.8837209302325582,
+    "width": 15.0
+   },
+   "24 h": {
+    "n": 44,
+    "inside": 0.7954545454545454,
+    "width": 6.333333333333333
+   },
+   "72 h": {
+    "n": 25,
+    "inside": 0.6,
+    "width": 4.75
+   }
+  }
+ },
+ "misses": [
+  {
+   "date": "2025-03-28",
+   "lat": 0.7,
+   "lon": -29.7,
+   "depth": 10,
+   "m": 6.1,
+   "issue": "6 h",
+   "said": 0.068,
+   "seen": 0,
+   "followed": 3,
+   "m6": 1
+  },
+  {
+   "date": "2021-10-02",
+   "lat": -21.1,
+   "lon": 174.9,
+   "depth": 527,
+   "m": 7.3,
+   "issue": "72 h",
+   "said": 0.021,
+   "seen": 0,
+   "followed": 2,
+   "m6": 1
+  },
+  {
+   "date": "2014-12-06",
+   "lat": 8.0,
+   "lon": -82.7,
+   "depth": 15,
+   "m": 6.0,
+   "issue": "6 h",
+   "said": 0.085,
+   "seen": 0,
+   "followed": 2,
+   "m6": 1
+  },
+  {
+   "date": "2014-12-06",
+   "lat": 8.0,
+   "lon": -82.7,
+   "depth": 15,
+   "m": 6.0,
+   "issue": "24 h",
+   "said": 0.052,
+   "seen": 0,
+   "followed": 2,
+   "m6": 1
+  },
+  {
+   "date": "2023-01-20",
+   "lat": -26.8,
+   "lon": -63.1,
+   "depth": 597,
+   "m": 6.8,
+   "issue": "72 h",
+   "said": 0.008,
+   "seen": 0,
+   "followed": 1,
+   "m6": 1
+  },
+  {
+   "date": "2016-04-25",
+   "lat": 14.5,
+   "lon": -93.2,
+   "depth": 16,
+   "m": 6.0,
+   "issue": "24 h",
+   "said": 0.081,
+   "seen": 0,
+   "followed": 1,
+   "m6": 1
+  },
+  {
+   "date": "2023-01-20",
+   "lat": -26.8,
+   "lon": -63.1,
+   "depth": 597,
+   "m": 6.8,
+   "issue": "24 h",
+   "said": 0.01,
+   "seen": 0,
+   "followed": 1,
+   "m6": 1
+  },
+  {
+   "date": "2023-01-20",
+   "lat": -26.8,
+   "lon": -63.1,
+   "depth": 597,
+   "m": 6.8,
+   "issue": "6 h",
+   "said": 0.014,
+   "seen": 0,
+   "followed": 1,
+   "m6": 1
+  },
+  {
+   "date": "2021-10-02",
+   "lat": -21.1,
+   "lon": 174.9,
+   "depth": 527,
+   "m": 7.3,
+   "issue": "6 h",
+   "said": 0.075,
+   "seen": 0,
+   "followed": 1,
+   "m6": 1
+  },
+  {
+   "date": "2021-10-02",
+   "lat": -21.1,
+   "lon": 174.9,
+   "depth": 527,
+   "m": 7.3,
+   "issue": "24 h",
+   "said": 0.041,
+   "seen": 0,
+   "followed": 1,
+   "m6": 1
+  },
+  {
+   "date": "2023-01-20",
+   "lat": -26.8,
+   "lon": -63.1,
+   "depth": 597,
+   "m": 6.8,
+   "issue": "1 h",
+   "said": 0.018,
+   "seen": 0,
+   "followed": 1,
+   "m6": 1
+  },
+  {
+   "date": "2019-06-19",
+   "lat": -2.3,
+   "lon": 138.5,
+   "depth": 10,
+   "m": 6.3,
+   "issue": "72 h",
+   "said": 0.068,
+   "seen": 0,
+   "followed": 13,
+   "m6": 0
+  },
+  {
+   "date": "2018-02-11",
+   "lat": 13.8,
+   "lon": 146.4,
+   "depth": 10,
+   "m": 6.0,
+   "issue": "24 h",
+   "said": 0.096,
+   "seen": 0,
+   "followed": 4,
+   "m6": 0
+  },
+  {
+   "date": "2026-11-21",
+   "lat": -10.8,
+   "lon": -75.9,
+   "depth": 125,
+   "m": 6.7,
+   "issue": "6 h",
+   "said": 0.078,
+   "seen": 0,
+   "followed": 2,
+   "m6": 0
+  },
+  {
+   "date": "2022-02-08",
+   "lat": -0.4,
+   "lon": -19.9,
+   "depth": 10,
+   "m": 6.2,
+   "issue": "24 h",
+   "said": 0.034,
+   "seen": 0,
+   "followed": 2,
+   "m6": 0
+  },
+  {
+   "date": "2022-02-08",
+   "lat": -0.4,
+   "lon": -19.9,
+   "depth": 10,
+   "m": 6.2,
+   "issue": "6 h",
+   "said": 0.06,
+   "seen": 0,
+   "followed": 2,
+   "m6": 0
+  },
+  {
+   "date": "2022-02-08",
+   "lat": -0.4,
+   "lon": -19.9,
+   "depth": 10,
+   "m": 6.2,
+   "issue": "1 h",
+   "said": 0.09,
+   "seen": 0,
+   "followed": 2,
+   "m6": 0
+  },
+  {
+   "date": "2023-07-24",
+   "lat": -24.1,
+   "lon": 178.7,
+   "depth": 523,
+   "m": 6.0,
+   "issue": "1 h",
+   "said": 0.026,
+   "seen": 0,
+   "followed": 2,
+   "m6": 0
+  },
+  {
+   "date": "2022-02-08",
+   "lat": -0.4,
+   "lon": -19.9,
+   "depth": 10,
+   "m": 6.2,
+   "issue": "72 h",
+   "said": 0.022,
+   "seen": 0,
+   "followed": 2,
+   "m6": 0
+  },
+  {
+   "date": "2026-11-21",
+   "lat": -10.8,
+   "lon": -75.9,
+   "depth": 125,
+   "m": 6.7,
+   "issue": "24 h",
+   "said": 0.041,
+   "seen": 0,
+   "followed": 2,
+   "m6": 0
+  },
+  {
+   "date": "2025-03-28",
+   "lat": 0.8,
+   "lon": -29.8,
+   "depth": 12,
+   "m": 6.6,
+   "issue": "24 h",
+   "said": 0.062,
+   "seen": 0,
+   "followed": 2,
+   "m6": 0
+  },
+  {
+   "date": "2025-07-29",
+   "lat": -23.4,
+   "lon": 178.9,
+   "depth": 553,
+   "m": 6.6,
+   "issue": "1 h",
+   "said": 0.091,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2026-10-25",
+   "lat": 27.8,
+   "lon": 139.7,
+   "depth": 475,
+   "m": 6.5,
+   "issue": "6 h",
+   "said": 0.077,
+   "seen": 2,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2026-10-25",
+   "lat": 27.8,
+   "lon": 139.7,
+   "depth": 475,
+   "m": 6.5,
+   "issue": "1 h",
+   "said": 0.037,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2026-06-27",
+   "lat": 36.4,
+   "lon": 70.8,
+   "depth": 199,
+   "m": 6.1,
+   "issue": "72 h",
+   "said": 0.06,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2026-06-27",
+   "lat": 36.4,
+   "lon": 70.8,
+   "depth": 199,
+   "m": 6.1,
+   "issue": "24 h",
+   "said": 0.072,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2026-06-27",
+   "lat": 36.4,
+   "lon": 70.8,
+   "depth": 199,
+   "m": 6.1,
+   "issue": "6 h",
+   "said": 0.091,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2026-06-15",
+   "lat": 6.2,
+   "lon": 126.8,
+   "depth": 93,
+   "m": 6.2,
+   "issue": "72 h",
+   "said": 0.075,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2022-11-02",
+   "lat": -60.8,
+   "lon": -25.8,
+   "depth": 25,
+   "m": 6.1,
+   "issue": "72 h",
+   "said": 0.07,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2026-03-21",
+   "lat": 23.9,
+   "lon": -45.8,
+   "depth": 10,
+   "m": 6.6,
+   "issue": "24 h",
+   "said": 0.097,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2026-03-03",
+   "lat": 2.0,
+   "lon": 96.7,
+   "depth": 18,
+   "m": 6.2,
+   "issue": "72 h",
+   "said": 0.079,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2026-01-01",
+   "lat": -45.6,
+   "lon": 96.4,
+   "depth": 10,
+   "m": 6.0,
+   "issue": "24 h",
+   "said": 0.032,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2026-01-01",
+   "lat": -45.6,
+   "lon": 96.4,
+   "depth": 10,
+   "m": 6.0,
+   "issue": "6 h",
+   "said": 0.06,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2026-01-01",
+   "lat": -45.6,
+   "lon": 96.4,
+   "depth": 10,
+   "m": 6.0,
+   "issue": "1 h",
+   "said": 0.099,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2023-08-17",
+   "lat": -0.3,
+   "lon": -19.6,
+   "depth": 10,
+   "m": 6.0,
+   "issue": "1 h",
+   "said": 0.069,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2023-08-17",
+   "lat": -0.3,
+   "lon": -19.6,
+   "depth": 10,
+   "m": 6.0,
+   "issue": "6 h",
+   "said": 0.047,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2023-09-13",
+   "lat": -36.2,
+   "lon": -97.9,
+   "depth": 10,
+   "m": 6.1,
+   "issue": "24 h",
+   "said": 0.069,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2023-10-11",
+   "lat": -52.0,
+   "lon": 139.6,
+   "depth": 10,
+   "m": 6.3,
+   "issue": "6 h",
+   "said": 0.09,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2025-07-29",
+   "lat": -23.4,
+   "lon": 178.9,
+   "depth": 553,
+   "m": 6.6,
+   "issue": "24 h",
+   "said": 0.044,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2023-10-11",
+   "lat": -52.0,
+   "lon": 139.6,
+   "depth": 10,
+   "m": 6.3,
+   "issue": "24 h",
+   "said": 0.053,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2023-10-31",
+   "lat": -17.5,
+   "lon": -179.0,
+   "depth": 560,
+   "m": 6.5,
+   "issue": "24 h",
+   "said": 0.09,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2023-10-31",
+   "lat": -17.5,
+   "lon": -179.0,
+   "depth": 560,
+   "m": 6.5,
+   "issue": "72 h",
+   "said": 0.078,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2025-07-29",
+   "lat": -23.4,
+   "lon": 178.9,
+   "depth": 553,
+   "m": 6.6,
+   "issue": "6 h",
+   "said": 0.065,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2024-06-16",
+   "lat": -15.9,
+   "lon": -74.4,
+   "depth": 27,
+   "m": 6.0,
+   "issue": "72 h",
+   "said": 0.059,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2024-12-05",
+   "lat": 40.4,
+   "lon": -125.0,
+   "depth": 10,
+   "m": 7.0,
+   "issue": "72 h",
+   "said": 0.085,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2025-10-11",
+   "lat": 8.9,
+   "lon": 126.3,
+   "depth": 68,
+   "m": 6.0,
+   "issue": "72 h",
+   "said": 0.085,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2024-06-09",
+   "lat": -53.9,
+   "lon": -134.0,
+   "depth": 10,
+   "m": 6.2,
+   "issue": "1 h",
+   "said": 0.091,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2014-03-11",
+   "lat": -60.9,
+   "lon": -20.0,
+   "depth": 10,
+   "m": 6.4,
+   "issue": "24 h",
+   "said": 0.075,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2021-07-04",
+   "lat": -28.7,
+   "lon": -71.5,
+   "depth": 22,
+   "m": 6.0,
+   "issue": "72 h",
+   "said": 0.062,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2021-09-07",
+   "lat": -19.4,
+   "lon": -176.1,
+   "depth": 10,
+   "m": 6.0,
+   "issue": "24 h",
+   "said": 0.064,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2017-02-10",
+   "lat": 9.9,
+   "lon": 125.5,
+   "depth": 15,
+   "m": 6.5,
+   "issue": "72 h",
+   "said": 0.098,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2017-01-08",
+   "lat": 74.4,
+   "lon": -92.4,
+   "depth": 31,
+   "m": 6.0,
+   "issue": "6 h",
+   "said": 0.057,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2017-01-08",
+   "lat": 74.4,
+   "lon": -92.4,
+   "depth": 31,
+   "m": 6.0,
+   "issue": "1 h",
+   "said": 0.086,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2017-01-02",
+   "lat": -23.3,
+   "lon": 179.2,
+   "depth": 552,
+   "m": 6.3,
+   "issue": "24 h",
+   "said": 0.027,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2017-01-02",
+   "lat": -23.3,
+   "lon": 179.2,
+   "depth": 552,
+   "m": 6.3,
+   "issue": "6 h",
+   "said": 0.036,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2017-01-02",
+   "lat": -23.3,
+   "lon": 179.2,
+   "depth": 552,
+   "m": 6.3,
+   "issue": "1 h",
+   "said": 0.047,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2017-06-12",
+   "lat": 38.9,
+   "lon": 26.4,
+   "depth": 12,
+   "m": 6.3,
+   "issue": "24 h",
+   "said": 0.096,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2016-06-10",
+   "lat": 12.8,
+   "lon": -87.0,
+   "depth": 10,
+   "m": 6.1,
+   "issue": "72 h",
+   "said": 0.067,
+   "seen": 1,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2015-12-09",
+   "lat": -16.7,
+   "lon": 175.2,
+   "depth": 10,
+   "m": 6.1,
+   "issue": "24 h",
+   "said": 0.077,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2015-12-04",
+   "lat": -47.6,
+   "lon": 85.1,
+   "depth": 35,
+   "m": 7.1,
+   "issue": "72 h",
+   "said": 0.069,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2015-06-04",
+   "lat": 6.0,
+   "lon": 116.5,
+   "depth": 10,
+   "m": 6.0,
+   "issue": "72 h",
+   "said": 0.043,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2015-06-04",
+   "lat": 6.0,
+   "lon": 116.5,
+   "depth": 10,
+   "m": 6.0,
+   "issue": "24 h",
+   "said": 0.082,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2014-07-29",
+   "lat": -3.4,
+   "lon": 146.8,
+   "depth": 10,
+   "m": 6.0,
+   "issue": "72 h",
+   "said": 0.078,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2014-07-17",
+   "lat": 60.3,
+   "lon": -140.3,
+   "depth": 10,
+   "m": 6.0,
+   "issue": "24 h",
+   "said": 0.064,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2014-04-04",
+   "lat": -10.5,
+   "lon": 161.7,
+   "depth": 57,
+   "m": 6.0,
+   "issue": "72 h",
+   "said": 0.049,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2016-04-19",
+   "lat": -55.7,
+   "lon": -27.2,
+   "depth": 14,
+   "m": 6.2,
+   "issue": "72 h",
+   "said": 0.09,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2017-06-12",
+   "lat": 38.9,
+   "lon": 26.4,
+   "depth": 12,
+   "m": 6.3,
+   "issue": "72 h",
+   "said": 0.051,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2017-04-03",
+   "lat": -22.7,
+   "lon": 25.2,
+   "depth": 29,
+   "m": 6.5,
+   "issue": "24 h",
+   "said": 0.086,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2017-07-27",
+   "lat": 13.4,
+   "lon": -49.3,
+   "depth": 10,
+   "m": 6.0,
+   "issue": "72 h",
+   "said": 0.032,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2021-07-04",
+   "lat": -28.7,
+   "lon": -71.5,
+   "depth": 22,
+   "m": 6.0,
+   "issue": "24 h",
+   "said": 0.1,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2021-04-03",
+   "lat": -58.0,
+   "lon": -7.8,
+   "depth": 10,
+   "m": 6.6,
+   "issue": "24 h",
+   "said": 0.091,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2020-08-06",
+   "lat": -41.7,
+   "lon": 42.4,
+   "depth": 10,
+   "m": 6.3,
+   "issue": "24 h",
+   "said": 0.058,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2019-08-29",
+   "lat": 43.5,
+   "lon": -127.9,
+   "depth": 10,
+   "m": 6.3,
+   "issue": "72 h",
+   "said": 0.045,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2019-08-29",
+   "lat": 43.5,
+   "lon": -127.9,
+   "depth": 10,
+   "m": 6.3,
+   "issue": "24 h",
+   "said": 0.065,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2019-07-15",
+   "lat": -6.0,
+   "lon": 149.5,
+   "depth": 42,
+   "m": 6.3,
+   "issue": "72 h",
+   "said": 0.081,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2017-07-27",
+   "lat": 13.4,
+   "lon": -49.3,
+   "depth": 10,
+   "m": 6.0,
+   "issue": "24 h",
+   "said": 0.062,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2019-01-20",
+   "lat": -30.0,
+   "lon": -71.4,
+   "depth": 63,
+   "m": 6.7,
+   "issue": "72 h",
+   "said": 0.073,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2019-07-04",
+   "lat": 51.2,
+   "lon": -130.5,
+   "depth": 10,
+   "m": 6.2,
+   "issue": "24 h",
+   "said": 0.061,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2018-12-01",
+   "lat": -7.4,
+   "lon": 128.7,
+   "depth": 136,
+   "m": 6.4,
+   "issue": "24 h",
+   "said": 0.086,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2018-11-11",
+   "lat": 15.6,
+   "lon": -49.9,
+   "depth": 10,
+   "m": 6.3,
+   "issue": "72 h",
+   "said": 0.05,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2018-09-16",
+   "lat": -25.4,
+   "lon": 178.2,
+   "depth": 576,
+   "m": 6.5,
+   "issue": "6 h",
+   "said": 0.034,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2018-09-16",
+   "lat": -25.4,
+   "lon": 178.2,
+   "depth": 576,
+   "m": 6.5,
+   "issue": "1 h",
+   "said": 0.05,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2018-05-02",
+   "lat": -24.3,
+   "lon": -111.6,
+   "depth": 10,
+   "m": 6.0,
+   "issue": "24 h",
+   "said": 0.052,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2018-05-02",
+   "lat": -24.3,
+   "lon": -111.6,
+   "depth": 10,
+   "m": 6.0,
+   "issue": "6 h",
+   "said": 0.094,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2019-01-18",
+   "lat": -19.2,
+   "lon": 168.7,
+   "depth": 39,
+   "m": 6.0,
+   "issue": "72 h",
+   "said": 0.081,
+   "seen": 0,
+   "followed": 1,
+   "m6": 0
+  },
+  {
+   "date": "2023-02-06",
+   "lat": 37.2,
+   "lon": 37.0,
+   "depth": 10,
+   "m": 7.8,
+   "issue": "72 h",
+   "said": 0.994,
+   "seen": 30,
+   "followed": 0,
+   "m6": 0
+  },
+  {
+   "date": "2017-01-03",
+   "lat": -19.4,
+   "lon": 176.1,
+   "depth": 12,
+   "m": 6.9,
+   "issue": "24 h",
+   "said": 0.95,
+   "seen": 15,
+   "followed": 0,
+   "m6": 0
+  },
+  {
+   "date": "2026-04-01",
+   "lat": 1.1,
+   "lon": 126.2,
+   "depth": 35,
+   "m": 7.4,
+   "issue": "72 h",
+   "said": 0.99,
+   "seen": 31,
+   "followed": 0,
+   "m6": 0
+  },
+  {
+   "date": "2015-05-22",
+   "lat": -11.1,
+   "lon": 163.7,
+   "depth": 11,
+   "m": 6.9,
+   "issue": "6 h",
+   "said": 0.956,
+   "seen": 5,
+   "followed": 0,
+   "m6": 0
+  },
+  {
+   "date": "2015-04-25",
+   "lat": 28.2,
+   "lon": 84.7,
+   "depth": 8,
+   "m": 7.8,
+   "issue": "72 h",
+   "said": 0.926,
+   "seen": 19,
+   "followed": 0,
+   "m6": 0
+  },
+  {
+   "date": "2021-07-29",
+   "lat": 55.4,
+   "lon": -157.9,
+   "depth": 35,
+   "m": 8.2,
+   "issue": "24 h",
+   "said": 0.952,
+   "seen": 10,
+   "followed": 0,
+   "m6": 0
+  }
+ ]
+}
