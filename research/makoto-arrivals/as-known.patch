@@ -1,0 +1,696 @@
+--- research/soon/src/engine.rs
++++ research/soon/src/engine.rs
+@@ -144,6 +144,9 @@
+     pub record: Vec<[f32; 2]>,
+     /// Totals by day of small and larger earthquakes, for the whole Earth.
+     days: Vec<[f64; 2]>,
++    /// When each was listed, and totals by the day of listing.
++    pub listed: Vec<f64>,
++    came: Vec<[f64; 2]>,
+ }
+ 
+ /// Small earthquakes per larger one: years counted nearby, distance in km,
+@@ -230,6 +233,8 @@
+             sizes,
+             loud: Loud::new(&events, floor, law),
+             days: vec![],
++            listed: events.iter().map(crate::known::told).collect(),
++            came: vec![],
+             record: vec![[0.; 2]; events.len()],
+             events,
+             first,
+@@ -248,20 +253,29 @@
+     /// from earlier ones only.
+     fn survey(&mut self) {
+         let end = self.events.last().map_or(0., |e| e.time);
+-        let mut days = vec![[0.; 2]; end as usize + 2];
+-        for e in &self.events {
+-            days[e.time as usize + 1][usize::from(e.mag >= LESS)] += 1.;
+-        }
+-        for i in 1..days.len() {
+-            days[i] = [0, 1].map(|k| days[i][k] + days[i - 1][k]);
+-        }
+-        self.days = days;
++        let count = |times: &mut dyn Iterator<Item = f64>| {
++            let mut days = vec![[0.; 2]; end as usize + 2];
++            for (e, t) in self.events.iter().zip(times) {
++                if let Some(day) = days.get_mut(t as usize + 1) {
++                    day[usize::from(e.mag >= LESS)] += 1.;
++                }
++            }
++            for i in 1..days.len() {
++                days[i] = [0, 1].map(|k| days[i][k] + days[i - 1][k]);
++            }
++            days
++        };
++        let days = count(&mut self.events.iter().map(|e| e.time));
++        let came = count(&mut self.listed.iter().copied());
++        (self.days, self.came) = (days, came);
+         let ids: Vec<usize> = (0..self.events.len()).collect();
+         self.record = parallel::map(&ids, |&i| {
+             let e = &self.events[i];
+             let hiding = self.loud.hiding(&e.unit, e.time, None);
+             let seen = self.loud.recorded(&hiding, e.time).max(0.01);
+-            [self.ratio(self.cells[i], e.time) as f32, -seen.ln() as f32]
++            // As if all were listed. Each issue corrects the recent ones (learn.rs).
++            let ratio = self.ratio_by(self.cells[i], e.time, (f64::INFINITY, [0.; 2]));
++            [ratio as f32, -seen.ln() as f32]
+         });
+     }
+     /// Log of small earthquakes per larger one recorded near a cell before a
+@@ -270,9 +284,23 @@
+         if self.days.is_empty() {
+             return 0.;
+         }
++        let at = |v: &[[f64; 2]]| v[(time.max(0.) as usize).min(v.len() - 1)];
++        let (all, came) = (at(&self.days), at(&self.came));
++        self.ratio_by(cell, time, (time, [0, 1].map(|k| all[k] - came[k])))
++    }
++    /// The same at an earlier time, from what was listed by an issue.
++    pub fn ratio_known(&self, cell: usize, time: f64, u: &Unlisted) -> f64 {
++        self.ratio_by(cell, time, (u.issue, u.before(time)))
++    }
++    /// `late` counts what struck before the time and was not listed by the issue.
++    fn ratio_by(&self, cell: usize, time: f64, (issue, late): (f64, [f64; 2])) -> f64 {
++        if self.days.is_empty() {
++            return 0.;
++        }
+         // Whole days that ended before anything still to be reported.
+         let at = |t: f64| self.days[(t.max(0.) as usize).min(self.days.len() - 1)];
+         let (a, b) = (at(time - self.delay - 365.), at(time - self.delay));
++        let b = [b[0] - late[0], b[1] - late[1]];
+         let world = (b[0] - a[0] + 100.) / (b[1] - a[1] + 100.);
+         let (past, far, prior) = LOCAL;
+         let near = |small: usize| {
+@@ -281,7 +309,9 @@
+             let a = list.partition_point(|x| when(x) < time - past);
+             let b = list.partition_point(|x| when(x) < time - self.delay);
+             let close = |x: &&(u32, u32)| self.distance(x.1) < far;
+-            list[a..b.max(a)].iter().filter(close).count() as f64
++            let known = |x: &&(u32, u32)| self.listed[x.0 as usize] < issue;
++            let list = list[a..b.max(a)].iter().filter(known);
++            list.filter(close).count() as f64
+         };
+         ((near(1) + prior * world) / (near(0) + prior)).ln()
+     }
+@@ -313,6 +343,29 @@
+     pub fn told(&self, i: usize) -> f64 {
+         let e = &self.events[i];
+         e.time + if e.mag < LESS { self.delay } else { 0. }
++    }
++}
++
++/// When each report struck that an issue does not know yet, small ones first.
++pub struct Unlisted {
++    pub issue: f64,
++    times: [Vec<f64>; 2],
++}
++impl Unlisted {
++    pub fn new(book: &Book, issue: f64) -> Self {
++        let mut times = [vec![], vec![]];
++        for i in 0..book.before(issue) {
++            if book.listed[i] >= issue {
++                let e = &book.events[i];
++                times[usize::from(e.mag >= LESS)].push(e.time);
++            }
++        }
++        Self { issue, times }
++    }
++    /// How many struck on days that ended by a time.
++    fn before(&self, time: f64) -> [f64; 2] {
++        let count = |v: &Vec<f64>| v.partition_point(|t| t.floor() < time.floor()) as f64;
++        [count(&self.times[0]), count(&self.times[1])]
+     }
+ }
+ 
+--- research/soon/src/frozen.rs
++++ research/soon/src/frozen.rs
+@@ -172,9 +172,17 @@
+         .map(|(p, v)| (p, v, of(p)))
+         .collect();
+     let n = ((b.span.end - b.span.start) / f.days).round() as usize;
++    // Days to issue, when only a few are wanted for a check.
++    let only: Option<Vec<f64>> = std::env::var("SOON_ONLY")
++        .ok()
++        .map(|v| v.split(',').map(|d| d.parse().expect("a day")).collect());
+     let starts: Vec<f64> = (0..n)
+         .map(|n| b.span.start + n as f64 * f.days)
+         .filter(|s| s + f.days > after + 1e-9)
++        .filter(|s| {
++            only.as_ref()
++                .is_none_or(|v| v.contains(&(s - b.span.start).round()))
++        })
+         .collect();
+     // A part at the cells of one chunk: its physics, and that with forests.
+     let read = |(p, v, f): &(&Part, &Variant, &Fits), m: &Moment, cells: Range<usize>, issue| {
+@@ -365,10 +373,51 @@
+     Ok([all.len() - before[0], little.len() - before[1]])
+ }
+ 
++/// Maps of past windows, kept in full precision. They read nothing after 2024.
++fn saved(
++    path: &Path,
++    cells: usize,
++    make: impl FnOnce() -> Vec<Arc<Maps>>,
++) -> Result<Vec<Arc<Maps>>> {
++    if let Ok(bytes) = std::fs::read(path) {
++        let mut all = bytes.chunks_exact(8 * cells).map(|m| -> Vec<f64> {
++            m.chunks_exact(8)
++                .map(|b| f64::from_le_bytes(b.try_into().expect("eight bytes")))
++                .collect()
++        });
++        let mut out = vec![];
++        while let Some(first) = all.next() {
++            let mut next = || all.next().expect("seven maps for each window");
++            out.push(Arc::new(Maps {
++                quiet: [first, next(), next(), next()],
++                depth: next(),
++                cluster: next(),
++                region: next(),
++            }));
++        }
++        return Ok(out);
++    }
++    let maps = make();
++    let mut bytes = vec![];
++    for m in &maps {
++        let rest = [&m.depth, &m.cluster, &m.region];
++        for v in m.quiet.iter().chain(rest).flatten() {
++            bytes.extend(v.to_le_bytes());
++        }
++    }
++    let part = path.with_extension(format!("{}", std::process::id()));
++    std::fs::write(&part, bytes)?;
++    std::fs::rename(&part, path)?;
++    Ok(maps)
++}
++
+ pub fn run(args: &[String]) -> Result<()> {
+-    let [folder, days, start, end, events, out] = args else {
+-        return Err("usage: soon issue <folder> <days> <start> <end> <events.csv|-> <out>".into());
++    let [folder, days, start, end, events, out, more @ ..] = args else {
++        return Err("usage: soon issue <folder> <days> <start> <end> <events.csv|-> <out> [listed.csv [days to check]]".into());
+     };
++    if let Some(path) = more.first() {
++        crate::known::load(&data::root().join(path))?;
++    }
+     let clock = std::time::Instant::now();
+     let note = |s: &str| eprintln!("{:6.1} s  {s}", clock.elapsed().as_secs_f64());
+     let folder = data::root().join(folder);
+@@ -390,9 +439,35 @@
+     let set = Setup::given(w, [little, read(BEFORE)?], &f.windows, start, f.early)?;
+     let other = merged(&set, v);
+     let (book, grid) = (other.as_ref().unwrap_or(&set.book), &set.w.grid);
+-    let past = set.maps_for(v);
++    let past = saved(&data::root().join("past.bin"), grid.len(), || {
++        set.maps_for(v)
++    })?;
+     let now = Arc::new(unpack(&std::fs::read(folder.join(MAPS))?, grid.len())?);
+     note("maps");
++    if let Some(checks) = more.get(1) {
++        // The program as it was, given only what had been listed by each issue.
++        let sets: Vec<(f64, Vec<Quake>)> = checks
++            .split(',')
++            .map(|n| {
++                let at = start + n.parse::<f64>().expect("a day");
++                let all = set.merged(v.least).into_iter();
++                (at, all.filter(|e| crate::known::told(e) < at).collect())
++            })
++            .collect();
++        crate::known::off();
++        let mut all: Vec<u8> = vec![];
++        for (at, events) in sets {
++            let book = Book::small(grid, events, v.fade, v.delay, v.law);
++            let one = issue(&book, grid, &past, &now, &f, (start, at + f.days, at))?;
++            assert_eq!(one.starts, [at]);
++            all.extend(one.counts[0][1][0].iter().flat_map(|v| v.to_le_bytes()));
++            note(&format!("checked {at}"));
++        }
++        return Ok(std::fs::write(
++            data::root().join(out).with_extension("check"),
++            all,
++        )?);
++    }
+     let issued = issue(book, grid, &past, &now, &f, (start, end, 0.))?;
+     note("issued");
+     let level = factors(&f.ledger, &issued, LEVEL);
+--- research/soon/src/gap.rs
++++ research/soon/src/gap.rs
+@@ -136,7 +136,9 @@
+         let mut out: Hiding = self.events[a..b]
+             .iter()
+             .filter(|e| {
+-                time - e.time < self.law.lasts(e.mag, self.floor) && arc(e.unit, *at) < zone(e.mag)
++                time - e.time < self.law.lasts(e.mag, self.floor)
++                    && arc(e.unit, *at) < zone(e.mag)
++                    && (own.is_some() || crate::known::told(e) < time)
+             })
+             .map(|e| (e.time, e.mag))
+             .collect();
+--- /dev/null
++++ research/soon/src/known.rs
+@@ -0,0 +1,35 @@
++//! When USGS first listed each report. Without a table, at its origin.
++use crate::data::{timestamp, Quake, Result};
++use std::collections::HashMap;
++use std::path::Path;
++use std::sync::atomic::{AtomicBool, Ordering};
++use std::sync::OnceLock;
++
++static TOLD: OnceLock<HashMap<String, f64>> = OnceLock::new();
++static OFF: AtomicBool = AtomicBool::new(false);
++
++pub fn load(path: &Path) -> Result<()> {
++    let mut reader = csv::Reader::from_path(path)?;
++    let mut out = HashMap::new();
++    for row in reader.records() {
++        let row = row?;
++        out.insert(row[0].to_string(), timestamp(&row[1]).ok_or("bad time")?);
++    }
++    println!("{} reports with a time of listing", out.len());
++    TOLD.set(out).map_err(|_| "loaded twice".into())
++}
++#[cfg(test)]
++pub fn set(table: HashMap<String, f64>) {
++    TOLD.set(table).expect("one test sets the table");
++}
++/// Forget the table, for a catalog that already lacks what was not listed.
++pub fn off() {
++    OFF.store(true, Ordering::SeqCst);
++}
++pub fn told(e: &Quake) -> f64 {
++    if OFF.load(Ordering::SeqCst) {
++        return e.time;
++    }
++    let at = TOLD.get().and_then(|m| m.get(&e.id));
++    at.map_or(e.time, |t| t.max(e.time))
++}
+--- research/soon/src/learn.rs
++++ research/soon/src/learn.rs
+@@ -122,12 +122,16 @@
+     large: Lists<(u32, f32)>,
+     /// When each event struck, and whether it is below M4.8.
+     struck: Vec<(f64, bool)>,
++    /// When each was listed.
++    listed: Vec<f64>,
+     /// Offspring of each event that a gap hid, as a share of all: of every one
+     /// from the smallest up, then of M4.8+.
+     missing: [Vec<Option<Missing>>; 2],
+     /// Recorded earthquakes per M4.8+ for each event, over the usual number,
+     /// and the share of them below M4.8.
+     record: Vec<[f32; 2]>,
++    /// The usual number recorded per M4.8+, where the local record is read.
++    usual: Option<(f64, bool)>,
+     /// M4.8+ earthquakes over the usual number recorded.
+     few: f64,
+     delay: f64,
+@@ -141,6 +145,7 @@
+         let pulse = powers.first().map_or(vec![], Powers::pulse);
+         let smallest = blocks.first().map_or(0., |b| b.smallest);
+         let ids: Vec<usize> = (0..last).collect();
++        let faint = faint();
+         let parents = parallel::map(&ids, |&j| {
+             let e = &book.events[j];
+             if e.mag < smallest {
+@@ -165,7 +170,7 @@
+                 total += w;
+                 parts.push((i, w));
+             }
+-            parts.retain(|p| p.1 > 1e-3 * total);
++            parts.retain(|p| p.1 > faint * total);
+             parts
+                 .into_iter()
+                 .map(|(i, w)| (i, (w / total) as f32))
+@@ -194,21 +199,18 @@
+                 if smallest >= LESS || !honest.record && book.delay == 0. {
+                     return [1., 0.];
+                 }
+-                let small = f64::from(book.record[i][0]).exp();
+-                let all = if honest.record {
+-                    (1. + small) / usual
+-                } else {
+-                    1.
+-                };
+-                [all as f32, (small / (1. + small)) as f32]
++                recorded(book.record[i][0], usual, honest.record)
+             })
+             .collect();
+         Self {
+             parents: Lists::new(parents.into_iter()),
+             large,
+             struck: ids.iter().map(struck).collect(),
++            listed: book.listed[..last].to_vec(),
+             missing,
+             record,
++            usual: (smallest < LESS && (honest.record || book.delay != 0.))
++                .then_some((usual, honest.record)),
+             few: if smallest >= LESS { 1. } else { 1. / usual },
+             delay: book.delay,
+         }
+@@ -217,10 +219,16 @@
+     /// `own` in all and `now` is the share still to come: M4.8+, then smaller
+     /// ones. In the first minutes after a mainshock the two estimates can cross,
+     /// and then no small ones are due.
+-    fn owed(&self, i: usize, own: f64, decay: [f64; 2], (age, now): (f64, f64)) -> [f64; 2] {
++    fn owed(
++        &self,
++        (i, record): (usize, [f32; 2]),
++        own: f64,
++        decay: [f64; 2],
++        (age, now): (f64, f64),
++    ) -> [f64; 2] {
+         let hidden = |k: usize, s: f64| self.missing[k][i].as_ref().map_or(0., |m| m.by(s));
+         let large = own * self.few * (1. - now - hidden(1, age)).max(0.);
+-        let [all, small] = self.record[i].map(f64::from);
++        let [all, small] = record.map(f64::from);
+         let mut due = 1. - now - hidden(0, age);
+         if self.delay > 0. && small > 0. {
+             let s = age - self.delay;
+@@ -240,26 +248,49 @@
+                 break;
+             }
+             let late = if small { self.delay } else { 0. };
+-            if !(from - late..to - late).contains(&time) {
++            if !(from - late..to - late).contains(&time) || self.listed[j] >= to {
+                 continue;
+             }
++            let credit = self.credit(j, to);
+             for &(i, w) in self.parents.of(j) {
++                if self.listed[i as usize] >= to {
++                    continue;
++                }
++                let w = f64::from(w) * credit;
+                 if let Some(v) = (i as usize)
+                     .checked_sub(events.start)
+                     .and_then(|i| out.get_mut(i))
+                 {
+-                    v[usize::from(small)] += f64::from(w);
++                    v[usize::from(small)] += w;
+                 }
+             }
+         }
+         out
++    }
++    /// What the shares of an event's listed parents grow by at an issue, because
++    /// the parents not listed yet have none.
++    fn credit(&self, j: usize, issue: f64) -> f64 {
++        let late = |p: &&(u32, f32)| self.listed[p.0 as usize] >= issue;
++        let lost: f64 = self
++            .parents
++            .of(j)
++            .iter()
++            .filter(late)
++            .map(|p| f64::from(p.1))
++            .sum();
++        1. / (1. - lost).max(1e-6)
+     }
+     /// Records summed over everything that an event's first ancestors set off,
+     /// weighted by shares.
+-    fn clan(&self, first: usize, own: &[Tally]) -> Vec<Tally> {
++    fn clan(&self, first: usize, own: &[Tally], issue: f64) -> Vec<Tally> {
++        let credit: Vec<f32> = (0..own.len())
++            .map(|i| self.credit(first + i, issue) as f32)
++            .collect();
+         let parents = |i: usize| {
++            let credit = credit[i];
+             (self.parents.of(first + i).iter())
+-                .filter_map(|&(p, w)| Some(((p as usize).checked_sub(first)?, w)))
++                .filter(|p| self.listed[p.0 as usize] < issue)
++                .filter_map(move |&(p, w)| Some(((p as usize).checked_sub(first)?, w * credit)))
+         };
+         let mut sum = own.to_vec();
+         for i in (0..own.len()).rev() {
+@@ -283,8 +314,24 @@
+     }
+ }
+ 
++/// Parents with a smaller share are dropped. SOON_FAINT lowers it for a test, as
++/// it is the one thing that keeps late listing from being exact.
++fn faint() -> f64 {
++    std::env::var("SOON_FAINT").map_or(1e-3, |v| v.parse().expect("a share"))
++}
++/// Recorded earthquakes per M4.8+ over the usual number, and the share below M4.8.
++fn recorded(ln: f32, usual: f64, honest: bool) -> [f32; 2] {
++    let small = f64::from(ln).exp();
++    let all = if honest { (1. + small) / usual } else { 1. };
++    [all as f32, (small / (1. + small)) as f32]
++}
++/// Days within which every report was listed, with room to spare.
++const LISTED: f64 = 150.;
++
+ /// What every earthquake has shown by one issue. Computed once for all cells.
+ pub struct Moment {
++    /// See `Links::credit`, for each event from the first.
++    credit: Vec<f64>,
+     issue: f64,
+     first: usize,
+     /// Expected offspring in the span after the issue, before learning. Zero
+@@ -314,7 +361,10 @@
+             } else {
+                 (MEMORY, 0.)
+             };
+-            if own <= 0. || !(issue - fade..issue - delay).contains(&time) {
++            if own <= 0.
++                || !(issue - fade..issue - delay).contains(&time)
++                || book.listed[i] >= issue
++            {
+                 return None;
+             }
+             let (age, decay) = (issue - time, q.decay(book, i));
+@@ -327,11 +377,21 @@
+             })
+         };
+         let now: Vec<Living> = (first..last).filter_map(known).collect();
++        let unlisted = crate::engine::Unlisted::new(book, issue);
++        let record = |i: usize| match links.usual {
++            Some((usual, honest)) if issue - links.struck[i].0 < LISTED => {
++                let ln = book.ratio_known(book.cells[i], links.struck[i].0, &unlisted);
++                recorded(ln as f32, usual, honest)
++            }
++            _ => links.record[i],
++        };
++        let records: Vec<[f32; 2]> = now.iter().map(|e| record(e.event)).collect();
+         let shown = |days: f64| -> Vec<Tally> {
+             let born = links.born(first..last, issue - days, issue);
+             let mut out = vec![[0.; 4]; last - first];
+-            for e in &now {
+-                let owed_by = |age, rest| links.owed(e.event, e.own, e.decay, (age, rest));
++            for (e, record) in now.iter().zip(&records) {
++                let of = (e.event, *record);
++                let owed_by = |age, rest| links.owed(of, e.own, e.decay, (age, rest));
+                 let mut owed = owed_by(e.age, e.rest);
+                 if days < e.age {
+                     let old = owed_by(e.age - days, left(e.decay, e.age - days));
+@@ -345,13 +405,14 @@
+         let late = form.late.map(|l| match l {
+             None => vec![],
+             Some(l) if l.whose == Whose::Own => shown(l.days),
+-            Some(l) => links.clan(first, &shown(l.days)),
++            Some(l) => links.clan(first, &shown(l.days), issue),
+         });
+         let mut due = vec![0.; last - first];
+         for e in &now {
+             due[e.event - first] = e.own * (e.rest - left(e.decay, e.age + b.span.days));
+         }
+         Self {
++            credit: (first..last).map(|i| links.credit(i, issue)).collect(),
+             issue,
+             first,
+             due,
+@@ -457,6 +518,9 @@
+         gather.resize(book.events.len(), 0.);
+     }
+     for &(i, slot) in book.seen(cell, m.issue) {
++        if book.listed[i as usize] >= m.issue {
++            continue;
++        }
+         let part = k.part(slot);
+         if part <= 0. {
+             continue;
+@@ -465,12 +529,17 @@
+         let kind = if zone { LARGE_ROUND } else { ROUND };
+         sources.extend(m.source(i as usize - m.first, part, kind));
+         if zones {
++            let credit = m.credit[i as usize - m.first];
+             for &(p, w) in links.large.of(i as usize) {
++                if book.listed[p as usize] >= m.issue {
++                    continue;
++                }
++                let w = f64::from(w) * credit;
+                 let sum = &mut gather[p as usize];
+                 if *sum == 0. {
+                     large.push(p);
+                 }
+-                *sum += f64::from(w) * part;
++                *sum += w * part;
+             }
+         }
+     }
+@@ -744,6 +813,9 @@
+     let (mut last, mut top, mut over) = (MEMORY, 0_f64, 0.);
+     let mut little = [0.; 3];
+     for &(i, slot) in book.seen(cell, issue) {
++        if book.listed[i as usize] >= issue {
++            continue;
++        }
+         let e = &book.events[i as usize];
+         let (r, age) = (book.distance(slot), issue - e.time);
+         let (part, own) = (k.part(slot), q.own(i as usize));
+@@ -951,7 +1023,7 @@
+             let i = events.iter().position(|e| e.mag == mag).unwrap();
+             {
+                 let d = t.decay(mag);
+-                links.owed(i, 1., d, (age, left(d, age)))
++                links.owed((i, links.record[i]), 1., d, (age, left(d, age)))
+             }
+         };
+         let owed = |honest, delay, mag, age| total(of(honest, delay, mag, age));
+@@ -1011,12 +1083,32 @@
+     #[test]
+     fn deleting_the_future_changes_no_forecast() {
+         let (all, start) = tohoku();
+-        same_without_the_future(&all, start, None);
++        same_without_the_future(&all, start, None, None);
+         // Some of the small ones are reported up to six hours late.
+         let (merged, start) = crowded();
+         for delay in [0., 0.25] {
+-            same_without_the_future(&merged, start, Some(delay));
+-        }
++            same_without_the_future(&merged, start, Some(delay), None);
++        }
++    }
++    /// Reports not listed yet must count for no more than if they did not exist.
++    /// Those of M6+ are listed at once here, because gaps after late ones are
++    /// approximate.
++    #[test]
++    fn deleting_the_unlisted_changes_no_forecast() {
++        let (mut all, start) = crowded();
++        let mut rng = Rng::new(11);
++        let mut table = std::collections::HashMap::new();
++        for (n, e) in all.iter_mut().enumerate() {
++            e.id = format!("late-{n}");
++            let (share, days) = if e.mag < LESS { (0.7, 30.) } else { (0.15, 5.) };
++            if e.mag < 6. && rng.unit() < share {
++                table.insert(e.id.clone(), e.time + days * rng.unit());
++            }
++        }
++        assert!(table.len() > 100);
++        crate::known::set(table);
++        let near = if faint() < 1e-6 { 1e-5 } else { 0.1 };
++        same_without_the_future(&all, start, Some(0.), Some(near));
+     }
+     /// Maps made from what is on record, whose first four months stand for the
+     /// time before 1990.
+@@ -1027,13 +1119,23 @@
+         let events: Vec<_> = events.iter().filter(old).cloned().collect();
+         Arc::new(crate::old::tests::from(grid, &events, &base, since, start))
+     }
+-    fn same_without_the_future(all: &[crate::data::Quake], start: f64, small: Option<f64>) {
++    /// With `near`, forecasts may differ by that share, and maps are the same.
++    fn same_without_the_future(
++        all: &[crate::data::Quake],
++        start: f64,
++        small: Option<f64>,
++        near: Option<f64>,
++    ) {
+         let grid = Grid::new(180);
+         let mut x = X;
+         x[12..14].copy_from_slice(&[-1., -1.]);
+         x[18] = 0.;
+         if small.is_some() {
+             x[14..18].copy_from_slice(&[-0.3, 0.2, -0.4, 0.5]);
++        }
++        if near.is_some() {
++            // Zero in the frozen design. The patch does not correct what they read.
++            x[16..18].copy_from_slice(&[0., 0.]);
+         }
+         let t = Theta::new(&x);
+         let delay = small.unwrap_or(0.);
+@@ -1048,7 +1150,7 @@
+             .collect();
+         let look = |events: Vec<crate::data::Quake>, issue: f64| -> Vec<Vec<[f64; F]>> {
+             // The maps as well know only what is left.
+-            let maps = mapped(&grid, &events, start);
++            let maps = mapped(&grid, if near.is_some() { all } else { &events }, start);
+             let book = Book::small(&grid, events, 40., delay, crate::gap::WHOLE);
+             let span = Span::new(start, start + 60., 1.);
+             let block = Block::new(&book, maps, span, 3.95, Trait::Place);
+@@ -1070,12 +1172,25 @@
+             // Nothing later, and no small one that is still to be reported.
+             let known = |e: &&crate::data::Quake| {
+                 let late = if e.mag < LESS { delay } else { 0. };
+-                e.time < issue - late
++                e.time < issue - late && crate::known::told(e) < issue
+             };
+             let past: Vec<_> = all.iter().filter(known).cloned().collect();
+             assert!(past.len() < all.len());
+             let found = look(all.to_vec(), issue);
+-            assert_eq!(found, look(past, issue), "day {day}");
++            let want = look(past, issue);
++            if let Some(near) = near {
++                let pairs = found
++                    .iter()
++                    .flatten()
++                    .flatten()
++                    .zip(want.iter().flatten().flatten());
++                let off = pairs.map(|(a, b)| (a - b).abs() / (1. + b.abs()));
++                let most = off.fold(0., f64::max);
++                println!("day {day}: largest difference {most:.2e}");
++                assert!(most < near, "day {day}: {most}");
++            } else {
++                assert_eq!(found, want, "day {day}");
++            }
+             // Each form says something of its own near the sequence.
+             if day == 30. {
+                 for (form, f) in forms.iter().zip(&found).skip(1) {
+@@ -1093,8 +1208,10 @@
+             parents: Lists::new(parents.into_iter()),
+             large: Lists::new(std::iter::empty()),
+             struck: [1., 2., 3., 4.].map(|t| (t, t == 3.)).to_vec(),
++            listed: vec![1., 2., 3., 4.],
+             missing: [vec![], vec![]],
+             record: vec![],
++            usual: None,
+             few: 1.,
+             delay: 0.,
+         };
+@@ -1104,7 +1221,7 @@
+             [0., 4., 2., 0.],
+             [3., 5., 7., 9.],
+         ];
+-        let clan = links.clan(0, &own);
++        let clan = links.clan(0, &own, 9.);
+         // All of 0 and 1, and half of 2.
+         assert_eq!(clan[0], [1.5, 5., 2., 6.]);
+         assert_eq!(clan[1], clan[0]);
+@@ -1117,7 +1234,7 @@
+         assert_eq!(links.born(0..2, 2.5, 3.), [[0.; 2]; 2]);
+         assert_eq!(links.born(0..2, 0., 3.), [[1., 0.], [0.; 2]]);
+         // Without event 0, the clan begins with 1.
+-        assert_eq!(links.clan(1, &own[1..])[0], [0.5, 3., 2., 2.]);
++        assert_eq!(links.clan(1, &own[1..], 9.)[0], [0.5, 3., 2., 2.]);
+     }
+ 
+     #[test]
+--- research/soon/src/main.rs
++++ research/soon/src/main.rs
+@@ -39,6 +39,7 @@
+ mod grid;
+ mod held;
+ mod joint;
++mod known;
+ mod learn;
+ mod level;
+ mod mix;
+--- research/atlas/src/data.rs
++++ research/atlas/src/data.rs
+@@ -19,6 +19,9 @@
+ }
+ 
+ pub fn root() -> PathBuf {
++    if let Some(at) = std::env::var_os("SOON_ROOT") {
++        return PathBuf::from(at);
++    }
+     PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+         .join("../..")
+         .canonicalize()

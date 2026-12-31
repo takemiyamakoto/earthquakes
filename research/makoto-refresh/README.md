@@ -58,14 +58,24 @@ The website's Forecast page already reissues every five minutes, and its First
 Week option reads M4.0+. So its readers have had a benefit like this one, which
 the project's midnight scores do not count.
 
-**Against Soon itself, reissued every six hours in 2026:** still being computed.
+**Soon itself does better still.** Run by its own code every six hours in 2026, on
+all M4+ reports, Soon gained **+0.289** [0.156, 0.481] over its midnight issue. The
+simple updates gained +0.256 at that interval, so Soon leads by +0.033
+[0.012, 0.052]. It also keeps its rate where no report came nearby (+0.005 in log
+rate for 1,622 events), where the simple updates lose 0.089. It expected 2,081
+events against 1,971 recorded, so its rates run about 6% high. Soon was not run
+hourly. The [numbers](results/reissued.json) say that the gain comes from fresh
+reports and not from the simple formula.
+
+That run let Soon read every M4+ report at once. On the times when USGS really listed them, it
+gained +0.174 [0.117, 0.225] over its own midnight issue ([ninth study](../makoto-arrivals/README.md)).
 
 ## Where the gain comes from
 
 * **Follow-ups.** For 1,852 of 20,821 events a report nearby since midnight
   supplied at least a fifth of the rate. Hourly physics gave them 55 times the
   midnight probability (+4.00 nats each), and Makoto 78 times (+4.35).
-* **First shocks lose a little.** 18,140 events had no such report. Their rate is
+* **First shocks lose a little** under these simple updates. 18,140 events had no such report. Their rate is
   about 9% lower than at midnight, because the update moves expected
   aftershocks from everywhere to where a sequence is under way. That
   includes 1,475 of the 1,633 events of M6 and above.
@@ -111,9 +121,10 @@ An hour may only use reports that were available strictly before it began.
 
 ## Limits
 
-* **Arrival times are simulated.** The archive holds today's corrected records.
-  Real reports arrive after minutes to hours and are revised. The hour of
-  delay and the shifts in place and size are assumptions.
+* **Arrival times are simulated here.** The hour of delay and the shifts in place
+  and size are assumptions. The plan says that real times are unavailable, which
+  is wrong: USGS keeps earlier versions of each report with the time it was indexed.
+  The [ninth study](../makoto-arrivals/README.md) uses them for 2026.
 * **The midnight grid reads revised reports** in both scenarios, up to the
   minute before midnight.
 * **Direct aftershocks only.** The physics does not add what the hour itself will
@@ -133,7 +144,9 @@ An hour may only use reports that were available strictly before it began.
 | **8 Hourly updates** | **+0.277 with late reports, +0.304 with Makoto** | **Updating passed. Makoto's edge over simple learners did not.** |
 
 The daily forecast is close to what these catalogs and methods can give. How
-recent the data are matters far more than which learner reads them. The work
-with the most to gain is therefore the live feed: recording when each report
-arrives, and testing updates against that record. A longer search for daily
+recent the data are matters far more than which learner reads them. The
+[ninth study](../makoto-arrivals/README.md) tested that on the times when USGS really listed
+each report in 2026. Hourly updates held up, with +0.365 nats per event, and Makoto again did
+no better than ridge or CART. Small earthquakes were often listed weeks late, so the scores above
+that read all M4+ at once cannot be had in live use. A longer search for daily
 corrections on the same years would mostly fit noise.

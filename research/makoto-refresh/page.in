@@ -116,9 +116,9 @@ for(const[n,k]of[['Hourly physics over midnight','updated - midnight'],['Makoto 
 const g=R.prompt.groups,quiet=g['no report nearby since midnight'],big=g['M6 and above, no report nearby'],six=g['M6 and above'],re=D.reissued
 const limits=[`It does not see the first earthquake of a sequence coming. ${quiet.events.toLocaleString('en')} of ${R.prompt.events.toLocaleString('en')} M5+ earthquakes in 2014–25, and ${big.events.toLocaleString('en')} of ${six.events.toLocaleString('en')} of M6 and above, had no report nearby since midnight. For those the updated rate was about 9% lower than the midnight one.`,
 'It raises odds for aftershocks. Raised odds are not a warning, and most cells with raised odds record nothing.',
-'Late reports are simulated. The archive holds corrected records, not what USGS had published at each hour.',
+'Late reports are simulated here, with one hour of delay and shifted places and sizes. A later study in this project uses the times at which USGS published each 2026 report.',
 'These years had been studied before, so every score here is exploratory. The frozen 2027 tests are untouched.']
-if(re)limits.splice(2,0,`Soon, the project’s strongest forecast, gains ${signed(re.gain,2)} when its own code is run every six hours in 2026. The simple updates here gain ${signed(D.cadence.ideal['2026'][6],2)} at that interval on the same reports.`)
+if(re)limits.splice(2,0,`Soon, the project’s strongest forecast, gains ${signed(re.gain,2)} when its own code is run every six hours in 2026. The simple updates here gain ${signed(D.cadence.ideal['2026'][6],2)} at that interval on the same reports, so the simple formula is not the best way to stay fresh.`)
 limits.forEach(t=>{const li=document.createElement('li');li.textContent=t;$('limits').append(li)})
 const watch=new ResizeObserver(()=>c&&line());watch.observe($('line'));open(0)
 }</script>

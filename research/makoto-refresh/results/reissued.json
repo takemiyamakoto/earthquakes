@@ -1,0 +1,34 @@
+{
+ "events": 1971,
+ "every_hours": 6,
+ "reports": "ideal",
+ "gain": 0.2889194112136339,
+ "region_quarter": [
+  0.15599575237632266,
+  0.4814655204028416
+ ],
+ "expected": {
+  "midnight": 1931.3462269911854,
+  "reissued": 2080.8693230229037
+ },
+ "archive_difference": 0.012000691532063845,
+ "over_simple_updates": {
+  "gain": 0.03299517830141314,
+  "region_quarter": [
+   0.012047572055456897,
+   0.05162668434161037
+  ],
+  "log_gain": {
+   "a report nearby": {
+    "events": 349,
+    "soon": 2.0368280415891036,
+    "simple": 1.8318117088541157
+   },
+   "no report nearby": {
+    "events": 1622,
+    "soon": 0.005012496312696505,
+    "simple": -0.08872993523632243
+   }
+  }
+ }
+}

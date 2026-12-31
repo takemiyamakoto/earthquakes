@@ -33,4 +33,5 @@ $p cases.py && $p viewer.py
 Files go to `.cache/makoto-refresh/v1`, about 3 GB. `reissue.py` runs Soon at four
 hours of the day for 2026. It needs a scratch build of `research/soon` under
 `.cache/makoto-refresh/v1/shift` with the same sources, and takes about an hour.
+`reissue.py against` then compares it with the simple updates in three minutes.
 Never edit `research/soon` for it.

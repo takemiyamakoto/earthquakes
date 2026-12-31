@@ -1,0 +1,154 @@
+{
+ "events": 1971,
+ "checks": {
+  "no_delay": {
+   "days": 31,
+   "largest_difference": 0.0,
+   "identical": true
+  },
+  "exact": [
+   {
+    "day": 20,
+    "total": 0.9998961347488645,
+    "mean_change": 0.00016444399235492787,
+    "mean_change_of_archive": 0.10710641978450688,
+    "at_events": -6.441256000987061e-05,
+    "events": 7
+   },
+   {
+    "day": 83,
+    "total": 0.9993084414551078,
+    "mean_change": 0.0012902071729110904,
+    "mean_change_of_archive": 0.09868190015795904,
+    "at_events": -0.001008821711131066,
+    "events": 3
+   },
+   {
+    "day": 150,
+    "total": 0.9999762931902989,
+    "mean_change": 0.00029979945649949636,
+    "mean_change_of_archive": 0.09444320635634167,
+    "at_events": -0.00010892071801247129,
+    "events": 3
+   },
+   {
+    "day": 226,
+    "total": 0.9994041928759261,
+    "mean_change": 0.0006322459525520519,
+    "mean_change_of_archive": 0.5394676031976475,
+    "at_events": -0.00023687607882675373,
+    "events": 10
+   },
+   {
+    "day": 297,
+    "total": 0.9960343345914242,
+    "mean_change": 0.00507876929795894,
+    "mean_change_of_archive": 0.13124712018790433,
+    "at_events": 0.0008976929885903702,
+    "events": 8
+   }
+  ]
+ },
+ "daily": {
+  "known - complete": {
+   "gain": -0.04198730820729463,
+   "region_quarter": [
+    -0.09455402645742694,
+    0.010804690961213384
+   ]
+  },
+  "complete - earlier": {
+   "gain": 0.05107022136363159,
+   "region_quarter": [
+    0.01431377190979702,
+    0.08610177563007289
+   ]
+  },
+  "known - earlier": {
+   "gain": 0.009082913156336966,
+   "region_quarter": [
+    -0.041270020744748254,
+    0.05822939256386498
+   ]
+  }
+ },
+ "hourly": {
+  "Soon every six hours - known midnight": {
+   "gain": 0.1737132798760448,
+   "region_quarter": [
+    0.11678889139025049,
+    0.22506704993757323
+   ]
+  },
+  "simple every six hours - known midnight": {
+   "gain": 0.12412644972739206,
+   "region_quarter": [
+    0.07700751984614405,
+    0.1697308993723321
+   ]
+  },
+  "Soon - simple, every six hours": {
+   "gain": 0.04958683014865278,
+   "region_quarter": [
+    0.026474239077505807,
+    0.07442741301737534
+   ]
+  },
+  "simple every hour - known midnight": {
+   "gain": 0.38865228769472215,
+   "region_quarter": [
+    0.25468929726677675,
+    0.530381142312734
+   ]
+  },
+  "ridge every hour - known midnight": {
+   "gain": 0.4213267492226973,
+   "region_quarter": [
+    0.2784264356864455,
+    0.5679540588341276
+   ]
+  },
+  "cart every hour - known midnight": {
+   "gain": 0.4236740653349736,
+   "region_quarter": [
+    0.2818586657021137,
+    0.5678760220707717
+   ]
+  },
+  "makoto every hour - known midnight": {
+   "gain": 0.4218398825660545,
+   "region_quarter": [
+    0.2768668591552207,
+    0.5711147177311882
+   ]
+  },
+  "makoto - simple, every hour": {
+   "gain": 0.03318759487133226,
+   "region_quarter": [
+    0.017030616181718673,
+    0.05158575356172438
+   ]
+  }
+ },
+ "expected": {
+  "complete": 1931.3462269911886,
+  "known": 1750.6786305012292,
+  "earlier": 1902.3719075751621,
+  "soon_six_hourly": 1839.5756988138223,
+  "simple_hourly": 1793.3925598089652
+ },
+ "log_gain": {
+  "a report nearby": {
+   "events": 318,
+   "soon": 1.1846955954351943,
+   "simple_six": 1.046655287798148,
+   "simple_hourly": 3.008725568624513
+  },
+  "no report nearby": {
+   "events": 1653,
+   "soon": 0.033002264730723686,
+   "simple_six": -0.04983611363930983,
+   "simple_hourly": -0.08955060040445315
+  }
+ }
+}

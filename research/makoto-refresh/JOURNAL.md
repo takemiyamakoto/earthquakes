@@ -35,7 +35,13 @@ late reports, and CART's small lead in 2026 with all reports.
 * [cadence.py](cadence.py) gives each slower interval its own fit. The locked scorer
   had reused hourly parameters, which was unfair to them. It moved their gains by at
   most 0.011, and the order did not change.
-* [reissue.py](reissue.py) runs Soon itself four times a day in 2026.
+* [reissue.py](reissue.py) runs Soon itself four times a day in 2026. It gained
+  +0.289 over midnight, and the simple updates +0.256 at the same interval. Soon's
+  lead of +0.033 has a range of [0.012, 0.052]. The last of the four runs was cut
+  off when the session ended and was run again from its start.
+* Found that USGS does keep the time each version of a report was indexed. The plan
+  says the opposite. Real 2026 arrivals are tested in the
+  [ninth study](../makoto-arrivals/README.md).
 * Fixed the [rule for example days](DISPLAY.md) before looking at any day.
 * No model, input or threshold changed after the lock.
 

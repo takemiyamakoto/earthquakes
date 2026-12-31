@@ -82,10 +82,8 @@ There Soon on late records shows no lead over the earlier design (-0.015 [-0.073
 * **The shares used up to 2025 come from the same real delays as the draws**, so those gains may be too high. The shares
   used in 2026 leave out that year, and its delays are real for every M4.8+, but for only 10 to 14% of smaller ones.
 * **Places and sizes are the revised ones**, only at the real times.
-* **The arrival study found Soon only +0.009 ahead of the earlier design in 2026.** Here it is
-  +0.026. That study gave the earlier design complete records, scored every cell and drew other delays. It is
-  in `research/makoto-arrivals`, which is not on the master branch. The link to it in PLAN.md leads nowhere
-  until it is, and `delays.py` and `sample.py`, which made the delays, need it. The 2027 test does not.
+* **[The arrival study](../makoto-arrivals/README.md) found Soon only +0.009 ahead of the earlier design in 2026.**
+  Here it is +0.026. That study gave the earlier design complete records, scored every cell and drew other delays.
 * **Updating within the day is worth far more**: +0.37 in that study, against +0.015 to +0.024 here.
 
 ## What follows

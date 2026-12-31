@@ -329,7 +329,11 @@ On the day of the run, the frozen script will not catch everything:
 - **Scores use today's corrected catalog.** The newest small earthquakes carry about half
   of the 24-hour gain, and a live feed reports them late and revises them. With every small
   earthquake held back for 1 hour the gain keeps 91%, and with 6 hours 72%, on 2000–2013.
-  How the feed stood at each issue time was not tested.
+  In 2026 many came far later than that: 67% of M4.0–4.4 and 45% of M4.5–4.7 were listed over
+  a day late. Issued from only the reports that USGS had listed by then, the design led the one in
+  [next.md](next.md) by +0.009 [−0.041, 0.058] at 24 hours, not +0.051, so that lead is not
+  shown in live use. 7 and 30 days were not tested. See
+  [the study of report times](../research/makoto-arrivals/README.md).
 - **Small earthquakes are recorded unevenly**, and more of them are on record from 2014 on.
   The design allows for that by region and by year, from past data only.
 - **We tried about 160 designs and settings on 2000–2013**, so gains there are flattered.
@@ -430,7 +434,7 @@ what the design, each step of the second table and the checks need.
 
 1. [The 2027 test](#the-2027-test), in March 2028 or later. It scores every cell, not a
    sample.
-2. Saved copies of the live feed, to learn how much of the gain survives late and revised
-   reports.
+2. Training on reports as they were listed, or allowing for those not listed yet. On complete
+   records the design takes missing small reports for quiet.
 3. Why denser training cells help at 24 hours and hurt at 7 days.
 4. A forecast for the week before the largest earthquakes, where every design here is weak.

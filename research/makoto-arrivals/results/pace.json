@@ -1,0 +1,59 @@
+{
+ "large": 46,
+ "days": 30,
+ "km": 300,
+ "classes": {
+  "M4.0-4.5": {
+   "near": {
+    "reports": 114,
+    "median_hours": 326.51265111107205,
+    "over_a_day": 0.7631578947368421
+   },
+   "elsewhere": {
+    "reports": 686,
+    "median_hours": 312.7253348610975,
+    "over_a_day": 0.6559766763848397
+   },
+   "chance": 0.0325
+  },
+  "M4.5-4.8": {
+   "near": {
+    "reports": 104,
+    "median_hours": 5.5819097222120035,
+    "over_a_day": 0.47115384615384615
+   },
+   "elsewhere": {
+    "reports": 496,
+    "median_hours": 3.7517918055091286,
+    "over_a_day": 0.43951612903225806
+   },
+   "chance": 0.58125
+  },
+  "M4.8-5.0": {
+   "near": {
+    "reports": 232,
+    "median_hours": 0.5645381944341352,
+    "over_a_day": 0.22844827586206898
+   },
+   "elsewhere": {
+    "reports": 1164,
+    "median_hours": 0.39988722222915385,
+    "over_a_day": 0.11769759450171821
+   },
+   "chance": 0.0
+  },
+  "M5.0-9.9": {
+   "near": {
+    "reports": 367,
+    "median_hours": 0.30895555557799526,
+    "over_a_day": 0.1307901907356948
+   },
+   "elsewhere": {
+    "reports": 1604,
+    "median_hours": 0.3013451388833346,
+    "over_a_day": 0.03054862842892768
+   },
+   "chance": 0.0
+  }
+ }
+}
