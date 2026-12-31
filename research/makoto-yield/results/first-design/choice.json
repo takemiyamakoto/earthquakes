@@ -1,0 +1,63 @@
+{
+ "at": "2026-12-30T15:03:40+00:00",
+ "candidate": "makoto",
+ "choice": {
+  "prompt": {
+   "depth": 10.0,
+   "ridge": 10.0,
+   "cart": 3000.0,
+   "makoto": 3000.0
+  },
+  "ideal": {
+   "depth": 10.0,
+   "ridge": 10.0,
+   "cart": 3000.0,
+   "makoto": 3000.0
+  }
+ },
+ "eighth": "3f92d71df24fe9d818c999e10ae1a4920cec9bf27af01957c58981843074325a",
+ "files": {
+  "research/makoto-yield/PLAN.md": "5e3802be4deacf829118d4fd83bb21994e84e48d7d393e7237ecef127a4a5291",
+  "research/makoto-yield/AMENDMENT.md": "df60a9edca76c6112cc0393491ca11287588b7cf7198d761f1a5c673cd83e037",
+  "research/makoto-yield/AMENDMENT-2.md": "515423f85e3371bedf279bb1051c4d0b907dceb8c7e91fa180fd2ca82eb93cb9",
+  "research/makoto-yield/places.py": "2fe2f71522e5bebda5392c7944232a722bbd6635abd11105b7155534ca1a7559",
+  "research/makoto-yield/regional.py": "efca36b0bdc2eb6bdb4913685f80eb9187ec9586ed2c0376ffb0459559dff38c",
+  "research/makoto-yield/tally.py": "b4cff88f5dc7ac84bea36bce42cb775b80b625554e220b4a78d2e32016cdde81",
+  "research/makoto-yield/stack.py": "9526674682a57e4b34791bae0a0010d612bf000eeda6a3dffe4d8935c68efb2b",
+  "research/makoto-yield/groups.py": "cb47362b423e79d885aea81c2546877cfd4ecfd3f9d87dda26e407b9e6f07fb2",
+  "research/makoto-yield/report.py": "a4c0a807db18ccdc3f87e098f4df22b5e4c77dac964464992c8c5f6b336823bb",
+  "research/makoto-yield/run.py": "e6085eb168a80be918bdb0848656a9e74387ab0eb0c4bd7dd511aff7d49e134d",
+  "research/makoto-yield/test_yield.py": "9481433d3e64d666f9a26dc13ff4e4f8b777e0112405ccf920e97cc28b991837",
+  "data/history.csv": "54f0d78537ee1a710958dd7460f3205c55814aa0e67c229c61be1ed7b59841f7",
+  "data/catalog.csv": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+  "data/confirm-2026.csv": "c8de35f06f4f7f824960ad01a06e4f01c46437c6943a69eb1edec98208a31eb0",
+  ".cache/soon/old.csv": "d79d3e176e0ae4f5a816703b5ea417c9db26eaa3478b8aba9a287850f1b476ee",
+  "data/reference/slab2.csv": "168867d46944d20059ec33693e2602a5637fe8016cac5fbe37cdb8247dfbb467",
+  ".cache/sources/crust1/depthtomoho.xyz.zip": "36089a537ed45795557999003d0eada9935f1cc589a6ddb486a7eac716dc7ff2",
+  "research/makoto-yield/results/fits/ideal-2004.json": "587a615433b540bd5a24873da7d66b80686e1e02acf6bf66dc0d8b9ad568fc9a",
+  "research/makoto-yield/results/fits/ideal-2006.json": "bf93042905508a9a82f7d9d5cd40143c98bd55cb67e31d521b31773142d31e30",
+  "research/makoto-yield/results/fits/ideal-2008.json": "37ff944a9f85af575d48cfd7f0a647205f655e83d18af2baf5ebecdbfbbb488c",
+  "research/makoto-yield/results/fits/ideal-2010.json": "63f0fb91d4b9013d89e5f7b8c87c453984e10fc608e64201c640f6bbb0f84115",
+  "research/makoto-yield/results/fits/ideal-2012.json": "ad735b263a3b2f7e44dc42897434cab9d6b6c279cd15f16e599cfabe6ea636aa",
+  "research/makoto-yield/results/fits/prompt-2004.json": "5fbecc47555ba3bac04f926da70978ddd098cb603c1be3c395a2ca8c795dc59d",
+  "research/makoto-yield/results/fits/prompt-2006.json": "01934507f87eb2d6db98d04c097cabf79430283da88803bbe8088a86b19562f6",
+  "research/makoto-yield/results/fits/prompt-2008.json": "f4922dc1d62b356d3855fe4e20c90526550441cee2975dfc457015e1446dd1a1",
+  "research/makoto-yield/results/fits/prompt-2010.json": "0a520f7ba826016a1ce649ab89e3d39e62ae6542a8e0c23d9130eb0026b654f7",
+  "research/makoto-yield/results/fits/prompt-2012.json": "5fa7bacb9e17aa836b3b97d29d0e6109da8b4372fd0b4484637bae9e211c2a69",
+  "research/makoto-yield/results/develop.json": "a4ad0f7492bcd44050e1659f350ee2a9f9c700c0f0c5a5037ed6a7606cfe004a",
+  ".cache/makoto-yield/v1/inputs-prompt-2000.npz": "ab34f677eeddc77f7254ab68ebf66b0cc1721e028d2eface8c4d44921df0536c",
+  ".cache/makoto-yield/v1/inputs-ideal-2000.npz": "99a74bf57e520fbf7fa1afdca33ff690c7a5afa19e3d1f5e45d7f245ce0484ee",
+  ".cache/makoto-yield/v1/inputs-prompt-2002.npz": "88419f0fb0ac2036a7b44e9486f71b73598a1553f6b98247b88c6e6857264df9",
+  ".cache/makoto-yield/v1/inputs-ideal-2002.npz": "fc244786bc156f4d112314bb7cdeab40aa85ac3c9fda8853080f21e1173aac69",
+  ".cache/makoto-yield/v1/inputs-prompt-2004.npz": "c60455638601ea038e47071266ef79c13768ac5d7060526cc0526fd9fb36e059",
+  ".cache/makoto-yield/v1/inputs-ideal-2004.npz": "1907455ff39b1c88b07269193bfadf07852c64534f0ac75b4c5d713d544c19e1",
+  ".cache/makoto-yield/v1/inputs-prompt-2006.npz": "10c7582b00478fa112d8d4e4d77e5a7089beb8aec6ce153399e585b4f25a687d",
+  ".cache/makoto-yield/v1/inputs-ideal-2006.npz": "cbbce2ef0f34a33d8de55fffa6fc97acbaa8c4d465369f13ee1be2bb1e98c766",
+  ".cache/makoto-yield/v1/inputs-prompt-2008.npz": "c81876b0d43d2579fc06c42b4a6457b9899314bcbe7c02d9a4b275478379d919",
+  ".cache/makoto-yield/v1/inputs-ideal-2008.npz": "0b47b203412d55e0a1c585405c399fe794e073885a3021f23b869201adabffdb",
+  ".cache/makoto-yield/v1/inputs-prompt-2010.npz": "7a6f0198fe1754168c4058f759d9913ab16dfccce0b306e58cecdb9529340003",
+  ".cache/makoto-yield/v1/inputs-ideal-2010.npz": "41a7677943ede826227f4747111d607ebd637e72c086b4c3cc209781b4634b04",
+  ".cache/makoto-yield/v1/inputs-prompt-2012.npz": "87acb1c6094fd52d5403ff0234b898f8ca26f0984e8e2bed2260d051aa6da3dc",
+  ".cache/makoto-yield/v1/inputs-ideal-2012.npz": "f050615047db262891d29c507144cebd96f4f9b024a3165f6b3cd6eafa413b3f"
+ }
+}

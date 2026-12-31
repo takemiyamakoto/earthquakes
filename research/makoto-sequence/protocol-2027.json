@@ -1,0 +1,23 @@
+{
+ "title": "When a forecast that watches each sequence says it is at least 90% sure, is it right at least 90% of the time?",
+ "status": "final",
+ "window": {
+  "history_from": "2026-12-22T00:00:00.000Z",
+  "start": "2027-01-01T00:00:00.000Z",
+  "end": "2028-01-01T00:00:00.000Z"
+ },
+ "run_from": "2028-03-01T00:00:00.000Z",
+ "after": "public/data/confirmation-2027.json",
+ "source": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2026-12-22&endtime=2028-01-01&minmagnitude=4.8&eventtype=earthquake&orderby=time-asc",
+ "forecasts": "Each main shock of 2027 is an M6.0+ earthquake with no equal or larger one in whose zone it falls in the year before. It gets a forecast 1 hour, 6 hours, 1 day and 3 days after its origin, if the following seven days end inside the window and no equal or larger earthquake has been reported in its zone. The forecast is the chance of at least one M5.0+ in the zone in those seven days.",
+ "speaking": "The forecast speaks when that chance is at least 90% or at most 10%. The line in log odds that corrects the chance is fitted to earlier out-of-sample forecasts and frozen with the model.",
+ "depth": "The forecast reads the depth of 2027 main shocks. It therefore runs only after the depth test in research/protocol-2027.json has its result, and nothing here may be used to change that test.",
+ "ranges": "95% ranges from 4,000 resamples of 20 degree regions.",
+ "rule": "R1 is primary and decides the answer. The others give context and cannot rescue it. All are reported. The run happens once, with no interim looks.",
+ "claims": [
+  {"id": "R1", "primary": true, "claim": "Statements made at 90% come true at least 90% of the time, with a lower bound of at least 80%", "minimum_statements": 80},
+  {"id": "R2", "primary": false, "claim": "It speaks at least 1.25 times as often as the law that reads size and time alone, with a lower bound above one", "minimum_statements": 80},
+  {"id": "R3", "primary": false, "claim": "It gains over a law that reads size, time and the count so far, with a lower bound above zero", "minimum_statements": 80},
+  {"id": "R4", "primary": false, "claim": "It gains over the same law with the main shock's depth added, with a lower bound above zero", "minimum_statements": 80}
+ ]
+}

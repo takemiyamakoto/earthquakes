@@ -1,0 +1,27 @@
+{
+ "at": "2026-12-30T15:54:18+00:00",
+ "candidate": "makoto",
+ "choice": {
+  "ridge": 300.0,
+  "folds": {
+   "cart": 3000.0,
+   "makoto": 3000.0
+  }
+ },
+ "files": {
+  "research/makoto-sequence/PLAN.md": "011a1f8bb9258068e947e368e8506198ef567f693bbcb3ab415f08111f8f98cf",
+  "research/makoto-sequence/watch.py": "f722ce46146adbe02325dd93882e357018f9602f5c261d54748ee952dcb917d9",
+  "research/makoto-sequence/forecast.py": "9a84027a6677ba39d26555762716cbd9d6b84f62ff353baad55e8a77b862dc46",
+  "research/makoto-sequence/study.py": "3740a8a2fdc59c94f30f1cc9f1be0bdd391368f7b650c9e03d68f724c66482b4",
+  "research/makoto-sequence/report.py": "e122776b0054ae62043ececc693ab8bc0ff9f4a3b0bb8adcd7b8e8b7d09fc64a",
+  "research/makoto-sequence/test_sequence.py": "dad23e86da95dd49c14ada5242929654103e2b034cc8b26479ac231b7613a0d6",
+  "research/makoto-sequence/results/develop.json": "5a4b8d9bc6e55695c16127fc297bb66430f2b2c8a65dcff00c7257af84c236c9",
+  ".cache/makoto-sequence/v1/rows.npz": "e2c963599ddae637b8f2f9aa46420f477caff598d62dc02577de3dc2016b5b07",
+  "research/makoto-yield/places.py": "3405be85903487a088df114db54d22a48e195eceff15ee54755a40f6c84c4c9f",
+  "data/history.csv": "54f0d78537ee1a710958dd7460f3205c55814aa0e67c229c61be1ed7b59841f7",
+  "data/catalog.csv": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+  "data/confirm-2026.csv": "c8de35f06f4f7f824960ad01a06e4f01c46437c6943a69eb1edec98208a31eb0",
+  ".cache/soon/old.csv": "d79d3e176e0ae4f5a816703b5ea417c9db26eaa3478b8aba9a287850f1b476ee",
+  "data/reference/slab2.csv": "168867d46944d20059ec33693e2602a5637fe8016cac5fbe37cdb8247dfbb467"
+ }
+}

@@ -1,0 +1,84 @@
+{
+  "first": {
+    "known": {
+      "Linear": {
+        "ridge": 3.0
+      }
+    },
+    "makoto": {
+      "Makoto": {
+        "folds": 1,
+        "ridge": 30.0
+      }
+    },
+    "ridge": {
+      "Linear": {
+        "ridge": 10.0
+      }
+    },
+    "ridge and trees": {
+      "Trees": {
+        "ridge": 30.0,
+        "rounds": 10
+      }
+    },
+    "trees": {
+      "Trees": {
+        "ridge": null,
+        "rounds": 40
+      }
+    },
+    "universal": "Universal"
+  },
+  "mechanism": {
+    "known": {
+      "Linear": {
+        "ridge": 3.0
+      }
+    },
+    "makoto": {
+      "Makoto": {
+        "folds": 3,
+        "ridge": 30.0
+      }
+    },
+    "ridge": {
+      "Linear": {
+        "ridge": 30.0
+      }
+    },
+    "ridge and trees": {
+      "Trees": {
+        "ridge": 30.0,
+        "rounds": 10
+      }
+    },
+    "trees": {
+      "Trees": {
+        "ridge": null,
+        "rounds": 40
+      }
+    },
+    "universal": "Universal"
+  },
+  "locked": "2026-12-30T23:14:47+09:00",
+  "sha256": {
+    "PLAN.md": "c9c6557eed55b50cd7bf5ebf3e0e3b05a5115b45a29b35a5b287ba642f27ddee",
+    "src/main.rs": "0509f4a6eff567a7d2937d41c4d34be8cb5b029dd7490a9d9394548defc5152a",
+    "src/model.rs": "9fbd54298beb7931a4baf3b6aeef16667d7f95b76ecaefed1ea357f5483ea300",
+    "src/study.rs": "cf992ba234cee3b64d361b2a632be13f3f9d3be0809e82b0cc6f099832ba1448",
+    "src/table.rs": "249e1dd227861b48442e02d4f16573bd34b84a1a76d07343ca32771148c8c43d",
+    "Cargo.lock": "4ea0cc3e98efca7a07fd6fe756aabd900a6740c9f688291423d2d48e7f574d45",
+    "results/dev-first.json": "ea0f4be36650079801d126a557d748930622b64e50449556d088e76fe9fe0297",
+    "results/dev-mechanism.json": "bba6542a006abd6c3b89bd9f81a2ec97a954dbf22ae608ec8e7c89c3293db25c"
+  },
+  "inputs": {
+    "data/history.csv": "54f0d78537ee1a710958dd7460f3205c55814aa0e67c229c61be1ed7b59841f7",
+    "data/catalog.csv": "d0288aeebd6acea54fd5499dd3ea47c93b40df7f052bb05592173e69679df029",
+    "data/confirm-2026.csv": "c8de35f06f4f7f824960ad01a06e4f01c46437c6943a69eb1edec98208a31eb0",
+    "data/reference/slab2.csv": "168867d46944d20059ec33693e2602a5637fe8016cac5fbe37cdb8247dfbb467",
+    ".cache/soon/old.csv": "d79d3e176e0ae4f5a816703b5ea417c9db26eaa3478b8aba9a287850f1b476ee",
+    ".cache/sources/gcmt/jan76_dec20.ndk": "baed5ad29a69b57344c6025b27769b1012858aa6b5c807f984696d573c0f0eb4",
+    ".cache/sources/crust1/depthtomoho.xyz.zip": "36089a537ed45795557999003d0eada9935f1cc589a6ddb486a7eac716dc7ff2"
+  }
+}

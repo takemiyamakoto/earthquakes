@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 852" role="img" aria-labelledby="t d">
+<title id="t">Chances after a large earthquake, and what they rest on</title>
+<desc id="d">Above, stated chances of an aftershock of M5 or more against how often one came. Below, what counting and place add to the forecast at four times.</desc>
+<rect width="900" height="852" fill="white"/><g font-family="system-ui,sans-serif">
+<text x="24.0" y="38.0" font-size="21" fill="#191919" font-weight="650" text-anchor="start">When it is sure, it is right about 95% of the time</text>
+<text x="24.0" y="64.0" font-size="15" fill="#666666" font-weight="400" text-anchor="start">Chance of an M5+ in the next seven days, 5,305 forecasts after 1,351 main shocks of M6+, 2014–26.</text>
+<text x="24.0" y="85.0" font-size="15" fill="#666666" font-weight="400" text-anchor="start">Grouped by the chance stated. It says yes or no in the bold groups. Every forecast used earlier years only.</text>
+<circle cx="30.0" cy="111.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="44.0" y="116.0" font-size="14" fill="#191919" font-weight="400" text-anchor="start">Came true</text>
+<circle cx="136.0" cy="111.0" r="6" fill="#f47230" stroke="white" stroke-width="2"/>
+<text x="150.0" y="116.0" font-size="14" fill="#191919" font-weight="400" text-anchor="start">Stated</text>
+<path d="M190.0 156.0L190.0 450.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="190.0" y="470.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">0%</text>
+<path d="M332.5 156.0L332.5 450.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="332.5" y="470.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">25%</text>
+<path d="M475.0 156.0L475.0 450.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="475.0" y="470.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">50%</text>
+<path d="M617.5 156.0L617.5 450.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="617.5" y="470.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">75%</text>
+<path d="M760.0 156.0L760.0 450.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="760.0" y="470.0" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">100%</text>
+<text x="876.0" y="150.0" font-size="13" fill="#666666" font-weight="400" text-anchor="end">Forecasts</text>
+<text x="24.0" y="181.0" font-size="15" fill="#191919" font-weight="650" text-anchor="start">0% to 2%</text>
+<path d="M196.0 176.0L196.0 176.0" stroke="#9c9c9c" stroke-width="2"/>
+<circle cx="196.0" cy="176.0" r="6" fill="#f47230" stroke="white" stroke-width="2"/>
+<circle cx="196.0" cy="176.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="876.0" y="181.0" font-size="14" fill="#666666" font-weight="400" text-anchor="end">378</text>
+<text x="24.0" y="213.0" font-size="15" fill="#191919" font-weight="650" text-anchor="start">2% to 5%</text>
+<path d="M209.7 208.0L208.2 208.0" stroke="#9c9c9c" stroke-width="2"/>
+<circle cx="209.7" cy="208.0" r="6" fill="#f47230" stroke="white" stroke-width="2"/>
+<circle cx="208.2" cy="208.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="876.0" y="213.0" font-size="14" fill="#666666" font-weight="400" text-anchor="end">563</text>
+<text x="24.0" y="245.0" font-size="15" fill="#191919" font-weight="650" text-anchor="start">5% to 10%</text>
+<path d="M232.3 240.0L233.3 240.0" stroke="#9c9c9c" stroke-width="2"/>
+<circle cx="232.3" cy="240.0" r="6" fill="#f47230" stroke="white" stroke-width="2"/>
+<circle cx="233.3" cy="240.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="876.0" y="245.0" font-size="14" fill="#666666" font-weight="400" text-anchor="end">830</text>
+<text x="24.0" y="277.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">10% to 20%</text>
+<path d="M272.7 272.0L277.6 272.0" stroke="#9c9c9c" stroke-width="2"/>
+<circle cx="272.7" cy="272.0" r="6" fill="#f47230" stroke="white" stroke-width="2"/>
+<circle cx="277.6" cy="272.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="876.0" y="277.0" font-size="14" fill="#666666" font-weight="400" text-anchor="end">1,132</text>
+<text x="24.0" y="309.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">20% to 30%</text>
+<path d="M331.1 304.0L310.2 304.0" stroke="#9c9c9c" stroke-width="2"/>
+<circle cx="331.1" cy="304.0" r="6" fill="#f47230" stroke="white" stroke-width="2"/>
+<circle cx="310.2" cy="304.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="876.0" y="309.0" font-size="14" fill="#666666" font-weight="400" text-anchor="end">716</text>
+<text x="24.0" y="341.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">30% to 50%</text>
+<path d="M412.2 336.0L398.4 336.0" stroke="#9c9c9c" stroke-width="2"/>
+<circle cx="412.2" cy="336.0" r="6" fill="#f47230" stroke="white" stroke-width="2"/>
+<circle cx="398.4" cy="336.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="876.0" y="341.0" font-size="14" fill="#666666" font-weight="400" text-anchor="end">878</text>
+<text x="24.0" y="373.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">50% to 70%</text>
+<path d="M526.0 368.0L543.5 368.0" stroke="#9c9c9c" stroke-width="2"/>
+<circle cx="526.0" cy="368.0" r="6" fill="#f47230" stroke="white" stroke-width="2"/>
+<circle cx="543.5" cy="368.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="876.0" y="373.0" font-size="14" fill="#666666" font-weight="400" text-anchor="end">445</text>
+<text x="24.0" y="405.0" font-size="15" fill="#191919" font-weight="400" text-anchor="start">70% to 90%</text>
+<path d="M637.8 400.0L682.5 400.0" stroke="#9c9c9c" stroke-width="2"/>
+<circle cx="637.8" cy="400.0" r="6" fill="#f47230" stroke="white" stroke-width="2"/>
+<circle cx="682.5" cy="400.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="876.0" y="405.0" font-size="14" fill="#666666" font-weight="400" text-anchor="end">228</text>
+<text x="24.0" y="437.0" font-size="15" fill="#191919" font-weight="650" text-anchor="start">90% to 100%</text>
+<path d="M742.0 432.0L734.7 432.0" stroke="#9c9c9c" stroke-width="2"/>
+<circle cx="742.0" cy="432.0" r="6" fill="#f47230" stroke="white" stroke-width="2"/>
+<circle cx="734.7" cy="432.0" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="876.0" y="437.0" font-size="14" fill="#666666" font-weight="400" text-anchor="end">135</text>
+<text x="24.0" y="530.0" font-size="21" fill="#191919" font-weight="650" text-anchor="start">Place matters first, then the count takes over</text>
+<text x="24.0" y="556.0" font-size="15" fill="#666666" font-weight="400" text-anchor="start">Gain in nats per forecast, by time since the main shock. Bars show 95% ranges.</text>
+<path d="M100.0 804.0L640.0 804.0" stroke="#9c9c9c" stroke-width="1.0"/>
+<text x="88.0" y="809.0" font-size="13" fill="#666666" font-weight="400" text-anchor="end">0</text>
+<path d="M100.0 752.5L640.0 752.5" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="88.0" y="757.5" font-size="13" fill="#666666" font-weight="400" text-anchor="end">0.05</text>
+<path d="M100.0 701.0L640.0 701.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="88.0" y="706.0" font-size="13" fill="#666666" font-weight="400" text-anchor="end">0.1</text>
+<path d="M100.0 649.5L640.0 649.5" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="88.0" y="654.5" font-size="13" fill="#666666" font-weight="400" text-anchor="end">0.15</text>
+<path d="M100.0 598.0L640.0 598.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="88.0" y="603.0" font-size="13" fill="#666666" font-weight="400" text-anchor="end">0.2</text>
+<polyline points="153.0,802.6 293.0,671.1 433.0,667.7 573.0,696.4" fill="none" stroke="#257de0" stroke-width="2"/>
+<path d="M153.0 808.6L153.0 795.7" stroke="#257de0" stroke-width="2"/>
+<circle cx="153.0" cy="802.6" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<path d="M293.0 714.9L293.0 614.3" stroke="#257de0" stroke-width="2"/>
+<circle cx="293.0" cy="671.1" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<path d="M433.0 707.1L433.0 621.1" stroke="#257de0" stroke-width="2"/>
+<circle cx="433.0" cy="667.7" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<path d="M573.0 731.7L573.0 649.2" stroke="#257de0" stroke-width="2"/>
+<circle cx="573.0" cy="696.4" r="6" fill="#257de0" stroke="white" stroke-width="2"/>
+<text x="662.0" y="694.4" font-size="14" fill="#191919" font-weight="650" text-anchor="start">Counting aftershocks</text>
+<text x="662.0" y="712.4" font-size="14" fill="#666666" font-weight="400" text-anchor="start">over size alone</text>
+<polyline points="167.0,703.4 307.0,766.3 447.0,786.4 587.0,799.9" fill="none" stroke="#f47230" stroke-width="2"/>
+<path d="M167.0 730.1L167.0 674.2" stroke="#f47230" stroke-width="2"/>
+<circle cx="167.0" cy="703.4" r="6" fill="#f47230" stroke="white" stroke-width="2"/>
+<path d="M307.0 779.4L307.0 753.1" stroke="#f47230" stroke-width="2"/>
+<circle cx="307.0" cy="766.3" r="6" fill="#f47230" stroke="white" stroke-width="2"/>
+<path d="M447.0 797.5L447.0 775.4" stroke="#f47230" stroke-width="2"/>
+<circle cx="447.0" cy="786.4" r="6" fill="#f47230" stroke="white" stroke-width="2"/>
+<path d="M587.0 807.8L587.0 793.0" stroke="#f47230" stroke-width="2"/>
+<circle cx="587.0" cy="799.9" r="6" fill="#f47230" stroke="white" stroke-width="2"/>
+<text x="662.0" y="797.9" font-size="14" fill="#191919" font-weight="650" text-anchor="start">Knowing the place</text>
+<text x="662.0" y="815.9" font-size="14" fill="#666666" font-weight="400" text-anchor="start">once they are counted</text>
+<text x="160.0" y="836.0" font-size="14" fill="#666666" font-weight="400" text-anchor="middle">1 hour</text>
+<text x="300.0" y="836.0" font-size="14" fill="#666666" font-weight="400" text-anchor="middle">6 hours</text>
+<text x="440.0" y="836.0" font-size="14" fill="#666666" font-weight="400" text-anchor="middle">1 day</text>
+<text x="580.0" y="836.0" font-size="14" fill="#666666" font-weight="400" text-anchor="middle">3 days</text>
+</g></svg>

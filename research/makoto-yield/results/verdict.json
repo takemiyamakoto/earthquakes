@@ -1,0 +1,72 @@
+{
+ "regional yields help": {
+  "passed": true,
+  "checks": {
+   "makoto - one law": {
+    "prompt: at least 0.005": true,
+    "prompt: region-quarter range above zero": true,
+    "prompt: two-year range above zero": true,
+    "prompt: ahead in 2026": true,
+    "ideal: at least 0.005": true,
+    "ideal: region-quarter range above zero": true,
+    "ideal: two-year range above zero": true,
+    "ideal: ahead in 2026": true
+   }
+  }
+ },
+ "the whole forecast is better": {
+  "passed": false,
+  "checks": {
+   "makoto stack - makoto of the eighth study": {
+    "prompt: at least 0.005": false,
+    "prompt: region-quarter range above zero": true,
+    "prompt: two-year range above zero": true,
+    "prompt: ahead in 2026": false,
+    "ideal: at least 0.005": false,
+    "ideal: region-quarter range above zero": false,
+    "ideal: two-year range above zero": false,
+    "ideal: ahead in 2026": true
+   }
+  }
+ },
+ "the same, mixed stack": {
+  "passed": false,
+  "checks": {
+   "mixed stack - makoto of the eighth study": {
+    "prompt: at least 0.005": false,
+    "prompt: region-quarter range above zero": false,
+    "prompt: two-year range above zero": false,
+    "prompt: ahead in 2026": true,
+    "ideal: at least 0.005": false,
+    "ideal: region-quarter range above zero": false,
+    "ideal: two-year range above zero": false,
+    "ideal: ahead in 2026": true
+   }
+  }
+ },
+ "Makoto is needed": {
+  "passed": false,
+  "checks": {
+   "makoto - ridge": {
+    "prompt: at least 0.005": false,
+    "prompt: region-quarter range above zero": true,
+    "prompt: two-year range above zero": true,
+    "prompt: ahead in 2026": false,
+    "ideal: at least 0.005": false,
+    "ideal: region-quarter range above zero": true,
+    "ideal: two-year range above zero": true,
+    "ideal: ahead in 2026": true
+   },
+   "makoto - cart": {
+    "prompt: at least 0.005": false,
+    "prompt: region-quarter range above zero": false,
+    "prompt: two-year range above zero": true,
+    "prompt: ahead in 2026": false,
+    "ideal: at least 0.005": false,
+    "ideal: region-quarter range above zero": true,
+    "ideal: two-year range above zero": true,
+    "ideal: ahead in 2026": false
+   }
+  }
+ }
+}

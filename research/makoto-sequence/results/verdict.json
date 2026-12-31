@@ -1,0 +1,30 @@
+{
+ "reliable": {
+  "passed": true,
+  "checks": {
+   "statements right at least 90%": true,
+   "their lower bound at least 85%": true,
+   "yes right at least 85%": true,
+   "no right at least 85%": true,
+   "75 to 85% inside the 80% interval": true
+  }
+ },
+ "useful": {
+  "passed": true,
+  "checks": {
+   "speaks 1.25 times as often as size": true,
+   "lower bound above one": true,
+   "0.01 over watch": true,
+   "lower bound above zero": true
+  }
+ },
+ "Makoto needed": {
+  "passed": false,
+  "checks": {
+   "0.005 over ridge": false,
+   "lower bound over ridge": false,
+   "0.005 over cart": false,
+   "lower bound over cart": false
+  }
+ }
+}
