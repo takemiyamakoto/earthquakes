@@ -5,14 +5,14 @@ import { densityGrid } from '../src/density.ts'
 import { ground, onEarth } from '../src/ellipsoid.ts'
 import { isoSurface } from '../src/isosurface.ts'
 import { ecef, height } from '../src/patches.ts'
-import { camera, centerOn, cloud, coverage, detailAt, geometry, pan, radius, underPointer, zoomOffset } from '../src/subsurface.ts'
+import { camera, carry, centerOn, cloud, coverage, detailAt, geometry, inward, maxZoom, pan, radius, underPointer } from '../src/subsurface.ts'
 
 const near = (a, b, tolerance = 1e-8) => assert.ok(Math.abs(a - b) < tolerance, `${a} != ${b}`)
 const deep = (p, depth) => p.map((x) => x * (1 - depth / R))
-/** Where a place appears from the map center, right and down in Earth radii. */
+/** Where a place appears from the view's aim, right and down in Earth radii. */
 const seen = (point, view, depth = 0) => {
   const [right, up] = camera(view)
-  const center = onEarth(xyz(view.lat, view.lon), depth)
+  const center = onEarth(xyz(view.lat, view.lon), view.depth ?? 0)
   const away = onEarth(point, depth).map((x, i) => x - center[i])
   return [dot(away, right), -dot(away, up)]
 }
@@ -59,55 +59,107 @@ test('dragging follows the same screen directions after both tilt and turn', () 
 })
 
 test('an off-center zoom follows the same location through tilt and across the date line', () => {
-  const start = { lat: -20, lon: 175, tilt: 0, turn: 0 }
-  const point = underPointer(0.24, 0.13, 0, camera(start))
+  const start = { lat: -20, lon: 175, depth: 350, tilt: 0, turn: 0 }
+  const point = underPointer(0.24, 0.13, camera(start), start)
   let center = start
   for (const zoom of [1.5, 2.5, 3.8, 4.5, 5.9, 8, 4, 2, 1]) {
     const detail = detailAt(zoom)
     const view = { ...center, tilt: detail * 65, turn: -28 * detail }
     const depth = detail * 350
-    const r = zoom * (1 - depth / R)
-    center = centerOn(point, 0.24 / r, 0.13 / r, view, depth)
+    center = { ...view, ...centerOn(point, depth, 0.24 / zoom, 0.13 / zoom, view) }
     if (zoom > 4) assert.ok(center.lon < -160)
-    const [, , eye] = camera({ ...view, ...center })
-    const [x, y] = seen(point, { ...view, ...center }, depth)
+    const [x, y] = seen(point, center, depth)
     near(x * zoom, 0.24)
     near(y * zoom, 0.13)
-    assert.ok(dot(point, eye) > 0)
+    assert.ok(dot(point, camera(center)[2]) > 0)
   }
   near(center.lat, start.lat)
   near(center.lon, start.lon)
 })
 
-test('a centered zoom stays put and the inverse camera recovers an offset on the tilted globe', () => {
+test('any visible point can be held at any depth while the view is aimed at another', () => {
+  let checked = 0
+  for (const [lat, lon] of [[-20.5, -178.2], [54, 161], [0, 180], [71, -8], [-60, -26]])
+    for (const tilt of [0, 30, 65, 86])
+      for (const turn of [-150, -28, 90])
+        for (const depth of [0, 350, 700]) {
+          const view = { lat, lon, depth, tilt, turn }
+          const axes = camera(view)
+          for (const [dx, dy] of [[0, 0], [0.05, -0.02], [-0.08, 0.06]])
+            for (const layer of [0, 120, 640]) {
+              // Start from a view that has moved, as it does during a gesture.
+              const point = underPointer(dx, dy, axes, view, layer)
+              if (!point) continue
+              const [x, y] = seen(point, view, layer)
+              near(x, dx, 1e-5)
+              near(y, dy, 1e-5)
+              const next = centerOn(point, layer, dx, dy, { ...view, turn: turn + 3 })
+              if (!next) continue
+              const [u, v] = seen(point, { ...view, ...next, turn: turn + 3 }, layer)
+              near(u, dx, 1e-6)
+              near(v, dy, 1e-6)
+              checked++
+            }
+        }
+  assert.ok(checked > 1200, `only ${checked} views could be solved`)
+})
+
+test('the inverse camera recovers an offset on the tilted globe, and a centered zoom stays put', () => {
   const point = xyz(51, 160)
-  const view = { lon: 160, tilt: 65, turn: -28 }
-  const still = centerOn(point, 0, 0, view)
-  near(still.lat, 51)
-  near(still.lon, 160)
   for (const depth of [0, 350]) {
-    const next = centerOn(point, 0.04, -0.02, view, depth)
-    const k = 1 - depth / R
-    const [x, y] = seen(point, { ...view, ...next }, depth)
-    near(x, 0.04 * k)
-    near(y, -0.02 * k)
-    const back = underPointer(0.04, -0.02, view.tilt, camera({ ...view, ...next }), depth)
+    const view = { lat: 51, lon: 160, depth, tilt: 65, turn: -28 }
+    const still = centerOn(point, depth, 0, 0, view)
+    near(still.lat, 51)
+    near(still.lon, 160)
+    const next = { ...view, ...centerOn(point, depth, 0.04, -0.02, view) }
+    const [x, y] = seen(point, next, depth)
+    near(x, 0.04)
+    near(y, -0.02)
+    const back = underPointer(0.04, -0.02, camera(next), next, depth)
     // At depth this is good to a few meters.
     back.forEach((v, i) => near(v, point[i], depth ? 1e-6 : 1e-9))
   }
 })
 
+test('zooming in 3D keeps what is under the pointer there and brings the aim to its depth', () => {
+  // Each wheel event used to pick a place nearer the middle than the pointer,
+  // so what the reader pointed at slid away toward the edge.
+  for (const [px, py] of [[150, 0], [300, 0], [300, -120], [-250, 150]])
+    for (const depth of [40, 350, 610]) {
+      const base = 330
+      let zoom = 6
+      let view = { lat: -20.5, lon: -178.2, depth: 350, tilt: 65, turn: -28 }
+      const point = underPointer(px / (base * zoom), py / (base * zoom), camera(view), view, depth)
+      if (!point) continue
+      const away = () => Math.hypot(...onEarth(point, depth).map((v, i) => v - onEarth(xyz(view.lat, view.lon), view.depth)[i]))
+      const before = away()
+      while (zoom < maxZoom) {
+        const next = Math.min(maxZoom, zoom * 1.05)
+        view.depth = depth + ((view.depth - depth) * zoom) / next
+        zoom = next
+        view = { ...view, ...centerOn(point, depth, px / (base * zoom), py / (base * zoom), view) }
+      }
+      const [x, y] = seen(point, view, depth)
+      near(x * base * zoom, px, 1e-4)
+      near(y * base * zoom, py, 1e-4)
+      near(view.depth, depth + ((350 - depth) * 6) / maxZoom, 1e-6)
+      // The view turns about its aim. The nearer that is, the less it swings.
+      assert.ok(away() < (1.25 * before * 6) / maxZoom, `${away() * R} km from the aim, ${before * R} before`)
+    }
+})
+
 test('zooming over Tonga, Japan or Kamchatka brings the pointed location into the full detail area', () => {
-  const start = { lat: 12, lon: 145, tilt: 0, turn: 0 }
+  const start = { lat: 12, lon: 145, depth: 350, tilt: 0, turn: 0 }
   for (const point of [xyz(-20.5, -178.2), xyz(38, 141), xyz(54.45, 161.69)]) {
     const [dx, dy] = seen(point, start)
     let lon = start.lon
-    for (const zoom of [1, 2, 3, 4, 5, 6, 8, 14, 6, 4, 2, 1]) {
+    for (const zoom of [1, 2, 3, 4, 5, 6, 8, 14, maxZoom, 14, 6, 4, 2, 1]) {
       const detail = detailAt(zoom)
       const tilt = 65 * detail
-      const r = zoom * (1 - detail * 350 / R)
-      const { x, y } = zoomOffset(dx / r, dy / r, tilt, detail)
-      const center = centerOn(point, x, y, { lon, tilt, turn: -28 * detail }, detail * 350)
+      const share = inward(dx / zoom, dy / zoom, tilt, detail)
+      assert.ok(share > 0 && share <= 1)
+      const view = { lon, depth: 350, tilt, turn: -28 * detail }
+      const center = centerOn(point, detail * 350, (dx / zoom) * share, (dy / zoom) * share, view)
       if (zoom >= 6) assert.equal(coverage(dot(point, xyz(center.lat, center.lon))), 1)
       if (zoom === 1) {
         near(center.lat, start.lat)
@@ -119,11 +171,28 @@ test('zooming over Tonga, Japan or Kamchatka brings the pointed location into th
 })
 
 test('zoom falls back to the center over empty sky or beyond a reachable polar latitude', () => {
-  const view = { lat: 0, lon: 0, tilt: 0, turn: 0 }
-  assert.equal(underPointer(0.9, 0.7, 0, camera(view)), undefined)
-  assert.equal(centerOn(xyz(20, 0), 1.1, 0, view), undefined)
-  assert.equal(centerOn(xyz(89, 0), 0.2, 0, view), undefined)
-  assert.equal(centerOn(xyz(85, 0), 0, 0.5, view), undefined)
+  const view = { lat: 0, lon: 0, depth: 0, tilt: 0, turn: 0 }
+  assert.equal(underPointer(0.9, 0.7, camera(view), view), undefined)
+  assert.equal(centerOn(xyz(20, 0), 0, 1.1, 0, view), undefined)
+  assert.equal(centerOn(xyz(89, 0), 0, 0.2, 0, view), undefined)
+  assert.equal(centerOn(xyz(85, 0), 0, 0, 0.5, view), undefined)
+})
+
+test('moving up the page goes deeper, stops at either end of the column and never races', () => {
+  const r = 330 * 10
+  // From overhead the page is flat ground, so the depth stays as it was.
+  assert.deepEqual(carry(50, { tilt: 0, depth: 350, r }), { depth: 350, y: 50 })
+  const down = carry(-50, { tilt: 65, depth: 350, r })
+  near(down.depth, 350 + (50 / r) * R * Math.sin(65 * rad))
+  near(down.y, -50)
+  for (const tilt of [0, 30, 65, 76, 86]) for (const depth of [0, 350, 700]) for (const dy of [-400, -20, 20, 400]) {
+    const next = carry(dy, { tilt, depth, r })
+    assert.ok(next.depth >= 0 && next.depth <= 700)
+    assert.ok(next.y * dy >= 0 && Math.abs(next.y) <= Math.abs(dy) + 1e-9)
+    // Whatever depth doesn't cover comes from the ground.
+    const ground = (next.y + ((next.depth - depth) / R) * r * Math.sin(tilt * rad)) / Math.cos(tilt * rad)
+    assert.ok(Math.abs(ground) <= 4.2 * Math.abs(dy), `${ground} for ${dy} at ${tilt}°`)
+  }
 })
 
 test('local detail fades across the date line without hiding the surrounding globe', () => {

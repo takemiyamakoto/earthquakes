@@ -44,7 +44,7 @@ export function scale(ctx: CanvasRenderingContext2D, v: Scene, axes: Axes, x: nu
   ctx.lineTo(x, top + length)
   for (let depth = 0; depth <= 700; depth += 100) {
     const y = top + length * depth / 700
-    const label = depth === 0 || depth === 700 || (length > 120 && depth % 200 === 0)
+    const label = depth === 0 || depth === 700 || (length > 120 && depth % (length > 480 ? 100 : 200) === 0)
     ctx.moveTo(x - (label ? 7 : 3), y)
     ctx.lineTo(x, y)
     if (label) {

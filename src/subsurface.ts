@@ -19,6 +19,13 @@ export const coverage = (cosine: number) => clamp((cosine - rim) / (innerRim - r
 // Leave enough room for the overview flights to live epicenters.
 export const overhead = 2.6
 export const closeZoom = 3
+export const minZoom = 0.75
+/** Close enough for the 0–700 km column to fill a large screen. Any closer
+ * and the 10 km sampling would show at the edges of thin sheets. */
+export const maxZoom = 24
+/** The view is aimed at the middle of the 0–700 km column until the reader
+ * zooms in on something above or below it. */
+export const midDepth = 350
 export function detailAt(zoom: number) {
   const t = clamp((zoom - overhead) / 3, 0, 1)
   return t * t * (3 - 2 * t)
@@ -33,6 +40,17 @@ export function pan(dx: number, dy: number, { tilt, turn }: Angles) {
   return { east: -c * dx - s * along, north: -s * dx + c * along }
 }
 
+/** Move the view's aim up or down the page, staying at the same distance from
+ * the reader. On a tilted view that is mostly depth. Past either end of the
+ * column only the ground is left to follow, and seen almost edge on it would
+ * rush by, so hold it back. Returns the new depth and the pixels to move. */
+export function carry(dy: number, { tilt, depth, r }: { tilt: number; depth: number; r: number }) {
+  const lean = Math.sin(tilt * rad)
+  const next = clamp(depth - (dy / r) * R * lean, 0, 700)
+  const left = dy * lean ** 2 + ((next - depth) / R) * r * lean
+  return { depth: next, y: dy - left * (1 - Math.min(1, 4 * Math.cos(tilt * rad))) }
+}
+
 export type Axes = [XYZ, XYZ, XYZ]
 export function camera({ lat, lon, tilt, turn }: Angles & { lat: number; lon: number }): Axes {
   const e = xyz(0, lon + 90),
@@ -45,45 +63,46 @@ export function camera({ lat, lon, tilt, turn }: Angles & { lat: number; lon: nu
   return [right, rotate(away, up, tilt), rotate(up, away, -tilt)]
 }
 
+/** The point in the middle of the screen, which the view turns about. */
+export type Focus = { lat: number; lon: number; depth: number }
+
 /** As the globe tilts, guide a location near the limb into the detailed
  * part of the fit. Use the projected width and height of the inner arc
- * to ease the pointer offset inward. Leave overhead navigation unchanged. */
-export function zoomOffset(dx: number, dy: number, tilt: number, detail: number) {
+ * to ease the pointer offset inward. Leave overhead navigation unchanged.
+ * Returns the share of the offset to keep. */
+export function inward(dx: number, dy: number, tilt: number, detail: number) {
   const height = Math.sin(tilt * rad + innerAngle) - Math.sin(tilt * rad)
-  const scale = 1 - detail + detail / Math.hypot(1, dx / Math.sin(innerAngle), dy / height)
-  return { x: dx * scale, y: dy * scale }
+  return 1 - detail + detail / Math.hypot(1, dx / Math.sin(innerAngle), dy / height)
 }
 
-/** The place under a point on screen. Offsets are measured from the focus,
- * positive right and down, in units of Earth's radius at the focus depth. */
-export function underPointer(dx: number, dy: number, tilt: number, axes: Axes, depth = 0): XYZ | undefined {
-  const [right, up, eye] = axes
-  const [s, c] = [Math.sin(tilt * rad), Math.cos(tilt * rad)]
-  const focus = onEarth(eye.map((x, i) => x * c + up[i] * s) as XYZ, depth)
-  const k = 1 - depth / R
-  return facing(dot(focus, right) + dx * k, dot(focus, up) - dy * k, axes, depth / R)
+/** The place under a point on screen, in the layer at a given depth. Offsets
+ * are measured from the focus, right and down, in Earth radii. */
+export function underPointer(dx: number, dy: number, axes: Axes, focus: Focus, depth = 0): XYZ | undefined {
+  const at = onEarth(xyz(focus.lat, focus.lon), focus.depth)
+  return facing(dot(at, axes[0]) + dx, dot(at, axes[1]) - dy, axes, depth / R)
 }
 
-/** Find the new map center which keeps a geographic point under a gesture
- * as the globe grows and tilts. A sphere has a direct answer. Correct it by
- * what it misses on the ellipsoid, which shrinks some 300 times per round. */
-export function centerOn(point: XYZ, dx: number, dy: number, view: Angles & { lon: number }, depth = 0) {
-  let x = dx,
-    y = dy
-  let best: { lat: number; lon: number } | undefined
+/** Find the map center, `focus.depth` below which the view is aimed, that keeps
+ * a point at its own depth under a gesture as the globe grows, tilts and turns.
+ * A sphere has a direct answer when both depths are equal. Start there and
+ * correct for what it misses. */
+export function centerOn(point: XYZ, depth: number, dx: number, dy: number, focus: Angles & { lon: number; depth: number }) {
   const p = onEarth(point, depth)
   const k = 1 - depth / R
-  for (let i = 0; i < 8; i++) {
-    const next = centerOnSphere(point, x, y, view)
-    if (!next) break
+  let x = dx / k,
+    y = (dy - ((depth - focus.depth) / R) * Math.sin(focus.tilt * rad)) / k
+  let best: { lat: number; lon: number } | undefined
+  for (let i = 0; i < 16; i++) {
+    const next = centerOnSphere(point, x, y, focus)
+    if (!next) return
     best = next
-    const [right, up] = camera({ ...view, ...next })
-    const focus = onEarth(xyz(next.lat, next.lon), depth)
-    const away = p.map((v, j) => (v - focus[j]) / k) as XYZ
+    const [right, up] = camera({ ...focus, ...next })
+    const at = onEarth(xyz(next.lat, next.lon), focus.depth)
+    const away = p.map((v, j) => v - at[j]) as XYZ
     const [u, v] = [dx - dot(away, right), dy + dot(away, up)]
     if (Math.hypot(u, v) < 1e-12) break
-    x += u
-    y += v
+    x += u / k
+    y += v / k
   }
   return best
 }

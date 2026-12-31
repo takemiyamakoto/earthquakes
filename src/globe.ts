@@ -1,9 +1,8 @@
-import { camera, centerOn, closeZoom, coverage, detailAt, overhead, pan, underPointer, zoomOffset, type Angles } from './subsurface.ts'
-import { twoFingers, webkitGesture, wheelGesture } from './globe-gesture.ts'
-import { trackpad } from './trackpad.ts'
+import { camera, carry, centerOn, closeZoom, coverage, detailAt, inward, maxZoom, midDepth, minZoom, overhead, pan, underPointer, type Angles } from './subsurface.ts'
+import { dragTurn, scrollZoom, twoFingers, webkitGesture } from './globe-gesture.ts'
 import { rocks, comparison, scale, type LocalSurface } from './rock.ts'
 import type { SlabMesh } from './slabs.ts'
-import { onEarth, rho } from './ellipsoid.ts'
+import { onEarth } from './ellipsoid.ts'
 import { crossings, seamColor, sheetColors, supportXY } from './manifolds.ts'
 import { Earth, loadTerrain, type View, type Scene } from './earth.ts'
 import type { Overlay } from './overlays.ts'
@@ -13,7 +12,7 @@ import { alertColor, inZone, type Box, type Raised, type Sparks } from './signal
 import { ago } from './realtime.ts'
 import { dots, sky, type Veil } from './sphere.ts'
 import { shells, type Shown, type Volume } from './shells.ts'
-import { cutting, removed, site } from './voxels.ts'
+import { cutting, density, levels, local, removed, site, strike, type Spot } from './voxels.ts'
 import { sunlight } from './sun.ts'
 import {
   band,
@@ -161,7 +160,7 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     }
     return traces.get(f)!
   }
-  const view: Scene = { ...initial, tilt: 0, turn: 0, x: 0, y: 0, width: 0, height: 0, r: 1 }
+  const view: Scene = { ...initial, depth: midDepth, tilt: 0, turn: 0, x: 0, y: 0, width: 0, height: 0, r: 1 }
   let baseRadius = 1,
     dpr = 1
   let hits: Hit[] = []
@@ -175,23 +174,72 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
   let pair: ReturnType<typeof twoFingers> | undefined
   let nativeGesture: ReturnType<typeof webkitGesture> | undefined
   let pairMoved = false, orbiting = false
-  let trackpadUntil = 0
-  let anchor: { point: XYZ; x: number; y: number; dx: number; dy: number } | undefined
+  let busyUntil = 0
+  /** A point held at a position on the page while the view changes around it.
+   * Without a depth of its own it stands for the column below a place. */
+  interface Anchor extends Partial<Spot> {
+    point: XYZ
+    x: number
+    y: number
+    zoom: number
+    /** What `inward` left of the offset when a zoom began above the 3D view. */
+    share?: number
+    turning?: boolean
+  }
+  let anchor: Anchor | undefined
+  let zoomedAt = 0
+  // What dragging does in 3D. Shift or the right button does the other.
+  let mode: 'turn' | 'move' = 'turn'
+  let leveling = false
   let detail = 0,
     reveal = 0,
     rulerX = 0
   const dotScale = () => (1 - detail) * clamp(Math.sqrt(view.r / 465), 0.74, 2.65) + detail * 1.05
-  // Follow the surface at overview scale and the middle of the 0–700 km
-  // column up close. A centered zoom should never pan as the globe tilts.
-  const pivotDepth = () => detail * 350
-  const focusRadius = () => view.r * (1 - pivotDepth() / R)
-  function anchorAt(x: number, y: number) {
-    anchor = undefined
-    if (rho((x - view.x) / view.r, (view.y - y) / view.r, axes) >= 1) return
-    const r = focusRadius()
-    const offset = zoomOffset((x - across) / r, (y - middle) / r, view.tilt, detail)
-    const point = underPointer(offset.x, offset.y, view.tilt, axes, pivotDepth())
-    if (point) anchor = { point, x, y, dx: 0, dy: 0 }
+  /** Logs of the densities that count as solid and as visible at all. */
+  const solidity = () => {
+    const shown = layers.shown ?? 'all'
+    return shown === 'all' ? [Math.log10(levels[1]), Math.log10(levels[0])] : [Math.log10(levels[shown]), Math.log10(levels[shown])]
+  }
+  /** The shell or hypocenter drawn at a position on the page. */
+  function found(x: number, y: number): Spot | undefined {
+    if (veil && veil.opacity > 0.3) {
+      const [solid, faint] = solidity()
+      const spot = strike(veil.volume, axes, (x - view.x) / view.r, (view.y - y) / view.r, solid, faint, veil.cut)
+      if (spot) return spot
+    }
+    if (!detail || !depths()) return
+    const item = hit(x, y)
+    if (item && 'depth' in item) return { point: item.point, depth: clamp(item.depth, 0, 700) }
+  }
+  /** Hold what is under the pointer. A zoom that starts from the overview
+   * follows the whole column, because its structure is not in view yet. */
+  function anchorAt(x: number, y: number, zooming = false) {
+    const dx = (x - across) / view.r,
+      dy = (y - middle) / view.r
+    const layer = detail * view.depth
+    const spot = found(x, y)
+    const early = zooming && detail < 1
+    const share = early ? inward(dx, dy, view.tilt, detail) : undefined
+    const at = { x, y, zoom: view.zoom, share }
+    const point = spot?.point ?? underPointer(dx, dy, axes, view, layer)
+    if (point) anchor = { ...at, point, depth: spot?.depth ?? (early ? undefined : layer) }
+    else {
+      // Close to the horizon only the ground is left.
+      const ground = underPointer(dx, dy, axes, view)
+      anchor = ground && { ...at, point: ground, depth: 0 }
+    }
+  }
+  /** Hold the middle of the view, at the depth of the structure seen there. */
+  function anchorCenter(zooming = false) {
+    const point = xyz(view.lat, view.lon)
+    if (veil && veil.opacity > 0.3) {
+      // Once the view is aimed inside a shell, keep it there. Picking again
+      // after each turn would walk toward whichever side is nearest.
+      const p = point.map((v) => v * (1 - view.depth / R)) as XYZ
+      if (density(veil.volume, local(p, site(veil.volume.center))) > solidity()[1] - 0.3)
+        return void (anchor = { point, depth: view.depth, x: across, y: middle, zoom: view.zoom })
+    }
+    anchorAt(across, middle, zooming)
   }
   const compass = $('orient').querySelector('svg')!
   let buttonBox: Box | undefined
@@ -199,8 +247,6 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
   const tilt = $<HTMLInputElement>('tilt')
   const turn = $<HTMLInputElement>('turn')
   const touchHint = $('touch-hint')
-  const nativeTwist = 'GestureEvent' in window
-  const pad = nativeTwist ? undefined : trackpad($('trackpad-note'), $<HTMLButtonElement>('tune-trackpad'))
   let day = 0
   // Plate boundaries draw themselves once, as the globe arrives.
   let drawn = 1
@@ -213,30 +259,36 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     detail = layers.learned ? detailAt(zoom) : 0
     // Move continuously from overhead to an oblique view. When the reader
     // sets the angles, keep them until zooming back out to the whole Earth.
-    if (zoom <= overhead) manual = undefined
+    if (zoom <= overhead) {
+      manual = undefined
+      view.depth = midDepth
+    }
     const weight = layers.learned ? clamp((zoom - overhead) / (closeZoom - overhead), 0, 1) : 0
     view.tilt = manual ? manual.tilt * weight : 65 * detail
     view.turn = manual ? manual.turn * weight : -28 * detail
     const r = view.r = baseRadius * zoom
     if (anchor) {
-      const radius = focusRadius()
-      const offset = zoomOffset((anchor.x - across) / radius, (anchor.y - middle) / radius, view.tilt, detail)
-      const next = centerOn(anchor.point, offset.x + anchor.dx / radius, offset.y + anchor.dy / radius, view, pivotDepth())
+      // Magnify about the anchor in all three dimensions, so that the view
+      // ends up aimed at its depth and then turns about it.
+      if (anchor.depth !== undefined) view.depth = clamp(anchor.depth + ((view.depth - anchor.depth) * anchor.zoom) / zoom, 0, 700)
+      anchor.zoom = zoom
+      const dx = (anchor.x - across) / r,
+        dy = (anchor.y - middle) / r
+      const share = anchor.share ? Math.min(1, inward(dx, dy, view.tilt, detail) / anchor.share) : 1
+      const next = centerOn(anchor.point, anchor.depth ?? detail * view.depth, dx * share, dy * share, view)
       if (next) Object.assign(view, next)
-      if (!next || (zoom === aim && pointers.size < 2 && !nativeGesture)) anchor = undefined
+      else anchor = undefined
     }
     const { lat, lon } = view
     const center = xyz(lat, lon)
     axes = camera(view)
     view.axes = view.tilt || view.turn ? axes : undefined
     const [east, north, eye] = axes
-    // Keep the midpoint of the 0–700 km column centered as Earth tilts.
-    const focus = onEarth(center, 350)
+    const focus = onEarth(center, view.depth)
     const x = view.x = across - r * dot(focus, east)
     const y = view.y = middle + r * dot(focus, north)
     const bearing = Math.atan2(Math.sin(view.turn * rad), Math.cos(view.turn * rad) * Math.cos(view.tilt * rad))
     compass.style.transform = `rotate(${bearing}rad)`
-    if (weight !== 1) pad?.cancel()
     if (weight === 1) {
       tilt.value = String(view.tilt)
       turn.value = String(view.turn)
@@ -470,13 +522,55 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
       const ruler = scale(ctx, view, axes, rulerX)
       if (ruler) pulses.reserved.push(ruler)
     }
-    $('coords').textContent = formatCoordinate(lat, lon)
+    if ((moving || dragging) && anchor?.turning) drawPivot(anchor.depth)
+    $('coords').textContent = formatCoordinate(lat, lon) + (weight === 1 ? `  ${Math.round(view.depth)} km deep` : '')
+    // The buttons change with the 3D view, and labels keep clear of them.
+    if (near !== (weight === 1)) {
+      near = weight === 1
+      measureButtons()
+    }
+  }
+  /** Mark the point that the view turns about, and say how deep it is. */
+  function drawPivot(depth?: number) {
+    ctx.save()
+    ctx.translate(across, middle)
+    ctx.beginPath()
+    ctx.arc(0, 0, 9, 0, tau)
+    for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      ctx.moveTo(5 * a, 5 * b)
+      ctx.lineTo(14 * a, 14 * b)
+    }
+    for (const [width, color] of [[4, '#04101dc0'], [1.5, '#ffffff']] as const) {
+      ctx.lineWidth = width
+      ctx.strokeStyle = color
+      ctx.stroke()
+    }
+    if (depth !== undefined) {
+      ctx.font = '11px Plex'
+      ctx.textBaseline = 'middle'
+      ctx.lineJoin = 'round'
+      ctx.lineWidth = 3
+      ctx.strokeStyle = '#04101dd9'
+      ctx.fillStyle = '#ffffff'
+      const text = Math.round(depth) + ' km'
+      ctx.strokeText(text, 20, 0)
+      ctx.fillText(text, 20, 0)
+    }
+    ctx.restore()
   }
   /** Position inside <main>, ignoring transforms, so panels may slide in. */
   function edge(el: HTMLElement, side: 'offsetLeft' | 'offsetTop') {
     let n = 0
     for (let e: HTMLElement | null = el; e && e.tagName !== 'MAIN'; e = e.offsetParent as HTMLElement | null) n += e[side]
     return n
+  }
+  let near = false
+  // Keep globe labels clear of the zoom buttons, especially on narrow phones.
+  function measureButtons() {
+    const buttons = document.querySelector<HTMLElement>('.map-buttons')!
+    buttonBox = buttons.offsetWidth
+      ? [edge(buttons, 'offsetLeft'), edge(buttons, 'offsetTop'), buttons.offsetWidth, buttons.offsetHeight]
+      : undefined
   }
   function resize() {
     anchor = undefined
@@ -485,11 +579,7 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     const mobile = width <= 760
     const below = $('daily-time').hidden ? '.timeline' : '#daily-time'
     const free = edge(document.querySelector<HTMLElement>(below)!, 'offsetTop')
-    // Keep globe labels clear of the zoom buttons, especially on narrow phones.
-    const buttons = document.querySelector<HTMLElement>('.map-buttons')!
-    buttonBox = buttons.offsetWidth
-      ? [edge(buttons, 'offsetLeft'), edge(buttons, 'offsetTop'), buttons.offsetWidth, buttons.offsetHeight]
-      : undefined
+    measureButtons()
     // Short landscape layouts fold the controls into one row and hide the hint.
     phoneBars = mobile
       ? [[0, 0, width, buttonBox ? 110 : 62], [0, free - (buttonBox ? 86 : 32), width, height]]
@@ -544,20 +634,21 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     movedAt = 0,
     beat = 0,
     aim = view.zoom
-  let flight: { from: View; to: View; start: number; time: number } | undefined
+  let flight: { from: Required<View>; to: Required<View>; start: number; time: number } | undefined
   const drift = { lat: 0, lon: 0 } // Degrees per millisecond after a flick.
   let spinning = false,
     hovering = false
   const dialog = document.querySelector('dialog')!
 
   function advance(now: number, dt: number) {
-    const { lat, lon, zoom } = view
+    const { lat, lon, zoom, depth } = view
     if (flight) {
       const { from, to, start, time } = flight
       const t = time ? clamp((now - start) / time, 0, 1) : 1
       const k = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2
       view.lon = wrap(from.lon + wrap(to.lon - from.lon) * k)
       view.lat = from.lat + (to.lat - from.lat) * k
+      view.depth = from.depth + (to.depth - from.depth) * k
       // Pull back on the way, more for a longer trip at closer range.
       const far = Math.hypot(wrap(to.lon - from.lon), to.lat - from.lat) / 180
       const lift = Math.min(0.55, far * Math.max(0, Math.min(from.zoom, to.zoom) - 0.9))
@@ -577,6 +668,16 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
       }
       if (turning()) view.lon = wrap(view.lon - 0.0024 * dt)
     }
+    let swung = false
+    if (leveling && manual) {
+      const [yaw, pitch] = [wrap(-28 * detail - manual.turn), 65 * detail - manual.tilt]
+      swung = true
+      if (calm.matches || Math.hypot(yaw, pitch) < 0.1) manual = undefined
+      else {
+        const k = 1 - Math.exp(-dt / 110)
+        turnBy(yaw * k, pitch * k)
+      }
+    } else leveling = false
     if (drawn < 1) {
       drawn = Math.min(1, drawn + dt / 2100)
       dirty = true
@@ -600,7 +701,7 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
       day = calm.matches ? want : clamp(day + (Math.sign(want - day) * dt) / 500, 0, 1)
       dirty = true
     }
-    return lat !== view.lat || lon !== view.lon || zoom !== view.zoom
+    return swung || lat !== view.lat || lon !== view.lon || zoom !== view.zoom || depth !== view.depth
   }
   const turning = () => spinning && !hovering && !dragging && !layers.selected && !dialog.open
   function tick(now: number) {
@@ -616,7 +717,7 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     }
     const flaring = !layers.backtest && Boolean(gpu?.dots.busy())
     if (moved || dirty) {
-      const busy = moved || dragging || now < trackpadUntil || Boolean(replay) || Boolean((layers.volume ?? layers.surface) && layers.learned && reveal < 1)
+      const busy = moved || dragging || now < busyUntil || Boolean(replay) || Boolean((layers.volume ?? layers.surface) && layers.learned && reveal < 1)
       paint(busy)
       dirty = false
       // A still frame has full detail and can be pointed at.
@@ -673,25 +774,27 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
   function go(v: View, time?: number) {
     nativeGesture = undefined
     anchor = undefined
+    leveling = false
     const far = Math.hypot(wrap(v.lon - view.lon) * Math.cos(v.lat * rad), v.lat - view.lat) / 180
     const deep = Math.abs(Math.log(v.zoom / view.zoom))
     drift.lat = drift.lon = 0
     flight = {
-      from: { lat: view.lat, lon: view.lon, zoom: view.zoom },
-      to: v,
+      from: { lat: view.lat, lon: view.lon, zoom: view.zoom, depth: view.depth },
+      to: { ...v, depth: clamp(v.depth ?? midDepth, 0, 700) },
       start: performance.now(),
       time: calm.matches ? 0 : (time ?? Math.min(1700, 520 + 1100 * far + 260 * deep)),
     }
     wake()
   }
   function focusDepth(v: View) {
-    // A 3D shortcut should still reveal depth after a manual overhead view.
-    if (manual?.tilt === 0) manual = undefined
+    // A 3D shortcut should still reveal depth after a view from overhead.
+    if (manual && manual.tilt < 30) manual = undefined
     if (document.activeElement instanceof HTMLButtonElement) canvas.focus({ preventScroll: true })
     go(v)
   }
   function spin(on: boolean) {
     spinning = on && !detail && Boolean(gpu) && !calm.matches
+    if (spinning) anchor = undefined
     $('spin').setAttribute('aria-pressed', String(spinning))
     wake()
   }
@@ -702,9 +805,9 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
   }
   /** Taking hold of the globe ends flights and rotation. */
   function hold() {
-    pad?.cancel()
     nativeGesture = undefined
     anchor = undefined
+    leveling = false
     flight = undefined
     drift.lat = drift.lon = 0
     aim = view.zoom
@@ -719,31 +822,31 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
   }
   function zoom(k: number, pointer?: MouseEvent) {
     flight = undefined
+    leveling = false
     if (spinning) spin(false)
     drift.lat = drift.lon = 0
-    if (pointer) anchorAt(pointer.offsetX, pointer.offsetY)
-    else anchor = undefined
-    aim = clamp(aim * k, 0.75, 14)
+    const x = pointer?.offsetX ?? across,
+      y = pointer?.offsetY ?? middle
+    // Hold one point through a whole scroll. On the way into the 3D view the
+    // globe tilts underneath the pointer, so hold on until it gets there.
+    const now = performance.now()
+    const same = anchor && !anchor.turning && Math.hypot(anchor.x - x, anchor.y - y) < 4 && (now - zoomedAt < 250 || detail < 1)
+    if (!same) {
+      if (pointer) anchorAt(x, y, true)
+      else anchorCenter(true)
+    }
+    zoomedAt = now
+    aim = clamp(aim * k, minZoom, maxZoom)
     wake()
   }
-  const scroll = pad?.move ?? wheelGesture(false)
   const canOrbit = () => view.zoom >= closeZoom && !!layers.learned
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault()
     if (nativeGesture || pair) return
-    const step = scroll(e, canOrbit(), view.height, (manual ?? view).tilt)
-    if (!step) return
-    if ('zoom' in step) zoom(step.zoom, e)
-    else if (step.turn || step.tilt) {
-      trackpadUntil = performance.now() + 120
-      orbit(step.turn, step.tilt)
-    }
+    const k = scrollZoom(e, view.height)
+    if (k !== 1) zoom(k, e)
   }, { passive: false })
 
-  if (nativeTwist) {
-    $('trackpad-help').textContent = 'Twist two fingers on the trackpad to turn. Slide up or down to tilt.'
-    $('near-controls').textContent = 'Twist to turn or slide two fingers to tilt'
-  }
   // WebKit can deliver part or all of a twist on the first and last
   // events. Touchscreen contacts already have their own pointer handlers.
   function trackpadGesture(e: Event) {
@@ -754,37 +857,38 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
       hold()
       nativeGesture = webkitGesture()
       const rect = canvas.getBoundingClientRect()
-      if (Number.isFinite(clientX) && Number.isFinite(clientY)) anchorAt(clientX - rect.left, clientY - rect.top)
+      if (Number.isFinite(clientX) && Number.isFinite(clientY)) anchorAt(clientX - rect.left, clientY - rect.top, true)
     }
     if (!nativeGesture) return
     const step = nativeGesture(scale, rotation)
     if (e.type === 'gestureend') nativeGesture = undefined
-    if (step.turn && canOrbit()) {
-      anchor = undefined
-      changeAngles(step.turn, 0)
-    } else if (step.zoom === 1) return
-    aim = view.zoom = clamp(view.zoom * step.zoom, 0.75, 14)
-    trackpadUntil = performance.now() + 120
-    refresh()
+    if (step.turn && canOrbit()) changeAngles(step.turn, 0)
+    else if (step.zoom === 1) return
+    aim = view.zoom = clamp(view.zoom * step.zoom, minZoom, maxZoom)
+    adjust()
   }
   for (const type of ['gesturestart', 'gesturechange', 'gestureend'])
     canvas.addEventListener(type, trackpadGesture, { passive: false })
   window.addEventListener('blur', () => {
     nativeGesture = undefined
-    pad?.cancel()
   })
   document.addEventListener('keydown', (e) => {
     if (e.defaultPrevented) return
     const focused = e.target === canvas
-    if (e.shiftKey && canOrbit() && e.key.startsWith('Arrow')) {
+    if (canOrbit() && e.key.startsWith('Arrow')) {
+      if (e.altKey || e.ctrlKey || e.metaKey) return
       // Pinching or opening a deep link can leave focus on the page.
-      // In that case Shift+Arrow acts on the globe under the pointer.
-      if (!focused) {
-        if (e.target !== document.body || e.altKey || e.ctrlKey || e.metaKey) return
-        if (!canvas.matches(':hover') || !document.getSelection()?.isCollapsed) return
-      }
+      // In that case the arrows act on the globe under the pointer.
+      if (!focused && (e.target !== document.body || !canvas.matches(':hover') || !document.getSelection()?.isCollapsed)) return
       e.preventDefault()
-      orbit(e.key === 'ArrowLeft' ? -8 : e.key === 'ArrowRight' ? 8 : 0, e.key === 'ArrowDown' ? -4 : e.key === 'ArrowUp' ? 4 : 0)
+      const x = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0,
+        y = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0
+      // Turn as a drag would, or look farther along in that direction.
+      if (e.shiftKey) {
+        hold()
+        anchorAt(across, middle)
+        move(-60 * x, -60 * y)
+      } else orbit(-8 * x, -4 * y)
       return
     }
     if (!focused) return
@@ -864,7 +968,7 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     const [a, b] = [...pointers.values()]
     pair = twoFingers(a, b, view.zoom)
     const rect = canvas.getBoundingClientRect()
-    anchorAt(pair.x - rect.left, pair.y - rect.top)
+    anchorAt(pair.x - rect.left, pair.y - rect.top, true)
   }
   // The browser reports the two fingers separately. Read them together
   // once per frame, and include the final movement before either lifts.
@@ -875,17 +979,10 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     const close = canOrbit()
     const step = pair.move(a, b, close)
     aim = view.zoom = step.zoom
-    if (step.turn || step.tilt) {
-      // Orbit about the map center, even if the fingers are off to one side.
-      orbiting = true
-      anchor = undefined
-      changeAngles(step.turn, step.tilt)
-    } else if (anchor) {
-      anchor.dx += step.dx
-      anchor.dy += step.dy
-    }
-    // Do not turn an earlier two-finger pan into a tilt when a pinch
-    // reaches the 3D view. The fingers can continue without lifting.
+    if (step.turn) changeAngles(step.turn, 0)
+    move(step.dx, step.dy)
+    // Fingers may have twisted a little on the way in. Count from here when
+    // a pinch reaches the 3D view, and let them continue without lifting.
     if (close !== canOrbit()) pair = twoFingers(a, b, view.zoom)
   }
   let flick = 0
@@ -939,12 +1036,20 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
       dy = e.clientY - old.clientY
     moved += Math.hypot(dx, dy)
     if (moved < 3) return
-    anchor = undefined
     canvas.style.cursor = 'grabbing'
-    if (e.shiftKey && canOrbit()) {
-      orbit(dx * 0.35, -dy * 0.24)
+    if (canOrbit()) {
+      const other = e.shiftKey || e.ctrlKey || e.metaKey || (e.buttons & 2) > 0
+      if ((mode === 'move') !== other) {
+        // Shift can go down in the middle of a drag. Take hold again there.
+        if (!anchor || anchor.turning) anchorAt(e.offsetX - dx, e.offsetY - dy)
+        move(dx, dy)
+      } else {
+        orbiting = e.pointerType === 'touch'
+        orbit(...dragTurn(dx, dy))
+      }
       return
     }
+    anchor = undefined
     const { east, north } = pan(dx, dy, view)
     const turn = east / (view.r * rad * Math.max(0.3, Math.cos(view.lat * rad))),
       tip = north / (view.r * rad)
@@ -969,8 +1074,10 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     // Holding still before letting go means stay here.
     if (e.type !== 'pointerup' || calm.matches || dragging || e.timeStamp - flick > 60) drift.lat = drift.lon = 0
     if (dragging) flick = 0
+    // Take the pivot's mark away.
+    if (anchor?.turning) dirty = true
     wake()
-    if (e.type !== 'pointerup' || moved >= 3) return
+    if (e.type !== 'pointerup' || moved >= 3 || e.button) return
     const fresh = recent(e.offsetX, e.offsetY)
     const spot = fresh ? undefined : place(e.offsetX, e.offsetY)
     if (fresh) ping(fresh)
@@ -978,6 +1085,24 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     else select(hit(e.offsetX, e.offsetY))
   }
   canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = end
+  canvas.oncontextmenu = (e) => {
+    if (canOrbit()) e.preventDefault()
+  }
+  /** Bring what was pressed to the middle, and look closer. */
+  canvas.ondblclick = (e) => {
+    const x = (e.offsetX - across) / view.r,
+      y = (e.offsetY - middle) / view.r
+    const spot = found(e.offsetX, e.offsetY)
+    const point = spot?.point ?? underPointer(x, y, axes, view, detail * view.depth)
+    if (!point) return
+    const close = canOrbit()
+    go({
+      lat: Math.asin(point[2]) / rad,
+      lon: Math.atan2(point[1], point[0]) / rad,
+      depth: spot?.depth ?? (close ? view.depth : midDepth),
+      zoom: Math.min(maxZoom, close ? view.zoom * 1.8 : layers.learned ? 6.5 : view.zoom * 2),
+    })
+  }
   canvas.onpointerleave = () => {
     tooltip.hidden = true
     hovering = false
@@ -1009,20 +1134,51 @@ export async function makeGlobe(layers: Layers, events: Quake[], select: (v?: Fe
     const angles = manual ?? view
     manual = { turn: wrap(angles.turn + yaw), tilt: clamp(angles.tilt + pitch, 0, +tilt.max) }
   }
-  function orbit(yaw: number, pitch: number) {
-    hold()
+  /** Turn, and aim at the depth of the anchor on the way. The camera's
+   * angles are measured at its aim, so jumping there would jolt the view. */
+  function turnBy(yaw: number, pitch: number) {
+    if (anchor?.depth !== undefined) view.depth += (anchor.depth - view.depth) * (1 - Math.exp(-(Math.abs(yaw) + Math.abs(pitch)) / 20))
     changeAngles(yaw, pitch)
-    refresh()
+  }
+  function orbit(yaw: number, pitch: number) {
+    const held = anchor?.turning ? anchor : undefined
+    hold()
+    if (held) anchor = held
+    else anchorCenter()
+    if (anchor) anchor.turning = true
+    turnBy(yaw, pitch)
+    adjust()
+  }
+  /** Carry the anchor across the page. */
+  function move(dx: number, dy: number) {
+    if (!anchor) return
+    const { depth, y } = carry(dy, view)
+    anchor.x += dx
+    anchor.y += y
+    view.depth = depth
+    adjust()
+  }
+  /** Go back to the angles that the 3D view opens with. */
+  function level() {
+    if (!manual) return
+    hold()
+    anchorCenter()
+    if (anchor) anchor.turning = true
+    leveling = true
+    wake()
   }
   /** Redraw coarsely while a control moves, then once in full detail. */
   function adjust() {
-    trackpadUntil = performance.now() + 120
+    busyUntil = performance.now() + 120
     refresh()
   }
-  tilt.oninput = turn.oninput = () => {
-    hold()
-    manual = { turn: +turn.value, tilt: +tilt.value }
-    refresh()
-  }
-  return { view, go, focusDepth, zoom, draw, resize, ping, play, spin, arrive, adjust, gpu: Boolean(gpu), solid: Boolean(solid) }
+  tilt.oninput = () => orbit(0, +tilt.value - (manual ?? view).tilt)
+  turn.oninput = () => orbit(wrap(+turn.value - (manual ?? view).turn), 0)
+  for (const [id, does] of [['drag-turn', 'turn'], ['drag-move', 'move']] as const)
+    $(id).onclick = () => {
+      mode = does
+      $('drag-turn').setAttribute('aria-pressed', String(mode === 'turn'))
+      $('drag-move').setAttribute('aria-pressed', String(mode === 'move'))
+    }
+  return { view, go, focusDepth, zoom, level, draw, resize, ping, play, spin, arrive, adjust, gpu: Boolean(gpu), solid: Boolean(solid) }
 }

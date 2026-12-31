@@ -41,8 +41,9 @@ export async function loadTerrain() {
   return { w, h, map }
 }
 
-export type View = { lat: number; lon: number; zoom: number }
-export type Scene = View & Angles & { axes?: Axes; x: number; y: number; r: number; width: number; height: number }
+/** `depth` is how far below the map center the view is aimed, in km. */
+export type View = { lat: number; lon: number; zoom: number; depth?: number }
+export type Scene = Required<View> & Angles & { axes?: Axes; x: number; y: number; r: number; width: number; height: number }
 export class Earth {
   terrain?: Awaited<ReturnType<typeof loadTerrain>>
   buffer = document.createElement('canvas')

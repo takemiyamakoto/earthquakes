@@ -172,23 +172,29 @@ header nav:after {
 .touch-help {
   display: none;
 }
-.trackpad-help {
+.mouse-help {
   display: block;
 }
-#tune-trackpad {
-  color: var(--ice);
-  font-weight: 550;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 .touch-help,
-.trackpad-help {
+.mouse-help {
   margin-top: 10px;
   line-height: 1.45;
   color: #c6e9f5;
 }
+body:not(.zoomed) #drag-mode {
+  display: none;
+}
+#drag-mode button[aria-pressed='true'] {
+  color: var(--ice);
+  background: #6fd9ff24;
+}
+#drag-mode button:first-child {
+  border-radius: 10px 0 0 10px;
+}
 @media (pointer: coarse) {
-  .trackpad-help {
+  /* Two fingers already move the view. */
+  .mouse-help,
+  body.zoomed #drag-mode {
     display: none;
   }
   .touch-help {

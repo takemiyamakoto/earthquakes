@@ -52,15 +52,17 @@ different questions.
   Green marks show recent USGS epicenters. **Replay week** shows them in order.
 - **Learned geometry.** Scroll or pinch over a place to zoom in, or choose
   **Tonga in 3D**. The globe tilts to reveal fitted concentrations of
-  earthquakes at depths of up to 700 km. Drag with one finger to pan.
-  Twist two fingers on a touchscreen or on a Mac trackpad in Safari to
-  turn around the map center. On a Mac, check **System Settings → Trackpad
-  → Scroll & Zoom → Rotate** if twisting has no effect. In any browser,
-  slide two fingers sideways to turn, up or down to tilt, or pinch to zoom.
-  In Chrome, try [sweeping one finger around the other](#trackpad-twist-in-chrome)
-  on the trackpad to turn the globe.
-  With a mouse or keyboard, hold **Shift** while dragging or pressing the
-  arrow keys to turn and tilt the view.
+  earthquakes at depths of up to 700 km.
+  - **Scroll or pinch** to zoom in on whatever is under the pointer.
+  - **Drag** to turn the view about the structure in the middle. A mark shows
+    that point and its depth.
+  - **Hold Shift and drag**, or drag with the right button or two fingers on a
+    touchscreen, to move. The buttons beside the zoom controls swap what a
+    plain drag does.
+  - **Double-click** to center something and look closer.
+  - **Arrow keys** turn the view, and move it with Shift. Press the compass to
+    restore the opening angles.
+
   You can also use the sliders under **Subsurface**. Three shells of rising
   density are drawn one inside another. Choose one under **Density** to see where
   concentrations merge or separate, or slide **Cut** to slice the near side away
@@ -197,26 +199,6 @@ different questions.
 **Findings** and **Data** open over the globe. Links such as `#backtest`, `#live`,
 `#lab/japan`, `#findings/kamchatka`, `#antarctica`, `#tonga` and `#results`
 open the relevant controls, location or study directly.
-
-### Trackpad twist in Chrome
-
-Zoom in or choose **Tonga in 3D**. With the pointer over the globe, place
-one finger above the other on the trackpad. Hold the lower finger still
-and sweep the upper one left or right in a small arc. Keep the distance
-between them steady to avoid zooming. No setup is needed.
-
-Chrome reports [scroll movement](https://github.com/chromium/chromium/blob/main/third_party/blink/renderer/core/events/wheel_event.idl)
-without a trackpad twist angle. The globe follows the curve when it can.
-If a small arc comes through as a sideways slide, the first pixel turns
-the view about 1°. The direction then follows your scroll settings.
-If the globe stays still, start with a short sideways slide using both
-fingers, then curve one around the other without lifting. For exact 1°
-steps, focus **Turn** and press ← or →.
-
-To customize the direction and sensitivity of sideways sweeps, choose
-**Subsurface → Tune trackpad**. With the pointer over the globe, sweep
-the upper finger clockwise from 12 to 1 o’clock and lift both. The browser
-saves just that setting locally. **Reset trackpad** restores the default.
 
 ## How it works
 

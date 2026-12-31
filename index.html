@@ -57,7 +57,7 @@
           id="globe"
           tabindex="0"
           role="application"
-          aria-label="Earthquake globe. Drag or use arrow keys to move. Pinch or use plus and minus to zoom. In 3D, slide two fingers up or down to tilt and sideways to turn. On a trackpad in Chrome, hold the lower finger still and sweep the upper finger left or right. On a touchscreen or in Safari, twist two fingers. Hold Shift while dragging or using arrow keys to tilt and turn. Press Enter to inspect the center."
+          aria-label="Earthquake globe. Drag or use arrow keys to turn it. Scroll, pinch or use plus and minus to zoom. In 3D, hold Shift while dragging or using arrow keys to move instead. Double-click to look closer. Press Enter to inspect the center."
         ></canvas>
         <canvas id="pulses" aria-hidden="true"></canvas>
         <div id="tip" class="glass" hidden></div>
@@ -73,7 +73,7 @@
         <span id="center-odds"></span>
         <span id="surface-status" role="status"></span>
         <span id="cut-key" hidden>1<i></i>1,000 <span>fitted events per million km³</span></span>
-        <span id="touch-hint" aria-hidden="true">Two fingers · Drag to tilt · Twist to turn</span>
+        <span id="touch-hint" aria-hidden="true">Drag to turn · Two fingers to move and zoom</span>
       </div>
       <div class="toolbox">
         <div class="location">
@@ -159,12 +159,9 @@
               <p id="geom-note">Zoom in to see the blue fit at depth. It can’t establish a cause.</p>
               <button id="example"><i data-lucide="locate-fixed"></i>Zoom in here<i data-lucide="arrow-up-right"></i></button>
               <div id="density-controls" hidden>
-                <small id="trackpad-help" class="trackpad-help">
-                  <span id="trackpad-note" role="status">Hold the lower finger still. Sweep the upper finger left or right to turn. Slide both up or down to tilt.</span>
-                  <button type="button" id="tune-trackpad" aria-describedby="trackpad-note">Tune trackpad (optional)</button>
-                </small>
-                <small class="touch-help">Slide two fingers up or down to tilt. Twist or slide sideways to turn.</small>
-                <label class="angle">Tilt<input id="tilt" type="range" min="0" max="76" /><output id="tilt-value" for="tilt"></output></label>
+                <small class="mouse-help">Drag to turn. Scroll to zoom in on what you point at. Hold Shift and drag to move. Double-click to center.</small>
+                <small class="touch-help">Drag to turn. Pinch to zoom. Slide two fingers to move. Double-tap to center.</small>
+                <label class="angle">Tilt<input id="tilt" type="range" min="0" max="86" /><output id="tilt-value" for="tilt"></output></label>
                 <label class="angle">Turn<input id="turn" type="range" min="-180" max="180" /><output id="turn-value" for="turn"></output></label>
                 <label class="angle">Cut<input id="cut" type="range" min="0" max="100" value="0" aria-label="Cut away the near side" /><output id="cut-value" for="cut">Off</output></label>
                 <label class="pick">Density<select id="shell"><option value="all" selected>All three</option><option value="0">1 · Broad</option><option value="1">10 · Medium</option><option value="2">100 · Dense</option></select></label>
@@ -304,6 +301,10 @@
         <div class="glass zoom">
           <button id="in" title="Zoom in" aria-label="Zoom in"><i data-lucide="plus"></i></button>
           <button id="out" title="Zoom out" aria-label="Zoom out"><i data-lucide="minus"></i></button>
+        </div>
+        <div class="glass zoom" id="drag-mode" role="group" aria-label="What dragging does">
+          <button id="drag-turn" title="Drag to turn" aria-label="Drag to turn" aria-pressed="true"><i data-lucide="rotate-3d"></i></button>
+          <button id="drag-move" title="Drag to move (or hold Shift)" aria-label="Drag to move" aria-pressed="false"><i data-lucide="move"></i></button>
         </div>
         <button class="glass" id="spin" title="Rotate automatically" aria-label="Rotate automatically" aria-pressed="false" hidden>
           <i data-lucide="rotate-3d"></i>
@@ -509,7 +510,7 @@
             >makoto-learn</a
           ></span
         ><span id="gesture"
-          ><i data-lucide="mouse"></i><span class="wide-hint">Drag to rotate <em>·</em> Scroll or pinch to zoom</span><span class="near-hint"><span id="near-controls">Two fingers · Sweep an arc to turn · Slide to tilt</span> <em>·</em> Pinch or wheel to zoom</span> <em>·</em> Click to inspect</span
+          ><i data-lucide="mouse"></i><span class="wide-hint">Drag to rotate <em>·</em> Scroll or pinch to zoom</span><span class="near-hint">Drag to turn <em>·</em> Scroll to zoom <em>·</em> Shift-drag to move</span> <em>·</em> Click to inspect</span
         ><button id="sources">USGS ComCat <em>·</em> Map credits</button>
       </footer>
     </main>
