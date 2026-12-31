@@ -123,8 +123,48 @@ def score():
     print(json.dumps(out, indent=1))
 
 
+def against():
+    """Soon every six hours minus the simple updates every six hours.
+
+    The simple updates get their own fit for that interval, as in cadence.py.
+    """
+    import assess
+    import hourly
+
+    b, every = ev.block(2026), 6
+    causes, left = ph.causes, ph.left
+    ph.causes, ph.left = (lambda b, m, e=every: causes(b, m, e)), (lambda t, e=every: left(t, e))
+    fit = ph.fit(range(2000, 2026, 2), "ideal")
+    ph.model = lambda *_: fit
+    simple = hourly.compare(2026, "ideal", every)
+    with np.load(TMP / "reissued.npz") as z:
+        gain, due = z["gain"], z["due"]
+    spot = b["spots"][b["event"]]
+    quarter, row = np.unique((b["days"] / assess.QUARTER).astype(int), return_inverse=True)
+    at = row[spot // N - b["days"][0]] * NR + REGION[spot % N]
+    size = (len(quarter), NR)
+    d = np.bincount(at, gain - simple["gain"], minlength=size[0] * NR).reshape(size)
+    np.subtract.at(d, row, (due[1] - due[0]) - simple["extra"])
+    n = np.bincount(at, minlength=size[0] * NR).reshape(size)
+    seen = simple["new"] > 0
+    path = OUT / "reissued.json"
+    out = json.loads(path.read_text())
+    out["over_simple_updates"] = dict(
+        gain=float(d.sum() / n.sum()),
+        **assess.ranges([d], [n]),
+        log_gain={
+            name: dict(events=int(w.sum()), soon=float(gain[w].mean()), simple=float(simple["gain"][w].mean()))
+            for name, w in (("a report nearby", seen), ("no report nearby", ~seen))
+        },
+    )
+    path.write_text(json.dumps(out, indent=1) + "\n")
+    print(json.dumps(out["over_simple_updates"], indent=1))
+
+
 if __name__ == "__main__":
-    if len(sys.argv) > 1:
+    if sys.argv[1:] == ["against"]:
+        against()
+    elif len(sys.argv) > 1:
         issue(int(sys.argv[1]))
     else:
         score()
