@@ -24,9 +24,6 @@
         <button id="backtest" aria-pressed="false" title="Explore how makoto-learn forecasts earthquake locations">
           <i data-lucide="chart-no-axes-combined"></i><span>Forecast lab</span>
         </button>
-        <button id="tonga-zoom" title="Zoom to the fitted geometry beneath Tonga">
-          <i data-lucide="box"></i><span>Tonga in 3D</span>
-        </button>
       </div>
       <nav aria-label="Research and data">
         <button id="open-findings" aria-label="Findings" title="Research findings"><i data-lucide="chart-no-axes-combined"></i><span>Findings</span></button>
@@ -157,7 +154,10 @@
               </div>
               <p id="learning">makoto-learn · 1990–2023</p>
               <p id="geom-note">Zoom in to see the blue fit at depth. It can’t establish a cause.</p>
-              <button id="example"><i data-lucide="locate-fixed"></i>Zoom in here<i data-lucide="arrow-up-right"></i></button>
+              <div id="dive">
+                <button id="example"><i data-lucide="locate-fixed"></i>Zoom in here</button>
+                <button id="tonga-zoom" aria-label="Zoom to Tonga" title="Zoom to the fitted geometry beneath Tonga">Tonga</button>
+              </div>
               <div id="density-controls" hidden>
                 <small class="mouse-help">Drag to turn. Scroll to zoom in on what you point at. Hold Shift and drag to move. Double-click to center.</small>
                 <small class="touch-help">Drag to turn. Pinch to zoom. Slide two fingers to move. Double-tap to center.</small>

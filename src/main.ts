@@ -2,7 +2,6 @@ import './style.css'
 import {
   createIcons,
   ChartNoAxesCombined,
-  Box,
   Database,
   ArrowUpRight,
   Globe,
@@ -85,7 +84,6 @@ import type { Raised } from './signals.ts'
 createIcons({
   icons: {
     ChartNoAxesCombined,
-    Box,
     Database,
     ArrowUpRight,
     Globe,
@@ -111,9 +109,11 @@ createIcons({
     Plane,
   },
 })
+/** Close enough to tilt the globe and trace the fitted volume. */
+const inside = 6.5
 const regions: [string, number, number, number][] = [
   ['Global view', initial.lat, initial.lon, initial.zoom],
-  ['Tonga & Kermadec', -20.5, -178.2, 4],
+  ['Tonga & Kermadec', -20.5, -178.2, inside],
   ['Kamchatka', 54.45, 161.69, 5],
   ['Japan', 38, 141, 4.8],
   ['Indonesia', -6.5, 124, 2.6],
@@ -293,7 +293,7 @@ async function main() {
     }
     if (close !== zoomed) {
       zoomed = close
-      $('example').hidden = close
+      $('dive').hidden = close
       $('depth-info').hidden = $('density-controls').hidden = !close
       document.body.classList.toggle('zoomed', close)
       const about = close ? 'Reset tilt and turn' : 'Return to global view'
@@ -352,7 +352,7 @@ async function main() {
     $('controls').scrollTop = 0
     setRegion(title, lat, lon)
     globe.spin(false)
-    globe.focusDepth({ lat, lon, depth, zoom: keepSelection ? Math.max(6.5, globe.view.zoom) : 6.5 })
+    globe.focusDepth({ lat, lon, depth, zoom: keepSelection ? Math.max(inside, globe.view.zoom) : inside })
     if (trial && location.hash.startsWith('#backtest'))
       history.replaceState(null, '', trialHash(layers.selected, nearTonga(lat, lon)))
   }
@@ -573,6 +573,7 @@ async function main() {
       select(route(xyz(54.45, 161.69), levels[0])[2])
     } else fly(0)
   }
+  /** The showcase is a place on this globe. Every way to it lands on the same view. */
   function tonga() {
     setSequence(false)
     zoomToDepth(regions[1][1], regions[1][2], regions[1][0])
@@ -1073,7 +1074,7 @@ async function main() {
   regions.forEach(([name], i) => {
     const b = document.createElement('button')
     b.textContent = name
-    b.onclick = () => fly(i)
+    b.onclick = () => (i === 1 ? tonga() : fly(i))
     b.setAttribute('aria-pressed', String(i === 0))
     $('locations').append(b)
   })

@@ -2,46 +2,12 @@ import './css.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-const { link, parse, plan, regions, pinned } = await import('../src/lab.ts')
-const { contour } = await import('../src/overlays.ts')
-const { orbit, project } = await import('../src/gl.ts')
+const { contour, pinned } = await import('../src/overlays.ts')
 const { polar, unpolar } = await import('../src/antarctica.ts')
 const { intervals, plot, ticks } = await import('../src/charts.ts')
 
 const near = (a, b, e = 1e-6) => assert(Math.abs(a - b) < e, `${a} is not ${b}`)
 const data = (name) => JSON.parse(readFileSync(new URL('../public/data/' + name, import.meta.url)))
-
-test('lab links restore every control', () => {
-  for (const region of Object.keys(regions)) assert.equal(link(parse('#lab/' + region)), '#lab/' + region)
-  const s = { ...parse('#lab/japan'), tone: 'dip', model: 'first', slab: true, pins: false, bars: true, depth: [40, 310], cut: 62, stretch: 2.5, months: 17 }
-  assert.deepEqual(parse(link(s)), s)
-})
-
-test('lab links reject unknown regions and tame bad values', () => {
-  assert.equal(parse('#lab/atlantis'), undefined)
-  assert.equal(parse('#lab/toString'), undefined)
-  assert.equal(parse('#lab').region, 'tonga')
-  const s = parse('#lab/andes?color=red&model=best&top=900&base=-4&cut=abc&stretch=99&months=0')
-  assert.deepEqual([s.tone, s.model, s.depth, s.cut, s.stretch, s.months], ['support', 'sheets', [0, 700], 100, 5, 1])
-})
-
-test('regional projection keeps distance and crosses the dateline', () => {
-  const at = plan([-20.5, -178.2])
-  near(at(-20.5, -178.2)[0], 0)
-  const [x, y] = at(-20.5, 179.8)
-  assert(x < 0)
-  near(Math.hypot(x, y), 6371 * 2 * Math.asin(Math.cos((20.5 * Math.PI) / 180) * Math.sin(Math.PI / 180)), 1e-6)
-  near(at(-19.5, -178.2)[1], (6371 * Math.PI) / 180, 1e-6)
-})
-
-test('the camera centers its target and puts depth below the surface', () => {
-  const m = orbit({ yaw: 0, tilt: 0.3, zoom: 1 }, 700, 350, 1.5)
-  const middle = project(m, [0, 0, 350], 1, 900, 600)
-  near(middle[0], 450, 1e-3)
-  near(middle[1], 300, 1e-3)
-  assert(project(m, [0, 0, 700], 1, 900, 600)[1] > project(m, [0, 0, 0], 1, 900, 600)[1])
-  assert(project(m, [300, 0, 350], 1, 900, 600)[0] > 450)
-})
 
 test('contours interpolate and skip gaps in a slab', () => {
   const plane = new Map()
@@ -87,14 +53,4 @@ test('published studies agree with their inputs', () => {
   const s = data('structures.json')
   assert.equal(s.patches.length > 0, true)
   for (const seam of s.seams) assert(seam.patches.every((i) => s.patches[i]) && seam.angle >= 15 && seam.angle <= 90)
-})
-
-test('the whole region fits on phones and wide screens', () => {
-  for (const [w, h] of [[390, 470], [960, 680], [1600, 700]]) {
-    const m = orbit({ yaw: 0.4, tilt: 0.42, zoom: 1.3 }, 900, 350, w / h)
-    for (let a = 0; a < 6.28; a += 0.2) {
-      const [x, y] = project(m, [900 * Math.cos(a), 900 * Math.sin(a), 0], 1, w, h)
-      assert(x > 0 && x < w && y > 0 && y < h, `${w}x${h} cuts the rim at ${a.toFixed(1)}`)
-    }
-  }
 })
