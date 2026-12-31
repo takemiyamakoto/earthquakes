@@ -143,6 +143,24 @@ a unique fault surface, hazard or future event times.
   2026, from the forecast as it stood before that year in `.cache/soon/2026/`. The run drops
   depth before it saves or prints anything. Keep it that way, because the depth test may
   not have run yet.
+- `research/late/` is a Rust workspace of its own, for reports that reach USGS late. It reads
+  atlas, outlook, next and soon modules by path and must never edit them. *Aware* is the
+  first-week design with the aftershocks that should be on record multiplied by the share that
+  should be listed by then. `late dev <days>` scores 2000-2013. `late final 1` scored 2014-2026
+  and has been run once, so those years are no longer held back for it. `lock.json` records
+  what that scoring depended on: never edit a file it names, and keep `lock.py check` at "all as
+  locked" where the ignored tables in `.cache/late/delays` are present. See its
+  [README](research/late/README.md).
+- `research/protocol-late-2027.json` tests *aware* against the first-week design, the earlier
+  design and the live forecast in 2027, on reports as USGS listed them, through
+  `scripts/confirm_late_2027.py`, `scripts/score_late.mjs` and `research/late/src/bin/issue.rs`.
+  The project owner approved it and it was frozen in December 2026. Never edit the protocol,
+  its lock, `shares.json` or `ledger.json` in `research/late/2027/`, or the forecasts in
+  `research/soon/2027/` and `research/next/2027/`, which it reads. `rehearse` runs every step on
+  2026, from tables in `.cache`. The run starts on March 1, 2028 at the earliest and asks USGS
+  for the listing history of about 21,000 reports, one at a time, which takes about seven hours.
+  The run drops depth before it saves or prints anything. Keep it that way, because the depth
+  test may not have run yet.
 - `research/latent/` is a seventh Rust workspace, for features that a small neural net
   learns from the raw past. It reads atlas, outlook and next modules by path and must never
   edit them. It reads the rows and forests that `research/next` left in `.cache/next` and

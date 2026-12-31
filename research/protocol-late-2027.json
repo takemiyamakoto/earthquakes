@@ -1,0 +1,135 @@
+{
+ "title": "Does a daily forecast do better when it allows for earthquake reports that are still on their way?",
+ "status": "final",
+ "window": {
+  "history_from": "2026-09-01T00:00:00.000Z",
+  "start": "2027-01-01T00:00:00.000Z",
+  "end": "2028-01-01T00:00:00.000Z"
+ },
+ "run_from": "2028-03-01T00:00:00.000Z",
+ "minimum_magnitude": 4,
+ "source": {
+  "title": "ANSS ComCat, M4.0 and above, 2026-09-01 to 2027-12-31, in monthly parts, then every version of each report",
+  "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime={start}&endtime={end}&minmagnitude=4&eventtype=earthquake&orderby=time-asc",
+  "history": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&eventid={id}&includesuperseded=true",
+  "seconds_between_requests": 1.1,
+  "parts": [
+   "2026-09-01",
+   "2026-10-01",
+   "2026-11-01",
+   "2026-12-01",
+   "2027-01-01",
+   "2027-02-01",
+   "2027-03-01",
+   "2027-04-01",
+   "2027-05-01",
+   "2027-06-01",
+   "2027-07-01",
+   "2027-08-01",
+   "2027-09-01",
+   "2027-10-01",
+   "2027-11-01",
+   "2027-12-01",
+   "2028-01-01"
+  ],
+  "limit": 20000,
+  "license": "U.S. public domain",
+  "citation": "U.S. Geological Survey, doi:10.5066/F7MS3QZH"
+ },
+ "data": "Every earthquake of M4.0 and above from September 1, 2026 through 2027, downloaded once, with the time USGS first listed each. That time is the earliest index time of a version of its origin that has a magnitude and was not a deletion. It takes one request for each of about 21,000 reports, one at a time and at least 1.1 seconds apart, so about seven hours. Those of M5 and above in 2027 are scored. The others only inform forecasts. The download replaces what the frozen tables hold from September 1, 2026 on, because those were read on December 24, 2026 and lack reports that came later. Reports from before then count as listed, since none in the study waited over 90 days, apart from a historical catalog. A report whose versions cannot be read counts as listed when it struck, for every forecast. If more than 1% of the reports, or of those of M5 and above, are like that, there is no verdict. Nor is there one if fewer than half of the reports of M5 and above were listed within a day, because USGS would then have indexed old reports again. If most reports have only one version, the run stops, because nobody could then tell when they were first listed. Depth is dropped in memory before anything is saved or printed, because the depth test may not have run yet.",
+ "forecast": "Four forecasts read only what had been listed at each issue time. (1) Aware: the first-week design of research/soon/2027, with the number of aftershocks that should be on record multiplied by the share that should be listed by then, by size class, region and age, from research/late/2027/shares.json. It is described in research/late/README.md. (2) Unchanged: the same design without that share. (3) Large only: the earlier design of research/next/2027, which reads M4.8 and above. (4) Live: the website's model. A fifth, complete, is the first-week design reading every report as soon as the earthquake struck. Nobody could issue it, and it only shows what late reports cost. The run refits nothing. Fits, forests and maps are those frozen for the earlier 2027 tests, through December 21, 2026. The shares come from real delays of 2016 to 2026. During the year the forecasts learn from what is listed before each issue: how many aftershocks each sequence has had, how complete the record is and how many earthquakes past forecasts expected and recorded. That last correction starts from each forecast's own forecasts for January 1 to December 21, 2026, fitted through 2025 and issued on reports as listed.",
+ "issues": "One forecast every 24 hours from January 1, 2027 at 00:00 UTC, 365 in all. Each reads only reports listed before its issue time, at their final place and size.",
+ "score": "Gain is the difference in Poisson log score per M5+ event, in nats, over 130,392 equal-area cells. It counts both the rate where earthquakes struck and the total number expected. The 95% range resamples blocks 10,000 times. A block is an area about 1,100 km across for a quarter of the year, and holds its own share of both parts. Blocks without earthquakes are included. These are the blocks and the code of the live forecast's own 2027 test.",
+ "rule": "A claim passes only if it has the minimum number of events and a 95% range above zero. With too few events it is inconclusive. A claim that does not pass is not shown. That is not evidence against it unless its range lies below zero. All claims are reported whatever the outcome. The run happens once, with no interim looks. The primary claim decides the answer. The others give context and cannot rescue it.",
+ "minimum": "No year since 2000 had fewer than 1,210 scored events. Fewer than 1,000 would point to an incomplete catalog.",
+ "power": "Low for the primary claim, and known to be low. Each year from 2000 through 2026 was scored alone, on sixty sampled cells for each earthquake. Aware beat unchanged with a range above zero in 10 of 27 years, and in 6 of the 13 since 2014. It was ahead in 21 of 27, and its range was never below zero. Most of the gain comes after large earthquakes, so much depends on how many strike. We put the chance that T1 passes at about 40%, which is a judgment. Two or three years together would have passed only a little more often, about half the time. T2 passed in all 27 years.",
+ "hypotheses": [
+  {
+   "id": "T1",
+   "primary": true,
+   "claim": "Allowing for reports still on their way improves the first-week design for the next 24 hours, on reports as they were listed",
+   "expected": "uncertain",
+   "minimum_events": 1000,
+   "reason": "It gained 0.0151 [0.0088, 0.0217] nats per event in 2014-2025 and 0.0244 [0.0003, 0.0496] in 2026.",
+   "requires": [
+    [
+     "horizons",
+     {
+      "days": 1
+     },
+     "contrasts",
+     {
+      "added": "aware",
+      "reference": "unchanged"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "T2",
+   "primary": false,
+   "claim": "On reports as they were listed, that forecast improves on the earlier design, which leaves out earthquakes below M4.8, for the next 24 hours",
+   "expected": "pass",
+   "minimum_events": 1000,
+   "reason": "It gained 0.0693 [0.0569, 0.0832] in 2014-2025 and 0.0505 [0.0236, 0.0775] in 2026.",
+   "requires": [
+    [
+     "horizons",
+     {
+      "days": 1
+     },
+     "contrasts",
+     {
+      "added": "aware",
+      "reference": "large"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "T3",
+   "primary": false,
+   "claim": "On reports as they were listed, that forecast improves on the live forecast for the next 24 hours",
+   "expected": "pass",
+   "minimum_events": 1000,
+   "reason": "It gained 0.097 [0.059, 0.135] in the rehearsal on 2026. No other year has been scored on reports as they were listed.",
+   "requires": [
+    [
+     "horizons",
+     {
+      "days": 1
+     },
+     "contrasts",
+     {
+      "added": "aware",
+      "reference": "live"
+     }
+    ]
+   ]
+  }
+ ],
+ "descriptive": [
+  "Expected and recorded numbers of M5+ earthquakes for each forecast.",
+  "The same, and aware against unchanged, within 300 km and 30 days after an M6.5+ earthquake, and elsewhere. In 2014-2025 unchanged expected 71% of the M5+ that struck there, and aware 101%.",
+  "What late reports cost, unchanged against complete, and how much of it aware wins back.",
+  "Every comparison again for M6+ earthquakes alone, with expected counts cut to their usual share. Aware did not improve on unchanged there in past years.",
+  "The share of reports listed within a day by size, against what shares.json expects."
+ ],
+ "limits": [
+  "The other 2027 tests score the same earthquakes, so the answers are not independent.",
+  "The time a version was indexed is taken as the time anyone could read it. Places and sizes are the final ones. First values were close in 2026.",
+  "Reports that USGS deleted later are missing, though a live forecast would have read them.",
+  "The design had been chosen on 2000-2013, and its makers had seen its scores for 2014-2026, before this protocol was written. They knew nothing of 2027.",
+  "In past years a table of shares that was wrong on purpose gave half the gain. A pass would show that it helps to expect fewer listed aftershocks while reports are due, not that these shares are the right ones.",
+  "USGS may change how fast it lists reports. The shares stay as they are.",
+  "The live page shows 2027 epicenters and magnitudes during the year. Nothing frozen can change because of them, and the freeze records a digest of every file that the result depends on."
+ ],
+ "rehearsal": "Run the same way from January 1 through December 21, 2026, with every forecast as it stood before that year and shares that leave 2026 out, aware gained 0.024 [-0.002, 0.054] over unchanged, 0.052 [0.024, 0.079] over large only and 0.097 [0.059, 0.135] over the live forecast, from 1,971 events (research/late/results/rehearsal-2026.json). So on that year alone T1 would have missed by a little, and T2 and T3 would have passed. For the same days the study had given 0.024 [0.000, 0.050] and 0.051 [0.024, 0.078] for the first two. It counted sixty sampled cells for each earthquake, and this test counts every cell. Of the 1,971 events aware expected 1,898, unchanged 1,923, large only 1,907 and the live forecast 1,848. Late reports cost unchanged 0.036 against complete, and aware won back 65% of that. The study drew its maps from what had been listed when a window began, and this test reads the frozen ones, drawn from the finished catalog. That moves its counts by 0.09% on average. With the study's maps they equal those of the study. This checks the code. It is not evidence, because 2026 shaped these forecasts and the study had already scored it.",
+ "meaning": {
+  "T1 passes": "Allowing for late reports helps on a year that nobody had seen, with real listing times throughout. The First Week option on the website should then use it. It would still give odds, not warnings.",
+  "T1 does not pass": "We say that 2027 alone did not show it. If its range lies below zero, we say that it did harm, and drop it.",
+  "T1 is inconclusive": "We extend nothing after the fact. A new protocol would need a later window.",
+  "T1 does not pass and T2 does": "We say that a forecast that reads small earthquakes beat the earlier design in real use, and that the correction for late reports was not shown to be the reason.",
+  "T2 does not pass": "We say that small earthquakes were not shown to be worth reading at the speed USGS lists them."
+ }
+}

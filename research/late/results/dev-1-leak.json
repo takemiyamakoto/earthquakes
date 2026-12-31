@@ -1,0 +1,3507 @@
+{
+  "days": 1.0,
+  "listing": "9c227b4a+1",
+  "new cells": {
+    "2000-2001": {
+      "expected": {
+        "aware": 2683.295684327703,
+        "complete": 2676.884265432471,
+        "large": 2722.7641682484204,
+        "physics of aware": 2727.4951852164404,
+        "physics of large": 2756.57801994644,
+        "physics of retrained": 2785.303493939256,
+        "physics of unchanged": 2548.8385206810754,
+        "retrained": 2704.3181822841098,
+        "unchanged": 2631.9442524690494
+      },
+      "gains": {
+        "aware over complete": {
+          "gain": -0.018901213114389394,
+          "interval": [
+            -0.02983133111362915,
+            -0.007025977473230183
+          ],
+          "n": 2843
+        },
+        "aware over large": {
+          "gain": 0.11607074627209205,
+          "interval": [
+            0.08664780740153138,
+            0.1510872159916206
+          ],
+          "n": 2843
+        },
+        "aware over unchanged": {
+          "gain": 0.0015631704738467813,
+          "interval": [
+            -0.00668270840388233,
+            0.009143926472518686
+          ],
+          "n": 2843
+        },
+        "large over complete": {
+          "gain": -0.13497195938648118,
+          "interval": [
+            -0.17237929422310105,
+            -0.10467942028152485
+          ],
+          "n": 2843
+        },
+        "physics of aware over physics of large": {
+          "gain": 0.1508793069397308,
+          "interval": [
+            0.12135948566083785,
+            0.18733927741454848
+          ],
+          "n": 2843
+        },
+        "physics of aware over physics of unchanged": {
+          "gain": 0.01307217566606966,
+          "interval": [
+            -0.0010313391925083177,
+            0.02881844269692112
+          ],
+          "n": 2843
+        },
+        "physics of retrained over physics of aware": {
+          "gain": 0.0036953943007988024,
+          "interval": [
+            0.000030132156004951638,
+            0.007082245007644507
+          ],
+          "n": 2843
+        },
+        "physics of retrained over physics of large": {
+          "gain": 0.15457470124053,
+          "interval": [
+            0.12562635507889336,
+            0.19043968773630962
+          ],
+          "n": 2843
+        },
+        "physics of retrained over physics of unchanged": {
+          "gain": 0.016767569966868442,
+          "interval": [
+            -0.00030649458286697635,
+            0.03472420185966355
+          ],
+          "n": 2843
+        },
+        "physics of unchanged over physics of large": {
+          "gain": 0.13780713127366062,
+          "interval": [
+            0.10069336157288984,
+            0.17983674617801582
+          ],
+          "n": 2843
+        },
+        "retrained over aware": {
+          "gain": 0.00609894386047872,
+          "interval": [
+            0.0028855789515770543,
+            0.008991521750559202
+          ],
+          "n": 2843
+        },
+        "retrained over complete": {
+          "gain": -0.012802269253910613,
+          "interval": [
+            -0.023791954052289177,
+            -0.0010630460969486258
+          ],
+          "n": 2843
+        },
+        "retrained over large": {
+          "gain": 0.12216969013257119,
+          "interval": [
+            0.09311484184694614,
+            0.15810455943301388
+          ],
+          "n": 2843
+        },
+        "retrained over unchanged": {
+          "gain": 0.007662114334325599,
+          "interval": [
+            -0.0021163356901072023,
+            0.016339191200554538
+          ],
+          "n": 2843
+        },
+        "unchanged over complete": {
+          "gain": -0.02046438358823622,
+          "interval": [
+            -0.03463737583292498,
+            -0.005709392922663794
+          ],
+          "n": 2843
+        },
+        "unchanged over large": {
+          "gain": 0.1145075757982451,
+          "interval": [
+            0.08319291083367339,
+            0.15298020741408927
+          ],
+          "n": 2843
+        }
+      },
+      "recorded": 2843
+    },
+    "2000-2007": {
+      "expected": {
+        "aware": 12511.85005835042,
+        "complete": 12602.318752851432,
+        "large": 12559.319867603957,
+        "physics of aware": 11773.94877498693,
+        "physics of large": 11744.07279413261,
+        "physics of retrained": 12040.833981027554,
+        "physics of unchanged": 10847.405280018631,
+        "retrained": 12572.389408533765,
+        "unchanged": 12289.644688911523
+      },
+      "gains": {
+        "aware over complete": {
+          "gain": -0.02500847389594025,
+          "interval": [
+            -0.032690398200602024,
+            -0.016805868082158365
+          ],
+          "n": 13193
+        },
+        "aware over large": {
+          "gain": 0.09656752635232689,
+          "interval": [
+            0.08045106827859565,
+            0.11240137790956159
+          ],
+          "n": 13193
+        },
+        "aware over unchanged": {
+          "gain": 0.0008937687296811958,
+          "interval": [
+            -0.0033881304563634445,
+            0.00504401749448731
+          ],
+          "n": 13193
+        },
+        "large over complete": {
+          "gain": -0.1215760002482677,
+          "interval": [
+            -0.13954727371014478,
+            -0.10384127844033585
+          ],
+          "n": 13193
+        },
+        "physics of aware over physics of large": {
+          "gain": 0.11781550633485106,
+          "interval": [
+            0.10080292994666971,
+            0.13354003238580334
+          ],
+          "n": 13193
+        },
+        "physics of aware over physics of unchanged": {
+          "gain": 0.015112508965880931,
+          "interval": [
+            0.008538836569411068,
+            0.021507967543084174
+          ],
+          "n": 13193
+        },
+        "physics of retrained over physics of aware": {
+          "gain": 0.0030795805336539094,
+          "interval": [
+            0.0013934632465121511,
+            0.004848520770232846
+          ],
+          "n": 13193
+        },
+        "physics of retrained over physics of large": {
+          "gain": 0.120895086868503,
+          "interval": [
+            0.10296209986658483,
+            0.13754047424256208
+          ],
+          "n": 13193
+        },
+        "physics of retrained over physics of unchanged": {
+          "gain": 0.018192089499534842,
+          "interval": [
+            0.010395378322272416,
+            0.025608966171871993
+          ],
+          "n": 13193
+        },
+        "physics of unchanged over physics of large": {
+          "gain": 0.10270299736896965,
+          "interval": [
+            0.08540292613423478,
+            0.11977962783443695
+          ],
+          "n": 13193
+        },
+        "retrained over aware": {
+          "gain": 0.002875584501107509,
+          "interval": [
+            0.0012095520093404956,
+            0.004500353588931031
+          ],
+          "n": 13193
+        },
+        "retrained over complete": {
+          "gain": -0.022132889394832822,
+          "interval": [
+            -0.02992034753154512,
+            -0.013987711143897418
+          ],
+          "n": 13193
+        },
+        "retrained over large": {
+          "gain": 0.09944311085343463,
+          "interval": [
+            0.08319484481582383,
+            0.11553753777986239
+          ],
+          "n": 13193
+        },
+        "retrained over unchanged": {
+          "gain": 0.00376935323078873,
+          "interval": [
+            -0.000972733342414496,
+            0.008292323980517392
+          ],
+          "n": 13193
+        },
+        "unchanged over complete": {
+          "gain": -0.025902242625621456,
+          "interval": [
+            -0.035201654563004336,
+            -0.016459546614135758
+          ],
+          "n": 13193
+        },
+        "unchanged over large": {
+          "gain": 0.09567375762264588,
+          "interval": [
+            0.07973442792516248,
+            0.11109716681583076
+          ],
+          "n": 13193
+        }
+      },
+      "recorded": 13193
+    },
+    "2000-2013": {
+      "expected": {
+        "aware": 25527.33668102713,
+        "complete": 25816.452156314543,
+        "large": 25338.35820041196,
+        "physics of aware": 23827.728667987394,
+        "physics of large": 23796.627599545915,
+        "physics of retrained": 24283.2032052479,
+        "physics of unchanged": 22080.894297540453,
+        "retrained": 25617.149776009683,
+        "unchanged": 25265.53125807489
+      },
+      "gains": {
+        "aware over complete": {
+          "gain": -0.021376900880109094,
+          "interval": [
+            -0.028772368968228754,
+            -0.014569444971689478
+          ],
+          "n": 25635
+        },
+        "aware over large": {
+          "gain": 0.08638161247949208,
+          "interval": [
+            0.07579007236677983,
+            0.09912443975721126
+          ],
+          "n": 25635
+        },
+        "aware over unchanged": {
+          "gain": 0.00663466425678622,
+          "interval": [
+            0.002089182781671414,
+            0.011654830863687517
+          ],
+          "n": 25635
+        },
+        "large over complete": {
+          "gain": -0.10775851335960028,
+          "interval": [
+            -0.12295201269150562,
+            -0.09428130883533299
+          ],
+          "n": 25635
+        },
+        "physics of aware over physics of large": {
+          "gain": 0.10158072054942914,
+          "interval": [
+            0.09002911741660762,
+            0.1149661034210295
+          ],
+          "n": 25635
+        },
+        "physics of aware over physics of unchanged": {
+          "gain": 0.01748302807160137,
+          "interval": [
+            0.010576706700266277,
+            0.02480342115011866
+          ],
+          "n": 25635
+        },
+        "physics of retrained over physics of aware": {
+          "gain": 0.0001298254706996634,
+          "interval": [
+            -0.001944604259282499,
+            0.0019854035820854065
+          ],
+          "n": 25635
+        },
+        "physics of retrained over physics of large": {
+          "gain": 0.1017105460201282,
+          "interval": [
+            0.08950671713209526,
+            0.115941416384439
+          ],
+          "n": 25635
+        },
+        "physics of retrained over physics of unchanged": {
+          "gain": 0.017612853542300872,
+          "interval": [
+            0.01098935937685579,
+            0.02430175283041982
+          ],
+          "n": 25635
+        },
+        "physics of unchanged over physics of large": {
+          "gain": 0.08409769247782858,
+          "interval": [
+            0.06965894079194122,
+            0.0996233667274563
+          ],
+          "n": 25635
+        },
+        "retrained over aware": {
+          "gain": 0.00011673602943790435,
+          "interval": [
+            -0.002889216772734004,
+            0.002599101236621814
+          ],
+          "n": 25635
+        },
+        "retrained over complete": {
+          "gain": -0.021260164850671236,
+          "interval": [
+            -0.028343747891151457,
+            -0.014740602273115393
+          ],
+          "n": 25635
+        },
+        "retrained over large": {
+          "gain": 0.08649834850892966,
+          "interval": [
+            0.07570684659058312,
+            0.09915801618978966
+          ],
+          "n": 25635
+        },
+        "retrained over unchanged": {
+          "gain": 0.006751400286224168,
+          "interval": [
+            0.0024748999237351526,
+            0.011143740494186576
+          ],
+          "n": 25635
+        },
+        "unchanged over complete": {
+          "gain": -0.02801156513689516,
+          "interval": [
+            -0.036852050821952434,
+            -0.019764150253294886
+          ],
+          "n": 25635
+        },
+        "unchanged over large": {
+          "gain": 0.0797469482227062,
+          "interval": [
+            0.06763886386998352,
+            0.09325788459546436
+          ],
+          "n": 25635
+        }
+      },
+      "recorded": 25635
+    },
+    "2000-2013, M6 and above": {
+      "expected": {
+        "aware": 2231.5881217938568,
+        "complete": 2256.862464689144,
+        "large": 2215.067709269497,
+        "physics of aware": 2083.0091650074,
+        "physics of large": 2080.2903237982073,
+        "physics of retrained": 2122.82654117298,
+        "physics of unchanged": 1930.301701610563,
+        "retrained": 2239.439541565912,
+        "unchanged": 2208.7012112091647
+      },
+      "gains": {
+        "aware over complete": {
+          "gain": -0.008803864009620844,
+          "interval": [
+            -0.02487585979736842,
+            0.0054502134214001645
+          ],
+          "n": 2241
+        },
+        "aware over large": {
+          "gain": 0.05767956105029911,
+          "interval": [
+            0.03664728665490575,
+            0.08064543607523343
+          ],
+          "n": 2241
+        },
+        "aware over unchanged": {
+          "gain": -0.00334951873637535,
+          "interval": [
+            -0.010768318040763203,
+            0.004774595370812371
+          ],
+          "n": 2241
+        },
+        "large over complete": {
+          "gain": -0.06648342505992004,
+          "interval": [
+            -0.09465435659295937,
+            -0.038889631217501656
+          ],
+          "n": 2241
+        },
+        "physics of aware over physics of large": {
+          "gain": 0.07854772008455635,
+          "interval": [
+            0.055811705354922435,
+            0.1029912385821714
+          ],
+          "n": 2241
+        },
+        "physics of aware over physics of unchanged": {
+          "gain": 0.005549357273385309,
+          "interval": [
+            -0.004419578778319964,
+            0.016287325253032066
+          ],
+          "n": 2241
+        },
+        "physics of retrained over physics of aware": {
+          "gain": -0.0013374313216004815,
+          "interval": [
+            -0.004364041522228035,
+            0.0010955286654929642
+          ],
+          "n": 2241
+        },
+        "physics of retrained over physics of large": {
+          "gain": 0.07721028876295465,
+          "interval": [
+            0.05258862295965935,
+            0.10235376656348097
+          ],
+          "n": 2241
+        },
+        "physics of retrained over physics of unchanged": {
+          "gain": 0.004211925951784735,
+          "interval": [
+            -0.005430500399226648,
+            0.014012339384208393
+          ],
+          "n": 2241
+        },
+        "physics of unchanged over physics of large": {
+          "gain": 0.07299836281117085,
+          "interval": [
+            0.047759180331380435,
+            0.09947623984973257
+          ],
+          "n": 2241
+        },
+        "retrained over aware": {
+          "gain": -0.0025981126726751344,
+          "interval": [
+            -0.006367237541321147,
+            0.0010333999243924393
+          ],
+          "n": 2241
+        },
+        "retrained over complete": {
+          "gain": -0.011401976682295976,
+          "interval": [
+            -0.02710548275175085,
+            0.0025052883844379355
+          ],
+          "n": 2241
+        },
+        "retrained over large": {
+          "gain": 0.05508144837762389,
+          "interval": [
+            0.03293668189153068,
+            0.0784704879444546
+          ],
+          "n": 2241
+        },
+        "retrained over unchanged": {
+          "gain": -0.005947631409050428,
+          "interval": [
+            -0.012815504676904592,
+            0.0016864808088418147
+          ],
+          "n": 2241
+        },
+        "unchanged over complete": {
+          "gain": -0.005454345273245525,
+          "interval": [
+            -0.02333863767905558,
+            0.010474947668123347
+          ],
+          "n": 2241
+        },
+        "unchanged over large": {
+          "gain": 0.06102907978667462,
+          "interval": [
+            0.03972605141603623,
+            0.08532153743006154
+          ],
+          "n": 2241
+        }
+      },
+      "recorded": 2241
+    },
+    "2002-2003": {
+      "expected": {
+        "aware": 2583.81270836878,
+        "complete": 2610.317018391857,
+        "large": 2583.237464137378,
+        "physics of aware": 2607.931908183207,
+        "physics of large": 2592.4626718133018,
+        "physics of retrained": 2668.009300612004,
+        "physics of unchanged": 2425.706451285591,
+        "retrained": 2610.364526306384,
+        "unchanged": 2536.0234737238893
+      },
+      "gains": {
+        "aware over complete": {
+          "gain": -0.024446413073233163,
+          "interval": [
+            -0.03923480698577962,
+            -0.011104431949862367
+          ],
+          "n": 2673
+        },
+        "aware over large": {
+          "gain": 0.09854485352180352,
+          "interval": [
+            0.06839822008931136,
+            0.12851511275642516
+          ],
+          "n": 2673
+        },
+        "aware over unchanged": {
+          "gain": -0.009364983629505852,
+          "interval": [
+            -0.01804491154317642,
+            -0.0012733320814662078
+          ],
+          "n": 2673
+        },
+        "large over complete": {
+          "gain": -0.12299126659503637,
+          "interval": [
+            -0.15773524786255524,
+            -0.08799910063795204
+          ],
+          "n": 2673
+        },
+        "physics of aware over physics of large": {
+          "gain": 0.11356824600685154,
+          "interval": [
+            0.08408525926263778,
+            0.14497578067081082
+          ],
+          "n": 2673
+        },
+        "physics of aware over physics of unchanged": {
+          "gain": -0.003676637508767792,
+          "interval": [
+            -0.014708802621668498,
+            0.00688476188268461
+          ],
+          "n": 2673
+        },
+        "physics of retrained over physics of aware": {
+          "gain": -0.0004046418975092886,
+          "interval": [
+            -0.003871729252195569,
+            0.002755228049030835
+          ],
+          "n": 2673
+        },
+        "physics of retrained over physics of large": {
+          "gain": 0.11316360410934395,
+          "interval": [
+            0.080759905615771,
+            0.1460789295449101
+          ],
+          "n": 2673
+        },
+        "physics of retrained over physics of unchanged": {
+          "gain": -0.004081279406277052,
+          "interval": [
+            -0.016763898822254923,
+            0.00788842775058805
+          ],
+          "n": 2673
+        },
+        "physics of unchanged over physics of large": {
+          "gain": 0.1172448835156194,
+          "interval": [
+            0.08861552115205035,
+            0.1482900154348191
+          ],
+          "n": 2673
+        },
+        "retrained over aware": {
+          "gain": 0.001123644724900981,
+          "interval": [
+            -0.002276646772386849,
+            0.004569496691683721
+          ],
+          "n": 2673
+        },
+        "retrained over complete": {
+          "gain": -0.02332276834833216,
+          "interval": [
+            -0.0372906065620161,
+            -0.010827954654886085
+          ],
+          "n": 2673
+        },
+        "retrained over large": {
+          "gain": 0.0996684982467045,
+          "interval": [
+            0.06858422798358042,
+            0.13093631462434793
+          ],
+          "n": 2673
+        },
+        "retrained over unchanged": {
+          "gain": -0.0082413389046049,
+          "interval": [
+            -0.017243974006511845,
+            0.0002893832905880966
+          ],
+          "n": 2673
+        },
+        "unchanged over complete": {
+          "gain": -0.015081429443727328,
+          "interval": [
+            -0.030415501972518386,
+            -0.0013004712683444624
+          ],
+          "n": 2673
+        },
+        "unchanged over large": {
+          "gain": 0.10790983715130914,
+          "interval": [
+            0.07988792999364949,
+            0.13633880150824795
+          ],
+          "n": 2673
+        }
+      },
+      "recorded": 2673
+    },
+    "2004-2005": {
+      "expected": {
+        "aware": 3456.1215764101016,
+        "complete": 3518.1498892668174,
+        "large": 3345.770190326052,
+        "physics of aware": 3091.6026591490972,
+        "physics of large": 2982.167884586341,
+        "physics of retrained": 3157.709923236729,
+        "physics of unchanged": 2833.916217544348,
+        "retrained": 3449.675255658161,
+        "unchanged": 3404.7602898258115
+      },
+      "gains": {
+        "aware over complete": {
+          "gain": -0.03208862192484938,
+          "interval": [
+            -0.048290835887590644,
+            -0.015070104120179036
+          ],
+          "n": 3514
+        },
+        "aware over large": {
+          "gain": 0.08462860736647745,
+          "interval": [
+            0.05066991404220543,
+            0.11619798483419344
+          ],
+          "n": 3514
+        },
+        "aware over unchanged": {
+          "gain": 0.0062621602065185255,
+          "interval": [
+            -0.00006305460691738111,
+            0.012271983775904528
+          ],
+          "n": 3514
+        },
+        "large over complete": {
+          "gain": -0.11671722929132775,
+          "interval": [
+            -0.1546256999116872,
+            -0.07680257830487457
+          ],
+          "n": 3514
+        },
+        "physics of aware over physics of large": {
+          "gain": 0.11519569639417344,
+          "interval": [
+            0.07978164987914008,
+            0.1528926219402928
+          ],
+          "n": 3514
+        },
+        "physics of aware over physics of unchanged": {
+          "gain": 0.01976714946965156,
+          "interval": [
+            0.005418389156675904,
+            0.03299260076689768
+          ],
+          "n": 3514
+        },
+        "physics of retrained over physics of aware": {
+          "gain": 0.00398796048061089,
+          "interval": [
+            -0.0002138801301690039,
+            0.008841330398828413
+          ],
+          "n": 3514
+        },
+        "physics of retrained over physics of large": {
+          "gain": 0.11918365687478405,
+          "interval": [
+            0.08146676531674343,
+            0.16044504223010544
+          ],
+          "n": 3514
+        },
+        "physics of retrained over physics of unchanged": {
+          "gain": 0.0237551099502628,
+          "interval": [
+            0.005487369747729505,
+            0.04057362674511421
+          ],
+          "n": 3514
+        },
+        "physics of unchanged over physics of large": {
+          "gain": 0.09542854692452124,
+          "interval": [
+            0.05990369486872717,
+            0.13063082735346146
+          ],
+          "n": 3514
+        },
+        "retrained over aware": {
+          "gain": 0.0021466478263249093,
+          "interval": [
+            -0.0009373906827572526,
+            0.005330729815729987
+          ],
+          "n": 3514
+        },
+        "retrained over complete": {
+          "gain": -0.029941974098524733,
+          "interval": [
+            -0.04695720123139704,
+            -0.01242897988577107
+          ],
+          "n": 3514
+        },
+        "retrained over large": {
+          "gain": 0.08677525519280235,
+          "interval": [
+            0.052363603120616414,
+            0.11911283912724384
+          ],
+          "n": 3514
+        },
+        "retrained over unchanged": {
+          "gain": 0.00840880803284352,
+          "interval": [
+            0.000960640873158797,
+            0.015011183603508988
+          ],
+          "n": 3514
+        },
+        "unchanged over complete": {
+          "gain": -0.038350782131367854,
+          "interval": [
+            -0.05747333575992971,
+            -0.01783352468131487
+          ],
+          "n": 3514
+        },
+        "unchanged over large": {
+          "gain": 0.07836644715995893,
+          "interval": [
+            0.041997617643213685,
+            0.11172664791863833
+          ],
+          "n": 3514
+        }
+      },
+      "recorded": 3514
+    },
+    "2006-2007": {
+      "expected": {
+        "aware": 3788.6200892433226,
+        "complete": 3796.9675797604186,
+        "large": 3907.5480448916965,
+        "physics of aware": 3346.919022438071,
+        "physics of large": 3412.864217785448,
+        "physics of retrained": 3429.8112632393286,
+        "physics of unchanged": 3038.944090507287,
+        "retrained": 3808.0314442859217,
+        "unchanged": 3716.916672892835
+      },
+      "gains": {
+        "aware over complete": {
+          "gain": -0.023563768348848973,
+          "interval": [
+            -0.04039624163075507,
+            -0.007325756071036112
+          ],
+          "n": 4163
+        },
+        "aware over large": {
+          "gain": 0.09205643136322568,
+          "interval": [
+            0.0672539235794242,
+            0.12032628714051692
+          ],
+          "n": 4163
+        },
+        "aware over unchanged": {
+          "gain": 0.0024921372734808254,
+          "interval": [
+            -0.006223748128255825,
+            0.011368529564567917
+          ],
+          "n": 4163
+        },
+        "large over complete": {
+          "gain": -0.11562019971207474,
+          "interval": [
+            -0.15079100399483727,
+            -0.08389515140043491
+          ],
+          "n": 4163
+        },
+        "physics of aware over physics of large": {
+          "gain": 0.10017403476833443,
+          "interval": [
+            0.07243740048556349,
+            0.12885480318417059
+          ],
+          "n": 4163
+        },
+        "physics of aware over physics of unchanged": {
+          "gain": 0.024641130000675245,
+          "interval": [
+            0.014852183666133995,
+            0.034398620473797
+          ],
+          "n": 4163
+        },
+        "physics of retrained over physics of aware": {
+          "gain": 0.004129429413043667,
+          "interval": [
+            0.002545574081653513,
+            0.0057750930642491176
+          ],
+          "n": 4163
+        },
+        "physics of retrained over physics of large": {
+          "gain": 0.10430346418137885,
+          "interval": [
+            0.07640334655749,
+            0.13349975415629187
+          ],
+          "n": 4163
+        },
+        "physics of retrained over physics of unchanged": {
+          "gain": 0.028770559413718855,
+          "interval": [
+            0.01847400411213367,
+            0.03904693753496075
+          ],
+          "n": 4163
+        },
+        "physics of unchanged over physics of large": {
+          "gain": 0.0755329047676595,
+          "interval": [
+            0.048656506156727584,
+            0.10398330317364401
+          ],
+          "n": 4163
+        },
+        "retrained over aware": {
+          "gain": 0.0024144766073514947,
+          "interval": [
+            -0.0005227067687291537,
+            0.00543768627240947
+          ],
+          "n": 4163
+        },
+        "retrained over complete": {
+          "gain": -0.02114929174149752,
+          "interval": [
+            -0.03748147918957175,
+            -0.005665375441726494
+          ],
+          "n": 4163
+        },
+        "retrained over large": {
+          "gain": 0.09447090797057732,
+          "interval": [
+            0.06909794758363173,
+            0.12285360058726366
+          ],
+          "n": 4163
+        },
+        "retrained over unchanged": {
+          "gain": 0.004906613880832334,
+          "interval": [
+            -0.004409166843571789,
+            0.014788449597503629
+          ],
+          "n": 4163
+        },
+        "unchanged over complete": {
+          "gain": -0.026055905622329796,
+          "interval": [
+            -0.045399087200346855,
+            -0.006744328971284607
+          ],
+          "n": 4163
+        },
+        "unchanged over large": {
+          "gain": 0.08956429408974498,
+          "interval": [
+            0.06653379629561135,
+            0.11484859365544671
+          ],
+          "n": 4163
+        }
+      },
+      "recorded": 4163
+    },
+    "2008-2009": {
+      "expected": {
+        "aware": 4247.425632385005,
+        "complete": 4297.629085255198,
+        "large": 4144.489435089558,
+        "physics of aware": 3465.511958918187,
+        "physics of large": 3585.5845516049144,
+        "physics of retrained": 3513.2409329047864,
+        "physics of unchanged": 3192.3951770745703,
+        "retrained": 4245.777770849266,
+        "unchanged": 4217.511556595908
+      },
+      "gains": {
+        "aware over complete": {
+          "gain": -0.007595569937130231,
+          "interval": [
+            -0.020452977996366948,
+            0.004060734189194848
+          ],
+          "n": 4036
+        },
+        "aware over large": {
+          "gain": 0.07403491520879808,
+          "interval": [
+            0.05357656695018967,
+            0.09690071067439646
+          ],
+          "n": 4036
+        },
+        "aware over unchanged": {
+          "gain": 0.00389092352497231,
+          "interval": [
+            -0.0033196100348101025,
+            0.011213492330919306
+          ],
+          "n": 4036
+        },
+        "large over complete": {
+          "gain": -0.08163048514592797,
+          "interval": [
+            -0.10842969001323247,
+            -0.05785156059831105
+          ],
+          "n": 4036
+        },
+        "physics of aware over physics of large": {
+          "gain": 0.08300540395826121,
+          "interval": [
+            0.06164578908919127,
+            0.10505197425596116
+          ],
+          "n": 4036
+        },
+        "physics of aware over physics of unchanged": {
+          "gain": 0.020565837732438582,
+          "interval": [
+            0.008677301109139664,
+            0.03445088254990943
+          ],
+          "n": 4036
+        },
+        "physics of retrained over physics of aware": {
+          "gain": 0.002750519117225699,
+          "interval": [
+            0.0012636621077487357,
+            0.004261330169277258
+          ],
+          "n": 4036
+        },
+        "physics of retrained over physics of large": {
+          "gain": 0.08575592307548709,
+          "interval": [
+            0.0643634524710486,
+            0.10798312234232997
+          ],
+          "n": 4036
+        },
+        "physics of retrained over physics of unchanged": {
+          "gain": 0.023316356849664183,
+          "interval": [
+            0.011694528091744004,
+            0.03675043467541045
+          ],
+          "n": 4036
+        },
+        "physics of unchanged over physics of large": {
+          "gain": 0.062439566225822495,
+          "interval": [
+            0.038840045489887245,
+            0.08811245512118958
+          ],
+          "n": 4036
+        },
+        "retrained over aware": {
+          "gain": 0.0018191480299299709,
+          "interval": [
+            -0.00213194951945724,
+            0.005664866621140633
+          ],
+          "n": 4036
+        },
+        "retrained over complete": {
+          "gain": -0.0057764219072002874,
+          "interval": [
+            -0.019205235781252165,
+            0.00617909941226898
+          ],
+          "n": 4036
+        },
+        "retrained over large": {
+          "gain": 0.0758540632387282,
+          "interval": [
+            0.0556299755879208,
+            0.09846042389540927
+          ],
+          "n": 4036
+        },
+        "retrained over unchanged": {
+          "gain": 0.00571007155490228,
+          "interval": [
+            -0.0020566236176588855,
+            0.014247809331993157
+          ],
+          "n": 4036
+        },
+        "unchanged over complete": {
+          "gain": -0.011486493462102565,
+          "interval": [
+            -0.026634633089685975,
+            0.0017680659299850146
+          ],
+          "n": 4036
+        },
+        "unchanged over large": {
+          "gain": 0.07014399168382555,
+          "interval": [
+            0.0484229855161342,
+            0.0943257682956126
+          ],
+          "n": 4036
+        }
+      },
+      "recorded": 4036
+    },
+    "2008-2013": {
+      "expected": {
+        "aware": 13015.486622676806,
+        "complete": 13214.13340346251,
+        "large": 12779.038332808366,
+        "physics of aware": 12053.779893000961,
+        "physics of large": 12052.554805409341,
+        "physics of retrained": 12242.369224222382,
+        "physics of unchanged": 11233.489017521397,
+        "retrained": 13044.760367475637,
+        "unchanged": 12975.886569164037
+      },
+      "gains": {
+        "aware over complete": {
+          "gain": -0.017526125860187654,
+          "interval": [
+            -0.029554710202221272,
+            -0.007068478046504791
+          ],
+          "n": 12442
+        },
+        "aware over large": {
+          "gain": 0.07558087612486164,
+          "interval": [
+            0.05996086765901606,
+            0.09560361765908691
+          ],
+          "n": 12442
+        },
+        "aware over unchanged": {
+          "gain": 0.012722080643950386,
+          "interval": [
+            0.004876984505694129,
+            0.021985081090828022
+          ],
+          "n": 12442
+        },
+        "large over complete": {
+          "gain": -0.09310700198504908,
+          "interval": [
+            -0.11548263878328659,
+            -0.07407631309248286
+          ],
+          "n": 12442
+        },
+        "physics of aware over physics of large": {
+          "gain": 0.08436600194574413,
+          "interval": [
+            0.06758245565023727,
+            0.10540322774654383
+          ],
+          "n": 12442
+        },
+        "physics of aware over physics of unchanged": {
+          "gain": 0.0199966318782056,
+          "interval": [
+            0.007883034351083175,
+            0.03245305659923797
+          ],
+          "n": 12442
+        },
+        "physics of retrained over physics of aware": {
+          "gain": -0.002997977016485274,
+          "interval": [
+            -0.0067200639102965075,
+            0.00008072499267074544
+          ],
+          "n": 12442
+        },
+        "physics of retrained over physics of large": {
+          "gain": 0.08136802492925939,
+          "interval": [
+            0.0631916111687721,
+            0.10316878198671899
+          ],
+          "n": 12442
+        },
+        "physics of retrained over physics of unchanged": {
+          "gain": 0.016998654861720384,
+          "interval": [
+            0.006194281235140622,
+            0.02736184977886259
+          ],
+          "n": 12442
+        },
+        "physics of unchanged over physics of large": {
+          "gain": 0.06436937006753883,
+          "interval": [
+            0.042991405044649565,
+            0.08910899590220751
+          ],
+          "n": 12442
+        },
+        "retrained over aware": {
+          "gain": -0.002808636731110025,
+          "interval": [
+            -0.00834680272763547,
+            0.002106344146066555
+          ],
+          "n": 12442
+        },
+        "retrained over complete": {
+          "gain": -0.020334762591297715,
+          "interval": [
+            -0.03094348047953291,
+            -0.0104959304463411
+          ],
+          "n": 12442
+        },
+        "retrained over large": {
+          "gain": 0.07277223939375155,
+          "interval": [
+            0.05635956477693927,
+            0.0921702511266761
+          ],
+          "n": 12442
+        },
+        "retrained over unchanged": {
+          "gain": 0.009913443912840379,
+          "interval": [
+            0.0027657291756170276,
+            0.01772925808784153
+          ],
+          "n": 12442
+        },
+        "unchanged over complete": {
+          "gain": -0.030248206504138276,
+          "interval": [
+            -0.04665509288416811,
+            -0.01695692541456831
+          ],
+          "n": 12442
+        },
+        "unchanged over large": {
+          "gain": 0.06285879548091111,
+          "interval": [
+            0.044808698799457855,
+            0.08432607088607143
+          ],
+          "n": 12442
+        }
+      },
+      "recorded": 12442
+    },
+    "2010-2011": {
+      "expected": {
+        "aware": 5106.782048216949,
+        "complete": 5194.259807960914,
+        "large": 5035.9014934083,
+        "physics of aware": 4469.6431710087045,
+        "physics of large": 4399.4708257129905,
+        "physics of retrained": 4540.2291967738365,
+        "physics of unchanged": 4122.738406907386,
+        "retrained": 5127.64722170511,
+        "unchanged": 5103.656727167285
+      },
+      "gains": {
+        "aware over complete": {
+          "gain": -0.011936982852784765,
+          "interval": [
+            -0.030273987366995235,
+            0.005045870172124861
+          ],
+          "n": 5098
+        },
+        "aware over large": {
+          "gain": 0.06511712105604077,
+          "interval": [
+            0.037050449406469455,
+            0.10578259911515749
+          ],
+          "n": 5098
+        },
+        "aware over unchanged": {
+          "gain": 0.017150336267362606,
+          "interval": [
+            0.0031043901422187032,
+            0.03264933161662127
+          ],
+          "n": 5098
+        },
+        "large over complete": {
+          "gain": -0.07705410390882557,
+          "interval": [
+            -0.12465037094259192,
+            -0.04087230699967258
+          ],
+          "n": 5098
+        },
+        "physics of aware over physics of large": {
+          "gain": 0.07085819868201325,
+          "interval": [
+            0.03964882451545431,
+            0.1166232457329435
+          ],
+          "n": 5098
+        },
+        "physics of aware over physics of unchanged": {
+          "gain": 0.028262583295139483,
+          "interval": [
+            0.004784489779320241,
+            0.05077068849839637
+          ],
+          "n": 5098
+        },
+        "physics of retrained over physics of aware": {
+          "gain": -0.006892550179933963,
+          "interval": [
+            -0.0143871413430549,
+            -0.0004046771671726581
+          ],
+          "n": 5098
+        },
+        "physics of retrained over physics of large": {
+          "gain": 0.06396564850207952,
+          "interval": [
+            0.030659063515657694,
+            0.11132734656611479
+          ],
+          "n": 5098
+        },
+        "physics of retrained over physics of unchanged": {
+          "gain": 0.021370033115205415,
+          "interval": [
+            0.002697077893241228,
+            0.0377504591226603
+          ],
+          "n": 5098
+        },
+        "physics of unchanged over physics of large": {
+          "gain": 0.0425956153868739,
+          "interval": [
+            -0.00008592995437818442,
+            0.09970679826958131
+          ],
+          "n": 5098
+        },
+        "retrained over aware": {
+          "gain": -0.011616537274727765,
+          "interval": [
+            -0.022069552905981945,
+            -0.0011215354342331086
+          ],
+          "n": 5098
+        },
+        "retrained over complete": {
+          "gain": -0.023553520127512648,
+          "interval": [
+            -0.039245246690602205,
+            -0.009820630745447855
+          ],
+          "n": 5098
+        },
+        "retrained over large": {
+          "gain": 0.05350058378131269,
+          "interval": [
+            0.024340155005746954,
+            0.09491584595032534
+          ],
+          "n": 5098
+        },
+        "retrained over unchanged": {
+          "gain": 0.005533798992634841,
+          "interval": [
+            -0.004291914764226547,
+            0.01644612466001692
+          ],
+          "n": 5098
+        },
+        "unchanged over complete": {
+          "gain": -0.029087319120147503,
+          "interval": [
+            -0.04897719334961573,
+            -0.01218011763678947
+          ],
+          "n": 5098
+        },
+        "unchanged over large": {
+          "gain": 0.04796678478867766,
+          "interval": [
+            0.012563356454832407,
+            0.0949050698082996
+          ],
+          "n": 5098
+        }
+      },
+      "recorded": 5098
+    },
+    "2012-2013": {
+      "expected": {
+        "aware": 3661.278942074798,
+        "complete": 3722.244510246637,
+        "large": 3598.6474043110143,
+        "physics of aware": 4118.6247630737025,
+        "physics of large": 4067.499428091891,
+        "physics of retrained": 4188.899094542767,
+        "physics of unchanged": 3918.3554335397703,
+        "retrained": 3671.33537492115,
+        "unchanged": 3654.7182854007474
+      },
+      "gains": {
+        "aware over complete": {
+          "gain": -0.0382556224615178,
+          "interval": [
+            -0.06322814974459037,
+            -0.01560356876259431
+          ],
+          "n": 3308
+        },
+        "aware over large": {
+          "gain": 0.09359288386309607,
+          "interval": [
+            0.06911665673618865,
+            0.12233831014553972
+          ],
+          "n": 3308
+        },
+        "aware over unchanged": {
+          "gain": 0.016672293148194784,
+          "interval": [
+            0.001371546246365301,
+            0.03527522003719512
+          ],
+          "n": 3308
+        },
+        "large over complete": {
+          "gain": -0.1318485063246137,
+          "interval": [
+            -0.16570589464157529,
+            -0.09860062409026317
+          ],
+          "n": 3308
+        },
+        "physics of aware over physics of large": {
+          "gain": 0.10684307404851924,
+          "interval": [
+            0.07912949024397763,
+            0.13427674435744852
+          ],
+          "n": 3308
+        },
+        "physics of aware over physics of unchanged": {
+          "gain": 0.006563398761152144,
+          "interval": [
+            -0.013356424635895389,
+            0.030661317387397875
+          ],
+          "n": 3308
+        },
+        "physics of retrained over physics of aware": {
+          "gain": -0.0040095841532434735,
+          "interval": [
+            -0.007760753830824112,
+            -0.0007009687129831669
+          ],
+          "n": 3308
+        },
+        "physics of retrained over physics of large": {
+          "gain": 0.10283348989527612,
+          "interval": [
+            0.07314385299030361,
+            0.13168728110590372
+          ],
+          "n": 3308
+        },
+        "physics of retrained over physics of unchanged": {
+          "gain": 0.0025538146079085618,
+          "interval": [
+            -0.019574754791778046,
+            0.02964063397656118
+          ],
+          "n": 3308
+        },
+        "physics of unchanged over physics of large": {
+          "gain": 0.10027967528736693,
+          "interval": [
+            0.07375107165246388,
+            0.12863216542974806
+          ],
+          "n": 3308
+        },
+        "retrained over aware": {
+          "gain": 0.005119095335336732,
+          "interval": [
+            0.0009875370240198776,
+            0.010051847638010663
+          ],
+          "n": 3308
+        },
+        "retrained over complete": {
+          "gain": -0.033136527126181085,
+          "interval": [
+            -0.0595896251819817,
+            -0.00908008177146257
+          ],
+          "n": 3308
+        },
+        "retrained over large": {
+          "gain": 0.0987119791984327,
+          "interval": [
+            0.07248095002763115,
+            0.12871221515021417
+          ],
+          "n": 3308
+        },
+        "retrained over unchanged": {
+          "gain": 0.021791388483531356,
+          "interval": [
+            0.00635014869318108,
+            0.04005282469539775
+          ],
+          "n": 3308
+        },
+        "unchanged over complete": {
+          "gain": -0.05492791560971256,
+          "interval": [
+            -0.09321604148798732,
+            -0.022301581618934006
+          ],
+          "n": 3308
+        },
+        "unchanged over large": {
+          "gain": 0.0769205907149011,
+          "interval": [
+            0.04760084742167545,
+            0.10875607608462776
+          ],
+          "n": 3308
+        }
+      },
+      "recorded": 3308
+    },
+    "by year": {
+      "first": 2000,
+      "gains": {
+        "aware over complete": [
+          -0.028486618574883226,
+          -0.008285500914257594,
+          -0.024857369050398353,
+          -0.024052617895114488,
+          -0.03862482830032694,
+          -0.0261691725500948,
+          -0.024051157608846005,
+          -0.02316280319143456,
+          -0.013764900290282071,
+          -0.0017420044402961347,
+          -0.02457351897798226,
+          -0.0007227003307194883,
+          -0.03157257880329521,
+          -0.04530395049360589
+        ],
+        "aware over large": [
+          0.11446629119921378,
+          0.11784765945139541,
+          0.1365397030235786,
+          0.0621366021310912,
+          0.04850765327392106,
+          0.117341185096721,
+          0.08180603407044468,
+          0.10048922318158623,
+          0.06285981946780889,
+          0.08463803598670441,
+          0.07598679477938855,
+          0.055470838969826713,
+          0.08868224037429713,
+          0.09877193519476096
+        ],
+        "aware over unchanged": [
+          0.0057640453995413685,
+          -0.003089244010206391,
+          -0.009844988680324077,
+          -0.008905022745644831,
+          0.011517505611932578,
+          0.0015027096495546215,
+          0.0014034950987301285,
+          0.0033877408839696923,
+          -0.002464193269905982,
+          0.009920766355457977,
+          0.005102026499731078,
+          0.027842597841969376,
+          0.0000446115791994199,
+          0.03420881693959487
+        ],
+        "large over complete": [
+          -0.14295290977409666,
+          -0.12613316036565297,
+          -0.16139707207397735,
+          -0.0861892200262056,
+          -0.08713248157424826,
+          -0.14351035764681677,
+          -0.1058571916792911,
+          -0.12365202637302065,
+          -0.07662471975809086,
+          -0.08638004042700093,
+          -0.1005603137573707,
+          -0.05619353930054605,
+          -0.12025481917759237,
+          -0.14407588568836685
+        ],
+        "retrained over aware": [
+          0.005874165271374585,
+          0.006347883231955035,
+          0.003595349809918793,
+          -0.0012448463016215849,
+          0.001425818855884932,
+          0.0027994593125693574,
+          -0.000022773711809123116,
+          0.004419552504769535,
+          0.002763408676786007,
+          0.0009232174789535909,
+          -0.00518141304436648,
+          -0.017327382435844387,
+          0.00891342257363581,
+          0.0011173762976772262
+        ],
+        "retrained over complete": [
+          -0.022612453303508532,
+          -0.0019376176823025749,
+          -0.02126201924047954,
+          -0.02529746419673607,
+          -0.03719900944444204,
+          -0.023369713237525864,
+          -0.024073931320655176,
+          -0.018743250686665082,
+          -0.011001491613496034,
+          -0.0008187869613426527,
+          -0.029754932022348763,
+          -0.018050082766564092,
+          -0.022659156229659413,
+          -0.04418657419592862
+        ],
+        "retrained over large": [
+          0.12034045647058828,
+          0.12419554268335024,
+          0.14013505283349748,
+          0.060891755829469506,
+          0.04993347212980592,
+          0.12014064440929036,
+          0.08178326035863587,
+          0.10490877568635588,
+          0.06562322814459491,
+          0.08556125346565793,
+          0.07080538173502157,
+          0.03814345653398207,
+          0.09759566294793297,
+          0.09988931149243813
+        ],
+        "retrained over unchanged": [
+          0.011638210670916138,
+          0.0032586392217486358,
+          -0.006249638870405298,
+          -0.010149869047266454,
+          0.012943324467817504,
+          0.004302168962124096,
+          0.0013807213869210296,
+          0.007807293388739215,
+          0.0002992154068800114,
+          0.010843983834411581,
+          -0.00007938654463547921,
+          0.010515215406125005,
+          0.008958034152835226,
+          0.035326193237271694
+        ],
+        "unchanged over complete": [
+          -0.03425066397442461,
+          -0.005196256904051234,
+          -0.015012380370074276,
+          -0.01514759514946962,
+          -0.05014233391225941,
+          -0.02767188219964933,
+          -0.025454652707576138,
+          -0.02655054407540423,
+          -0.011300707020376059,
+          -0.01166277079575416,
+          -0.029675545477713474,
+          -0.028565298172689012,
+          -0.03161719038249462,
+          -0.07951276743320056
+        ],
+        "unchanged over large": [
+          0.10870224579967219,
+          0.12093690346160173,
+          0.1463846917039027,
+          0.07104162487673606,
+          0.03699014766198825,
+          0.11583847544716665,
+          0.08040253897171486,
+          0.09710148229761656,
+          0.06532401273771479,
+          0.07471726963124624,
+          0.07088476827965681,
+          0.027628241127856723,
+          0.08863762879509782,
+          0.06456311825516615
+        ]
+      }
+    }
+  },
+  "scored cells": {
+    "2000-2001": {
+      "expected": {
+        "aware": 2691.9387015757884,
+        "complete": 2714.2559547112755,
+        "large": 2733.4233517332864,
+        "physics of aware": 2735.3572409228664,
+        "physics of large": 2770.6745567617263,
+        "physics of retrained": 2793.3819265002967,
+        "physics of unchanged": 2549.0691320150904,
+        "retrained": 2713.6855905769353,
+        "unchanged": 2632.344063835661
+      },
+      "gains": {
+        "aware over complete": {
+          "gain": -0.008796157880212938,
+          "interval": [
+            -0.027172750170582977,
+            0.01421210637210688
+          ],
+          "n": 2843
+        },
+        "aware over large": {
+          "gain": 0.11677991483940453,
+          "interval": [
+            0.08475567677057669,
+            0.15571543583137037
+          ],
+          "n": 2843
+        },
+        "aware over unchanged": {
+          "gain": -0.0013363039832014663,
+          "interval": [
+            -0.01206130401288687,
+            0.00887626791954841
+          ],
+          "n": 2843
+        },
+        "large over complete": {
+          "gain": -0.12557607271961746,
+          "interval": [
+            -0.17174463640889387,
+            -0.0829351218600932
+          ],
+          "n": 2843
+        },
+        "physics of aware over physics of large": {
+          "gain": 0.15307223029850953,
+          "interval": [
+            0.12230498682313024,
+            0.19070643106771895
+          ],
+          "n": 2843
+        },
+        "physics of aware over physics of unchanged": {
+          "gain": 0.01038788288647054,
+          "interval": [
+            -0.006019779667670315,
+            0.028631037603375088
+          ],
+          "n": 2843
+        },
+        "physics of retrained over physics of aware": {
+          "gain": 0.0036192856638854734,
+          "interval": [
+            -0.00042497901867691594,
+            0.007638488386649898
+          ],
+          "n": 2843
+        },
+        "physics of retrained over physics of large": {
+          "gain": 0.15669151596239456,
+          "interval": [
+            0.1255781852159675,
+            0.19422953865504058
+          ],
+          "n": 2843
+        },
+        "physics of retrained over physics of unchanged": {
+          "gain": 0.014007168550355968,
+          "interval": [
+            -0.0055209955797442724,
+            0.03414533538406934
+          ],
+          "n": 2843
+        },
+        "physics of unchanged over physics of large": {
+          "gain": 0.14268434741203934,
+          "interval": [
+            0.1048708056746829,
+            0.18511756963821127
+          ],
+          "n": 2843
+        },
+        "retrained over aware": {
+          "gain": 0.005844145744107365,
+          "interval": [
+            0.0022826259944257517,
+            0.009251849798828909
+          ],
+          "n": 2843
+        },
+        "retrained over complete": {
+          "gain": -0.0029520121361055808,
+          "interval": [
+            -0.020982310516914446,
+            0.018773145374164867
+          ],
+          "n": 2843
+        },
+        "retrained over large": {
+          "gain": 0.12262406058351177,
+          "interval": [
+            0.0899709475797783,
+            0.16263645478441544
+          ],
+          "n": 2843
+        },
+        "retrained over unchanged": {
+          "gain": 0.00450784176090592,
+          "interval": [
+            -0.007587363334249853,
+            0.015480662528724633
+          ],
+          "n": 2843
+        },
+        "unchanged over complete": {
+          "gain": -0.007459853897011483,
+          "interval": [
+            -0.030521430535350513,
+            0.02345138140828905
+          ],
+          "n": 2843
+        },
+        "unchanged over large": {
+          "gain": 0.1181162188226059,
+          "interval": [
+            0.08359170254897744,
+            0.15800108578210506
+          ],
+          "n": 2843
+        }
+      },
+      "recorded": 2843
+    },
+    "2000-2007": {
+      "expected": {
+        "aware": 12529.544419513679,
+        "complete": 12609.386717682966,
+        "large": 12587.01973577601,
+        "physics of aware": 11774.17194755815,
+        "physics of large": 11760.715986360441,
+        "physics of retrained": 12046.39670896848,
+        "physics of unchanged": 10838.579589332165,
+        "retrained": 12606.927310022253,
+        "unchanged": 12293.236830988322
+      },
+      "gains": {
+        "aware over complete": {
+          "gain": -0.025813931057496638,
+          "interval": [
+            -0.03534653777993507,
+            -0.01621633369529236
+          ],
+          "n": 13193
+        },
+        "aware over large": {
+          "gain": 0.09732592148675041,
+          "interval": [
+            0.08100847727467766,
+            0.11415813509811981
+          ],
+          "n": 13193
+        },
+        "aware over unchanged": {
+          "gain": -0.00017514805095658145,
+          "interval": [
+            -0.005509171420852862,
+            0.0045268170032265525
+          ],
+          "n": 13193
+        },
+        "large over complete": {
+          "gain": -0.12313985254424789,
+          "interval": [
+            -0.1432344453422942,
+            -0.10442174510313591
+          ],
+          "n": 13193
+        },
+        "physics of aware over physics of large": {
+          "gain": 0.11906010723366937,
+          "interval": [
+            0.1019084949798089,
+            0.13763537877009765
+          ],
+          "n": 13193
+        },
+        "physics of aware over physics of unchanged": {
+          "gain": 0.014426625295948447,
+          "interval": [
+            0.007144762123581791,
+            0.021777281293982133
+          ],
+          "n": 13193
+        },
+        "physics of retrained over physics of aware": {
+          "gain": 0.002674854135545652,
+          "interval": [
+            0.0007770224625970434,
+            0.004713844593847692
+          ],
+          "n": 13193
+        },
+        "physics of retrained over physics of large": {
+          "gain": 0.12173496136921556,
+          "interval": [
+            0.10358815840544626,
+            0.1411343018572969
+          ],
+          "n": 13193
+        },
+        "physics of retrained over physics of unchanged": {
+          "gain": 0.017101479431494076,
+          "interval": [
+            0.008593426095776397,
+            0.025786454193146638
+          ],
+          "n": 13193
+        },
+        "physics of unchanged over physics of large": {
+          "gain": 0.10463348193772112,
+          "interval": [
+            0.08787010146805789,
+            0.1229819636621837
+          ],
+          "n": 13193
+        },
+        "retrained over aware": {
+          "gain": 0.0015988816796000214,
+          "interval": [
+            -0.00044189142563400203,
+            0.003747332246185171
+          ],
+          "n": 13193
+        },
+        "retrained over complete": {
+          "gain": -0.024215049377896695,
+          "interval": [
+            -0.033724067239358134,
+            -0.014693510455473265
+          ],
+          "n": 13193
+        },
+        "retrained over large": {
+          "gain": 0.0989248031663512,
+          "interval": [
+            0.08248109780525825,
+            0.11581668254543677
+          ],
+          "n": 13193
+        },
+        "retrained over unchanged": {
+          "gain": 0.0014237336286434504,
+          "interval": [
+            -0.004325012370432263,
+            0.006655157094901238
+          ],
+          "n": 13193
+        },
+        "unchanged over complete": {
+          "gain": -0.025638783006540152,
+          "interval": [
+            -0.03671100487907643,
+            -0.014044525005944206
+          ],
+          "n": 13193
+        },
+        "unchanged over large": {
+          "gain": 0.09750106953770725,
+          "interval": [
+            0.08200842638615721,
+            0.11447405399507181
+          ],
+          "n": 13193
+        }
+      },
+      "recorded": 13193
+    },
+    "2000-2013": {
+      "expected": {
+        "aware": 25633.903010644757,
+        "complete": 25818.475960573775,
+        "large": 25432.68807743296,
+        "physics of aware": 23913.618862528027,
+        "physics of large": 23894.838388497854,
+        "physics of retrained": 24371.792390740535,
+        "physics of unchanged": 22136.872387849835,
+        "retrained": 25724.276221129276,
+        "unchanged": 25331.897738888583
+      },
+      "gains": {
+        "aware over complete": {
+          "gain": -0.025455017726548415,
+          "interval": [
+            -0.03297037972245126,
+            -0.01815468215712362
+          ],
+          "n": 25635
+        },
+        "aware over large": {
+          "gain": 0.08590427865473158,
+          "interval": [
+            0.07352986888942505,
+            0.10024318451635865
+          ],
+          "n": 25635
+        },
+        "aware over unchanged": {
+          "gain": 0.005066501635174942,
+          "interval": [
+            0.0003691210875438402,
+            0.010575066969702488
+          ],
+          "n": 25635
+        },
+        "large over complete": {
+          "gain": -0.11135929638128031,
+          "interval": [
+            -0.12833785803873593,
+            -0.09693400464962519
+          ],
+          "n": 25635
+        },
+        "physics of aware over physics of large": {
+          "gain": 0.10206133667647334,
+          "interval": [
+            0.08838249247418677,
+            0.11778770405256592
+          ],
+          "n": 25635
+        },
+        "physics of aware over physics of unchanged": {
+          "gain": 0.016316181797727793,
+          "interval": [
+            0.010299172394201238,
+            0.02350240324299263
+          ],
+          "n": 25635
+        },
+        "physics of retrained over physics of aware": {
+          "gain": 0.000024540081539846912,
+          "interval": [
+            -0.0021724629255832407,
+            0.0018551401001336493
+          ],
+          "n": 25635
+        },
+        "physics of retrained over physics of large": {
+          "gain": 0.10208587675801482,
+          "interval": [
+            0.0875964733176448,
+            0.11916850121626107
+          ],
+          "n": 25635
+        },
+        "physics of retrained over physics of unchanged": {
+          "gain": 0.01634072187926755,
+          "interval": [
+            0.010282298717668103,
+            0.02326762934101047
+          ],
+          "n": 25635
+        },
+        "physics of unchanged over physics of large": {
+          "gain": 0.08574515487874619,
+          "interval": [
+            0.06985599425330374,
+            0.10254601947317854
+          ],
+          "n": 25635
+        },
+        "retrained over aware": {
+          "gain": 0.00009488639021865279,
+          "interval": [
+            -0.002988592866407454,
+            0.0032013924429194203
+          ],
+          "n": 25635
+        },
+        "retrained over complete": {
+          "gain": -0.025360131336329684,
+          "interval": [
+            -0.03286289559968856,
+            -0.018390726094343196
+          ],
+          "n": 25635
+        },
+        "retrained over large": {
+          "gain": 0.08599916504495068,
+          "interval": [
+            0.07292484564521261,
+            0.10071984887715962
+          ],
+          "n": 25635
+        },
+        "retrained over unchanged": {
+          "gain": 0.005161388025393592,
+          "interval": [
+            0.0002546012326581985,
+            0.010282277761641753
+          ],
+          "n": 25635
+        },
+        "unchanged over complete": {
+          "gain": -0.030521519361723228,
+          "interval": [
+            -0.039839920887416724,
+            -0.021778747464666043
+          ],
+          "n": 25635
+        },
+        "unchanged over large": {
+          "gain": 0.08083777701955676,
+          "interval": [
+            0.06714817786809339,
+            0.09517574044599582
+          ],
+          "n": 25635
+        }
+      },
+      "recorded": 25635
+    },
+    "2000-2013, M6 and above": {
+      "expected": {
+        "aware": 2240.9041016912997,
+        "complete": 2257.039384733644,
+        "large": 2223.3139840658555,
+        "physics of aware": 2090.5176466130356,
+        "physics of large": 2088.8758661448837,
+        "physics of retrained": 2130.57096733564,
+        "physics of unchanged": 1935.1952807166595,
+        "retrained": 2248.804486504832,
+        "unchanged": 2214.502938671737
+      },
+      "gains": {
+        "aware over complete": {
+          "gain": -0.012881980856060068,
+          "interval": [
+            -0.02921234250298163,
+            0.00197157215338198
+          ],
+          "n": 2241
+        },
+        "aware over large": {
+          "gain": 0.05720222722553943,
+          "interval": [
+            0.035433503678690546,
+            0.0805864065685841
+          ],
+          "n": 2241
+        },
+        "aware over unchanged": {
+          "gain": -0.004917681357986639,
+          "interval": [
+            -0.01225757005623144,
+            0.0026566297142296995
+          ],
+          "n": 2241
+        },
+        "large over complete": {
+          "gain": -0.07008420808159892,
+          "interval": [
+            -0.09822256249479666,
+            -0.042637426113801086
+          ],
+          "n": 2241
+        },
+        "physics of aware over physics of large": {
+          "gain": 0.07902833621160057,
+          "interval": [
+            0.05488526709794543,
+            0.10505350535278861
+          ],
+          "n": 2241
+        },
+        "physics of aware over physics of unchanged": {
+          "gain": 0.004382510999511748,
+          "interval": [
+            -0.005566085523426719,
+            0.014168279430926573
+          ],
+          "n": 2241
+        },
+        "physics of retrained over physics of aware": {
+          "gain": -0.0014427167107603403,
+          "interval": [
+            -0.004410867161392909,
+            0.0011281088973472977
+          ],
+          "n": 2241
+        },
+        "physics of retrained over physics of large": {
+          "gain": 0.07758561950083985,
+          "interval": [
+            0.05226337536978874,
+            0.10435338298106786
+          ],
+          "n": 2241
+        },
+        "physics of retrained over physics of unchanged": {
+          "gain": 0.0029397942887513834,
+          "interval": [
+            -0.006533231997140566,
+            0.012191116721849787
+          ],
+          "n": 2241
+        },
+        "physics of unchanged over physics of large": {
+          "gain": 0.07464582521208882,
+          "interval": [
+            0.0478892181484906,
+            0.10280451256760709
+          ],
+          "n": 2241
+        },
+        "retrained over aware": {
+          "gain": -0.002619962311894377,
+          "interval": [
+            -0.006523521637718893,
+            0.0014916662820186812
+          ],
+          "n": 2241
+        },
+        "retrained over complete": {
+          "gain": -0.015501943167954493,
+          "interval": [
+            -0.03184243587751296,
+            -0.0006929712987648685
+          ],
+          "n": 2241
+        },
+        "retrained over large": {
+          "gain": 0.054582264913644984,
+          "interval": [
+            0.03134982176973477,
+            0.07884325464476924
+          ],
+          "n": 2241
+        },
+        "retrained over unchanged": {
+          "gain": -0.007537643669880972,
+          "interval": [
+            -0.015146730027952365,
+            -0.00044007988793728843
+          ],
+          "n": 2241
+        },
+        "unchanged over complete": {
+          "gain": -0.007964299498073441,
+          "interval": [
+            -0.026277950430054233,
+            0.009548376676758783
+          ],
+          "n": 2241
+        },
+        "unchanged over large": {
+          "gain": 0.06211990858352572,
+          "interval": [
+            0.03961155808919837,
+            0.08588069356255502
+          ],
+          "n": 2241
+        }
+      },
+      "recorded": 2241
+    },
+    "2002-2003": {
+      "expected": {
+        "aware": 2591.422079286689,
+        "complete": 2596.7360276680593,
+        "large": 2575.3036227579555,
+        "physics of aware": 2607.4892920360726,
+        "physics of large": 2579.8420879393743,
+        "physics of retrained": 2669.017681030692,
+        "physics of unchanged": 2425.067973991745,
+        "retrained": 2619.819831333934,
+        "unchanged": 2543.8210558465553
+      },
+      "gains": {
+        "aware over complete": {
+          "gain": -0.032373970739434973,
+          "interval": [
+            -0.04848048321302414,
+            -0.01642425944732398
+          ],
+          "n": 2673
+        },
+        "aware over large": {
+          "gain": 0.09272995928408582,
+          "interval": [
+            0.06219965784299801,
+            0.12426159563265797
+          ],
+          "n": 2673
+        },
+        "aware over unchanged": {
+          "gain": -0.009294571656161212,
+          "interval": [
+            -0.020740636634632693,
+            0.00031336193539864223
+          ],
+          "n": 2673
+        },
+        "large over complete": {
+          "gain": -0.12510393002352094,
+          "interval": [
+            -0.15874322299258864,
+            -0.09150071542041999
+          ],
+          "n": 2673
+        },
+        "physics of aware over physics of large": {
+          "gain": 0.10901232841356827,
+          "interval": [
+            0.07675805051003526,
+            0.14245904298345768
+          ],
+          "n": 2673
+        },
+        "physics of aware over physics of unchanged": {
+          "gain": -0.003749911413253371,
+          "interval": [
+            -0.017641994251481323,
+            0.008622620448032135
+          ],
+          "n": 2673
+        },
+        "physics of retrained over physics of aware": {
+          "gain": -0.0009474763777746567,
+          "interval": [
+            -0.004872390822863682,
+            0.002961954989267614
+          ],
+          "n": 2673
+        },
+        "physics of retrained over physics of large": {
+          "gain": 0.10806485203579345,
+          "interval": [
+            0.07465259462869459,
+            0.14255425552910306
+          ],
+          "n": 2673
+        },
+        "physics of retrained over physics of unchanged": {
+          "gain": -0.00469738779102804,
+          "interval": [
+            -0.019982636382740664,
+            0.009186438924670396
+          ],
+          "n": 2673
+        },
+        "physics of unchanged over physics of large": {
+          "gain": 0.11276223982682149,
+          "interval": [
+            0.08348497058688346,
+            0.14510481776353085
+          ],
+          "n": 2673
+        },
+        "retrained over aware": {
+          "gain": 0.00043305957353585164,
+          "interval": [
+            -0.004012396460320189,
+            0.005155811809660842
+          ],
+          "n": 2673
+        },
+        "retrained over complete": {
+          "gain": -0.031940911165899116,
+          "interval": [
+            -0.04734245758848292,
+            -0.016516872412734772
+          ],
+          "n": 2673
+        },
+        "retrained over large": {
+          "gain": 0.09316301885762157,
+          "interval": [
+            0.06128674684196175,
+            0.12569287719980435
+          ],
+          "n": 2673
+        },
+        "retrained over unchanged": {
+          "gain": -0.008861512082625369,
+          "interval": [
+            -0.019917665693321922,
+            0.0011906526777468553
+          ],
+          "n": 2673
+        },
+        "unchanged over complete": {
+          "gain": -0.023079399083273774,
+          "interval": [
+            -0.03826840207038289,
+            -0.0076590352680990055
+          ],
+          "n": 2673
+        },
+        "unchanged over large": {
+          "gain": 0.1020245309402469,
+          "interval": [
+            0.0749415049877648,
+            0.13111466910255287
+          ],
+          "n": 2673
+        }
+      },
+      "recorded": 2673
+    },
+    "2004-2005": {
+      "expected": {
+        "aware": 3436.1931776331194,
+        "complete": 3495.3594845410944,
+        "large": 3335.012326662776,
+        "physics of aware": 3082.1361886767727,
+        "physics of large": 2975.1819765336595,
+        "physics of retrained": 3149.87487068143,
+        "physics of unchanged": 2828.3283172576735,
+        "retrained": 3439.8108858744113,
+        "unchanged": 3391.6907520139575
+      },
+      "gains": {
+        "aware over complete": {
+          "gain": -0.032903080077609524,
+          "interval": [
+            -0.05069869011630578,
+            -0.014842442417804863
+          ],
+          "n": 3514
+        },
+        "aware over large": {
+          "gain": 0.08723832139992985,
+          "interval": [
+            0.050063465125086255,
+            0.1218287408573846
+          ],
+          "n": 3514
+        },
+        "aware over unchanged": {
+          "gain": 0.008214027299605558,
+          "interval": [
+            0.00035265387527749775,
+            0.014794042606647443
+          ],
+          "n": 3514
+        },
+        "large over complete": {
+          "gain": -0.12014140147753917,
+          "interval": [
+            -0.15819590307671158,
+            -0.07854561833730106
+          ],
+          "n": 3514
+        },
+        "physics of aware over physics of large": {
+          "gain": 0.11590160488017485,
+          "interval": [
+            0.07624820707710638,
+            0.15720695844676189
+          ],
+          "n": 3514
+        },
+        "physics of aware over physics of unchanged": {
+          "gain": 0.020870897388153457,
+          "interval": [
+            0.0041677452646891105,
+            0.035053848180160836
+          ],
+          "n": 3514
+        },
+        "physics of retrained over physics of aware": {
+          "gain": 0.0035236981251101354,
+          "interval": [
+            -0.0008507429128357617,
+            0.008116422483401902
+          ],
+          "n": 3514
+        },
+        "physics of retrained over physics of large": {
+          "gain": 0.119425303005285,
+          "interval": [
+            0.07710127041785242,
+            0.164410680152299
+          ],
+          "n": 3514
+        },
+        "physics of retrained over physics of unchanged": {
+          "gain": 0.024394595513263728,
+          "interval": [
+            0.003822805524417987,
+            0.04256018896611154
+          ],
+          "n": 3514
+        },
+        "physics of unchanged over physics of large": {
+          "gain": 0.09503070749202135,
+          "interval": [
+            0.05805926747888919,
+            0.1325094405989672
+          ],
+          "n": 3514
+        },
+        "retrained over aware": {
+          "gain": -0.000717333105154789,
+          "interval": [
+            -0.005526767440881437,
+            0.003970362744103992
+          ],
+          "n": 3514
+        },
+        "retrained over complete": {
+          "gain": -0.03362041318276426,
+          "interval": [
+            -0.05099717184864961,
+            -0.015261636356706899
+          ],
+          "n": 3514
+        },
+        "retrained over large": {
+          "gain": 0.08652098829477518,
+          "interval": [
+            0.04985646182656463,
+            0.12140881731130757
+          ],
+          "n": 3514
+        },
+        "retrained over unchanged": {
+          "gain": 0.007496694194450764,
+          "interval": [
+            -0.0022590768846673286,
+            0.01601843926060838
+          ],
+          "n": 3514
+        },
+        "unchanged over complete": {
+          "gain": -0.04111710737721494,
+          "interval": [
+            -0.06131877767396008,
+            -0.019224264525012583
+          ],
+          "n": 3514
+        },
+        "unchanged over large": {
+          "gain": 0.07902429410032438,
+          "interval": [
+            0.04113463427023572,
+            0.11398981381717939
+          ],
+          "n": 3514
+        }
+      },
+      "recorded": 3514
+    },
+    "2006-2007": {
+      "expected": {
+        "aware": 3809.990461018163,
+        "complete": 3803.035250762555,
+        "large": 3943.280434621941,
+        "physics of aware": 3349.189225922351,
+        "physics of large": 3435.017365125718,
+        "physics of retrained": 3434.1222307559624,
+        "physics of unchanged": 3036.1141660676126,
+        "retrained": 3833.6110022370867,
+        "unchanged": 3725.380959292211
+      },
+      "gains": {
+        "aware over complete": {
+          "gain": -0.02723965131128505,
+          "interval": [
+            -0.04532135227530278,
+            -0.010180736656029922
+          ],
+          "n": 4163
+        },
+        "aware over large": {
+          "gain": 0.09550635160234469,
+          "interval": [
+            0.06990659734333371,
+            0.12481852512015368
+          ],
+          "n": 4163
+        },
+        "aware over unchanged": {
+          "gain": -0.000608051382638354,
+          "interval": [
+            -0.010870559605403925,
+            0.010329841874951203
+          ],
+          "n": 4163
+        },
+        "large over complete": {
+          "gain": -0.12274600291362969,
+          "interval": [
+            -0.1585038784523303,
+            -0.09095137654746292
+          ],
+          "n": 4163
+        },
+        "physics of aware over physics of large": {
+          "gain": 0.10495014427017452,
+          "interval": [
+            0.07792942706430393,
+            0.13670911122195364
+          ],
+          "n": 4163
+        },
+        "physics of aware over physics of unchanged": {
+          "gain": 0.023416021203186865,
+          "interval": [
+            0.01289015888617912,
+            0.033553203712214284
+          ],
+          "n": 4163
+        },
+        "physics of retrained over physics of aware": {
+          "gain": 0.0036392146562531967,
+          "interval": [
+            0.0016484424449294038,
+            0.005401446653798387
+          ],
+          "n": 4163
+        },
+        "physics of retrained over physics of large": {
+          "gain": 0.10858935892642754,
+          "interval": [
+            0.08150702717313218,
+            0.14060946950218267
+          ],
+          "n": 4163
+        },
+        "physics of retrained over physics of unchanged": {
+          "gain": 0.0270552358594401,
+          "interval": [
+            0.015647415106346017,
+            0.03797624047540574
+          ],
+          "n": 4163
+        },
+        "physics of unchanged over physics of large": {
+          "gain": 0.08153412306698782,
+          "interval": [
+            0.05430270032259689,
+            0.11183274021566829
+          ],
+          "n": 4163
+        },
+        "retrained over aware": {
+          "gain": 0.0014033821618829028,
+          "interval": [
+            -0.002099764648147641,
+            0.0050185039914137945
+          ],
+          "n": 4163
+        },
+        "retrained over complete": {
+          "gain": -0.02583626914940208,
+          "interval": [
+            -0.04364345448585034,
+            -0.009280046414798454
+          ],
+          "n": 4163
+        },
+        "retrained over large": {
+          "gain": 0.09690973376422733,
+          "interval": [
+            0.07068330053380141,
+            0.12744686841214545
+          ],
+          "n": 4163
+        },
+        "retrained over unchanged": {
+          "gain": 0.0007953307792445584,
+          "interval": [
+            -0.01175868513804384,
+            0.013293044905705705
+          ],
+          "n": 4163
+        },
+        "unchanged over complete": {
+          "gain": -0.02663159992864668,
+          "interval": [
+            -0.04924937364037995,
+            -0.005048061329125766
+          ],
+          "n": 4163
+        },
+        "unchanged over large": {
+          "gain": 0.09611440298498297,
+          "interval": [
+            0.07242429225500067,
+            0.12291999052287628
+          ],
+          "n": 4163
+        }
+      },
+      "recorded": 4163
+    },
+    "2008-2009": {
+      "expected": {
+        "aware": 4260.41196523883,
+        "complete": 4269.9979332425555,
+        "large": 4177.793748026517,
+        "physics of aware": 3485.8880687375113,
+        "physics of large": 3643.7532984843597,
+        "physics of retrained": 3532.573100231721,
+        "physics of unchanged": 3206.3249459669996,
+        "retrained": 4243.805176380525,
+        "unchanged": 4223.774681187374
+      },
+      "gains": {
+        "aware over complete": {
+          "gain": -0.0176593669803473,
+          "interval": [
+            -0.035372268158012546,
+            -0.0021576915782827617
+          ],
+          "n": 4036
+        },
+        "aware over large": {
+          "gain": 0.07906910254356522,
+          "interval": [
+            0.05559500804237406,
+            0.10455537968021424
+          ],
+          "n": 4036
+        },
+        "aware over unchanged": {
+          "gain": 0.002225113747402401,
+          "interval": [
+            -0.00803761516469632,
+            0.01152455730314266
+          ],
+          "n": 4036
+        },
+        "large over complete": {
+          "gain": -0.0967284695239126,
+          "interval": [
+            -0.12857184686041723,
+            -0.06930721797723216
+          ],
+          "n": 4036
+        },
+        "physics of aware over physics of large": {
+          "gain": 0.09236928826457061,
+          "interval": [
+            0.06924280628045384,
+            0.1180551890190606
+          ],
+          "n": 4036
+        },
+        "physics of aware over physics of unchanged": {
+          "gain": 0.01896862739378558,
+          "interval": [
+            0.0052267892046536524,
+            0.03203770454906417
+          ],
+          "n": 4036
+        },
+        "physics of retrained over physics of aware": {
+          "gain": 0.0030091768209766904,
+          "interval": [
+            0.000991988368067761,
+            0.005022359606440236
+          ],
+          "n": 4036
+        },
+        "physics of retrained over physics of large": {
+          "gain": 0.09537846508554731,
+          "interval": [
+            0.07171009190529253,
+            0.12147391869509964
+          ],
+          "n": 4036
+        },
+        "physics of retrained over physics of unchanged": {
+          "gain": 0.02197780421476229,
+          "interval": [
+            0.008724302845834505,
+            0.03470158580426286
+          ],
+          "n": 4036
+        },
+        "physics of unchanged over physics of large": {
+          "gain": 0.0734006608707852,
+          "interval": [
+            0.04650060832909116,
+            0.10419694507329168
+          ],
+          "n": 4036
+        },
+        "retrained over aware": {
+          "gain": 0.005525522490417039,
+          "interval": [
+            -0.003951573173833533,
+            0.020640349293247314
+          ],
+          "n": 4036
+        },
+        "retrained over complete": {
+          "gain": -0.012133844489930224,
+          "interval": [
+            -0.02869349148299065,
+            0.00232489412045019
+          ],
+          "n": 4036
+        },
+        "retrained over large": {
+          "gain": 0.08459462503398225,
+          "interval": [
+            0.06200774246315331,
+            0.10994326601977646
+          ],
+          "n": 4036
+        },
+        "retrained over unchanged": {
+          "gain": 0.007750636237819429,
+          "interval": [
+            -0.0017492504269986501,
+            0.018365370430239527
+          ],
+          "n": 4036
+        },
+        "unchanged over complete": {
+          "gain": -0.01988448072774966,
+          "interval": [
+            -0.03591202228199405,
+            -0.005078642252038623
+          ],
+          "n": 4036
+        },
+        "unchanged over large": {
+          "gain": 0.07684398879616282,
+          "interval": [
+            0.053666723523205895,
+            0.10352499184092663
+          ],
+          "n": 4036
+        }
+      },
+      "recorded": 4036
+    },
+    "2008-2013": {
+      "expected": {
+        "aware": 13104.358591131147,
+        "complete": 13209.08924289094,
+        "large": 12845.66834165703,
+        "physics of aware": 12139.446914970145,
+        "physics of large": 12134.122402137868,
+        "physics of retrained": 12325.395681771615,
+        "physics of unchanged": 11298.292798517821,
+        "retrained": 13117.348911107174,
+        "unchanged": 13038.660907900083
+      },
+      "gains": {
+        "aware over complete": {
+          "gain": -0.02507444036155869,
+          "interval": [
+            -0.03752824698419689,
+            -0.013159916156005633
+          ],
+          "n": 12442
+        },
+        "aware over large": {
+          "gain": 0.0737932246535402,
+          "interval": [
+            0.05196698519851915,
+            0.09702309593231935
+          ],
+          "n": 12442
+        },
+        "aware over unchanged": {
+          "gain": 0.010624537667093703,
+          "interval": [
+            0.0026124566488827275,
+            0.01963471160935877
+          ],
+          "n": 12442
+        },
+        "large over complete": {
+          "gain": -0.09886766501509878,
+          "interval": [
+            -0.1250482667586592,
+            -0.07664536859234494
+          ],
+          "n": 12442
+        },
+        "physics of aware over physics of large": {
+          "gain": 0.0840365191261545,
+          "interval": [
+            0.06292722824775637,
+            0.10825284102063715
+          ],
+          "n": 12442
+        },
+        "physics of aware over physics of unchanged": {
+          "gain": 0.018319792063599415,
+          "interval": [
+            0.007017375837688164,
+            0.029331229311944606
+          ],
+          "n": 12442
+        },
+        "physics of retrained over physics of aware": {
+          "gain": -0.0027857471162176526,
+          "interval": [
+            -0.006263546682466422,
+            0.0004325694108509454
+          ],
+          "n": 12442
+        },
+        "physics of retrained over physics of large": {
+          "gain": 0.08125077200993644,
+          "interval": [
+            0.05837850954626038,
+            0.10715953238691724
+          ],
+          "n": 12442
+        },
+        "physics of retrained over physics of unchanged": {
+          "gain": 0.01553404494738174,
+          "interval": [
+            0.005630614943774874,
+            0.02547304430012209
+          ],
+          "n": 12442
+        },
+        "physics of unchanged over physics of large": {
+          "gain": 0.06571672706255496,
+          "interval": [
+            0.039573940329449823,
+            0.09458559107949571
+          ],
+          "n": 12442
+        },
+        "retrained over aware": {
+          "gain": -0.0014998901612046204,
+          "interval": [
+            -0.0069918631028951005,
+            0.004542005919653606
+          ],
+          "n": 12442
+        },
+        "retrained over complete": {
+          "gain": -0.026574330522763374,
+          "interval": [
+            -0.038524539839587923,
+            -0.015551702341608341
+          ],
+          "n": 12442
+        },
+        "retrained over large": {
+          "gain": 0.07229333449233565,
+          "interval": [
+            0.05005626071277785,
+            0.09608193850941688
+          ],
+          "n": 12442
+        },
+        "retrained over unchanged": {
+          "gain": 0.009124647505889058,
+          "interval": [
+            0.0012037211348624238,
+            0.01779769820613961
+          ],
+          "n": 12442
+        },
+        "unchanged over complete": {
+          "gain": -0.035698978028652274,
+          "interval": [
+            -0.051386313556814917,
+            -0.021749732976941633
+          ],
+          "n": 12442
+        },
+        "unchanged over large": {
+          "gain": 0.06316868698644677,
+          "interval": [
+            0.04048515659260975,
+            0.08847922292751345
+          ],
+          "n": 12442
+        }
+      },
+      "recorded": 12442
+    },
+    "2010-2011": {
+      "expected": {
+        "aware": 5182.932894926795,
+        "complete": 5236.483355142654,
+        "large": 5051.376130395757,
+        "physics of aware": 4549.8419436300555,
+        "physics of large": 4421.989157186534,
+        "physics of retrained": 4620.533226511849,
+        "physics of unchanged": 4181.831143447585,
+        "retrained": 5203.464404372125,
+        "unchanged": 5157.089357959991
+      },
+      "gains": {
+        "aware over complete": {
+          "gain": -0.01859200433727352,
+          "interval": [
+            -0.03683792642260764,
+            0.0001967964445112751
+          ],
+          "n": 5098
+        },
+        "aware over large": {
+          "gain": 0.05321515759544379,
+          "interval": [
+            0.012580283961897865,
+            0.10583930323126439
+          ],
+          "n": 5098
+        },
+        "aware over unchanged": {
+          "gain": 0.012694036558255179,
+          "interval": [
+            -0.0008484681967293305,
+            0.030182177865118946
+          ],
+          "n": 5098
+        },
+        "large over complete": {
+          "gain": -0.0718071619327174,
+          "interval": [
+            -0.127773272097141,
+            -0.0289109424113383
+          ],
+          "n": 5098
+        },
+        "physics of aware over physics of large": {
+          "gain": 0.05954387126975943,
+          "interval": [
+            0.019330868143169668,
+            0.11282145262709864
+          ],
+          "n": 5098
+        },
+        "physics of aware over physics of unchanged": {
+          "gain": 0.024122521294162116,
+          "interval": [
+            0.0049466080611260035,
+            0.044598245746191575
+          ],
+          "n": 5098
+        },
+        "physics of retrained over physics of aware": {
+          "gain": -0.006913196927044832,
+          "interval": [
+            -0.014508207120310606,
+            -0.00028184668144344696
+          ],
+          "n": 5098
+        },
+        "physics of retrained over physics of large": {
+          "gain": 0.05263067434271463,
+          "interval": [
+            0.007954882002019381,
+            0.10916090660757921
+          ],
+          "n": 5098
+        },
+        "physics of retrained over physics of unchanged": {
+          "gain": 0.017209324367117283,
+          "interval": [
+            0.0020431185535560153,
+            0.03152534026894224
+          ],
+          "n": 5098
+        },
+        "physics of unchanged over physics of large": {
+          "gain": 0.035421349975597344,
+          "interval": [
+            -0.014618643214401752,
+            0.09746694568701582
+          ],
+          "n": 5098
+        },
+        "retrained over aware": {
+          "gain": -0.011551087285973533,
+          "interval": [
+            -0.021220918639140104,
+            -0.003031268470015301
+          ],
+          "n": 5098
+        },
+        "retrained over complete": {
+          "gain": -0.030143091623247013,
+          "interval": [
+            -0.048688640657940534,
+            -0.012152211247829468
+          ],
+          "n": 5098
+        },
+        "retrained over large": {
+          "gain": 0.041664070309470336,
+          "interval": [
+            -0.0026787393447385466,
+            0.09302800374646197
+          ],
+          "n": 5098
+        },
+        "retrained over unchanged": {
+          "gain": 0.001142949272281658,
+          "interval": [
+            -0.01138863419876459,
+            0.01568408776665029
+          ],
+          "n": 5098
+        },
+        "unchanged over complete": {
+          "gain": -0.03128604089552874,
+          "interval": [
+            -0.05236472207972193,
+            -0.011920289264469584
+          ],
+          "n": 5098
+        },
+        "unchanged over large": {
+          "gain": 0.040521121037188676,
+          "interval": [
+            -0.0016611858077878441,
+            0.09393349796649421
+          ],
+          "n": 5098
+        }
+      },
+      "recorded": 5098
+    },
+    "2012-2013": {
+      "expected": {
+        "aware": 3661.013730965641,
+        "complete": 3702.6079545058537,
+        "large": 3616.4984632347173,
+        "physics of aware": 4103.716902602635,
+        "physics of large": 4068.379946466903,
+        "physics of retrained": 4172.289355028144,
+        "physics of unchanged": 3910.136709103093,
+        "retrained": 3670.079330354506,
+        "unchanged": 3657.7968687528305
+      },
+      "gains": {
+        "aware over complete": {
+          "gain": -0.04411153075405424,
+          "interval": [
+            -0.07032653171167681,
+            -0.019676008365788436
+          ],
+          "n": 3308
+        },
+        "aware over large": {
+          "gain": 0.0990693862913983,
+          "interval": [
+            0.07380749711054743,
+            0.1265897063919323
+          ],
+          "n": 3308
+        },
+        "aware over unchanged": {
+          "gain": 0.017683113722937915,
+          "interval": [
+            0.0038041610864398205,
+            0.03454091720264322
+          ],
+          "n": 3308
+        },
+        "large over complete": {
+          "gain": -0.1431809170454527,
+          "interval": [
+            -0.17673839852749573,
+            -0.107154210669107
+          ],
+          "n": 3308
+        },
+        "physics of aware over physics of large": {
+          "gain": 0.11161586088227511,
+          "interval": [
+            0.08410278623482101,
+            0.1379070569319494
+          ],
+          "n": 3308
+        },
+        "physics of aware over physics of unchanged": {
+          "gain": 0.008585507598653987,
+          "interval": [
+            -0.009019515439709372,
+            0.030487375651187146
+          ],
+          "n": 3308
+        },
+        "physics of retrained over physics of aware": {
+          "gain": -0.003495110439953911,
+          "interval": [
+            -0.007728279048747516,
+            0.00011752440773723766
+          ],
+          "n": 3308
+        },
+        "physics of retrained over physics of large": {
+          "gain": 0.10812075044232089,
+          "interval": [
+            0.07899909239852237,
+            0.13563607355202406
+          ],
+          "n": 3308
+        },
+        "physics of retrained over physics of unchanged": {
+          "gain": 0.005090397158700065,
+          "interval": [
+            -0.015573127244969762,
+            0.029415151474028223
+          ],
+          "n": 3308
+        },
+        "physics of unchanged over physics of large": {
+          "gain": 0.10303035328362098,
+          "interval": [
+            0.07589615387451397,
+            0.13281347148419226
+          ],
+          "n": 3308
+        },
+        "retrained over aware": {
+          "gain": 0.005418621773537503,
+          "interval": [
+            0.00040997598448339523,
+            0.010498065384174226
+          ],
+          "n": 3308
+        },
+        "retrained over complete": {
+          "gain": -0.038692908980516666,
+          "interval": [
+            -0.06591969103131246,
+            -0.014710078465368027
+          ],
+          "n": 3308
+        },
+        "retrained over large": {
+          "gain": 0.104488008064936,
+          "interval": [
+            0.07736252449336738,
+            0.13284588135977252
+          ],
+          "n": 3308
+        },
+        "retrained over unchanged": {
+          "gain": 0.02310173549647533,
+          "interval": [
+            0.008249102616880211,
+            0.03934308975856765
+          ],
+          "n": 3308
+        },
+        "unchanged over complete": {
+          "gain": -0.06179464447699188,
+          "interval": [
+            -0.10149796502681217,
+            -0.028115204981165546
+          ],
+          "n": 3308
+        },
+        "unchanged over large": {
+          "gain": 0.08138627256846044,
+          "interval": [
+            0.0520239201646466,
+            0.11339677967282258
+          ],
+          "n": 3308
+        }
+      },
+      "recorded": 3308
+    },
+    "by year": {
+      "first": 2000,
+      "gains": {
+        "aware over complete": [
+          -0.014339841106593603,
+          -0.00265660062282767,
+          -0.032344456138771904,
+          -0.03240225286226818,
+          -0.04545234189297764,
+          -0.021537967696012496,
+          -0.027889183841590677,
+          -0.02670529420776298,
+          -0.026616586528064406,
+          -0.009160604831016406,
+          -0.020413236132566577,
+          -0.016975753832528112,
+          -0.0390746824166339,
+          -0.04942368508755705
+        ],
+        "aware over large": [
+          0.1128530506146095,
+          0.12112886602683512,
+          0.13273267930613208,
+          0.05439768251570735,
+          0.05601559284032591,
+          0.11551487058351893,
+          0.08821514686803819,
+          0.10150467633779206,
+          0.07304107020287927,
+          0.0847886020845829,
+          0.0828356856203245,
+          0.026928446867698904,
+          0.09984024823493648,
+          0.09825639027889695
+        ],
+        "aware over unchanged": [
+          0.002482875559998873,
+          -0.005565995782713181,
+          -0.008897281839069949,
+          -0.00967527134902229,
+          0.012320682097323276,
+          0.004494876804926271,
+          0.0007658521784571409,
+          -0.001738333690562362,
+          -0.0003691629422710692,
+          0.004686607564499633,
+          0.006995819528312045,
+          0.01775091409278819,
+          0.0039092855005554445,
+          0.03220979715250653
+        ],
+        "large over complete": [
+          -0.12719289172120296,
+          -0.1237854666496629,
+          -0.1650771354449038,
+          -0.08679993537797552,
+          -0.10146793473330351,
+          -0.13705283827953144,
+          -0.11610433070962867,
+          -0.1282099705455549,
+          -0.09965765673094382,
+          -0.09394920691559926,
+          -0.10324892175289128,
+          -0.043904200700227,
+          -0.13891493065157037,
+          -0.14768007536645403
+        ],
+        "retrained over aware": [
+          0.003803711722273753,
+          0.008103899953610246,
+          0.0033226568023361092,
+          -0.0023358731556002176,
+          0.0011068386349687052,
+          -0.0023693758416006867,
+          -0.0002487675855545354,
+          0.0027625719059437373,
+          -0.0008869945902183343,
+          0.01160982768763988,
+          -0.008993995922956029,
+          -0.013820375696618824,
+          0.008310673952803126,
+          0.0023684946925480225
+        ],
+        "retrained over complete": [
+          -0.01053612938431987,
+          0.005447299330782583,
+          -0.02902179933643577,
+          -0.03473812601786842,
+          -0.04434550325800891,
+          -0.023907343537613226,
+          -0.028137951427145164,
+          -0.023942722301819236,
+          -0.02750358111828276,
+          0.002449222856623463,
+          -0.029407232055522616,
+          -0.030796129529146978,
+          -0.030764008463830737,
+          -0.047055190395009
+        ],
+        "retrained over large": [
+          0.116656762336883,
+          0.1292327659804454,
+          0.13605533610846834,
+          0.05206180936010706,
+          0.05712243147529476,
+          0.11314549474191828,
+          0.08796637928248334,
+          0.10426724824373565,
+          0.07215407561266102,
+          0.09639842977222289,
+          0.07384168969736857,
+          0.013108071171080085,
+          0.10815092218773988,
+          0.10062488497144494
+        ],
+        "retrained over unchanged": [
+          0.0062865872822726555,
+          0.0025379041708970857,
+          -0.005574625036733822,
+          -0.012011144504622524,
+          0.013427520732291968,
+          0.002125500963325624,
+          0.0005170845929026164,
+          0.0010242382153813844,
+          -0.001256157532489411,
+          0.016296435252139512,
+          -0.0019981763946439763,
+          0.0039305383961693845,
+          0.012219959453358525,
+          0.0345782918450545
+        ],
+        "unchanged over complete": [
+          -0.016822716666592505,
+          0.0029093951598855006,
+          -0.02344717429970185,
+          -0.022726981513245852,
+          -0.05777302399030086,
+          -0.026032844500938773,
+          -0.02865503602004788,
+          -0.024966960517200616,
+          -0.02624742358579331,
+          -0.013847212395515996,
+          -0.027409055660878687,
+          -0.03472666792531634,
+          -0.04298396791718926,
+          -0.0816334822400634
+        ],
+        "unchanged over large": [
+          0.11037017505461048,
+          0.12669486180954823,
+          0.14162996114520218,
+          0.06407295386472961,
+          0.043694910743002725,
+          0.11101999377859272,
+          0.0874492946895809,
+          0.10324301002835443,
+          0.07341023314515045,
+          0.08010199452008325,
+          0.07583986609201258,
+          0.009177532774910702,
+          0.09593096273438093,
+          0.06604659312639037
+        ]
+      }
+    }
+  },
+  "shares": "dc250e80"
+}

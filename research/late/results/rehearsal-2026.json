@@ -1,0 +1,329 @@
+{
+ "about": "Exploratory. 2026 shaped every forecast here and had been scored before, so this checks the code and is not evidence.",
+ "forecasts": "made for this rehearsal",
+ "ledger_sha256": "159a307bc9857f61eccb6d45979d927d607b6dc5b641a56873df2ab99d7e26f0",
+ "code_sha256": "551239906cd52e330ee681e77a0a0a3047d536574432a2a535efbaa9db1caa97",
+ "horizons": [
+  {
+   "days": 1,
+   "issues": 355,
+   "events": 1971,
+   "expected": {
+    "aware": 1897.6208104395514,
+    "unchanged": 1923.052637702807,
+    "large": 1906.7518947087542,
+    "complete": 1976.1871116808045,
+    "live": 1848.4977253769289
+   },
+   "contrasts": [
+    {
+     "added": "aware",
+     "reference": "unchanged",
+     "n": 1971,
+     "gain": 0.02386316123816352,
+     "interval": [
+      -0.0019912630645363937,
+      0.053892261601913634
+     ]
+    },
+    {
+     "added": "aware",
+     "reference": "large",
+     "n": 1971,
+     "gain": 0.051866543721153985,
+     "interval": [
+      0.02432932071547457,
+      0.07901758848426792
+     ]
+    },
+    {
+     "added": "aware",
+     "reference": "live",
+     "n": 1971,
+     "gain": 0.09669876354995635,
+     "interval": [
+      0.0594047598752081,
+      0.13471488734882148
+     ]
+    },
+    {
+     "added": "unchanged",
+     "reference": "complete",
+     "n": 1971,
+     "gain": -0.03645246277697884,
+     "interval": [
+      -0.09065901666496516,
+      0.011716188690362842
+     ]
+    },
+    {
+     "added": "aware",
+     "reference": "complete",
+     "n": 1971,
+     "gain": -0.012589301538815326,
+     "interval": [
+      -0.04398722521878335,
+      0.01816664583059411
+     ]
+    },
+    {
+     "added": "unchanged",
+     "reference": "large",
+     "n": 1971,
+     "gain": 0.028003382482990436,
+     "interval": [
+      -0.0003921186665759814,
+      0.05860502291840158
+     ]
+    }
+   ],
+   "won_back": 0.6546378329541576,
+   "large": {
+    "magnitude": 6,
+    "events": 137,
+    "expected": {
+     "aware": 144.36061378000923,
+     "unchanged": 146.29532811970955,
+     "large": 145.05525673624555,
+     "complete": 150.33750832459722,
+     "live": 140.62359810680667
+    },
+    "contrasts": [
+     {
+      "added": "aware",
+      "reference": "unchanged",
+      "n": 137,
+      "gain": -0.024977548207493757,
+      "interval": [
+       -0.054574698329525495,
+       0.008288843865448724
+      ]
+     },
+     {
+      "added": "aware",
+      "reference": "large",
+      "n": 137,
+      "gain": 0.0305303781872225,
+      "interval": [
+       -0.01604413190071498,
+       0.08335377617211284
+      ]
+     },
+     {
+      "added": "aware",
+      "reference": "live",
+      "n": 137,
+      "gain": 0.05767847570400712,
+      "interval": [
+       -0.014432255614864956,
+       0.13745215781225234
+      ]
+     },
+     {
+      "added": "unchanged",
+      "reference": "complete",
+      "n": 137,
+      "gain": 0.07027039305227517,
+      "interval": [
+       0.027015043264152057,
+       0.11435766049246504
+      ]
+     },
+     {
+      "added": "aware",
+      "reference": "complete",
+      "n": 137,
+      "gain": 0.04529284484478133,
+      "interval": [
+       0.009321418090315529,
+       0.07915621602309025
+      ]
+     },
+     {
+      "added": "unchanged",
+      "reference": "large",
+      "n": 137,
+      "gain": 0.055507926394716314,
+      "interval": [
+       -0.00777746656215069,
+       0.11844635948635109
+      ]
+     }
+    ]
+   },
+   "after_large": {
+    "magnitude": 6.5,
+    "km": 300,
+    "days": 30,
+    "events": 268,
+    "expected": {
+     "aware": 263.9244412651626,
+     "unchanged": 202.31464770050536,
+     "large": 257.97907375240305,
+     "complete": 295.0646477426169,
+     "live": 232.98691293288323
+    },
+    "contrasts": [
+     {
+      "added": "aware",
+      "reference": "unchanged",
+      "n": 268,
+      "gain": 0.14178087236282141,
+      "interval": [
+       -0.03411874705027817,
+       0.2428122463269509
+      ]
+     },
+     {
+      "added": "aware",
+      "reference": "large",
+      "n": 268,
+      "gain": 0.0967523925868224,
+      "interval": [
+       -0.003931802332046144,
+       0.1645279307677372
+      ]
+     },
+     {
+      "added": "aware",
+      "reference": "live",
+      "n": 268,
+      "gain": 0.18655860763941762,
+      "interval": [
+       0.04096203611614572,
+       0.2923562337623087
+      ]
+     },
+     {
+      "added": "unchanged",
+      "reference": "complete",
+      "n": 268,
+      "gain": -0.20641877944627407,
+      "interval": [
+       -0.3989727117332116,
+       0.09959228453701144
+      ]
+     },
+     {
+      "added": "aware",
+      "reference": "complete",
+      "n": 268,
+      "gain": -0.06463790708345267,
+      "interval": [
+       -0.160188904641383,
+       0.07098702299925522
+      ]
+     },
+     {
+      "added": "unchanged",
+      "reference": "large",
+      "n": 268,
+      "gain": -0.04502847977599899,
+      "interval": [
+       -0.09988142736492513,
+       0.06872476704987773
+      ]
+     }
+    ]
+   },
+   "elsewhere": {
+    "events": 1703,
+    "expected": {
+     "aware": 1633.6963691743888,
+     "unchanged": 1720.7379900023016,
+     "large": 1648.772820956351,
+     "complete": 1681.1224639381876,
+     "live": 1615.5108124440458
+    },
+    "contrasts": [
+     {
+      "added": "aware",
+      "reference": "unchanged",
+      "n": 1703,
+      "gain": 0.005306527896173928,
+      "interval": [
+       -0.0061178716985126795,
+       0.01946816752839185
+      ]
+     },
+     {
+      "added": "aware",
+      "reference": "large",
+      "n": 1703,
+      "gain": 0.04480288694135413,
+      "interval": [
+       0.01912901618919539,
+       0.07271112671378377
+      ]
+     },
+     {
+      "added": "aware",
+      "reference": "live",
+      "n": 1703,
+      "gain": 0.08255757845543175,
+      "interval": [
+       0.045808753676087936,
+       0.12251403454319082
+      ]
+     },
+     {
+      "added": "unchanged",
+      "reference": "complete",
+      "n": 1703,
+      "gain": -0.009704974305240088,
+      "interval": [
+       -0.04058896329404789,
+       0.01946035693343638
+      ]
+     },
+     {
+      "added": "aware",
+      "reference": "complete",
+      "n": 1703,
+      "gain": -0.004398446409066154,
+      "interval": [
+       -0.033255872910349725,
+       0.022668711719292096
+      ]
+     },
+     {
+      "added": "unchanged",
+      "reference": "large",
+      "n": 1703,
+      "gain": 0.03949635904518023,
+      "interval": [
+       0.012529249650824028,
+       0.06835965176183995
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "promptness": [
+  {
+   "from_magnitude": 4.0,
+   "reports": 8135,
+   "listed_within_a_day": 0.3128,
+   "expected": 0.3083
+  },
+  {
+   "from_magnitude": 4.45,
+   "reports": 4323,
+   "listed_within_a_day": 0.5559,
+   "expected": 0.5289
+  },
+  {
+   "from_magnitude": 4.75,
+   "reports": 1394,
+   "listed_within_a_day": 0.8637,
+   "expected": 0.7889
+  },
+  {
+   "from_magnitude": 4.95,
+   "reports": 1973,
+   "listed_within_a_day": 0.9508,
+   "expected": 0.9525
+  }
+ ]
+}
