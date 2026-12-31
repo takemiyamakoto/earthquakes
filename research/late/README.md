@@ -97,9 +97,10 @@ There Soon on late records shows no lead over the earlier design (-0.015 [-0.073
 ## The 2027 test
 
 A [written protocol](../protocol-late-2027.json) asks whether *aware* forecasts M5+ earthquakes of 2027 a day ahead
-better than Soon, when both read only what USGS had listed. The project owner approved it and it was frozen in
-December 2026. [Its lock](../protocol-late-2027.lock.json) records when, with a digest of every file the result
-depends on. It is scored once, in March 2028 or later.
+better than Soon, when both read only what USGS had listed. The project owner approved it. It was frozen on 31 December
+2026 at 05:19 UTC and pushed as commit 7284015 at 05:33, 18 hours before 2027 began.
+[Its lock](../protocol-late-2027.lock.json) holds a digest of every file the result depends on. It is scored once, in
+March 2028 or later.
 
 | Claim: the 95% range lies above zero | Rehearsal on 2026 | Past years that would pass alone |
 | --- | ---: | ---: |
@@ -115,7 +116,8 @@ one year did not show the gain, and not that there is none, unless the whole ran
   [shares](2027/shares.json) and the forecasts of 2026 that the level starts from ([ledger](2027/ledger.json)).
 * **Real listing times.** The run asks USGS for the versions of every M4.0+ report, about 21,000, one at a time.
   Depth is dropped in memory.
-* **It reads nothing ahead**, and without delays it equals the frozen forecasts. [How this was checked](2027/notes.md).
+* **It reads nothing ahead.** Without delays it equals Soon in every cell, and the earlier design to 0.00013% on average,
+  with a few cells up to 9% apart. [How this was checked, and why](2027/notes.md).
 
 ## Run it
 
