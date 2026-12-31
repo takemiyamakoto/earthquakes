@@ -83,6 +83,12 @@ a unique fault surface, hazard or future event times.
   Their interpolation and local coordinates are also repeated in the shader and in
   the dots of `sphere.ts`. `rock.ts` draws one level as a mesh without WebGL 2.
   Skip motion when the reader prefers less.
+- In 3D, scrolling always zooms, dragging turns and Shift swaps turning for moving.
+  Don't make one input mean different things at different zooms, or guess the device from
+  its scroll events. Every gesture in `globe.ts` holds an `anchor`, a point with a depth
+  that stays put on the page, and `centerOn` in `subsurface.ts` solves for the view.
+  `strike` in `voxels.ts` finds the shell under the pointer with the shader's arithmetic,
+  so change both together. `npm run check:card` drives these controls in Chrome.
 - `src/realtime.ts` asks the USGS summary feed for the past week once a minute.
   `now.ts` shows it in the Live card and `pulses.ts` on the globe. The Explorer must
   work without an answer, and the card must say when USGS does not give one.

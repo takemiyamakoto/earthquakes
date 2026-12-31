@@ -1,7 +1,8 @@
 // The fitted density around one site, packed for the GPU, and the arithmetic
 // that the renderer, the earthquake dots and the pointer must agree on.
 import { dot, rad, R, xyz, type XYZ } from './catalog.ts'
-import { radius } from './subsurface.ts'
+import { facing, ground, onEarth } from './ellipsoid.ts'
+import { radius, type Axes } from './subsurface.ts'
 
 export interface Voxels {
   /** Four numbers per sample, east then north then down. The first is the
@@ -121,4 +122,61 @@ export function cutting(share: number, turn: number, view: XYZ, axes: [XYZ, XYZ,
 export const removed = (p: XYZ, axes: [XYZ, XYZ, XYZ], { toward, at }: Cut) => {
   const [x, y] = local(p, axes)
   return Math.hypot(x, y) < radius && x * toward[0] + y * toward[1] > at
+}
+
+/** Log density at km east, north and down, as the shader reads it. */
+export function density({ field, size: [nx, ny, nz] }: Voxels, [x, y, z]: XYZ) {
+  if (z < 0 || z > 700 || Math.hypot(x, y) > radius) return floor
+  const at = [(x / (2 * radius) + 0.5) * (nx - 1), (y / (2 * radius) + 0.5) * (ny - 1), (z / 700) * (nz - 1)]
+  const low = at.map((v, k) => Math.min(Math.floor(v), [nx, ny, nz][k] - 2))
+  const u = at.map((v, k) => v - low[k])
+  const sum = [0, 0, 0, 0]
+  for (let corner = 0; corner < 8; corner++) {
+    const [a, b, c] = [corner & 1, (corner >> 1) & 1, corner >> 2]
+    const share = (a ? u[0] : 1 - u[0]) * (b ? u[1] : 1 - u[1]) * (c ? u[2] : 1 - u[2])
+    const i = 4 * (low[0] + a + nx * (low[1] + b + ny * (low[2] + c)))
+    for (let k = 0; k < 4; k++) sum[k] += share * field[i + k]
+  }
+  return sum[0] - 0.5 * (u[0] * (1 - u[0]) * sum[1] + u[1] * (1 - u[1]) * sum[2] + u[2] * (1 - u[2]) * sum[3])
+}
+
+export type Spot = { point: XYZ; depth: number }
+/** Follow the reader's line of sight into the ground, to the first place as
+ * dense as `solid`. Failing that take the densest place on the way, if it
+ * reaches `faint`. Offsets run right and up from Earth's center in Earth
+ * radii, and both densities are logs. */
+export function strike(volume: Voxels & { center: XYZ }, axes: Axes, x: number, y: number, solid: number, faint: number, cut?: Cut): Spot | undefined {
+  const sea = facing(x, y, axes)
+  if (!sea || volume.peak < faint) return
+  const [right, up, eye] = axes
+  const around = site(volume.center)
+  const look = (t: number) => {
+    const g = ground(right.map((v, k) => v * x + up[k] * y + eye[k] * t) as XYZ)
+    const p = g.up.map((v) => v * (1 - g.depth)) as XYZ
+    const value = cut && removed(p, around, cut) ? floor : density(volume, local(p, around))
+    return { point: g.up, depth: Math.max(0, g.depth * R), value }
+  }
+  // The sampled column fits inside a ball of this size about its middle.
+  const middle = dot(onEarth(volume.center, 350), eye),
+    reach = 1100 / R,
+    step = 5 / R
+  // Start just under the ground, where rounding can't leave the first sample.
+  let near = Math.min(dot(onEarth(sea), eye), middle + reach) - 1e-6
+  let best: ReturnType<typeof look> | undefined
+  for (let t = near; t > middle - reach; t -= step) {
+    const here = look(t)
+    if (here.value >= solid) {
+      let far = t
+      for (let i = 0; i < 8 && near > far; i++) {
+        const half = (near + far) / 2
+        if (look(half).value >= solid) far = half
+        else near = half
+      }
+      best = look(far)
+      break
+    }
+    if (here.value >= faint && here.value > (best?.value ?? floor)) best = here
+    near = t
+  }
+  return best && { point: best.point, depth: best.depth }
 }

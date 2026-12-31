@@ -1,7 +1,7 @@
 // Check that the Explorer's Live card stays readable at every screen size.
 //
 //   npm run build && npm run check:card
-//   node scripts/check-live-card.mjs [site folder] [folder for screenshots]
+//   node scripts/check-live-card.mjs [site folder] [folder for screenshots] [visits, as a pattern]
 //
 // It serves the built site under /earthquakes/ and opens it in Chrome, which
 // CHROME can name. USGS is never asked: the earthquakes below are made up and
@@ -14,7 +14,7 @@ import { createServer } from 'node:http'
 import { availableParallelism, tmpdir } from 'node:os'
 import { extname, join, normalize } from 'node:path'
 
-const [site = 'dist', shots] = process.argv.slice(2)
+const [site = 'dist', shots, only = ''] = process.argv.slice(2)
 const clock = Date.parse('2026-12-30T12:00:00Z')
 const [minute, hour] = [60_000, 3_600_000]
 /** Width and height, by how the device is held. The last two in `sideways` are
@@ -340,142 +340,148 @@ const angles = (page) => page.js(`['coords', 'tilt', 'turn'].map(id => {
   return id === 'coords' ? el.textContent : +el.value
 })`)
 
+/** The aim of the view, as the readout gives it. */
+const below = (coords) => +coords.match(/(\d+) km deep/)[1]
+/** Km between two readouts, along the ground and in depth. */
+function apart(a, b) {
+  const [p, q] = [a, b].map((text) => {
+    const [lat, lon] = [...text.matchAll(/([\d.]+)°([NSEW])/g)].map(([, v, way]) => (/[SW]/.test(way) ? -v : +v))
+    return { lat, lon }
+  })
+  const east = ((((p.lon - q.lon + 540) % 360) + 360) % 360 - 180) * Math.cos((p.lat * Math.PI) / 180)
+  return Math.hypot(111 * east, 111 * (p.lat - q.lat), below(a) - below(b))
+}
+
 const visits = {
-  async 'trackpad pivots, circles, straight slides, twist and pinch on the 3D globe'() {
-    const page = await visit({ size: wide[0], calm: true, hash: '#tonga' })
-    await page.until(`document.body.classList.contains('zoomed')`, 'the tilted globe')
-    const wheel = async (deltaX, deltaY, modifiers = 0) => {
-      await page.call('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 700, y: 405, deltaX, deltaY, modifiers })
+  async 'scrolling, dragging and keys on the 3D globe'() {
+    const page = await visit({ size: wide[0], calm: true })
+    const mouse = (type, x, y, more = {}) => page.call('Input.dispatchMouseEvent', { type, x, y, ...more })
+    const wheel = async (deltaX, deltaY, modifiers = 0, x = 700, y = 405) => {
+      await mouse('mouseWheel', x, y, { deltaX, deltaY, modifiers })
       await page.settle()
     }
+    const drag = async (dx, dy, { button = 'left', buttons = 1, modifiers = 0 } = {}) => {
+      const [x, y] = [760, 380]
+      await mouse('mousePressed', x, y, { button, buttons, modifiers, clickCount: 1 })
+      for (let i = 1; i <= 6; i++) await mouse('mouseMoved', x + (dx * i) / 6, y + (dy * i) / 6, { button, buttons, modifiers })
+      await page.settle()
+      await mouse('mouseReleased', x + dx, y + dy, { button, modifiers, clickCount: 1 })
+      await page.settle()
+      return angles(page)
+    }
+    // Small steps with pauses, as a trackpad or a Mac mouse sends them.
+    // They used to stop at 4× and flatten the view instead.
+    for (let i = 0; i < 12; i++) await wheel(0, -60)
+    page.expect(await page.js(`document.body.classList.contains('zoomed')`), 'scrolling must reach the 3D view')
+    const [, opened, heading] = await angles(page)
+    page.expect(opened === 65 && heading === -28, 'scrolling on must keep the opening angles')
+    await page.js(`document.getElementById('tonga-zoom').click()`)
+    await page.settle()
+    // The volume arrives from a worker. Until then there is no shell to find.
+    const traced = () => page.until(`!document.getElementById('surface-status').textContent`, 'the fitted surface')
+    await traced()
     const [center, tilt, turn] = await angles(page)
-    // With no saved preference, a very short pivot may arrive as just
-    // one horizontal pixel. Check both directions before any other input.
-    await wheel(-1, 0)
-    const [origin, level, first] = await angles(page)
-    page.expect(origin === center && level === tilt && first === turn + 1, 'first one-pixel sweep must turn in place without setup')
-    await wheel(1, 0)
-    page.expect((await angles(page))[2] === turn, 'reversing a short sweep must restore the angle')
-    await sleep(300)
+    await wheel(-40, 6)
+    page.expect((await angles(page)).join() === [center, tilt, turn].join(), 'a sideways slide must leave the view alone')
+    const [, lowered, turned] = await drag(80, 40)
+    page.expect(turned === turn - 28 && lowered === tilt - 12, `a drag must turn and tilt, not ${turned}° and ${lowered}°`)
+    const [aim] = await angles(page)
+    const [same, , further] = await drag(-60, 0)
+    page.expect(further === turned + 21 && apart(same, aim) < 60, 'the view must keep turning about one place')
+    const [aside, level, bearing] = await drag(90, 0, { modifiers: 8 })
+    page.expect(apart(aside, same) > 100 && level === lowered && bearing === further, 'Shift must move the view without turning it')
+    const [back] = await drag(-90, 0, { button: 'right', buttons: 2 })
+    page.expect(apart(back, same) < 40, `the right button must move it back, not ${apart(back, same)} km away`)
+    const [deeper] = await drag(0, -60, { modifiers: 8 })
+    page.expect(below(deeper) > below(back) + 50, 'moving up the page must go deeper')
+    await page.press('#drag-move')
+    const [, held, kept] = await drag(40, 0)
+    page.expect(held === lowered && kept === further, 'the move button must keep the angles')
+    await page.press('#drag-turn')
     // A direct link starts with no control focused, just like a pinch.
-    await page.call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 700, y: 405 })
+    await page.js(`document.activeElement.blur()`)
+    await mouse('mouseMoved', 700, 405)
+    await page.key('ArrowRight')
+    await page.settle()
+    page.expect((await angles(page))[2] === further - 8, 'an arrow key must turn the globe under the pointer')
+    await page.key('ArrowLeft')
+    await page.settle()
+    const [here, , restored] = await angles(page)
+    page.expect(restored === further, 'the opposite key must restore the angle')
     await page.key('ArrowRight', true)
     await page.settle()
-    const [point, pitchBefore, clockwise] = await angles(page)
-    page.expect(point === center && pitchBefore === tilt && clockwise === turn + 8, 'Shift+Right must turn the globe under the pointer')
-    await page.key('ArrowLeft', true)
-    await page.settle()
-    page.expect((await angles(page))[2] === turn, 'Shift+Left must restore the angle')
+    const [there, , unturned] = await angles(page)
+    page.expect(unturned === further && apart(here, there) > 40, 'Shift+Right must move the view')
     await page.js(`document.getElementById('shell').focus()`)
     await page.key('ArrowRight', true)
     await page.settle()
-    page.expect((await angles(page))[2] === turn, 'a focused control must keep its arrow keys')
+    page.expect((await angles(page))[2] === further, 'a focused control must keep its arrow keys')
     await page.js(`document.activeElement.blur()`)
-    await wheel(0, -36)
-    const [at, lowered, bearing] = await angles(page)
-    page.expect(at === center && lowered < tilt && bearing === turn, 'vertical trackpad slide must only tilt')
-    await wheel(-42, 0)
-    const [after, angle, rotated] = await angles(page)
-    page.expect(after === center && angle === lowered && rotated > turn, 'horizontal trackpad slide must turn in place')
-    await wheel(25, 24)
-    const [where, raised, back] = await angles(page)
-    page.expect(where === center && raised > angle && back < rotated, 'diagonal trackpad slide must change both angles in place')
+    await page.press('#orient')
+    await page.settle()
+    const [, upright, north] = await angles(page)
+    page.expect(upright === 65 && north === -28, 'the compass must restore the opening angles')
+    await page.press('#tonga-zoom')
+    await page.settle()
+    await traced()
+    // Double-click what is drawn 120 px off center. The view then turns about it.
+    const [before] = await angles(page)
+    for (const clickCount of [1, 2]) {
+      await mouse('mousePressed', 700, 470, { button: 'left', buttons: 1, clickCount })
+      await mouse('mouseReleased', 700, 470, { button: 'left', clickCount })
+    }
+    await page.settle()
+    const [found] = await angles(page)
+    page.expect(apart(found, before) > 30, 'a double-click must center what was pressed')
+    await page.shot('closer')
     // Replay cumulative angles from macOS WebKit. Chrome itself only
     // exposes trackpad slides and pinches to the page.
     const twist = async (phase, rotation) => {
       const prevented = await page.js(`(() => {
-        const event = new MouseEvent('gesture${phase}', { cancelable: true, clientX: 570, clientY: 350 })
+        const event = new MouseEvent('gesture${phase}', { cancelable: true, clientX: 700, clientY: 405 })
         Object.assign(event, { rotation: ${rotation}, scale: 1 })
         return !document.getElementById('globe').dispatchEvent(event)
       })()`)
       page.expect(prevented, 'the browser also handled the twist')
     }
+    const yaw = (await angles(page))[2]
     await twist('start', 5)
     await twist('change', 18)
-    await twist('change', 29)
     await wheel(0, 22)
     await twist('end', 36)
     await page.settle()
-    const [pivot, pitch, yaw] = await angles(page)
-    page.expect(pivot === center && pitch === raised && yaw === back + 36, 'twist must include the final angle and ignore duplicate scrolling')
-    await twist('start', -1)
-    await page.settle()
-    page.expect((await angles(page))[2] === yaw - 1, 'short twist must turn on the first sample')
-    await twist('end', -2)
-    await page.settle()
-    page.expect((await angles(page))[2] === yaw - 2, 'short twist must work without a change event')
-    // Simulate the scroll path Chrome can deliver. With one finger at
-    // rest, the midpoint follows an arc half the moving finger's radius.
-    // Send each stroke together so slow rendering can't split it in two.
-    const arc = async (direction, radius, degrees, precise, scale = 1) => {
-      await sleep(300)
-      await page.js(`(() => {
-        let x = 0, y = ${radius}
-        const sample = ${precise ? 'v => v' : 'Math.round'}
-        for (let i = 1; i <= 18; i++) {
-          const a = i * ${degrees} * Math.PI / (180 * 18)
-          const u = sample(${-direction * radius} * Math.sin(a))
-          const v = sample(${radius} * Math.cos(a))
-          document.getElementById('globe').dispatchEvent(new WheelEvent('wheel', {
-            cancelable: true, deltaX: (u - x) * ${scale}, deltaY: (v - y) * ${scale},
-          }))
-          x = u
-          y = v
-        }
-      })()`)
-      await page.settle()
-      return angles(page)
-    }
-    for (const [radius, degrees, precise, scale] of [
-      [16 / 2, 1, true], [24 / 2, 5, true], [24 / 2, 15, true], [60, 25], [24 / 2, 90], [70, 180],
-      [60, 25, false, 0.5], [24 / 2, 90, false, 1.25],
-    ]) {
-      const [location, incline, right] = await arc(1, radius, degrees, precise, scale)
-      const turned = (right - (yaw - 2) + 360) % 360
-      page.expect(location === center && incline === pitch && turned > degrees / 3 && turned < degrees * 1.3, 'a clockwise arc must turn in place')
-      if (precise) page.expect(Math.abs(turned - degrees) <= 1, 'a fine pivot must follow the reported arc')
-      const [there, slope, left] = await arc(-1, radius, degrees, precise, scale)
-      page.expect(there === center && slope === pitch && left === yaw - 2, 'a mirrored arc must return to the original angle')
-    }
-    await page.shot('trackpad-turn')
-    // A trackpad can send just the horizontal component of a sweep.
-    // Setup must learn its direction without moving the globe.
-    await page.press('#tune-trackpad')
-    await page.js(`[2, 3, 4, 3, 3].forEach(deltaX => document.getElementById('globe')
-      .dispatchEvent(new WheelEvent('wheel', { deltaX, cancelable: true })))`)
-    await page.until(`document.getElementById('tune-trackpad').textContent === 'Reset trackpad'`, 'trackpad setup')
-    page.expect((await angles(page))[2] === yaw - 2, 'setup moved the globe')
-    await wheel(4, 1)
-    const [place, steady, tuned] = await angles(page)
-    page.expect(place === center && steady === pitch && tuned === yaw - 2 + 8, 'a calibrated sweep must turn in place')
-    await page.press('#tune-trackpad')
-    await wheel(1, 0)
-    page.expect((await angles(page))[2] === tuned - 1, 'reset must restore the first-use sweep response')
+    page.expect((await angles(page))[2] === yaw + 36, 'twist must include the final angle and ignore duplicate scrolling')
     // Chrome sends trackpad pinches as Ctrl+wheel.
-    await wheel(0, 110, 2)
+    for (let i = 0; i < 4; i++) await wheel(0, 110, 2)
     page.expect(await page.js(`!document.body.classList.contains('zoomed')`), 'pinching out must return to the overview')
     return page
   },
-  async 'two-finger controls below the folded card'() {
+  async 'touch controls below the folded card'() {
     const page = await visit({ size: upright[0], calm: true, hash: '#tonga' })
     await page.until(`document.body.classList.contains('zoomed')`, 'the tilted globe')
-    const send = (type, y, dx, dy) => page.call('Input.dispatchTouchEvent', {
-      type,
-      touchPoints: y ? [-1, 1].map((sign, id) => ({ id, x: 160 + dx * sign, y: y + dy * sign })) : [],
-    })
+    const send = (type, points = []) => page.call('Input.dispatchTouchEvent', { type, touchPoints: points.map(([x, y], id) => ({ id, x, y })) })
+    const pair = (y, dx, dy) => [[160 - dx, y - dy], [160 + dx, y + dy]]
     const [center, tilt, turn] = await angles(page)
-    await send('touchStart', 340, 65, 0)
-    await send('touchMove', 420, 65, 0)
+    await send('touchStart', [[160, 340]])
+    await send('touchMove', [[160, 360]])
+    await send('touchMove', [[200, 380]])
     await send('touchEnd')
     await page.settle()
-    const [at, lowered, bearing] = await angles(page)
-    page.expect(at === center && lowered < tilt && bearing === turn, 'two-finger vertical drag must only tilt')
-    await send('touchStart', 390, 65, 0)
-    await send('touchMove', 390, 52, 39)
+    const [, lowered, turned] = await angles(page)
+    page.expect(lowered < tilt && turned < turn, 'one finger must turn and tilt')
+    const [from] = await angles(page)
+    await send('touchStart', pair(340, 65, 0))
+    await send('touchMove', pair(400, 65, 0))
     await send('touchEnd')
     await page.settle()
-    const [after, angle, rotated] = await angles(page)
-    page.expect(after === center && angle === lowered && rotated > turn, 'twisting must turn in place')
+    const [at, level, bearing] = await angles(page)
+    page.expect(at !== from && level === lowered && bearing === turned, 'two fingers must move the view without turning it')
+    await send('touchStart', pair(390, 65, 0))
+    await send('touchMove', pair(390, 52, 39))
+    await send('touchEnd')
+    await page.settle()
+    const [, angle, rotated] = await angles(page)
+    page.expect(angle === level && rotated > bearing && center, 'twisting must turn')
     page.expect(!(await isOpen(page)) && await page.js(`document.querySelector('#inspect').hidden`), 'a gesture opened a card')
     await page.shot('two-finger-turn')
     return page
@@ -641,7 +647,7 @@ const visits = {
 }
 
 // Fewer at a time on a small machine, so that it does not fall behind.
-const left = Object.entries(visits)
+const left = Object.entries(visits).filter(([about]) => new RegExp(only).test(about))
 let problems = 0
 async function work() {
   for (let next; (next = left.shift()); ) {

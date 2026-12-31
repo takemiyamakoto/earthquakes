@@ -21,6 +21,7 @@ import {
   Scan,
   RadioTower,
   Waves,
+  Move,
   Rotate3d,
   SunMoon,
   History,
@@ -103,6 +104,7 @@ createIcons({
     Scan,
     RadioTower,
     Waves,
+    Move,
     Rotate3d,
     SunMoon,
     History,
@@ -294,6 +296,9 @@ async function main() {
       $('example').hidden = close
       $('depth-info').hidden = $('density-controls').hidden = !close
       document.body.classList.toggle('zoomed', close)
+      const about = close ? 'Reset tilt and turn' : 'Return to global view'
+      $('orient').title = about
+      $('orient').setAttribute('aria-label', about)
       geometryNote()
     }
     if (!close) return
@@ -334,7 +339,7 @@ async function main() {
       .querySelectorAll('#locations button')
       .forEach((b) => b.setAttribute('aria-pressed', String(b.textContent === name)))
   }
-  function zoomToDepth(lat: number, lon: number, title: string, keepSelection = false) {
+  function zoomToDepth(lat: number, lon: number, title: string, keepSelection = false, depth?: number) {
     $<HTMLInputElement>('learned').checked = true
     if (keepSelection) {
       // Fold the inspector where it would cover the map, keeping the ring,
@@ -347,14 +352,14 @@ async function main() {
     $('controls').scrollTop = 0
     setRegion(title, lat, lon)
     globe.spin(false)
-    globe.focusDepth({ lat, lon, zoom: keepSelection ? Math.max(6.5, globe.view.zoom) : 6.5 })
+    globe.focusDepth({ lat, lon, depth, zoom: keepSelection ? Math.max(6.5, globe.view.zoom) : 6.5 })
     if (trial && location.hash.startsWith('#backtest'))
       history.replaceState(null, '', trialHash(layers.selected, nearTonga(lat, lon)))
   }
   $('example').onclick = () => {
     const { lat, lon } = globe.view
     const target = layers.selected
-    if (target && 'mag' in target) zoomToDepth(target.lat, target.lon, 'Selected event', true)
+    if (target && 'mag' in target) zoomToDepth(target.lat, target.lon, 'Selected event', true, target.depth)
     else if (target) zoomToDepth(...target.center, 'Selected group', true)
     else zoomToDepth(lat, lon, 'Map center')
   }
@@ -504,7 +509,7 @@ async function main() {
       const weighted = !!trial && (fit === trial.directVolume || fit === trial.initialVolume)
       showEvent(target, level, profile, checked('slab-lines') ? slabs : undefined, weighted)
       if (trial) explainOutcome(trial, question, otherMap, target)
-      $('event-zoom').onclick = () => zoomToDepth(target.lat, target.lon, 'Selected event', true)
+      $('event-zoom').onclick = () => zoomToDepth(target.lat, target.lon, 'Selected event', true, target.depth)
       $('event-section').onclick = () => select(target.branch[level], target.point)
     }
   }
@@ -641,7 +646,7 @@ async function main() {
         $<HTMLInputElement>(hit ? 'test-hits' : 'test-misses').checked = true
         globe.spin(false)
         setRegion('Selected event', e.lat, e.lon)
-        globe.go({ lat: e.lat, lon: e.lon, zoom: Math.max(globe.view.zoom, localSequence ? 9 : 2.6) })
+        globe.go({ lat: e.lat, lon: e.lon, depth: e.depth, zoom: Math.max(globe.view.zoom, localSequence ? 9 : 2.6) })
         select(e)
       }
       host.append(button)
@@ -1107,7 +1112,8 @@ async function main() {
   }
   $('dismiss').onclick = () => modal.close()
   $('data').onclick = $('sources').onclick = () => info(true)
-  $('center').onclick = $('orient').onclick = () => fly(0)
+  $('center').onclick = () => fly(0)
+  $('orient').onclick = () => (zoomed ? globe.level() : fly(0))
   $('open-findings').onclick = () => {
     if (location.hash === '#findings') visit()
     else location.hash = 'findings'
@@ -1221,7 +1227,7 @@ async function main() {
           scope(inScope())
           $('reset').click()
           setRegion('Selected event', e.lat, e.lon)
-          globe.go({ lat: e.lat, lon: e.lon, zoom: localSequence ? 9 : 2.6 })
+          globe.go({ lat: e.lat, lon: e.lon, depth: e.depth, zoom: localSequence ? 9 : 2.6 })
           select(e)
         }
       } else if (studyArea) {

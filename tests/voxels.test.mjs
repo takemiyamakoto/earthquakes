@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { dot, R, xyz } from '../src/catalog.ts'
+import { dot, R, rad, xyz } from '../src/catalog.ts'
 import { densityGrid, profile } from '../src/density.ts'
+import { onEarth } from '../src/ellipsoid.ts'
 import { look } from '../src/shells.ts'
 import { camera, radius } from '../src/subsurface.ts'
-import { blend, block, cutting, floor, local, removed, site, voxels } from '../src/voxels.ts'
+import { blend, block, cutting, density, floor, local, removed, site, strike, voxels } from '../src/voxels.ts'
 
 const near = (a, b, tolerance = 1e-6) => assert.ok(Math.abs(a - b) < tolerance, `${a} != ${b}`)
 const deep = (p, depth) => p.map((x) => x * (1 - depth / R))
@@ -133,6 +134,63 @@ test('the cut takes the near side first and reaches the map center halfway', () 
   // Panning a little keeps the plane under the reader, not the old grid.
   const moved = xyz(-20.5, 179.9)
   near(cutting(0.5, 0, moved, axes).at, 0.5 * (Math.PI / 180) * R, 0.1)
+})
+
+test('the pointer finds the shell that is drawn under it, at its own depth', () => {
+  // A sheet that dips to the west across the date line, 300 km down in the middle.
+  const patch = {
+    origin: [0, 180, 300],
+    axes: [[0, -1, 0], [0, 0, 1], [-1, 0, 0]],
+    weight: 1,
+    spread: [140, 120],
+    sigma: 25,
+    coef: [0, 0.5, 0, 0, 0, 0],
+  }
+  const events = 4000
+  const { values, nx, ny, nz } = densityGrid([patch], events, 0, 179.8, radius, 10)
+  const center = xyz(0, 179.8)
+  const volume = { ...voxels(values, nx, ny, nz), center }
+  const exact = ({ point, depth }) => {
+    const row = profile([patch], events, Math.asin(point[2]) / rad, Math.atan2(point[1], point[0]) / rad)
+    const k = Math.min(699, Math.floor(depth))
+    return Math.log10(row[k] + (row[k + 1] - row[k]) * (depth - k))
+  }
+  assert.ok(volume.peak > 1.5)
+  assert.equal(density(volume, [0, 0, -1]), floor)
+  assert.equal(density(volume, [radius + 1, 0, 300]), floor)
+  let hits = 0
+  for (const [tilt, turn] of [[0, 0], [65, -28], [65, 150], [86, 40]]) {
+    const axes = camera({ lat: 0, lon: 179.8, tilt, turn })
+    const aim = onEarth(center, 300)
+    for (const [dx, dy] of [[0, 0], [60, 20], [-90, -40]]) {
+      const [x, y] = [dot(aim, axes[0]) + dx / R, dot(aim, axes[1]) + dy / R]
+      const spot = strike(volume, axes, x, y, 1, 0)
+      if (!spot) continue
+      hits++
+      const p = onEarth(spot.point, spot.depth)
+      // On the line of sight, on the shell, with nothing as dense in front.
+      near(dot(p, axes[0]) * R, dx + dot(aim, axes[0]) * R, 0.05)
+      near(dot(p, axes[1]) * R, dy + dot(aim, axes[1]) * R, 0.05)
+      near(exact(spot), 1, 0.12)
+      const faint = strike(volume, axes, x, y, 0, 0)
+      assert.ok(dot(onEarth(faint.point, faint.depth), axes[2]) > dot(p, axes[2]))
+      // The same ray still ends inside when only the faint shell counts.
+      const best = strike(volume, axes, x, y, 9, 0)
+      assert.ok(exact(best) > 1)
+    }
+    assert.equal(strike(volume, axes, dot(aim, axes[0]) + 700 / R, dot(aim, axes[1]), 1, 0), undefined)
+  }
+  assert.ok(hits >= 10, `${hits} hits`)
+  // A cut takes away the near half, and the pointer goes on to its face.
+  const axes = camera({ lat: 0, lon: 179.8, tilt: 65, turn: 0 })
+  const cut = cutting(0.5, 0, center, site(center))
+  const aim = onEarth(center, 300)
+  const whole = strike(volume, axes, dot(aim, axes[0]), dot(aim, axes[1]), 1, 0)
+  const sliced = strike(volume, axes, dot(aim, axes[0]), dot(aim, axes[1]), 1, 0, cut)
+  assert.ok(dot(onEarth(whole.point, whole.depth), axes[2]) > dot(onEarth(sliced.point, sliced.depth), axes[2]))
+  assert.ok(!removed(deep(sliced.point, sliced.depth), site(center), cut))
+  // Off the edge of the globe there is nothing to find.
+  assert.equal(strike(volume, axes, 1.2, 0, 1, 0), undefined)
 })
 
 test('nested shells run from broad to dense, and one shell stands alone', () => {
