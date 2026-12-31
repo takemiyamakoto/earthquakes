@@ -421,9 +421,14 @@ const visits = {
     await page.settle()
     const [, upright, north] = await angles(page)
     page.expect(upright === 65 && north === -28, 'the compass must restore the opening angles')
-    await page.press('#tonga-zoom')
+    // The region menu and the button lead to one view of one globe.
+    await page.press('#region')
+    await page.press('#locations button:nth-child(2)')
     await page.settle()
     await traced()
+    const [again, ...menu] = await angles(page)
+    page.expect(apart(again, center) < 1 && menu.join() === [tilt, turn].join(), 'the region menu must reach the same view of Tonga')
+    page.expect(await page.js(`document.querySelectorAll('#stage #globe').length === 1 && !location.hash && !document.querySelector('header #tonga-zoom')`), 'Tonga must be a place on the globe, not a page')
     // Double-click what is drawn 120 px off center. The view then turns about it.
     const [before] = await angles(page)
     for (const clickCount of [1, 2]) {

@@ -50,9 +50,9 @@ different questions.
 - **History.** Filter 2015–2025 by month, depth and magnitude. Select a dot to
   compare its reported depth with the full fitted depth profile at its location.
   Green marks show recent USGS epicenters. **Replay week** shows them in order.
-- **Learned geometry.** Scroll or pinch over a place to zoom in, or choose
-  **Tonga in 3D**. The globe tilts to reveal fitted concentrations of
-  earthquakes at depths of up to 700 km.
+- **Learned geometry.** Scroll or pinch over a place to zoom in, or press
+  **Tonga** under **Subsurface** to fly there. The globe tilts to reveal fitted
+  concentrations of earthquakes at depths of up to 700 km.
   - **Scroll or pinch** to zoom in on whatever is under the pointer.
   - **Drag** to turn the view about the structure in the middle. A mark shows
     that point and its depth.

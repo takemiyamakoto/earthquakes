@@ -21,20 +21,6 @@ header nav:after {
 .github {
   color: var(--sub);
 }
-#tonga-zoom {
-  gap: 9px;
-  font-size: 14px;
-  font-weight: 560;
-  border: 1px solid #65daff61;
-  background: #102633;
-  color: var(--ice);
-  padding: 9px 18px;
-  border-radius: 9px;
-}
-#tonga-zoom:hover {
-  color: #071922;
-  background: var(--ice);
-}
 #controls {
   max-height: calc(100dvh - var(--header) - var(--bar) - var(--foot) - var(--edge) - 141px);
   overscroll-behavior: contain;
@@ -73,17 +59,24 @@ header nav:after {
 #structure.muted :is(#learning, #geom-note) {
   opacity: 0.65;
 }
-#structure #example {
-  margin-top: 11px;
-  display: flex;
+#dive {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  margin-top: 10px;
+}
+#dive button {
+  justify-content: center;
+  gap: 7px;
   color: var(--ice);
-  width: 100%;
   background: #52caed10;
   border: 1px solid #62dcff40;
-  padding: 9px 11px;
+  padding: 9px 10px;
   border-radius: 8px;
+  font-size: 13px;
+  white-space: nowrap;
 }
-#structure #example:hover {
+#dive button:hover {
   background: #52caed22;
 }
 #explain,
@@ -467,14 +460,6 @@ body:not(.zoomed) #gesture .near-hint {
     display: block;
     width: 17px;
   }
-  #tonga-zoom {
-    font-size: 12px;
-    padding: 7px 10px;
-    gap: 5px;
-  }
-  #tonga-zoom svg {
-    width: 15px;
-  }
   #controls {
     max-height: calc(100dvh - var(--header) - 85px);
   }
@@ -505,9 +490,6 @@ body:not(.zoomed) #gesture .near-hint {
   }
   header .brand svg {
     width: 22px;
-  }
-  #tonga-zoom {
-    padding: 6px;
   }
   header nav {
     gap: 8px;
@@ -599,9 +581,6 @@ body:not(.zoomed) #gesture .near-hint {
 #controls #density-controls label {
   margin-top: 9px;
 }
-#controls #example {
-  margin-top: 10px;
-}
 @media (max-width: 760px) {
   #jump-filters {
     margin-left: auto;
@@ -648,7 +627,7 @@ body:not(.zoomed) #gesture .near-hint {
   #controls .section-head {
     margin-bottom: 7px;
   }
-  #controls #structure #example {
+  #dive button {
     padding-block: 6px;
   }
   #controls #structure p {

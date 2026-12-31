@@ -27,7 +27,7 @@ a unique fault surface, hazard or future event times.
   network data sources, private paths, API keys and external services.
 - `src/catalog.ts` mirrors projection, routing and prediction in the browser.
   `globe.ts` and `earth.ts` render the map. `filters.ts` handles the histogram
-  and sliders. `sections.ts` and `volume.ts` show the fitted geometry.
+  and sliders. `sections.ts` shows the fitted geometry.
   `src/manifolds.ts` supplies the same analytic geometry to the browser and
   occurrence script. `curvature-map.ts` is a display raster only. `results.ts`
   shows the score comparisons and controls the study overlays.
@@ -192,10 +192,12 @@ a unique fault surface, hazard or future event times.
   `scripts/check-first-week.mjs` compares the browser with the frozen code cell by cell, and
   `scripts/replay-first-week.mjs` replays 2026 through the page's own code. See the end of
   [docs/soon.md](docs/soon.md).
-- `src/lab.ts` (regions), `src/antarctica.ts` and `src/findings.ts` with
-  `story.ts` are the views behind `#lab/<region>`, `#antarctica` and
-  `#findings`. `gl.ts` is the small WebGL renderer, `patches.ts` the sheet
-  geometry, `charts.ts` the charts and `overlays.ts` the globe layers.
+- There is one 3D globe. `#tonga`, `#lab/<region>` and `#antarctica` fly it to a
+  place, and so do the region menu and the **Tonga** button. Don't give a place its
+  own page, tab or renderer. `src/findings.ts` with `story.ts` is the view behind
+  `#findings`, which opens over the globe. `patches.ts` holds the sheet geometry,
+  `charts.ts` the charts and `overlays.ts` the globe layers. Nothing opens
+  `antarctica.ts` any more. It is the earlier flat polar map.
 - `public/earth/` and `public/plates/` contain display data with separate
   provenance and terms. Keep credits visible in the Data dialog.
 

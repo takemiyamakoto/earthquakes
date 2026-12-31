@@ -7,7 +7,7 @@ import { ink, intervals, plain, plot, readouts, signed, type Row } from './chart
 import { appear } from './motion.ts'
 import type { Study } from './results.ts'
 import type { Polar } from './antarctica.ts'
-import type { Structures } from './lab.ts'
+import type { Seam, Sheet } from './patches.ts'
 
 type Gain = { n: number; gain: number; interval: [number, number] }
 interface Depths {
@@ -66,7 +66,10 @@ export interface Replay {
     world: { magnitude: number; forecast: number; observed: number }[]
   }[]
 }
-interface Built extends Structures {
+interface Built {
+  fit: { years: [number, number]; events: number; excluded: number }
+  patches: Sheet[]
+  seams: Seam[]
   longer_record: { recent: { depth_mae: number }; all: { depth_mae: number }; place: Gain; depth_crps: Gain }
   decades: {
     earlier: { sheets: number; seams: number; events: number }

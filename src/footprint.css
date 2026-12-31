@@ -259,8 +259,7 @@ body:has(#test-area:not(:checked)) #area-key {
   header nav .github {
     display: none;
   }
-  #backtest,
-  #tonga-zoom {
+  #backtest {
     padding: 8px 11px;
   }
   #test-panel {
@@ -274,12 +273,10 @@ body:has(#test-area:not(:checked)) #area-key {
   }
 }
 @media (max-width: 820px) {
-  #backtest svg,
-  #tonga-zoom svg {
+  #backtest svg {
     display: none;
   }
-  #backtest,
-  #tonga-zoom {
+  #backtest {
     font-size: 12px;
     padding: 7px 10px;
   }
@@ -296,8 +293,7 @@ body:has(#test-area:not(:checked)) #area-key {
   }
 }
 @media (max-width: 355px) {
-  #backtest,
-  #tonga-zoom {
+  #backtest {
     padding: 7px 6px;
     font-size: 11px;
   }

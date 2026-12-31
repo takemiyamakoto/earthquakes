@@ -97,6 +97,8 @@ interface Cell {
   depth_error: number | null
   completeness: number | null
 }
+/** Depths the catalog assigns by convention when it cannot resolve them. */
+export const pinned = (z: number) => z === 5 || z === 10 || z === 33 || z === 35 || (z >= 100 && z % 50 === 0)
 export type Fill = 'density' | 'pinned' | 'depth_error' | 'completeness' | 'station_km'
 export const fills: Record<Fill, { low: number; high: number; ends: [string, string]; about: string }> = {
   density: { low: 0, high: 1, ends: ['1', ''], about: 'Selected earthquakes per cell, on a log scale.' },
